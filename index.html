@@ -390,7 +390,9 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
     <h3 class="sh">Backup &amp; restore</h3>
     <div class="sset">
       <div class="row2 stack"><span><b>Your data stays on this device</b><small id="bkStat"></small></span></div>
-      <label class="row2"><span><b>Backup reminder</b><small>Remind me after every <select id="stBkN" aria-label="Places between reminders"><option>10</option><option>25</option><option>50</option></select> new places.</small></span><input type="checkbox" class="sw2" id="stBk"></label>
+      <div class="row2 stack"><span><b>Protected storage</b><small id="bkPers"></small></span></div>
+      <label class="row2"><span><b>Automatic backup</b><small>Saves a backup file to your Downloads folder by itself after every <select id="stBkN" aria-label="Places between backups"><option>10</option><option>25</option><option>50</option></select> new places.</small></span><input type="checkbox" class="sw2" id="stBkAuto"></label>
+      <label class="row2"><span><b>Backup reminder</b><small>If automatic backup is off, remind me instead.</small></span><input type="checkbox" class="sw2" id="stBk"></label>
     </div>
     <div class="tools"><button class="btn vi" id="bkFile">Download backup file</button><label class="btn ghost" style="display:grid;place-items:center">Restore from backup file<input type="file" id="bkIn" accept=".json,application/json" hidden></label><button class="btn ghost" id="bkCopy">Copy backup as text</button><button class="btn ghost" id="bkRest">Restore from pasted text</button><button class="btn ghost" id="gjCopy">Copy visited areas as GeoJSON</button></div>
     <h3 class="sh">Clear data</h3><p class="muted">Removes every visit, note, photo and trip from this phone. Badges reset too.</p>
@@ -440,7 +442,7 @@ let LBL={};try{LBL=JSON.parse(localStorage.getItem('explored-ka-labels'))||{}}ca
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}};
 // Settings (the gear in the header). Everything below reads these, so changing one takes effect straight away.
 const SK='explored-ka-settings';
-let ST={proof:false,dbl:true,trips:true,fog:.9,pin:1,bkRemind:true,bkEvery:10,bkAt:0,bkDate:0,bkAsk:0};
+let ST={proof:false,dbl:true,trips:true,fog:.9,pin:1,bkAuto:true,bkRemind:true,bkEvery:10,bkAt:0,bkDate:0,bkAsk:0};
 try{ST={...ST,...JSON.parse(localStorage.getItem(SK))}}catch(e){}
 const stSave=()=>{try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}};
 const svg=$('map');let view={x:-300,y:-400,w:600,h:800};
@@ -1466,9 +1468,19 @@ function tipInit(){
 $('tipX').onclick=()=>{$('tip').hidden=true};
 
 // ---------- settings page, backup reminder, trips ----------
+// Ask the browser to keep this site's data for good (it may otherwise clear it when the phone is short of space).
+// Done once there is something worth keeping; the browser decides, and the Settings page shows the answer.
+async function bkPersist(ask){
+  const s=$('bkPers');let ok=null;
+  try{if(navigator.storage&&navigator.storage.persisted){ok=await navigator.storage.persisted();if(!ok&&ask&&navigator.storage.persist)ok=await navigator.storage.persist()}}catch(e){}
+  if(s)s.textContent=ok===null?'Your browser does not say whether it can clear this data. Keep a backup file.':ok?'On: the browser will not clear your visits to free space.':'Not granted. The browser may clear your visits if the phone runs low on space, so keep backups on.';
+  return ok}
 function bkCheck(){
   const n=Object.keys(V).length;
-  if(!ST.bkRemind||n-ST.bkAt<ST.bkEvery||n-ST.bkAsk<ST.bkEvery)return;
+  if(n&&!bkCheck.p){bkCheck.p=1;bkPersist(true)}
+  if(n-ST.bkAt<ST.bkEvery||n-ST.bkAsk<ST.bkEvery)return;
+  if(ST.bkAuto){ST.bkAsk=n;stSave();bkDownload();return}   // saves the file without asking
+  if(!ST.bkRemind)return;
   ST.bkAsk=n;stSave();
   $('tipT').innerHTML=`<b>${n-ST.bkAt} new places since your last backup</b><br><small>Download a file so they are safe</small>`;
   $('tipGo').textContent='Back up';$('tipGo').onclick=()=>{$('tip').hidden=true;bkDownload()};$('tip').hidden=false;
@@ -1498,7 +1510,7 @@ $('tripList').addEventListener('click',e=>{const b=e.target.closest('[data-trip]
   if(b.dataset.trip==='play')tripReplay(i);
   if(b.dataset.trip==='del'){TRK.splice(i,1);saveTrk();drawTracks();tripsDraw()}});
 function stDraw(){
-  $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkN').value=String(ST.bkEvery);
+  $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkAuto').checked=ST.bkAuto;$('stBkN').value=String(ST.bkEvery);bkPersist(false);
   for(const[id,key]of[['stFog','fog'],['stPin','pin']])document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-ST[key])<.01));
   svg.style.setProperty('--fogo',ST.fog);bkStat();tripsDraw();
 }
@@ -1507,6 +1519,7 @@ $('stProof').onchange=e=>{ST.proof=PROOF=e.target.checked;stSave();toast(PROOF?'
 $('stDbl').onchange=e=>{ST.dbl=e.target.checked;stSave();toast(ST.dbl?'Double-tap a village or ward to mark it':'Double-tap marking is off')};
 $('stTrips').onchange=e=>{ST.trips=e.target.checked;stSave();drawTracks()};
 $('stBk').onchange=e=>{ST.bkRemind=e.target.checked;stSave()};
+$('stBkAuto').onchange=e=>{ST.bkAuto=e.target.checked;stSave();toast(ST.bkAuto?'Backups will save to Downloads by themselves':'Automatic backup is off')};
 $('stBkN').onchange=e=>{ST.bkEvery=+e.target.value;stSave()};
 $('stFog').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;ST.fog=+b.dataset.v;stSave();stDraw()});
 $('stPin').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;ST.pin=+b.dataset.v;stSave();stDraw();drawPins()});
