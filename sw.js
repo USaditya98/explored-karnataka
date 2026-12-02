@@ -1,7 +1,9 @@
 // Explored Karnataka service worker: app shell offline + map data cached as you use it.
-const SHELL = 'ka-shell-v1', DATA = 'ka-data-v1', FONTS = 'ka-fonts-v1';
+// Bump these names whenever you want every phone to throw away what it cached before.
+const SHELL = 'ka-shell-v2', DATA = 'ka-data-v2', FONTS = 'ka-fonts-v1';
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './ka.json', './base.json', './rivers.json', './mountains.json'];
+const SHELL_PATHS = new Set(SHELL_FILES.map(f => new URL(f, self.location).pathname));
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
@@ -11,6 +13,22 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => !keep.includes(k)).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
+
+// Tapping a notification brings the app back to the front
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+    .then(cs => cs.length ? cs[0].focus() : self.clients.openWindow('./')));
+});
+
+// A cheap fingerprint of a response, so we can tell when the server has newer data
+const sig = r => r.headers.get('etag') || r.headers.get('last-modified') || r.headers.get('content-length') || '';
+let told = 0;
+function tellPages() {
+  if (Date.now() - told < 60000) return;
+  told = Date.now();
+  self.clients.matchAll().then(cs => cs.forEach(c => c.postMessage({ type: 'data-updated' })));
+}
 
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -35,9 +53,19 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Map data (json tiles etc.): cache first, then network (and keep a copy)
-  e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
-    if (r.ok) { const c = r.clone(); caches.open(DATA).then(x => x.put(req, c)); }
-    return r;
-  })));
+  // Map data: show the saved copy straight away (fast, works offline), and in the background ask the
+  // server whether it changed. A changed file replaces the saved copy and the page is told to reload.
+  e.respondWith((async () => {
+    const cache = await caches.open(SHELL_PATHS.has(url.pathname) ? SHELL : DATA);
+    const hit = await cache.match(req);
+    const net = fetch(req, { cache: 'no-cache' }).then(async r => {
+      if (r.ok) {
+        if (hit && sig(hit) && sig(r) && sig(hit) !== sig(r)) tellPages();
+        await cache.put(req, r.clone());
+      }
+      return r;
+    }).catch(() => null);
+    if (hit) { e.waitUntil(net); return hit; }
+    return (await net) || Response.error();
+  })());
 });

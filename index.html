@@ -102,7 +102,7 @@ main{flex:1;position:relative;overflow:hidden}
 .hideRD #gRd{display:none}
 .hideNH #gB .nh,.hideNH #gB .nhc,.hideRL #gB .rl,.hideRV #gB .rv,.hideRV #gB .lk,.hideRV text.rvl,.hideTW #gTw,.hideTW text.tw{display:none}
 .lang{flex:none;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:10px;min-height:36px;min-width:44px;font:700 15px Inter;cursor:pointer;margin-left:8px}
-.hideD #gD,.hideT #gTO,.hideG #gG,.hideV #gV path:not(.v),.hideW #gW path:not(.v){display:none}
+.hideD #gD,.hideT #gTO,.hideG #gG,.hideV #gV path:not(.v):not(.sel),.hideW #gW path:not(.v):not(.sel){display:none}
 .hideV #gV path.v{stroke:none}
 .lyr{position:absolute;right:64px;top:70px;width:min(310px,calc(100% - 76px));max-height:calc(100% - 150px);overflow-y:auto;background:var(--card);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:12px 14px;display:none;z-index:5}
 .lyr.open{display:block}
@@ -125,9 +125,12 @@ main{flex:1;position:relative;overflow:hidden}
 .ctl button,.mbtn{border:0;background:var(--card);color:var(--ink);border-radius:12px;min-width:44px;min-height:44px;font:600 20px Inter;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer}
 .acts{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px}
 .mbtn{flex:1;font:600 15px Inter;padding:0 10px;white-space:nowrap}.mbtn.pri{background:var(--co);color:#fff}
-.hint{position:absolute;left:12px;right:12px;bottom:68px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;display:none;align-items:center;gap:8px}
+.hint{position:absolute;left:12px;right:12px;bottom:82px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;display:none;align-items:center;gap:8px}
 .hint.show{display:flex}.hint span{flex:1}.hint button{flex:none}.hint button{background:none;border:0;color:#ffd36b;font:600 14px Inter;min-height:36px;cursor:pointer}
 .lvl{position:absolute;left:12px;bottom:68px;background:var(--card);border-radius:10px;padding:5px 10px;font-size:12px;color:var(--mute);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.tip{position:absolute;left:12px;right:68px;top:66px;z-index:4;background:var(--card);border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.18);padding:8px 8px 8px 14px;display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3}
+.tip[hidden]{display:none}.tip span{flex:1}.tip small{color:var(--mute)}
+.tip button{flex:none;border:0;border-radius:10px;min-height:40px;padding:0 12px;font:600 14px Inter,sans-serif;cursor:pointer;background:var(--vi);color:#fff}.tip button.x{background:none;color:var(--mute);font-size:18px;padding:0 10px}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;background:var(--bg)}
 .pad{padding:16px;max-width:640px;margin:0 auto}
 h2{font:800 22px Outfit;margin:4px 0 6px}
@@ -142,12 +145,20 @@ h2{font:800 22px Outfit;margin:4px 0 6px}
 nav{display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;border:0;background:none;min-height:56px;font:600 14px Inter;color:var(--mute);cursor:pointer}
 nav button.on{color:var(--vi);box-shadow:inset 0 3px 0 var(--vi)}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;padding:6px 0}
+nav svg,.ctl svg,.acts svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ctl button{display:grid;place-items:center}
+.acts{left:auto}
+.acts .mbtn{flex:none;width:58px;height:58px;min-height:58px;border-radius:50%;padding:0;display:grid;place-items:center;box-shadow:0 3px 12px rgba(0,0,0,.28)}
+.acts .mbtn svg{width:26px;height:26px}
+.lvl{bottom:14px;max-width:calc(100% - 150px);line-height:1.3}
+.acts .mbtn:not(.pri){border:1.5px solid var(--line)}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:flex-end;justify-content:center;z-index:10}
 .ov.open{display:flex}
 .sheet{background:var(--card);width:100%;max-width:560px;max-height:85dvh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
 .sheet h3{font:800 22px/1.15 Outfit;margin:0 0 2px}
 .badge{display:inline-block;font:600 12px Inter;padding:3px 10px;border-radius:99px;background:var(--line);color:var(--mute);margin-top:6px}
-.badge.v{background:var(--vi);color:#fff}
+.badge.v{background:var(--vi);color:#fff}.badge.pf{background:var(--vi3);color:var(--ink)}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
 .kv div{background:var(--bg);border-radius:12px;padding:10px;font-size:12px;color:var(--mute)}
 .kv b{display:block;font:600 15px Inter;color:var(--ink);overflow-wrap:anywhere}
@@ -199,7 +210,7 @@ textarea.f{resize:vertical;min-height:70px}
 .altn{font:600 16px Inter;color:var(--vi);margin:-2px 0 4px}
 .dist{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px;color:var(--ink);font:inherit;cursor:pointer}
 .dist .m{flex:1}.dist b{display:block;font-weight:600}.dist small{color:var(--mute);font-size:12px}.dist .n{flex:none;font:800 15px Outfit;white-space:nowrap}
-.trk{position:absolute;left:12px;right:12px;bottom:68px;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 14px;display:none;align-items:center;gap:10px;font:600 14px Inter,sans-serif;z-index:3}
+.trk{position:absolute;left:12px;right:12px;bottom:82px;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 14px;display:none;align-items:center;gap:10px;font:600 14px Inter,sans-serif;z-index:3}
 .trk.on{display:flex}.trk span#trkT{flex:1}.trk button{border:0;border-radius:10px;background:var(--co);color:#fff;font:700 14px Inter;min-height:38px;padding:0 14px;cursor:pointer}
 .trk .dot{width:10px;height:10px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.3);animation:pl 1.2s infinite}
 @keyframes pl{50%{box-shadow:0 0 0 8px rgba(61,220,132,0)}}
@@ -213,6 +224,49 @@ textarea.f{resize:vertical;min-height:70px}
 .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:20;max-width:92vw}
 .toast.show{display:block}
 button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
+/* Phones in landscape or very short screens: give the map the room */
+@media(max-height:520px){header{padding:6px 14px}.bar{margin:5px 0 3px}.sub{display:none}nav button{min-height:44px}}
+/* Tablets: a little more breathing room */
+@media(min-width:640px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.bgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.pad{padding:22px}}
+/* Desktop: left rail (progress + menu), wide map, two-column lists, details in a side drawer */
+@media(min-width:960px){
+  body{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto 1fr}
+  header{grid-column:1;grid-row:1;padding:22px 22px 18px}
+  .top{flex-wrap:wrap;row-gap:6px}
+  h1{font-size:24px;white-space:normal;flex:1 0 100%}
+  .pct{font-size:34px;flex:1}
+  .lang{margin-left:0}
+  .bar{height:10px;margin:14px 0 8px}
+  .sub{font-size:14px}
+  main{grid-column:2;grid-row:1/3}
+  nav{grid-column:1;grid-row:2;flex-direction:column;align-content:start;gap:4px;padding:14px 14px 20px;border-top:0;border-right:1px solid var(--line)}
+  nav button{flex:none;min-height:48px;flex-direction:row;justify-content:flex-start;gap:14px;padding:0 16px;font-size:16px;border-radius:12px}
+  nav button.on{background:var(--vi3);color:var(--ink);box-shadow:none}
+  nav button:not(.on):hover{background:var(--line)}
+  .search{left:20px;right:auto;top:20px;width:min(460px,calc(100% - 140px))}
+  .ctl{right:20px;top:20px}
+  .lyr{right:80px;top:20px;width:340px;max-height:calc(100% - 40px)}
+  .acts{right:20px;bottom:20px}
+  .lvl{left:20px;bottom:20px}
+  .tip{left:20px;right:auto;top:76px;width:min(460px,calc(100% - 140px))}
+  .hint,.trk{left:20px;right:auto;width:440px;bottom:60px}
+  .pad{max-width:1040px;padding:32px 40px 48px}
+  h2{font-size:26px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .stats b{font-size:26px}
+  .bgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  #exList,#dlist,#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}
+  #exList>p{grid-column:1/-1}
+  #cols{column-count:2;column-gap:14px}
+  #cols .col{break-inside:avoid}
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ov{align-items:stretch;justify-content:flex-end;background:rgba(0,0,0,.28)}
+  .sheet{width:440px;max-width:100%;height:100%;max-height:none;border-radius:22px 0 0 22px;padding:28px 26px 28px}
+  .item:hover,.dist:hover,.ci:hover{border-color:var(--vi2)}
+  .ci:hover{background:var(--bg)}
+  .ctl button:hover,.mbtn:hover,.btn:hover{filter:brightness(1.06)}
+}
+@media(min-width:1500px){body{grid-template-columns:340px minmax(0,1fr)}.pad{max-width:1180px}#cols{column-count:3}.bgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -227,9 +281,12 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
     <svg id="map" xmlns="http://www.w3.org/2000/svg"><g id="gT"></g><g id="gMt"></g><g id="gV"></g><g id="gFo"></g><g id="gRd"></g><g id="gB"></g><g id="gG"></g><g id="gH"></g><g id="gW"></g><g id="gKW"></g><g id="gTO"></g><g id="gD"></g><g id="gMask"></g><g id="gPk"></g><g id="gTw"></g><g id="gTr"></g><g id="gL"></g><g id="gM"></g></svg>
     <div class="load" id="load">Loading Karnataka boundaries…</div>
     <div class="search"><input type="text" id="q" placeholder="Search a place or village" autocomplete="off"><div class="res" id="res"></div></div>
-    <div class="ctl"><button id="lyrBtn" aria-label="Map layers and jump to a place" style="font-size:12px">Layers</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
+    <div class="ctl"><button id="lyrBtn" aria-label="Map layers and jump to a place" title="Layers"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg></button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
+    <div class="tip" id="tip" hidden role="status"><span id="tipT"></span><button id="tipGo">See place</button><button class="x" id="tipX" aria-label="Dismiss">✕</button></div>
     <div class="lyr" id="lyr"><h4>Show on map</h4>
       <div class="filt" id="filt"></div>
+      <h4 style="margin-top:12px">Names only</h4>
+      <div class="filt" id="lbl"></div>
       <h4 style="margin-top:12px">Jump to</h4>
       <div class="focus"><select id="fD" aria-label="Focus on a district"></select><select id="fT" aria-label="Focus on a taluk" hidden></select></div>
       <div class="jump"><button id="zall" class="btn ghost">Whole state</button><button id="zblr" class="btn ghost">Bengaluru</button><button id="offBtn" class="offb" hidden>Save offline</button></div>
@@ -257,7 +314,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
     <div class="lvl" id="lvl"></div>
     <div class="hint" id="hint"><span>Tap the spot where you are or were</span><button id="coordBtn">Type coordinates</button><button id="hintX">Cancel</button></div>
     <div class="trk" id="trk"><span class="dot"></span><span id="trkT">Tracking…</span><button id="trkStop">Stop</button></div>
-    <div class="acts"><button class="mbtn pri" id="tapBtn">I was here</button><button class="mbtn" id="gpsBtn">GPS trip</button></div>
+    <div class="acts"><button class="mbtn pri" id="tapBtn" aria-label="I was here: tap a spot on the map to mark it" title="I was here"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button><button class="mbtn" id="gpsBtn" aria-label="GPS trip: track where you travel" title="GPS trip"><svg viewBox="0 0 24 24"><path d="m12 3 7 18-7-4-7 4z"/></svg></button></div>
   </section>
   <section class="view" id="exV"><div class="pad">
     <h2>What to visit now</h2>
@@ -276,6 +333,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
     <h2 style="margin-top:18px">By district</h2><p class="muted">Villages explored in each district. Tap one to zoom in.</p><div id="dlist"></div>
     <div class="tools"><button class="btn vi" id="nearMe">Nearby unexplored villages</button><label class="btn ghost" style="display:grid;place-items:center">Import visits from photos<input type="file" accept="image/jpeg,image/*" multiple id="phIn" hidden></label></div>
     <div id="list"></div>
+    <h2 style="margin-top:22px">Notifications</h2>
+    <label class="chk"><input type="checkbox" id="nfTrip"> Alert me about new places and badges while I track a trip</label>
+    <label class="chk"><input type="checkbox" id="nfTip"> Show a season tip once a day when I open the app</label>
+    <p class="muted" id="nfSt"></p>
     <h2 style="margin-top:22px">Backup & export</h2>
     <p class="muted">Your visits are saved only in this browser. Copy a backup now and then, and paste it back on any phone.</p>
     <div class="tools"><button class="btn ghost" id="bkCopy">Copy backup</button><button class="btn ghost" id="bkRest">Restore from backup</button><button class="btn ghost" id="gjCopy">Copy visited areas as GeoJSON</button></div>
@@ -292,7 +353,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
     <div id="cols"></div>
   </div></section>
 </main>
-<nav><button class="on" data-tab="mapV">Map</button><button data-tab="exV">Explore</button><button data-tab="listV">Visited</button><button data-tab="badgeV">Badges</button></nav>
+<nav><button class="on" data-tab="mapV" aria-label="Map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></button><button data-tab="exV" aria-label="Explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Explore</span></button><button data-tab="listV" aria-label="Visited"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Visited</span></button><button data-tab="badgeV" aria-label="Badges"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg><span>Badges</span></button></nav>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -310,6 +371,19 @@ const ALIAS={ramanagara:['Bengaluru South','Ramanagara'],hsr:['HSR - Singasandra
 const KEY='explored-ka-v2';
 let D=[],T=[],Wd=[],byId={},TOTAL=0,detT=null,detW=null,sel=null,mode=false,me=null,tTimer;
 let V={};try{V=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+// Photos live in IndexedDB (localStorage is too small once every visit needs a photo). V[id].ph is just a 1 flag.
+// V[id].pf says how the visit was proved: 'exif' photo with its location inside the place, 'photo' photo without
+// location data, 'gps' live GPS tracking. A visit with none of these was added before photos were required.
+const PH={db:null,open(){return this.db??=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('no idb'));const r=indexedDB.open('explored-ka-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+  async tx(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('p',mode),q=fn(t.objectStore('p'));t.oncomplete=()=>res(q&&q.result);t.onerror=t.onabort=()=>rej(t.error)})},
+  c:new Map(),   // photos already read this session, so the Visited list doesn't hit the database on every redraw
+  async put(k,v){await this.tx('readwrite',s=>s.put(v,k));this.c.set(k,v)},
+  async get(k){if(this.c.has(k))return this.c.get(k);const v=await this.tx('readonly',s=>s.get(k));if(v)this.c.set(k,v);return v},
+  async del(k){this.c.delete(k);await this.tx('readwrite',s=>s.delete(k))}};
+// photos saved by older versions were kept inside the visit itself: move them out
+(async()=>{let ch=false;for(const k in V){const e=V[k];if(typeof e.ph==='string'&&e.ph.length>1){try{await PH.put(k,e.ph);e.ph=1;e.pf??='photo';ch=true}catch(err){break}}}if(ch)try{localStorage.setItem(KEY,JSON.stringify(V))}catch(err){}
+  try{const ks=await PH.tx('readonly',s=>s.getAllKeys());for(const k of ks)if(!V[k])await PH.del(k)}catch(err){}})();   // sweep photos of places no longer visited
+let LBL={};try{LBL=JSON.parse(localStorage.getItem('explored-ka-labels'))||{}}catch(e){}   // names-only switches: D T H V W
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}};
 const svg=$('map');let view={x:-300,y:-400,w:600,h:800};
 const isW=u=>u.id[0]==='w',isV=u=>u.id[0]==='v';
@@ -345,7 +419,7 @@ async function load(){
   $('gD').innerHTML=D.map(x=>`<path d="${dpath(x.r)}"></path>`).join('');
   $('gTO').innerHTML=T.map(u=>`<path d="${dpath(u.r)}"></path>`).join('');
   $('load').remove();fitAll();paint();drawFocus();applyLY();
-  loadBase();
+  Promise.resolve(loadBase()).then(()=>setTimeout(tipInit,600)).catch(()=>{});
 }
 let BASE=null,RIV=[],TWN=[];
 async function loadBase(){
@@ -387,7 +461,8 @@ function paint(){
   $('sA').textContent=ak;$('sD').textContent=s.dists.size+'/31';$('sT').textContent=s.vt.size+'/234';$('sW').textContent=s.vw.length+'/243';$('sV').textContent=s.vv.length+'/30,416';$('sPop').textContent=s.pop.toLocaleString();
   const rows=s.ids.map(i=>i[0]==='v'?{id:i,n:V[i].n,a:V[i].a,vil:1}:i[0]==='k'?{id:i,n:V[i].n,a:V[i].a,kw:1,town:V[i].town}:byId[i]).sort((x,y)=>V[y.id].t-V[x.id].t);
   let lastD='';
-  $('list').innerHTML=rows.length?rows.map(u=>{const dd=new Date(V[u.id].t).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'long',year:'numeric'}),hd=dd!==lastD?`<h4 class="day">${esc(dd)}</h4>`:'';lastD=dd;return hd+`<button class="item" data-id="${u.id}">${V[u.id].ph?`<img class="sw" src="${V[u.id].ph}" alt="">`:'<span class="sw"></span>'}<span class="m"><b>${esc(u.vil?(LANG==='kn'&&V[u.id].k?V[u.id].k:u.n):nm(u))}${V[u.id].src==='gps'?'<span class="gps">GPS</span>':''}</b><small>${u.kw?'Ward '+esc(V[u.id].no||'')+' · '+esc(u.town||'')+' town':u.vil?'Village · '+esc(nm(byId[V[u.id].tk]))+' taluk':isW(u)?'Bengaluru ward':'Taluk · '+esc(u.dt)}${V[u.id].note?' · '+esc(V[u.id].note.slice(0,40)):''}</small></span><span class="a">${fa(u.a)}</span></button>`}).join(''):'<p class="muted">Nothing yet. Search a taluk like “Mysuru”, an area like “HSR”, or tap “I was here”.</p>';
+  $('list').innerHTML=rows.length?rows.map(u=>{const dd=new Date(V[u.id].t).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'long',year:'numeric'}),hd=dd!==lastD?`<h4 class="day">${esc(dd)}</h4>`:'';lastD=dd;return hd+`<button class="item" data-id="${u.id}">${V[u.id].ph?`<img class="sw" data-ph="${u.id}" alt="">`:'<span class="sw"></span>'}<span class="m"><b>${esc(u.vil?(LANG==='kn'&&V[u.id].k?V[u.id].k:u.n):nm(u))}${V[u.id].src==='gps'?'<span class="gps">GPS</span>':''}</b><small>${u.kw?'Ward '+esc(V[u.id].no||'')+' · '+esc(u.town||'')+' town':u.vil?'Village · '+esc(nm(byId[V[u.id].tk]))+' taluk':isW(u)?'Bengaluru ward':'Taluk · '+esc(u.dt)}${V[u.id].note?' · '+esc(V[u.id].note.slice(0,40)):''}</small></span><span class="a">${fa(u.a)}</span></button>`}).join(''):'<p class="muted">Nothing yet. Search a taluk like “Mysuru”, an area like “HSR”, or tap “I was here”.</p>';
+  document.querySelectorAll('#list img[data-ph]').forEach(i=>PH.get(i.dataset.ph).then(s=>{if(s)i.src=s}).catch(()=>{}));
   if($('bgrid'))drawBadges();
   drawDistricts();
   labels();
@@ -396,24 +471,27 @@ const fa=a=>(a<100?a.toFixed(2):Math.round(a).toLocaleString())+' km²';
 function labels(){
   const z=view.w,s=svg.clientWidth?view.w/svg.clientWidth:1,inV=u=>u.xy[0]>view.x&&u.xy[0]<view.x+view.w&&u.xy[1]>view.y&&u.xy[1]<view.y+view.h;
   svg.classList.toggle('zin',z<90);svg.classList.toggle('zv',z<120);svg.classList.toggle('zt',z<260);tilesInView();
-  $('lvl').textContent=FILTER?('Showing '+(FL.find(f=>f[0]===FILTER)||['',''])[1].toLowerCase()+(FILTER==='V'&&z>=120?' · zoom in':'')):z<120?'Showing villages'+(z<90?' and wards':''):z<260?'Showing taluks · zoom in for villages':'Showing districts';
+  {const E0=effLY(),nmz={D:'districts',T:'taluks',H:'hoblis',G:'panchayats',V:'villages',W:'Bengaluru wards',KW:'town wards',NH:'highways',RD:'roads',RL:'railways',RV:'rivers',TW:'towns',FO:'forests',PA:'parks',MT:'mountains'},lz={D:'district',T:'taluk',H:'hobli',V:'village',W:'ward'};
+   const on0=[...LKEYS.filter(k=>E0[k]&&k!=='KW'&&k!=='G'&&k!=='PA').map(k=>nmz[k]),...Object.keys(LBL).filter(k=>LBL[k]).map(k=>lz[k]+' names')];
+   $('lvl').textContent=on0.length?'Showing '+on0.slice(0,3).join(', ')+(on0.length>3?' +'+(on0.length-3)+' more':'')+((FILTER==='V'&&z>=120)||(LBL.T&&z>=260)||(LBL.H&&z>=260)||(LBL.V&&z>=120)||(LBL.W&&z>=90)?' · zoom in':''):'Empty map · open Layers to choose what to show';}
   const txt=(u,size,cls,dy=0)=>`<text ${cls?`class="${cls}"`:''} x="${u.xy[0]}" y="${u.xy[1]+dy*s}" style="font-size:${size*s}px;stroke-width:${3*s}px">${esc(nm(u))}</text>`;
   let h='';
   const F=FILTER,on=k=>!F||F===k;
   if(F==='FO'&&FOR){h+=PRO.filter(u=>inV(u)&&(z<260||/national/i.test(u.cat||''))).map(u=>txt(u,11.5,'fo')).join('');if(z<200)h+=FOR.filter(u=>inV(u)&&(u.a>(z<60?2:z<120?15:40))).slice(0,200).map(u=>txt(u,9.5,'fo')).join('')}
   if((F==='MT'||!F&&effLY().MT)&&MTN){h+=MTN.r.filter(r=>F==='MT'||z>=120).map(r=>txt(r,13,'mt')).join('');if(F==='MT'||z<260)h+=MTN.p.filter(inV).map(p=>txt(p,10.5,'mt',-10)).join('')}
   if((on('RV'))&&z<300)h+=RIV.filter(r=>inV(r)&&(r.km>=(z>=120?150:z>=40?60:20))).map(r=>txt(r,10.5,'rvl')).join('');
-  if(F==='D'||F==='RV'||F==='FO'||F==='MT'||F==='H'&&z>=260)h+=D.filter(inV).map(x=>txt(x,11,'d')).join('');
-  else if(F==='T'||F==='W'&&z>=90)h+=T.filter(u=>inV(u)).map(u=>txt(u,z<120?12:10.5,z<120?'d':'')).join('');
-  else if(F==='H'){if(HOB)h+=HOB.filter(u=>inV(u)&&(z<200||u.a>250)).slice(0,300).map(u=>txt(u,z<120?11:9.5,'hb')).join('')}
-  else if(F==='V'&&z>=120)h+=T.filter(u=>inV(u)).map(u=>txt(u,10.5)).join('');
-  else if(F)h+='';
-  else if(z>=260)h+=D.filter(inV).map(x=>txt(x,11,'d')).join('');
-  else if(z>=120)h+=T.filter(u=>inV(u)&&(z<160||V[u.id]||sel?.id===u.id)).map(u=>txt(u,11)).join('');
-  else h+=T.filter(u=>inV(u)&&z>=40).map(u=>txt(u,12,'d')).join('');
-  if(on('V')&&z<120){let n=0;for(const t in tiles)for(const v of tiles[t])if(inV(v)&&!(v.inW&&z<90&&!V[v.id])&&(z<28||V[v.id]||sel?.id===v.id)&&n++<250)h+=txt(v,10)}
-  if(on('W')&&z<90){let n=0;for(const t in KWT)for(const w of KWT[t])if(inV(w)&&(z<6||V[w.id]||sel?.id===w.id)&&n++<200)h+=txt(w,9.5)}
-  if(on('W')&&z<90)h+=Wd.filter(u=>inV(u)&&(z<10||V[u.id]||sel?.id===u.id)).map(u=>txt(u,10.5)).join('');
+  // names: a level's names show when its filter is chosen, or when its "Names only" switch is on
+  const showD=LBL.D||F==='D'||F==='RV'||F==='FO'||F==='MT'||(F==='H'&&z>=260),
+        showT=(LBL.T&&z<260)||F==='T'||(F==='W'&&z>=90)||(F==='V'&&z>=120),
+        showH=(LBL.H&&z<260)||F==='H',
+        showV=(LBL.V||F==='V')&&z<120,
+        showW=(LBL.W||F==='W')&&z<90;
+  if(showD)h+=D.filter(inV).map(x=>txt(x,11,'d')).join('');
+  if(showT)h+=T.filter(u=>inV(u)).map(u=>txt(u,z<120?12:10.5,z<120?'d':'')).join('');
+  if(showH&&HOB)h+=HOB.filter(u=>inV(u)&&(z<200||u.a>250)).slice(0,300).map(u=>txt(u,z<120?11:9.5,'hb')).join('');
+  if(showV){let n=0;for(const t in tiles)for(const v of tiles[t])if(inV(v)&&!(v.inW&&z<90&&!V[v.id])&&(z<28||V[v.id]||sel?.id===v.id)&&n++<250)h+=txt(v,10)}
+  if(showW){let n=0;for(const t in KWT)for(const w of KWT[t])if(inV(w)&&(z<6||V[w.id]||sel?.id===w.id)&&n++<200)h+=txt(w,9.5)}
+  if(showW)h+=Wd.filter(u=>inV(u)&&(z<10||V[u.id]||sel?.id===u.id)).map(u=>txt(u,10.5)).join('');
   const tws=(F&&F!=='V'&&F!=='W'||z>=260?[]:TWN).filter(t=>inV(t)&&t.rank>=(z>=120?3:z>=40?2:1));
   $('gTw').innerHTML=tws.map(t=>`<circle cx="${t.xy[0]}" cy="${t.xy[1]}" r="${(t.rank>=3?4.5:3.2)*s}"/>`).join('');
   h+=tws.map(t=>txt(t,t.rank>=3?12:10.5,'tw',-8)).join('');
@@ -450,16 +528,56 @@ svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
 svg.addEventListener('wheel',e=>{e.preventDefault();const m=toMap(e.clientX,e.clientY);zoom(e.deltaY>0?1.2:1/1.2,m.x,m.y)},{passive:false});
 
 function entry(u,t){return isV(u)?{t,a:u.a,tk:u.tk,n:u.n,k:u.k,pop:u.pop,b:u.b,h:u.h}:u.id[0]==='k'?{t,a:u.a,n:u.n,no:u.no,town:u.town,tk:u.tkk,b:u.b}:{t}}
-function mark(u){if(!V[u.id]){const before=earned();V[u.id]=entry(u,Date.now());save();const nb=badges().filter(b=>b.ok&&!before.has(b.id));toast(nb.length?`Badge unlocked: ${nb.map(b=>b.t).join(', ')}!`:`Explored ${u.n}! +${fa(u.a)}`)}}
+// PROOF: set to true to require a photo for every manual visit (photo storage, location check and proof tags are all built)
+const PROOF=false;
+function mark(u,p){if(!V[u.id]&&(p||!PROOF)){const before=earned();V[u.id]={...entry(u,p?.t||Date.now()),...(p?{ph:1,pf:p.pf}:{})};save();const nb=badges().filter(b=>b.ok&&!before.has(b.id));toast(nb.length?`Badge unlocked: ${nb.map(b=>b.t).join(', ')}!`:`Explored ${u.n}! +${fa(u.a)}`)}}
 async function findAt(lo,la){let u=hit(Wd,lo,la);
   if(!u){const t=hit(T,lo,la);if(t){try{u=hit(await loadTile(t.id),lo,la)}catch(e){}u??=t}}return u}
 async function visitAt(lo,la){
   me=P(lo,la);const u=await findAt(lo,la);
   if(!u){labels();toast('That spot is outside Karnataka');return}
-  mark(u);
-  const tt=hit(T,lo,la);if(tt){try{const ws=KWT[tt.id];const kw=ws&&hit(ws,lo,la);if(kw)mark(kw)}catch(e){}}
-  sel=u;paint();open(u);
+  if(V[u.id]){sel=u;paint();open(u);return}
+  let kw=null;const tt=hit(T,lo,la);if(tt){try{const ws=KWT[tt.id];kw=ws&&hit(ws,lo,la)||null}catch(e){}}
+  needPhoto([u,kw].filter(Boolean),()=>{sel=u;paint();open(u)});
 }
+
+// ---------- proof of visit: every manual visit needs a photo ----------
+const bbox=u=>u.b||(u.r?u.r.reduce((b,r)=>r.reduce((b,[lo,la])=>[Math.min(b[0],lo),Math.min(b[1],la),Math.max(b[2],lo),Math.max(b[3],la)],b),[1e9,1e9,-1e9,-1e9]):null);
+// Reads the photo, checks where it was taken (when the photo says), and shrinks it. Throws a message for the user.
+async function readProof(file,u){
+  if(!file||!/^image\//.test(file.type||'image/jpeg'))throw'Please choose a photo (JPEG or PNG).';
+  let r=null;try{r=exif(await file.slice(0,262144).arrayBuffer())}catch(e){}
+  let pf='photo',t=null;
+  if(r&&r.la!=null&&(r.la||r.lo)){
+    const b=bbox(u),m=.02;
+    if(b&&(r.lo<b[0]-m||r.lo>b[2]+m||r.la<b[1]-m||r.la>b[3]+m)){
+      const km=Math.round(dkm([r.lo,r.la],[(b[0]+b[2])/2,(b[1]+b[3])/2]));
+      throw`This photo was taken about ${km} km from ${nm(u)}. Use a photo from the place itself.`}
+    pf='exif'}
+  const m2=r&&r.date&&r.date.match(/(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d)/);
+  if(m2){t=new Date(+m2[1],m2[2]-1,+m2[3],+m2[4],+m2[5]).getTime();if(t>Date.now()+864e5)t=null}
+  let ph;try{ph=await shrink(file,560)}catch(e){throw'Could not read that photo. On iPhone, set Camera format to “Most Compatible” or pick a JPEG.'}
+  return{ph,pf,t}}
+let PEND=null;
+function needPhoto(us,after){
+  if(!PROOF){us.forEach(x=>mark(x));after&&after();return}
+  PEND={us,after};const u=us[0];
+  openS(`<h3>Add a photo of ${esc(nm(u))}</h3><p class="muted">A photo from the place is needed to mark it visited, so your map only shows places you really went to. If your photo has its location saved, it is checked against this place.</p>
+  <div class="row"><label class="btn vi" style="display:grid;place-items:center;margin:0">Take a photo<input type="file" accept="image/*" capture="environment" data-proof hidden></label><label class="btn ghost" style="display:grid;place-items:center;margin:0">Choose from gallery<input type="file" accept="image/*" data-proof hidden></label></div>
+  <p class="muted" id="pfMsg" role="status"></p><div class="row"><button class="btn ghost" data-close>Cancel</button></div>`)}
+$('sheet').addEventListener('change',async e=>{
+  if(!e.target.hasAttribute||!e.target.hasAttribute('data-proof')||!PEND)return;
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const msg=$('pfMsg'),{us,after}=PEND;if(msg)msg.textContent='Checking your photo…';
+  try{
+    const p=await readProof(f,us[0]);
+    try{for(const x of us)await PH.put(x.id,p.ph)}catch(err){throw'This browser can’t store photos (private mode?), so places can’t be marked here.'}
+    us.forEach(x=>mark(x,p));PEND=null;after&&after();
+  }catch(err){const m=typeof err==='string'?err:'Could not use that photo.';if($('pfMsg'))$('pfMsg').textContent=m;else toast(m)}
+});
+const unmark=u=>{delete V[u.id];save();PH.del(u.id).catch(()=>{})};
+const markLbl=()=>PROOF?'Add photo &amp; mark visited':'Mark as visited';
+const proofTag=v=>v&&PROOF?(v.pf==='exif'?'<span class="badge pf">✓ Photo, location matches</span>':v.pf==='photo'?'<span class="badge pf">✓ Photo proof</span>':v.pf==='gps'||v.src==='gps'?'<span class="badge pf">✓ Tracked by GPS</span>':'<span class="badge">No photo proof</span>'):'';
 function setMode(m){mode=m;$('hint').classList.toggle('show',m)}
 
 const openS=h=>{$('sheet').innerHTML=h;$('ov').classList.add('open')};
@@ -480,20 +598,21 @@ function open(u){
   const inside=!isW(u)&&!isV(u)?Wd.filter(w=>w.pt===u.id):[];
   const nIn=inside.filter(w=>V[w.id]).length;
   const pl=placeOf(u),plc=pl?`<div class="place"><small>Tourist place · ${esc(pl.col)}</small><h4>${esc(LANG==='kn'&&pl.it.k?pl.it.k:pl.it.n)}</h4>${pl.it.d?`<p>${esc(pl.it.d)}</p>`:''}${pl.it.s?`<p class="best"><b>Best time</b> ${esc(pl.it.s)}</p>`:''}<a class="btn vi" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${pl.it.ll[1]},${pl.it.ll[0]}">Directions in Google Maps</a></div>`:'';
-  openS(`<h3>${esc(nm(u))}</h3>${alt(u)?`<div class="altn">${esc(alt(u))}</div>`:''}<div class="muted">${where}</div><span class="badge ${v?'v':''}">${v?'Visited '+new Date(v.t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):nIn?`${nIn} ward${nIn>1?'s':''} inside visited`:'Not visited yet'}</span>${plc}
+  openS(`<h3>${esc(nm(u))}</h3>${alt(u)?`<div class="altn">${esc(alt(u))}</div>`:''}<div class="muted">${where}</div><span class="badge ${v?'v':''}">${v?'Visited '+new Date(v.t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):nIn?`${nIn} ward${nIn>1?'s':''} inside visited`:'Not visited yet'}</span> ${proofTag(v)}${plc}
   <div class="kv"><div>Area<b>${u.a<100?u.a.toFixed(3):Math.round(u.a).toLocaleString()} km²</b></div><div>Boundary length<b>${u.p.toFixed(1)} km</b></div>
   <div>Centre point<b>${fm(u.c[1])}, ${fm(u.c[0])}</b></div><div>Boundary points<b>${u.v.toLocaleString()}</b></div>
   <div>North-west corner<b>${fm(u.b[3])}, ${fm(u.b[0])}</b></div><div>South-east corner<b>${fm(u.b[1])}, ${fm(u.b[2])}</b></div></div>
   ${isV(u)?`<div class="kv" style="margin-top:-6px"><div>Gram panchayat<b>${esc(LANG==='kn'&&u.gk?u.gk:u.gp||'—')}</b></div><div>LGD village code<b>${esc(u.lgd??'—')}</b></div>${u.pop!=null?`<div>Population (2011)<b>${(+u.pop).toLocaleString()}</b></div><div>Households (2011)<b>${(+u.hh||0).toLocaleString()}</b></div>`:''}</div>`:''}
   ${tkU&&tkU.nv?`<div class="box"><div class="muted">Villages explored in ${esc(nm(tkU))} taluk</div><b style="font:800 22px Outfit">${vis} of ${tkU.nv}</b><div class="pb"><i style="width:${Math.min(100,vis/tkU.nv*100)}%"></i></div></div>`:''}
   ${!isV(u)&&!isW(u)?`<p class="muted">Zoom in to mark its villages one by one${inside.length?`, or its ${inside.length} Bengaluru wards`:''}.</p>`:''}
-  <div class="row"><button class="btn ${v?'ghost':'vi'}" data-a="tog">${v?'Remove from visited':'Mark as visited'}</button><button class="btn ghost" data-a="zoom">Zoom to area</button></div>
-  ${v?`<div class="box2"><label for="nNote">My notes</label><textarea class="f" id="nNote" rows="3" placeholder="What did you see or eat here? Who were you with?">${esc(v.note||'')}</textarea>
-  ${v.ph?`<img class="shareimg" src="${v.ph}" alt="My photo of ${esc(u.n)}">`:''}
-  <div class="row"><label class="btn ghost" style="display:grid;place-items:center;margin:0">${v.ph?'Change photo':'Add a photo'}<input type="file" accept="image/*" id="nPh" hidden></label>${v.ph?'<button class="btn ghost" data-a="rmph">Remove photo</button>':''}</div></div>`:''}
+  <div class="row"><button class="btn ${v?'ghost':'vi'}" data-a="tog">${v?'Remove from visited':markLbl()}</button><button class="btn ghost" data-a="zoom">Zoom to area</button></div>
+  ${v&&PROOF?`<div class="box2"><label for="nNote">My notes</label><textarea class="f" id="nNote" rows="3" placeholder="What did you see or eat here? Who were you with?">${esc(v.note||'')}</textarea>
+  ${v.ph?`<img class="shareimg" id="vPh" hidden alt="My photo of ${esc(u.n)}">`:''}
+  <div class="row"><label class="btn ghost" style="display:grid;place-items:center;margin:0">${v.ph?'Change photo':'Add a photo as proof'}<input type="file" accept="image/*" id="nPh" hidden></label></div></div>`:''}
   <div class="row"><button class="btn ghost" data-a="near">Nearby unexplored villages</button></div><div id="nOut"></div>
   <div class="row"><button class="btn ghost" data-a="coords">Show all boundary coordinates</button></div><div id="cOut"></div>
   <div class="row"><button class="btn ghost" data-close>Close</button></div>`);
+  if(v&&v.ph)PH.get(u.id).then(s=>{const i=$('vPh');if(s&&i){i.src=s;i.hidden=false}}).catch(()=>{});
 }
 async function coords(u){
   $('cOut').innerHTML='<p class="muted">Loading boundary coordinates…</p>';
@@ -513,7 +632,7 @@ async function coords(u){
 }
 $('sheet').addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,u=sel;
-  if(a==='tog'){if(V[u.id])delete V[u.id],save();else mark(u);paint();open(u)}
+  if(a==='tog'){if(V[u.id]){unmark(u);paint();open(u)}else needPhoto([u],()=>{paint();open(u)})}
   if(a==='zoom'){closeS();tab('mapV');fitB(u.b,isW(u)||isV(u)?2.2:1.6)}
   if(a==='coords')coords(u);
 });
@@ -732,9 +851,8 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-share]'))shareC
 $('sheet').addEventListener('input',e=>{if(e.target.id==='nNote'&&sel&&V[sel.id]){V[sel.id].note=e.target.value.slice(0,1000);save();clearTimeout(window._nt);window._nt=setTimeout(paint,600)}});
 function shrink(file,max){return new Promise((res,rej)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.72))};img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
 $('sheet').addEventListener('change',async e=>{if(e.target.id!=='nPh'||!sel||!V[sel.id])return;const f=e.target.files[0];if(!f)return;
-  try{const prev=V[sel.id].ph;V[sel.id].ph=await shrink(f,560);try{localStorage.setItem(KEY,JSON.stringify(V))}catch(err){V[sel.id].ph=prev;toast('Phone storage is full. Remove some photos first.');return}paint();open(sel)}catch(err){toast('Could not read that photo')}});
+  const u=sel;try{const p=await readProof(f,u);try{await PH.put(u.id,p.ph)}catch(err){throw'This browser can’t store photos.'}V[u.id].ph=1;V[u.id].pf=p.pf;save();paint();open(u)}catch(err){toast(typeof err==='string'?err:'Could not read that photo')}});
 $('sheet').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
-  if(b.dataset.a==='rmph'&&sel&&V[sel.id]){delete V[sel.id].ph;save();paint();open(sel)}
   if(b.dataset.a==='near'&&sel)nearby(sel.c||sel.l,'nOut')});
 
 // ---------- nearby unexplored ----------
@@ -784,13 +902,18 @@ $('phIn').addEventListener('change',async e=>{
     if(!r||r.la==null||!(r.la||r.lo))continue;geo++;
     const u=await findAt(r.lo,r.la);if(!u)continue;inKA++;
     const m=r.date&&r.date.match(/(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d)/),t=m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]).getTime():fs[i].lastModified||Date.now();
-    if(V[u.id]){if(t<V[u.id].t)V[u.id].t=t;continue}
-    if(seen.has(u.id))continue;seen.add(u.id);V[u.id]=entry(u,t);added.push(u);
+    // the photo itself is the proof: keep it, and give older visits without a photo one
+    if(V[u.id]&&V[u.id].ph){if(t<V[u.id].t)V[u.id].t=t;continue}
+    if(seen.has(u.id))continue;
+    let ph;try{ph=await shrink(fs[i],560);await PH.put(u.id,ph)}catch(err){continue}
+    seen.add(u.id);
+    if(V[u.id]){V[u.id].ph=1;V[u.id].pf='exif';if(t<V[u.id].t)V[u.id].t=t;continue}
+    V[u.id]={...entry(u,t),ph:1,pf:'exif'};added.push(u);
   }
   save();paint();
   const nb=badges().filter(b=>b.ok&&!before.has(b.id));
   openS(`<h3>${added.length?`${added.length} new place${added.length>1?'s':''} explored!`:'No new places'}</h3>
-  <p class="muted">${fs.length} photos checked · ${geo} had a location · ${inKA} were in Karnataka. Visit dates come from when each photo was taken.</p>
+  <p class="muted">${fs.length} photos checked · ${geo} had a location · ${inKA} were in Karnataka. Each photo is kept as proof, and visit dates come from when it was taken.</p>
   ${nb.length?`<div class="box">Badges unlocked: <b>${nb.map(b=>esc(b.t)).join(', ')}</b></div>`:''}
   ${added.slice(0,30).map(u=>`<button class="item" data-go="${u.id}"><span class="sw"></span><span class="m"><b>${esc(u.n)}</b><small>${isV(u)?esc(byId[u.tk]?.n||'')+' taluk':isW(u)?'Bengaluru ward':'Taluk'}</small></span><span class="a">${fa(u.a)}</span></button>`).join('')}
   ${geo===0?'<p class="muted">None of these photos had location data. Check that your camera saves location, and share the original photo (WhatsApp and screenshots remove it). On iPhone, pick photos from the Files app or set Camera format to “Most Compatible” so they are JPEG.</p>':''}
@@ -816,14 +939,14 @@ $('clrAll').onclick=()=>{const n=Object.keys(V).length;
   <div class="row"><button class="btn ghost" id="clrBk">Copy backup first</button></div>
   <div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="clrGo" style="background:var(--co);color:#fff">Delete everything</button></div>`);
   $('clrBk').onclick=()=>$('bkCopy').click();
-  $('clrGo').onclick=()=>{const old=JSON.stringify(V);V={};me=null;sel=null;try{localStorage.removeItem(KEY)}catch(e){}TRK=[];saveTrk();drawTracks();paint();
+  $('clrGo').onclick=()=>{const old=JSON.stringify(V);V={};me=null;sel=null;try{localStorage.removeItem(KEY)}catch(e){}/* the photos stay until the next start, so Undo can bring them back; then orphans are swept */TRK=[];saveTrk();drawTracks();paint();
     openS(`<h3>All data cleared</h3><p class="muted">Changed your mind? You can undo this until you close or reload the page.</p><div class="row"><button class="btn ghost" id="clrUndo">Undo</button><button class="btn vi" data-close>Done</button></div>`);
     $('clrUndo').onclick=()=>{V=JSON.parse(old);save();paint();closeS();toast('Your data is back')}}};
 
 // ---------- layer toggles ----------
 const LK='explored-ka-layers';let LY={};try{LY=JSON.parse(localStorage.getItem(LK))||{}}catch(e){}
 // Quiet by default: only districts, taluks, villages, wards and towns. Everything else is opt-in via Layers.
-const DEF_OFF=['H','G','NH','RD','RL','RV','FO','PA','MT'];
+const DEF_OFF=['D','T','H','G','V','W','KW','NH','RD','RL','RV','TW','FO','PA','MT'];   // empty map until you choose
 const isOn=k=>LY[k]===undefined?!DEF_OFF.includes(k):LY[k]!==false;
 function applyLY(){if(!LKEYS)return;const E=effLY();for(const k of LKEYS)svg.classList.toggle('hide'+k,!E[k]);document.querySelectorAll('#lyr [data-l]').forEach(i=>i.checked=isOn(i.dataset.l));lazyLayers()}
 $('lyr').addEventListener('change',e=>{const i=e.target.closest('[data-l]');if(!i)return;LY[i.dataset.l]=i.checked;try{localStorage.setItem(LK,JSON.stringify(LY))}catch(err){}applyLY()});
@@ -850,7 +973,7 @@ function applyLang(){
   $('appT').textContent=LANG==='kn'?'ಕರ್ನಾಟಕ ಅನ್ವೇಷಣೆ':'Explored Karnataka';
   document.documentElement.lang=LANG==='kn'?'kn':'en';
 }
-$('langBtn').onclick=()=>{LANG=LANG==='kn'?'en':'kn';try{localStorage.setItem('explored-ka-lang',LANG)}catch(e){}applyLang();drawFilt();drawFocus();paint();if($('ov').classList.contains('open')&&sel&&$('sheet').querySelector('[data-a="tog"]'))open(sel);toast(LANG==='kn'?'ಸ್ಥಳದ ಹೆಸರುಗಳು ಕನ್ನಡದಲ್ಲಿ':'Place names in English')};
+$('langBtn').onclick=()=>{LANG=LANG==='kn'?'en':'kn';try{localStorage.setItem('explored-ka-lang',LANG)}catch(e){}applyLang();drawFilt();drawLbl();drawFocus();paint();if($('ov').classList.contains('open')&&sel&&$('sheet').querySelector('[data-a="tog"]'))open(sel);toast(LANG==='kn'?'ಸ್ಥಳದ ಹೆಸರುಗಳು ಕನ್ನಡದಲ್ಲಿ':'Place names in English')};
 applyLang();
 
 // ---------- extra layers, filters & focus ----------
@@ -863,7 +986,10 @@ async function loadHob(){HOB=[];try{const d=await getJSON('hobli.json');HOB=d;d.
 async function loadFor(){FOR=[];try{const[f,p]=await Promise.all([getJSON('forests.json'),getJSON('protected.json')]);FOR=f;PRO=p;f.forEach(x=>x.xy=P(x.l[0],x.l[1]));p.forEach(x=>x.xy=P(x.l[0],x.l[1]));$('gFo').innerHTML=f.map((x,i)=>`<path d="${pathOf(x.r)}" data-fo="${i}"></path>`).join('')+p.map((x,i)=>`<path class="pa" d="${pathOf(x.r)}" data-pa="${i}"></path>`).join('');labels()}catch(e){FOR=null}}
 async function loadMtn(){MTN={r:[],p:[]};try{const m=await getJSON('mountains.json');MTN=m;m.r.forEach(r=>{let b=null;for(const ring of r.r)if(!b||ring.length>b.length)b=ring;let sx=0,sy=0;b.forEach(([lo,la])=>{sx+=lo;sy+=la});r.xy=P(sx/b.length,sy/b.length);r.n=r.n});m.p.forEach(p=>p.xy=P(p.l[0],p.l[1]));$('gMt').innerHTML=m.r.map(r=>`<path d="${pathOf(r.r)}"></path>`).join('');drawPeaks();labels()}catch(e){MTN=null}}
 function drawPeaks(){if(!MTN)return;const s=svg.clientWidth?view.w/svg.clientWidth:1,k=6*s;$('gPk').innerHTML=MTN.p.map(p=>`<path d="M${p.xy[0]-k} ${p.xy[1]+k*.8}L${p.xy[0]} ${p.xy[1]-k}L${p.xy[0]+k} ${p.xy[1]+k*.8}Z"/>`).join('')}
-const FL=[['','All','ಎಲ್ಲಾ'],['D','Districts','ಜಿಲ್ಲೆಗಳು'],['T','Taluks','ತಾಲ್ಲೂಕುಗಳು'],['H','Hoblis','ಹೋಬಳಿಗಳು'],['V','Villages','ಗ್ರಾಮಗಳು'],['W','Wards','ವಾರ್ಡ್‌ಗಳು'],['RV','Rivers','ನದಿಗಳು'],['FO','Forests','ಅರಣ್ಯಗಳು'],['MT','Mountains','ಪರ್ವತಗಳು']];
+const FL=[['','None','ಯಾವುದೂ ಇಲ್ಲ'],['D','Districts','ಜಿಲ್ಲೆಗಳು'],['T','Taluks','ತಾಲ್ಲೂಕುಗಳು'],['H','Hoblis','ಹೋಬಳಿಗಳು'],['V','Villages','ಗ್ರಾಮಗಳು'],['W','Wards','ವಾರ್ಡ್‌ಗಳು'],['RV','Rivers','ನದಿಗಳು'],['FO','Forests','ಅರಣ್ಯಗಳು'],['MT','Mountains','ಪರ್ವತಗಳು']];
+const LB=[['D','District names','ಜಿಲ್ಲೆ ಹೆಸರುಗಳು'],['T','Taluk names','ತಾಲ್ಲೂಕು ಹೆಸರುಗಳು'],['H','Hobli names','ಹೋಬಳಿ ಹೆಸರುಗಳು'],['V','Village names','ಗ್ರಾಮ ಹೆಸರುಗಳು'],['W','Ward names','ವಾರ್ಡ್ ಹೆಸರುಗಳು']];
+function drawLbl(){$('lbl').innerHTML=LB.map(([k,e,kn])=>`<button data-lb="${k}" class="${LBL[k]?'on':''}">${LANG==='kn'?kn:e}</button>`).join('')}
+$('lbl').addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b)return;LBL[b.dataset.lb]=!LBL[b.dataset.lb];try{localStorage.setItem('explored-ka-labels',JSON.stringify(LBL))}catch(err){}drawLbl();lazyLayers();labels();if(LBL[b.dataset.lb]&&b.dataset.lb==='V'&&view.w>=120)toast('Zoom in to see village names')});
 function drawFilt(){$('filt').innerHTML=FL.map(([k,e,kn])=>`<button data-f="${k}" class="${FILTER===k?'on':''}">${LANG==='kn'?kn:e}</button>`).join('')}
 function setFilter(k){
   FILTER=k;for(const [f] of FL)if(f)svg.classList.toggle('f-'+f,f===k);svg.classList.toggle('f-on',!!k);
@@ -902,9 +1028,9 @@ function info(u,kind){
   const v=V[u.id];
   const nmU=kind==='kw'?(u.n+(u.no?` (ward ${u.no})`:'')):LANG==='kn'&&u.k?u.k:u.n;
   openS(`<h3>${esc(nmU)}</h3>${kind==='h'&&alt(u)?`<div class="altn">${esc(alt(u))}</div>`:''}<div class="muted">${title}${kind==='kw'?` · ${esc(LANG==='kn'&&u.tk?u.tk:u.town)} ${esc(u.ty||'')}`:''}</div>
-  ${kind==='kw'?`<span class="badge ${v?'v':''}">${v?'Visited '+new Date(v.t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'Not visited yet'}</span>`:''}
+  ${kind==='kw'?`<span class="badge ${v?'v':''}">${v?'Visited '+new Date(v.t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'Not visited yet'}</span> ${proofTag(v)}`:''}
   <div class="kv">${rows}</div>${extra}
-  <div class="row">${kind==='kw'?`<button class="btn ${v?'ghost':'vi'}" data-i="kwtog">${v?'Remove from visited':'Mark as visited'}</button>`:''}<button class="btn ghost" data-i="zoom">Zoom to area</button></div>
+  <div class="row">${kind==='kw'?`<button class="btn ${v?'ghost':'vi'}" data-i="kwtog">${v?'Remove from visited':markLbl()}</button>`:''}<button class="btn ghost" data-i="zoom">Zoom to area</button></div>
   ${kind==='h'?'<div class="row"><button class="btn ghost" data-i="hv">Show its villages</button></div>':''}
   <div class="row"><button class="btn ghost" data-i="gj">Copy boundary as GeoJSON</button><button class="btn ghost" data-close>Close</button></div>`);
   $('sheet').dataset.kind=kind;$('sheet')._u=u;paint();
@@ -912,11 +1038,11 @@ function info(u,kind){
 $('sheet').addEventListener('click',async e=>{const b=e.target.closest('[data-i]');if(!b)return;const u=$('sheet')._u,kind=$('sheet').dataset.kind;if(!u)return;
   const bb=u.b||(()=>{let b=[1e9,1e9,-1e9,-1e9];u.r.forEach(r=>r.forEach(([lo,la])=>{b=[Math.min(b[0],lo),Math.min(b[1],la),Math.max(b[2],lo),Math.max(b[3],la)]}));return b})();
   if(b.dataset.i==='zoom'||b.dataset.i==='hv'){closeS();tab('mapV');fitB(bb,1.4);if(b.dataset.i==='hv'){setMask(u.r);if(FILTER!=='V')setFilter('V')}}
-  if(b.dataset.i==='kwtog'){if(V[u.id]){delete V[u.id];save()}else mark(u);paint();info(u,kind)}
+  if(b.dataset.i==='kwtog'){if(V[u.id]){unmark(u);paint();info(u,kind)}else needPhoto([u],()=>{paint();info(u,kind)})}
   if(b.dataset.i==='gj'){const g={type:'Feature',properties:{name:u.n,kind},geometry:u.r.length>1?{type:'MultiPolygon',coordinates:u.r.map(r=>[r])}:{type:'Polygon',coordinates:[u.r[0]]}};try{await navigator.clipboard.writeText(JSON.stringify(g));toast('Boundary copied')}catch(err){toast('Copy blocked here')}}
 });
 const _labels=labels;labels=function(){_labels();if(MTN)drawPeaks();lazyLayers()};
-function lazyLayers(){if(!T.length)return;const E=effLY(),z=view.w;if(E.H&&!HOB&&(FILTER==='H'||z<260))loadHob();if((E.FO||E.PA)&&!FOR&&(FILTER==='FO'||z<300))loadFor();if(E.MT&&!MTN)loadMtn();if(E.RD&&!ROADS)loadRoads()}
+function lazyLayers(){if(!T.length)return;const E=effLY(),z=view.w;if((E.H||LBL.H)&&!HOB&&(FILTER==='H'||z<260))loadHob();if((E.FO||E.PA)&&!FOR&&(FILTER==='FO'||z<300))loadFor();if(E.MT&&!MTN)loadMtn();if(E.RD&&!ROADS)loadRoads()}
 let ROADS=null;
 async function loadRoads(){
   ROADS=[];
@@ -924,7 +1050,7 @@ async function loadRoads(){
     $('gRd').innerHTML=['sc','pr','sh'].map(k=>`<path class="${k}" d="${pl(r[k]||[])}"/>`).join('');ROADS=r}
   catch(e){ROADS=null;toast('Could not load the roads layer')}
 }
-drawFilt();applyLY();
+drawFilt();drawLbl();applyLY();
 
 // ---------- GPS auto-marking: live tracking, track import, trip simulator ----------
 var TRK=[];try{TRK=JSON.parse(localStorage.getItem('explored-ka-tracks'))||[]}catch(e){}
@@ -957,8 +1083,8 @@ function Engine(){
   }
   async function hitPt(lo,la,time){
     const r=await unitsAt(lo,la);if(!r)return;
-    if(r.u){st.cur=r.u;if(!V[r.u.id]){V[r.u.id]={...entry(r.u,time),src:'gps'};st.added.push(r.u)}}
-    st.curW=r.kw||null;if(r.kw&&!V[r.kw.id]){V[r.kw.id]={...entry(r.kw,time),src:'gps'};st.added.push(r.kw)}
+    if(r.u){st.cur=r.u;if(!V[r.u.id]){V[r.u.id]={...entry(r.u,time),src:'gps',pf:'gps'};st.added.push(r.u)}}
+    st.curW=r.kw||null;if(r.kw&&!V[r.kw.id]){V[r.kw.id]={...entry(r.kw,time),src:'gps',pf:'gps'};st.added.push(r.kw)}
   }
   return{st,add};
 }
@@ -1002,7 +1128,9 @@ function startLive(){
       if(first){first=false;fitB([lo-.03,la-.03,lo+.03,la+.03],1)}
       $('trkT').textContent=`Tracking · ±${Math.round(acc)} m · ${LIVE.st.added.length} new place${LIVE.st.added.length===1?'':'s'}`;
       save();paint();drawTracks(LIVE.st.pts);
-      if(LIVE.st.added.length&&LIVE._n!==LIVE.st.added.length){LIVE._n=LIVE.st.added.length;const u=LIVE.st.added.at(-1);toast('Explored '+(u.id[0]==='k'?u.n:nm(u))+'!')}
+      if(LIVE.st.added.length&&LIVE._n!==LIVE.st.added.length){LIVE._n=LIVE.st.added.length;const u=LIVE.st.added.at(-1),un=u.id[0]==='k'?u.n:nm(u);toast('Explored '+un+'!');
+        LIVE._b??=new Set(finishTrip.before);const nb=badges().filter(b=>b.ok&&!LIVE._b.has(b.id));nb.forEach(b=>LIVE._b.add(b.id));
+        notify(nb.length?'Badge unlocked: '+nb.map(b=>b.t).join(', '):'Explored '+un+'!',nb.length?'You also explored '+un+'.':`${LIVE.st.added.length} new place${LIVE.st.added.length>1?'s':''} on this trip.`,'trip')}
     },err=>{if(err&&err.code!==1&&LIVE&&LIVE.st.prev){$('trkT').textContent='Weak GPS signal · still tracking · '+LIVE.st.added.length+' new';return}stopLive(true);liveBlocked(err)},{enableHighAccuracy:true,maximumAge:5000,timeout:30000});
   }catch(e){stopLive(true);liveBlocked(e)}
 }
@@ -1087,7 +1215,8 @@ $('gpsBtn').onclick=gpsSheet;
 const _lb2=labels;labels=function(){_lb2();if(LIVE)drawTracks(LIVE.st.pts);else if(TRK.length&&!$('gTr').innerHTML)drawTracks()};
 
 // ---------- installable web app: service worker, install, offline, locate, wake lock ----------
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{});
+  navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='data-updated')toast('Newer map data was downloaded. Reload the app to use it.')})}
 let DEFER=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;$('instBtn').hidden=false});
 $('instBtn').onclick=async()=>{if(!DEFER)return;DEFER.prompt();try{await DEFER.userChoice}catch(e){}DEFER=null;$('instBtn').hidden=true};
@@ -1119,7 +1248,7 @@ $('locBtn').onclick=()=>{
     openS(`<h3>You are in ${esc(u.id[0]==='k'?u.n:nm(u))}</h3><p class="muted">GPS accuracy ±${Math.round(acc)} m${isV(u)&&byId[u.tk]?' · '+esc(nm(byId[u.tk]))+' taluk':''}</p>
     <div class="row">${V[u.id]?'<button class="btn ghost" data-close>Already explored ✓</button>':'<button class="btn vi" id="locMark">Mark as visited (GPS)</button>'}<button class="btn ghost" id="locMore">Details</button></div>
     <div class="row"><button class="btn ghost" id="locLive">Start live tracking</button></div>`);
-    if($('locMark'))$('locMark').onclick=()=>{V[u.id]={...entry(u,Date.now()),src:'gps'};save();paint();closeS();toast(`Explored ${nm(u)}! (GPS)`)};
+    if($('locMark'))$('locMark').onclick=()=>{V[u.id]={...entry(u,Date.now()),src:'gps',pf:'gps'};save();paint();closeS();toast(`Explored ${nm(u)}! (GPS)`)};
     $('locMore').onclick=()=>open(u);$('locLive').onclick=startLive;
   },err=>liveBlocked(err),{enableHighAccuracy:true,timeout:20000,maximumAge:10000});
 };
@@ -1130,6 +1259,44 @@ function wakeOff(){try{WL?.release()}catch(e){}WL=null}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&LIVE)wakeOn()});
 const _sl=startLive;startLive=function(){_sl();if('geolocation' in navigator){wakeOn();toast('Tracking on · keep this app open; the screen will stay on')}};
 const _st=stopLive;stopLive=function(x){wakeOff();_st(x)};
+
+// ---------- notifications ----------
+// A web page can only notify while the browser is running it, so these are for the trip you are tracking
+// (app in the background) plus a once-a-day season tip when you open the app. Nothing is sent to a server.
+const NK='explored-ka-notif';
+let NF={trip:false,tip:true,tipDay:''};try{NF={...NF,...JSON.parse(localStorage.getItem(NK))}}catch(e){}
+const nfSave=()=>{try{localStorage.setItem(NK,JSON.stringify(NF))}catch(e){}};
+const nfCan='Notification' in window&&'serviceWorker' in navigator;
+async function notify(title,body,tag,force){
+  if(!nfCan||!NF.trip||Notification.permission!=='granted'||(!document.hidden&&!force))return;
+  try{const reg=await navigator.serviceWorker.getRegistration();const o={body,tag,icon:'icon-192.png',badge:'icon-192.png'};
+    if(reg)await reg.showNotification(title,o);else new Notification(title,o)}catch(e){}
+}
+function nfDraw(){
+  $('nfTrip').checked=NF.trip&&nfCan&&Notification.permission==='granted';$('nfTip').checked=NF.tip;
+  $('nfTrip').disabled=!nfCan;
+  $('nfSt').textContent=!nfCan?'This browser can’t show notifications here. On iPhone, add the app to your Home Screen first.':
+    Notification.permission==='denied'?'Notifications are blocked for this site. Allow them in your browser’s site settings, then turn this on again.':
+    'Trip alerts only arrive while the app is running in the background with GPS tracking on. Nothing is sent to any server.';
+}
+$('nfTrip').onchange=async e=>{
+  if(!e.target.checked){NF.trip=false;nfSave();nfDraw();return}
+  let p=Notification.permission;if(p==='default'){try{p=await Notification.requestPermission()}catch(err){p='denied'}}
+  NF.trip=p==='granted';nfSave();nfDraw();
+  if(NF.trip)notify('Trip alerts are on','You’ll hear about new places and badges while tracking.','test',true);
+};
+$('nfTip').onchange=e=>{NF.tip=e.target.checked;nfSave()};
+nfDraw();
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function tipPick(){const s=[EX.range,EX.season];EX.range=150;EX.season=true;try{const r=exItems();return r.find(x=>x.pk)||r[0]||null}finally{[EX.range,EX.season]=s}}
+function tipInit(){
+  if(!NF.tip||NF.tipDay===todayKey()||!D.length||!$('tip'))return;
+  const r=tipPick();if(!r)return;
+  $('tipT').innerHTML=`<b>${r.pk?'Peak season':'In season'} near ${esc(exOrigin().name)}</b><br>${esc(exName(r.it))} <small>· ${Math.round(r.km)} km</small>`;
+  $('tipGo').onclick=()=>{$('tip').hidden=true;goPlace(r.it)};
+  $('tip').hidden=false;NF.tipDay=todayKey();nfSave();
+}
+$('tipX').onclick=()=>{$('tip').hidden=true};
 
 load();
 }
