@@ -102,6 +102,12 @@ main{flex:1;position:relative;overflow:hidden}
 .hideRD #gRd{display:none}
 .hideNH #gB .nh,.hideNH #gB .nhc,.hideRL #gB .rl,.hideRV #gB .rv,.hideRV #gB .lk,.hideRV text.rvl,.hideTW #gTw,.hideTW text.tw{display:none}
 .lang{flex:none;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:10px;min-height:36px;min-width:44px;font:700 15px Inter;cursor:pointer;margin-left:8px}
+.hidePL #gPl{display:none}
+#gFog{display:none;pointer-events:none}.f-FG #gFog{display:inline}#gFog rect{fill:var(--bg);fill-opacity:.9;pointer-events:none}
+#gPl .pin{cursor:pointer}#gPl .pin circle:first-child{stroke:#fff;stroke-width:1.6;vector-effect:non-scaling-stroke}
+#gPl circle:last-child:not(:first-child){pointer-events:none}
+#map text.pn{font-size:11px;font-weight:700}
+.f-HM #gT path,.f-HM #gT path.v,.f-HM #gT path.pv{fill:color-mix(in srgb,var(--vi) calc(var(--h,0)*100%),var(--ward))}
 .hideD #gD,.hideT #gTO,.hideG #gG,.hideV #gV path:not(.v):not(.sel),.hideW #gW path:not(.v):not(.sel){display:none}
 .hideV #gV path.v{stroke:none}
 .lyr{position:absolute;right:64px;top:70px;width:min(310px,calc(100% - 76px));max-height:calc(100% - 150px);overflow-y:auto;background:var(--card);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:12px 14px;display:none;z-index:5}
@@ -278,7 +284,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
 </header>
 <main>
   <section class="view on" id="mapV">
-    <svg id="map" xmlns="http://www.w3.org/2000/svg"><g id="gT"></g><g id="gMt"></g><g id="gV"></g><g id="gFo"></g><g id="gRd"></g><g id="gB"></g><g id="gG"></g><g id="gH"></g><g id="gW"></g><g id="gKW"></g><g id="gTO"></g><g id="gD"></g><g id="gMask"></g><g id="gPk"></g><g id="gTw"></g><g id="gTr"></g><g id="gL"></g><g id="gM"></g></svg>
+    <svg id="map" xmlns="http://www.w3.org/2000/svg"><defs><filter id="fogBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="fogB" stdDeviation="3"/></filter><mask id="fogM" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><rect x="-3000" y="-3000" width="6000" height="6000" fill="#fff"/><g id="fogH" fill="#000" filter="url(#fogBlur)"></g></mask></defs><g id="gT"></g><g id="gMt"></g><g id="gV"></g><g id="gFo"></g><g id="gRd"></g><g id="gB"></g><g id="gG"></g><g id="gH"></g><g id="gW"></g><g id="gKW"></g><g id="gTO"></g><g id="gD"></g><g id="gMask"></g><g id="gFog"><rect x="-3000" y="-3000" width="6000" height="6000" mask="url(#fogM)"/></g><g id="gPk"></g><g id="gTw"></g><g id="gPl"></g><g id="gTr"></g><g id="gL"></g><g id="gM"></g></svg>
     <div class="load" id="load">Loading Karnataka boundaries…</div>
     <div class="search"><input type="text" id="q" placeholder="Search a place or village" autocomplete="off"><div class="res" id="res"></div></div>
     <div class="ctl"><button id="lyrBtn" aria-label="Map layers and jump to a place" title="Layers"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg></button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
@@ -308,6 +314,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
       <label><input type="checkbox" data-l="FO" checked><svg viewBox="0 0 34 10"><rect x="1" y="1" width="32" height="8" rx="2" fill="var(--fo)" stroke="var(--foS)"/></svg><span>Forests<small>Reserved &amp; protected forests</small></span></label>
       <label><input type="checkbox" data-l="PA" checked><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--paS)" stroke-width="2" stroke-dasharray="6 3"/></svg>National parks &amp; sanctuaries</label>
       <label><input type="checkbox" data-l="MT" checked><svg viewBox="0 0 34 10"><rect x="1" y="1" width="32" height="8" rx="2" fill="var(--mt)" stroke="var(--mtS)" stroke-dasharray="1 2"/><path d="M12 9l5-7 5 7z" fill="var(--mtS)"/></svg><span>Mountains &amp; peaks<small>Ghats ranges (approximate)</small></span></label>
+      <label><input type="checkbox" data-l="PL"><svg viewBox="0 0 34 10"><circle cx="17" cy="5" r="4" fill="hsl(12 70% 55%)" stroke="#fff" stroke-width="1.5"/></svg><span>Tourist places<small>173 places · tap a pin for details</small></span></label>
       <label><input type="checkbox" data-l="TW" checked><svg viewBox="0 0 34 10"><circle cx="17" cy="5" r="4" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></svg>Towns &amp; cities</label>
       </details>
     </div>
@@ -399,7 +406,7 @@ let tl=0;function tilesInView(){if(view.w>=120)return;clearTimeout(tl);tl=setTim
 function inRing(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 const hit=(arr,lo,la)=>arr.find(u=>la>=u.b[1]&&la<=u.b[3]&&lo>=u.b[0]&&lo<=u.b[2]&&u.r.some(r=>inRing(lo,la,r)));
 const findUnit=(lo,la)=>hit(Wd,lo,la)||hit(T,lo,la);
-const dpath=rs=>'M'+rs.map(r=>r.map(([lo,la])=>P(lo,la).map(v=>v.toFixed(2)).join(' ')).join('L')).join('ZM')+'Z';
+const dpath=rs=>{const g=rs.filter(r=>r&&r.length>2);return g.length?'M'+g.map(r=>r.map(([lo,la])=>P(lo,la).map(v=>v.toFixed(2)).join(' ')).join('L')).join('ZM')+'Z':''};   // skips empty rings (they drew as a broken "MZ")
 
 async function getJSON(url,cb){
   const res=await fetch(url);if(!res.ok)throw new Error(res.status);
@@ -448,7 +455,9 @@ function totals(){
 }
 function paint(){
   const s=totals();
-  for(const p of $('gT').children){const i=p.dataset.id;p.classList.toggle('v',s.vt.has(i));p.classList.toggle('pv',!s.vt.has(i)&&s.pv.has(i));p.classList.toggle('sel',sel?.id===i)}
+  const heat=svg.classList.contains('f-HM'),vc={};if(heat)for(const k in V)if(k[0]==='v')vc[V[k].tk]=(vc[V[k].tk]||0)+1;
+  for(const p of $('gT').children){const i=p.dataset.id;p.classList.toggle('v',s.vt.has(i));p.classList.toggle('pv',!s.vt.has(i)&&s.pv.has(i));p.classList.toggle('sel',sel?.id===i);
+    if(heat){const t=byId[i],f=V[i]?1:t&&t.nv?(vc[i]||0)/t.nv:0;p.style.setProperty('--h',f?Math.max(.25,Math.min(1,Math.pow(f,.4))).toFixed(2):'0')}}
   for(const p of $('gW').children){const i=p.dataset.id;p.classList.toggle('v',!!V[i]);p.classList.toggle('sel',sel?.id===i)}
   for(const p of $('gKW').querySelectorAll('path')){const i=p.dataset.id;p.classList.toggle('v',!!V[i]);p.classList.toggle('sel',sel?.id===i)}
   if(HOB){const hv=new Set(Object.keys(V).filter(k=>k[0]==='v'&&V[k].h).map(k=>V[k].h));for(const p of $('gH').children)p.classList.toggle('hv',hv.has(p.dataset.h))}
@@ -471,27 +480,27 @@ const fa=a=>(a<100?a.toFixed(2):Math.round(a).toLocaleString())+' km²';
 function labels(){
   const z=view.w,s=svg.clientWidth?view.w/svg.clientWidth:1,inV=u=>u.xy[0]>view.x&&u.xy[0]<view.x+view.w&&u.xy[1]>view.y&&u.xy[1]<view.y+view.h;
   svg.classList.toggle('zin',z<90);svg.classList.toggle('zv',z<120);svg.classList.toggle('zt',z<260);tilesInView();
-  {const E0=effLY(),nmz={D:'districts',T:'taluks',H:'hoblis',G:'panchayats',V:'villages',W:'Bengaluru wards',KW:'town wards',NH:'highways',RD:'roads',RL:'railways',RV:'rivers',TW:'towns',FO:'forests',PA:'parks',MT:'mountains'},lz={D:'district',T:'taluk',H:'hobli',V:'village',W:'ward'};
+  {const E0=effLY(),nmz={D:'districts',T:'taluks',H:'hoblis',G:'panchayats',V:'villages',W:'Bengaluru wards',KW:'town wards',PL:'tourist places',NH:'highways',RD:'roads',RL:'railways',RV:'rivers',TW:'towns',FO:'forests',PA:'parks',MT:'mountains'},lz={D:'district',T:'taluk',H:'hobli',V:'village',W:'ward'};
    const on0=[...LKEYS.filter(k=>E0[k]&&k!=='KW'&&k!=='G'&&k!=='PA').map(k=>nmz[k]),...Object.keys(LBL).filter(k=>LBL[k]).map(k=>lz[k]+' names')];
-   $('lvl').textContent=on0.length?'Showing '+on0.slice(0,3).join(', ')+(on0.length>3?' +'+(on0.length-3)+' more':'')+((FILTER==='V'&&z>=120)||(LBL.T&&z>=260)||(LBL.H&&z>=260)||(LBL.V&&z>=120)||(LBL.W&&z>=90)?' · zoom in':''):'Empty map · open Layers to choose what to show';}
+   $('lvl').textContent=on0.length?'Showing '+on0.slice(0,3).join(', ')+(on0.length>3?' +'+(on0.length-3)+' more':'')+((FILTER==='V'&&z>=120)||(LBL.V&&z>=120)||(LBL.W&&z>=90)?' · zoom in':''):'Empty map · open Layers to choose what to show';}
   const txt=(u,size,cls,dy=0)=>`<text ${cls?`class="${cls}"`:''} x="${u.xy[0]}" y="${u.xy[1]+dy*s}" style="font-size:${size*s}px;stroke-width:${3*s}px">${esc(nm(u))}</text>`;
   let h='';
   const F=FILTER,on=k=>!F||F===k;
   if(F==='FO'&&FOR){h+=PRO.filter(u=>inV(u)&&(z<260||/national/i.test(u.cat||''))).map(u=>txt(u,11.5,'fo')).join('');if(z<200)h+=FOR.filter(u=>inV(u)&&(u.a>(z<60?2:z<120?15:40))).slice(0,200).map(u=>txt(u,9.5,'fo')).join('')}
   if((F==='MT'||!F&&effLY().MT)&&MTN){h+=MTN.r.filter(r=>F==='MT'||z>=120).map(r=>txt(r,13,'mt')).join('');if(F==='MT'||z<260)h+=MTN.p.filter(inV).map(p=>txt(p,10.5,'mt',-10)).join('')}
   if((on('RV'))&&z<300)h+=RIV.filter(r=>inV(r)&&(r.km>=(z>=120?150:z>=40?60:20))).map(r=>txt(r,10.5,'rvl')).join('');
-  // names: a level's names show when its filter is chosen, or when its "Names only" switch is on
-  const showD=LBL.D||F==='D'||F==='RV'||F==='FO'||F==='MT'||(F==='H'&&z>=260),
-        showT=(LBL.T&&z<260)||F==='T'||(F==='W'&&z>=90)||(F==='V'&&z>=120),
-        showH=(LBL.H&&z<260)||F==='H',
-        showV=(LBL.V||F==='V')&&z<120,
-        showW=(LBL.W||F==='W')&&z<90;
-  if(showD)h+=D.filter(inV).map(x=>txt(x,11,'d')).join('');
-  if(showT)h+=T.filter(u=>inV(u)).map(u=>txt(u,z<120?12:10.5,z<120?'d':'')).join('');
-  if(showH&&HOB)h+=HOB.filter(u=>inV(u)&&(z<200||u.a>250)).slice(0,300).map(u=>txt(u,z<120?11:9.5,'hb')).join('');
-  if(showV){let n=0;for(const t in tiles)for(const v of tiles[t])if(inV(v)&&!(v.inW&&z<90&&!V[v.id])&&(z<28||V[v.id]||sel?.id===v.id)&&n++<250)h+=txt(v,10)}
-  if(showW){let n=0;for(const t in KWT)for(const w of KWT[t])if(inV(w)&&(z<6||V[w.id]||sel?.id===w.id)&&n++<200)h+=txt(w,9.5)}
-  if(showW)h+=Wd.filter(u=>inV(u)&&(z<10||V[u.id]||sel?.id===u.id)).map(u=>txt(u,10.5)).join('');
+  // Names come ONLY from the "Names only" switches. Each switch labels its own level, at any zoom; labels that
+  // would overlap a bigger level's label are skipped, so zooming in reveals more. Layers and filters draw lines only.
+  const taken=[],fits=(u,size,dy=0)=>{const w=nm(u).length*size*.58,hh=size*1.1,x=(u.xy[0]-view.x)/s,y=(u.xy[1]+dy*s-view.y)/s,r=[x-w/2,y-hh,x+w/2,y+hh*.25];
+    for(const t of taken)if(r[0]<t[2]&&r[2]>t[0]&&r[1]<t[3]&&r[3]>t[1])return false;taken.push(r);return true};
+  const lab=(arr,size,cls,cap=400)=>{let o='',n=0;for(const u of arr){if(n>=cap)break;if(fits(u,size)){o+=txt(u,size,cls);n++}}return o};
+  const byArea=(a,b)=>(b.a||0)-(a.a||0);
+  if(LBL.D)h+=lab(D.filter(inV),11,'d');
+  if(LBL.T)h+=lab(T.filter(inV).sort(byArea),z<120?12:10.5,z<120?'d':'');
+  if(LBL.H&&HOB)h+=lab(HOB.filter(inV).sort(byArea),z<120?11:9.5,'hb');
+  if(LBL.V&&z<120){const vs=[];for(const t in tiles)for(const v of tiles[t])if(inV(v)&&!/^unnamed/i.test(v.n))vs.push(v);
+    vs.sort((a,b)=>(V[b.id]?1e9:0)-(V[a.id]?1e9:0)||(+b.pop||0)-(+a.pop||0));h+=lab(vs,10,'',300)}
+  if(LBL.W&&z<90){const ws=[];for(const t in KWT)for(const w of KWT[t])if(inV(w))ws.push(w);ws.push(...Wd.filter(inV));h+=lab(ws,10,'',300)}
   const tws=(F&&F!=='V'&&F!=='W'||z>=260?[]:TWN).filter(t=>inV(t)&&t.rank>=(z>=120?3:z>=40?2:1));
   $('gTw').innerHTML=tws.map(t=>`<circle cx="${t.xy[0]}" cy="${t.xy[1]}" r="${(t.rank>=3?4.5:3.2)*s}"/>`).join('');
   h+=tws.map(t=>txt(t,t.rank>=3?12:10.5,'tw',-8)).join('');
@@ -512,7 +521,7 @@ new ResizeObserver(()=>{if(!svg.clientWidth)return;const cy=view.y+view.h/2;view
 
 const ptrs=new Map();let drag=null;
 svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(ptrs.size===1)drag={sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y,moved:false,tgt:e.target.closest('[data-id],[data-h],[data-fo],[data-pa]')};
+  if(ptrs.size===1)drag={sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y,moved:false,tgt:e.target.closest('[data-pl],[data-id],[data-h],[data-fo],[data-pa]')};
   else{const[a,b]=[...ptrs.values()];drag={pinch:Math.hypot(a.x-b.x,a.y-b.y),w:view.w,moved:true}}});
 svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId)||!drag)return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(drag.pinch){const[a,b]=[...ptrs.values()];if(!b)return;const d=Math.hypot(a.x-b.x,a.y-b.y),m=toMap((a.x+b.x)/2,(a.y+b.y)/2);zoom(drag.w*drag.pinch/d/view.w,m.x,m.y);return}
@@ -521,7 +530,7 @@ svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId)||!drag)return;p
 const up=e=>{ptrs.delete(e.pointerId);if(!drag)return;
   if(!drag.moved&&!drag.pinch){
     if(mode){const m=toMap(e.clientX,e.clientY),[lo,la]=L(m.x,m.y);setMode(false);visitAt(lo,la)}
-    else if(drag.tgt){const d=drag.tgt.dataset;if(d.id)open(byId[d.id]);else if(d.h)info(HOB.find(x=>x.id===d.h),'h');else if(d.fo!=null)info(FOR[+d.fo],'fo');else if(d.pa!=null)info(PRO[+d.pa],'pa')}
+    else if(drag.tgt){const d=drag.tgt.dataset;if(d.pl){const[pk,pj]=d.pl.split(':');goPlace(COLS[pk].items[+pj])}else if(d.id)open(byId[d.id]);else if(d.h)info(HOB.find(x=>x.id===d.h),'h');else if(d.fo!=null)info(FOR[+d.fo],'fo');else if(d.pa!=null)info(PRO[+d.pa],'pa')}
   } else if(drag.moved)labels();
   if(!ptrs.size)drag=null};
 svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
@@ -946,10 +955,13 @@ $('clrAll').onclick=()=>{const n=Object.keys(V).length;
 // ---------- layer toggles ----------
 const LK='explored-ka-layers';let LY={};try{LY=JSON.parse(localStorage.getItem(LK))||{}}catch(e){}
 // Quiet by default: only districts, taluks, villages, wards and towns. Everything else is opt-in via Layers.
-const DEF_OFF=['D','T','H','G','V','W','KW','NH','RD','RL','RV','TW','FO','PA','MT'];   // empty map until you choose
+const DEF_OFF=['D','T','H','G','V','W','KW','NH','RD','RL','RV','TW','FO','PA','MT','PL'];   // empty map until you choose
 const isOn=k=>LY[k]===undefined?!DEF_OFF.includes(k):LY[k]!==false;
-function applyLY(){if(!LKEYS)return;const E=effLY();for(const k of LKEYS)svg.classList.toggle('hide'+k,!E[k]);document.querySelectorAll('#lyr [data-l]').forEach(i=>i.checked=isOn(i.dataset.l));lazyLayers()}
-$('lyr').addEventListener('change',e=>{const i=e.target.closest('[data-l]');if(!i)return;LY[i.dataset.l]=i.checked;try{localStorage.setItem(LK,JSON.stringify(LY))}catch(err){}applyLY()});
+function applyLY(){if(!LKEYS)return;const E=effLY();for(const k of LKEYS)svg.classList.toggle('hide'+k,!E[k]);document.querySelectorAll('#lyr [data-l]').forEach(i=>i.checked=!!E[i.dataset.l]);lazyLayers()}   // boxes always show what is really on the map
+$('lyr').addEventListener('change',e=>{const i=e.target.closest('[data-l]');if(!i)return;const l=i.dataset.l,on=i.checked;
+  // picking layers by hand replaces any quick filter: start from what the filter was showing, then apply the change
+  if(FILTER){const E=effLY();for(const k of LKEYS)LY[k]=E[k];setFilter('')}
+  LY[l]=on;try{localStorage.setItem(LK,JSON.stringify(LY))}catch(err){}applyLY()});
 $('lyrBtn').onclick=e=>{e.stopPropagation();$('lyr').classList.toggle('open')};
 // close the panel once a choice is made so the map is visible again
 $('lyr').addEventListener('click',e=>{if(e.target.closest('[data-f],#zall,#zblr'))setTimeout(()=>$('lyr').classList.remove('open'),0)});
@@ -977,27 +989,27 @@ $('langBtn').onclick=()=>{LANG=LANG==='kn'?'en':'kn';try{localStorage.setItem('e
 applyLang();
 
 // ---------- extra layers, filters & focus ----------
-var LKEYS=['D','T','H','G','V','W','KW','NH','RD','RL','RV','TW','FO','PA','MT'];
+var LKEYS=['D','T','H','G','V','W','KW','NH','RD','RL','RV','TW','FO','PA','MT','PL'];
 var FILTER='',HOB=null,FOR=null,PRO=[],MTN=null,KWT={};
-var PRESET={D:['D'],T:['D','T'],H:['D','T','H'],V:['D','T','V','G'],W:['D','T','W','KW'],RV:['D','RV'],FO:['D','FO','PA'],MT:['D','MT']};
+var PRESET={D:['D'],T:['D','T'],H:['D','T','H'],V:['D','T','V','G'],W:['D','T','W','KW'],RV:['D','RV'],FO:['D','FO','PA'],MT:['D','MT'],PL:['D','PL'],HM:['D','T'],FG:['D']};
 function effLY(){const E={};for(const k of LKEYS)E[k]=isOn(k);if(FILTER){for(const k of LKEYS)E[k]=false;for(const k of PRESET[FILTER])E[k]=true}return E}
 const pathOf=rs=>dpath(rs);
 async function loadHob(){HOB=[];try{const d=await getJSON('hobli.json');HOB=d;d.forEach(h=>h.xy=P(h.l[0],h.l[1]));$('gH').innerHTML=d.map(h=>`<path d="${pathOf(h.r)}" data-h="${h.id}"></path>`).join('');paint()}catch(e){HOB=null}}
 async function loadFor(){FOR=[];try{const[f,p]=await Promise.all([getJSON('forests.json'),getJSON('protected.json')]);FOR=f;PRO=p;f.forEach(x=>x.xy=P(x.l[0],x.l[1]));p.forEach(x=>x.xy=P(x.l[0],x.l[1]));$('gFo').innerHTML=f.map((x,i)=>`<path d="${pathOf(x.r)}" data-fo="${i}"></path>`).join('')+p.map((x,i)=>`<path class="pa" d="${pathOf(x.r)}" data-pa="${i}"></path>`).join('');labels()}catch(e){FOR=null}}
 async function loadMtn(){MTN={r:[],p:[]};try{const m=await getJSON('mountains.json');MTN=m;m.r.forEach(r=>{let b=null;for(const ring of r.r)if(!b||ring.length>b.length)b=ring;let sx=0,sy=0;b.forEach(([lo,la])=>{sx+=lo;sy+=la});r.xy=P(sx/b.length,sy/b.length);r.n=r.n});m.p.forEach(p=>p.xy=P(p.l[0],p.l[1]));$('gMt').innerHTML=m.r.map(r=>`<path d="${pathOf(r.r)}"></path>`).join('');drawPeaks();labels()}catch(e){MTN=null}}
 function drawPeaks(){if(!MTN)return;const s=svg.clientWidth?view.w/svg.clientWidth:1,k=6*s;$('gPk').innerHTML=MTN.p.map(p=>`<path d="M${p.xy[0]-k} ${p.xy[1]+k*.8}L${p.xy[0]} ${p.xy[1]-k}L${p.xy[0]+k} ${p.xy[1]+k*.8}Z"/>`).join('')}
-const FL=[['','None','ಯಾವುದೂ ಇಲ್ಲ'],['D','Districts','ಜಿಲ್ಲೆಗಳು'],['T','Taluks','ತಾಲ್ಲೂಕುಗಳು'],['H','Hoblis','ಹೋಬಳಿಗಳು'],['V','Villages','ಗ್ರಾಮಗಳು'],['W','Wards','ವಾರ್ಡ್‌ಗಳು'],['RV','Rivers','ನದಿಗಳು'],['FO','Forests','ಅರಣ್ಯಗಳು'],['MT','Mountains','ಪರ್ವತಗಳು']];
+const FL=[['','None','ಯಾವುದೂ ಇಲ್ಲ'],['D','Districts','ಜಿಲ್ಲೆಗಳು'],['T','Taluks','ತಾಲ್ಲೂಕುಗಳು'],['H','Hoblis','ಹೋಬಳಿಗಳು'],['V','Villages','ಗ್ರಾಮಗಳು'],['W','Wards','ವಾರ್ಡ್‌ಗಳು'],['PL','Places','ಸ್ಥಳಗಳು'],['HM','Progress','ಪ್ರಗತಿ'],['FG','Fog','ಮಂಜು'],['RV','Rivers','ನದಿಗಳು'],['FO','Forests','ಅರಣ್ಯಗಳು'],['MT','Mountains','ಪರ್ವತಗಳು']];
 const LB=[['D','District names','ಜಿಲ್ಲೆ ಹೆಸರುಗಳು'],['T','Taluk names','ತಾಲ್ಲೂಕು ಹೆಸರುಗಳು'],['H','Hobli names','ಹೋಬಳಿ ಹೆಸರುಗಳು'],['V','Village names','ಗ್ರಾಮ ಹೆಸರುಗಳು'],['W','Ward names','ವಾರ್ಡ್ ಹೆಸರುಗಳು']];
 function drawLbl(){$('lbl').innerHTML=LB.map(([k,e,kn])=>`<button data-lb="${k}" class="${LBL[k]?'on':''}">${LANG==='kn'?kn:e}</button>`).join('')}
-$('lbl').addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b)return;LBL[b.dataset.lb]=!LBL[b.dataset.lb];try{localStorage.setItem('explored-ka-labels',JSON.stringify(LBL))}catch(err){}drawLbl();lazyLayers();labels();if(LBL[b.dataset.lb]&&b.dataset.lb==='V'&&view.w>=120)toast('Zoom in to see village names')});
+$('lbl').addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b)return;LBL[b.dataset.lb]=!LBL[b.dataset.lb];try{localStorage.setItem('explored-ka-labels',JSON.stringify(LBL))}catch(err){}drawLbl();lazyLayers();labels();const kz=b.dataset.lb;if(LBL[kz]&&((kz==='V'&&view.w>=120)||(kz==='W'&&view.w>=90)))toast('Zoom in to see '+(kz==='V'?'village':'ward')+' names')});
 function drawFilt(){$('filt').innerHTML=FL.map(([k,e,kn])=>`<button data-f="${k}" class="${FILTER===k?'on':''}">${LANG==='kn'?kn:e}</button>`).join('')}
 function setFilter(k){
   FILTER=k;for(const [f] of FL)if(f)svg.classList.toggle('f-'+f,f===k);svg.classList.toggle('f-on',!!k);
-  drawFilt();applyLY();
+  drawFilt();applyLY();if(k==='HM')paint();if(k==='FG')drawFog();
   if(k==='V'&&view.w>=120)zoom(90/view.w);
   if(k==='W'&&view.w>=90)fitBLR();
   labels();
-  const msg={H:'Tap a hobli to see its details',FO:'Tap a forest or park for details',V:'Zoom in further to see village names',W:'Wards of Bengaluru and 273 towns · zoom into a town',MT:'Western Ghats and Eastern Ghats (approximate) with main peaks',RV:'Major rivers and streams'}[k];if(msg)toast(msg);
+  const msg={FG:'The map is under fog. Visit places to clear it.',PL:'Tap a pin for details · a white dot means you have been there',HM:'Darker taluks are more explored',H:'Tap a hobli to see its details',FO:'Tap a forest or park for details',V:'Zoom in to see village boundaries · switch on “Village names” to label them',W:'Wards of Bengaluru and 273 towns · zoom into a town',MT:'Western Ghats and Eastern Ghats (approximate) with main peaks',RV:'Major rivers and streams'}[k];if(msg)toast(msg);
 }
 $('filt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)setFilter(b.dataset.f===FILTER?'':b.dataset.f)});
 // focus on a district / taluk
@@ -1042,7 +1054,34 @@ $('sheet').addEventListener('click',async e=>{const b=e.target.closest('[data-i]
   if(b.dataset.i==='gj'){const g={type:'Feature',properties:{name:u.n,kind},geometry:u.r.length>1?{type:'MultiPolygon',coordinates:u.r.map(r=>[r])}:{type:'Polygon',coordinates:[u.r[0]]}};try{await navigator.clipboard.writeText(JSON.stringify(g));toast('Boundary copied')}catch(err){toast('Copy blocked here')}}
 });
 const _labels=labels;labels=function(){_labels();if(MTN)drawPeaks();lazyLayers()};
-function lazyLayers(){if(!T.length)return;const E=effLY(),z=view.w;if((E.H||LBL.H)&&!HOB&&(FILTER==='H'||z<260))loadHob();if((E.FO||E.PA)&&!FOR&&(FILTER==='FO'||z<300))loadFor();if(E.MT&&!MTN)loadMtn();if(E.RD&&!ROADS)loadRoads()}
+const _paint=paint;paint=function(){_paint();drawPins();drawFog()};
+// tourist-place pins: one per place, coloured by collection, with a white dot once you have been there
+const PIN_HUE=[262,12,200,140,35,320];
+function drawPins(){
+  if(!T.length||svg.classList.contains('hidePL')||typeof COLS==='undefined'){if($('gPl').firstChild)$('gPl').innerHTML='';return}
+  const s=svg.clientWidth?view.w/svg.clientWidth:1,r=7*s,nameZ=view.w<110;let h='';
+  Object.entries(COLS).forEach(([k,c],ci)=>c.items.forEach((it,j)=>{
+    it.xy??=P(it.ll[0],it.ll[1]);const[x,y]=it.xy;
+    if(x<view.x-r||x>view.x+view.w+r||y<view.y-r||y>view.y+view.h+r)return;
+    const done=itemDone(it);
+    h+=`<g data-pl="${k}:${j}" class="pin"><circle cx="${x}" cy="${y}" r="${r}" fill="hsl(${PIN_HUE[ci%6]} 70% 52%)"/>${done?`<circle cx="${x}" cy="${y}" r="${r*.38}" fill="#fff"/>`:''}<title>${esc(exName(it))}</title></g>`;
+    if(nameZ)h+=`<text class="pn" x="${x}" y="${y-r*1.7}" style="font-size:${11*s}px;stroke-width:${3*s}px">${esc(exName(it))}</text>`}));
+  $('gPl').innerHTML=h;
+}
+// fog of war: everything is dimmed except soft patches around the places you have visited
+const fogPaths={};
+function drawFog(){
+  if(!T.length||!svg.classList.contains('f-FG'))return;
+  const s=svg.clientWidth?view.w/svg.clientWidth:1,minR=10*s;let h='';
+  for(const k in V){
+    const u=byId[k];
+    if(u&&u.r&&k[0]!=='v'){h+=`<path d="${fogPaths[k]??=dpath(u.r)}"/>`;continue}   // taluks and wards: their whole shape
+    const b=V[k].b||u?.b;if(!b)continue;                                               // villages and town wards: a soft circle
+    const a=P(b[0],b[3]),c=P(b[2],b[1]),r=Math.max(Math.hypot(c[0]-a[0],c[1]-a[1])*.75,minR);
+    h+=`<circle cx="${((a[0]+c[0])/2).toFixed(1)}" cy="${((a[1]+c[1])/2).toFixed(1)}" r="${r.toFixed(1)}"/>`}
+  $('fogH').innerHTML=h;$('fogB').setAttribute('stdDeviation',(4*s).toFixed(2));
+}
+function lazyLayers(){if(!T.length)return;drawPins();drawFog();const E=effLY(),z=view.w;if((E.H||LBL.H)&&!HOB)loadHob();if((E.FO||E.PA)&&!FOR&&(FILTER==='FO'||z<300))loadFor();if(E.MT&&!MTN)loadMtn();if(E.RD&&!ROADS)loadRoads()}
 let ROADS=null;
 async function loadRoads(){
   ROADS=[];
