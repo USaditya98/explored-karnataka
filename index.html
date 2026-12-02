@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explored Karnataka</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7b4fd6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Explored KA">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful explorer's journal, precise underneath
+   IDEA: a scratch-off map of Karnataka — every taluk or Bengaluru ward you visit gets coloured in, boundary and all
+   PICTURE: 174 real taluk boundaries with 30 district outlines; zoom into Bengaluru to reach its 243 wards
+   COLOUR and TYPE: paper white, charcoal ink, jacaranda violet fill, coral for selection; Outfit + Inter
+   LAYOUT: progress header, map fills the screen, search on top, sheets slide up, bottom tabs */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#121016);--card:light-dark(#fff,#1d1a24);--ink:light-dark(#1f1c24,#f1eef6);
+--mute:light-dark(#686272,#aaa3b6);--line:light-dark(#e6e2ec,#302b3a);
+--ward:light-dark(#efecf3,#211d29);--wline:light-dark(#cfc8da,#3f3850);--dline:light-dark(#8c839a,#7d7490);
+--cD:light-dark(#c62f3f,#ff6b7a);--cT:light-dark(#34313d,#d8d2e3);--cG:light-dark(#178a64,#4fd1a5);--cH:light-dark(#8a5a00,#d9a54a);--nh:light-dark(#f2a20c,#e0a030);--nhc:light-dark(#b86e00,#7a4a00);--sh:light-dark(#9a6a2f,#c79a5b);--mr:light-dark(#8e8699,#7a7288);--rv:light-dark(#3f97d6,#4a8fc4);--lk:light-dark(#b5dcf7,#1d3b55);--rl:light-dark(#4a4a4a,#c9c3d3);--cV:light-dark(#b3abbf,#4d4560);--fo:light-dark(rgba(46,139,63,.28),rgba(70,170,90,.25));--foS:light-dark(#2e7d3a,#6fcf7f);--paS:light-dark(#1b5e20,#9be7a6);--mt:light-dark(rgba(141,94,40,.12),rgba(200,150,90,.12));--mtS:light-dark(#8d5e28,#d6a46a);--vi:#7b4fd6;--vi2:light-dark(#a585ee,#8f68e6);--vi3:light-dark(#dcccfb,#3a2d5c);--co:#ff5a4e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,'Noto Sans Kannada',system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+header{background:var(--vi);color:#fff;padding:12px 16px 14px}
+.top{display:flex;align-items:baseline;gap:10px}
+h1{font:800 19px/1.1 Outfit,'Noto Sans Kannada',sans-serif;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pct{font:800 24px/1 Outfit;white-space:nowrap}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.25);margin:10px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .5s}
+.sub{font-size:13px;opacity:.92;margin:0}
+main{flex:1;position:relative;overflow:hidden}
+.view{position:absolute;inset:0;display:none;overflow:auto}.view.on{display:block}
+#mapV{overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#map path{vector-effect:non-scaling-stroke;transition:fill .3s}
+#gT path{fill:var(--ward);stroke:none}
+#gTO path{fill:none;stroke:var(--cT);stroke-width:.7;stroke-opacity:.55;pointer-events:none}
+.zt #gTO path{stroke-width:1.2;stroke-opacity:.8}
+.zv #gTO path{stroke-width:2;stroke-opacity:1}
+#gG{display:none}.zv #gG{display:inline}
+#gG path{fill:none;stroke:var(--cG);stroke-width:1.3;stroke-dasharray:5 3;pointer-events:none}
+#gT path.pv{fill:var(--vi3)}
+#gT path.v{fill:var(--vi2);stroke:var(--vi)}
+#gV{display:none}.zv #gV{display:inline}
+#gV path{fill:var(--ward);stroke:var(--cV);stroke-width:.6}
+#gV path.v{fill:var(--vi2);stroke:var(--vi)}
+.zv #gT path{fill:none;pointer-events:none}
+.zv #gT path.v{fill:var(--vi2);fill-opacity:.5}
+#gW path{fill:transparent;stroke:none;pointer-events:none}
+#gW path.v{fill:var(--vi2)}
+.zin #gW path{fill:var(--ward);stroke:var(--wline);stroke-width:.6;pointer-events:auto}
+.zin #gW path.v{fill:var(--vi2);stroke:var(--vi)}
+#gD path{fill:none;stroke:var(--cD);stroke-width:2.6;pointer-events:none}
+#gB *{pointer-events:none;vector-effect:non-scaling-stroke}
+#gH path{fill:transparent;stroke:var(--cH);stroke-width:1.3;stroke-dasharray:2 3;vector-effect:non-scaling-stroke;pointer-events:none}
+#gH{display:none}.zt #gH,.f-H #gH{display:inline}.zv #gH path{stroke-width:2}
+.f-H #gH path{pointer-events:auto;cursor:pointer}.f-H #gH path.hv{fill:var(--vi3);fill-opacity:.7}
+#gKW path{fill:transparent;stroke:none;pointer-events:none;vector-effect:non-scaling-stroke}
+.zin #gKW path{fill:var(--ward);stroke:#8f86a3;stroke-width:.7;pointer-events:auto}
+#gKW path.v{fill:var(--vi2)!important;stroke:var(--vi)}
+#gFo path{fill:var(--fo);stroke:var(--foS);stroke-width:.5;vector-effect:non-scaling-stroke;pointer-events:none}
+#gFo path.pa{fill:none;stroke:var(--paS);stroke-width:1.6;stroke-dasharray:6 3}
+.f-FO #gFo path{pointer-events:auto;cursor:pointer}
+#gMt path{fill:var(--mt);stroke:var(--mtS);stroke-width:.8;stroke-dasharray:1 3;vector-effect:non-scaling-stroke;pointer-events:none}
+#gPk path{fill:var(--mtS);stroke:var(--card);stroke-width:1;vector-effect:non-scaling-stroke}
+#gMask path{fill:var(--bg);fill-opacity:.72;fill-rule:evenodd;pointer-events:none}
+#map text.hb{fill:var(--cH);font-weight:700}#map text.fo{fill:var(--foS);font-style:italic}#map text.mt{fill:var(--mtS);font-weight:700}
+.hideH #gH,.hideKW #gKW,.hideFO #gFo path:not(.pa),.hidePA #gFo path.pa,.hideMT #gMt,.hideMT #gPk{display:none!important}
+.filt{display:flex;flex-wrap:wrap;gap:6px}
+.filt button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:36px;padding:0 12px;font:600 13px Inter,'Noto Sans Kannada',sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.filt button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.focus{display:flex;gap:6px;flex-wrap:wrap}
+.focus select{flex:1;font:500 14px Inter,'Noto Sans Kannada',sans-serif;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.jump>*{flex:1;white-space:nowrap}.jump .btn{min-height:40px;padding:0 10px;font-size:14px}
+.adv{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.adv summary{cursor:pointer;font:600 14px Inter;color:var(--vi);min-height:40px;display:flex;align-items:center}
+.adv h4{margin-top:6px}
+#gB .lk{fill:var(--lk);stroke:var(--rv);stroke-width:.6}
+#gB .rv{fill:none;stroke:var(--rv);stroke-width:.9;stroke-linecap:round;stroke-linejoin:round}
+#gB .rv.big{stroke-width:1.8}
+#gB .rv.mid,#gB .rv.minor{display:none}
+.zt #gB .rv.mid,.zv #gB .rv.minor{display:inline}
+.zv #gB .rv.big{stroke-width:2.6}
+#gB .rl{fill:none;stroke:var(--rl);stroke-width:1.1;stroke-dasharray:5 3;opacity:.6}
+.zv #gB .nhc{stroke-width:4.2}.zv #gB .nh{stroke-width:2.6}.zv #gB .rl{stroke-width:1.6;opacity:.8}
+#gB .nhc{fill:none;stroke:var(--nhc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#gB .nh{fill:none;stroke:var(--nh);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+#gTw circle{fill:var(--card);stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none}
+#map text.tw{font-weight:700}
+#map text.rvl{fill:var(--rv);font-style:italic;font-weight:600}
+#gRd path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+#gRd .sh{stroke:var(--sh);stroke-width:1.1}#gRd .pr{stroke:var(--mr);stroke-width:.9;display:none}#gRd .sc{stroke:var(--mr);stroke-width:.7;stroke-opacity:.8;display:none}
+.zt #gRd .pr,.zv #gRd .sc{display:inline}.zv #gRd .sh{stroke-width:1.8}.zv #gRd .pr{stroke-width:1.5}.zv #gRd .sc{stroke-width:1.1}
+.hideRD #gRd{display:none}
+.hideNH #gB .nh,.hideNH #gB .nhc,.hideRL #gB .rl,.hideRV #gB .rv,.hideRV #gB .lk,.hideRV text.rvl,.hideTW #gTw,.hideTW text.tw{display:none}
+.lang{flex:none;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:10px;min-height:36px;min-width:44px;font:700 15px Inter;cursor:pointer;margin-left:8px}
+.hideD #gD,.hideT #gTO,.hideG #gG,.hideV #gV path:not(.v),.hideW #gW path:not(.v){display:none}
+.hideV #gV path.v{stroke:none}
+.lyr{position:absolute;right:64px;top:70px;width:min(310px,calc(100% - 76px));max-height:calc(100% - 150px);overflow-y:auto;background:var(--card);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:12px 14px;display:none;z-index:5}
+.lyr.open{display:block}
+.lyr h4{margin:0 0 6px;font:800 16px Outfit}
+.lyr label{display:flex;align-items:center;gap:10px;margin:0;min-height:44px;font:500 15px Inter;cursor:pointer}
+.lyr label.off{color:var(--mute);cursor:default}
+.lyr input{width:20px;height:20px;accent-color:var(--vi);flex:none}
+.lyr svg{flex:none;width:34px;height:10px}
+.lyr small{display:block;font-size:12px;color:var(--mute);line-height:1.3}
+#map path.sel{stroke:var(--co)!important;stroke-width:3!important}
+#map text{font-family:Inter,'Noto Sans Kannada',sans-serif;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--bg);pointer-events:none;text-anchor:middle}
+#map text.d{font-family:Outfit;font-weight:800;fill:var(--mute)}
+#map .me{fill:var(--co);stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.search{position:absolute;left:12px;right:68px;top:12px;z-index:6}
+.search input{width:100%;font:16px Inter;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.res{background:var(--card);border-radius:14px;margin-top:6px;box-shadow:0 6px 20px rgba(0,0,0,.15);max-height:50vh;overflow-y:auto}
+.res button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:500 15px Inter;padding:12px 14px;min-height:44px;cursor:pointer}
+.res small{color:var(--mute);text-align:right;flex:none}
+.ctl{position:absolute;right:12px;top:12px;display:grid;gap:8px}
+.ctl button,.mbtn{border:0;background:var(--card);color:var(--ink);border-radius:12px;min-width:44px;min-height:44px;font:600 20px Inter;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer}
+.acts{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px}
+.mbtn{flex:1;font:600 15px Inter;padding:0 10px;white-space:nowrap}.mbtn.pri{background:var(--co);color:#fff}
+.hint{position:absolute;left:12px;right:12px;bottom:68px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;display:none;align-items:center;gap:8px}
+.hint.show{display:flex}.hint span{flex:1}.hint button{flex:none}.hint button{background:none;border:0;color:#ffd36b;font:600 14px Inter;min-height:36px;cursor:pointer}
+.lvl{position:absolute;left:12px;bottom:68px;background:var(--card);border-radius:10px;padding:5px 10px;font-size:12px;color:var(--mute);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;background:var(--bg)}
+.pad{padding:16px;max-width:640px;margin:0 auto}
+h2{font:800 22px Outfit;margin:4px 0 6px}
+.muted{color:var(--mute);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:12px;color:var(--mute)}
+.stats b{display:block;font:800 22px Outfit;color:var(--ink);white-space:nowrap}
+.item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;color:var(--ink);font:inherit;cursor:pointer}
+.sw{flex:none;width:40px;height:40px;border-radius:10px;background:var(--vi2)}
+.item .m{flex:1}.item b{display:block;font-weight:600}.item small{color:var(--mute)}
+.item .a{flex:none;font:800 16px Outfit;white-space:nowrap}
+nav{display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;min-height:56px;font:600 14px Inter;color:var(--mute);cursor:pointer}
+nav button.on{color:var(--vi);box-shadow:inset 0 3px 0 var(--vi)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.ov.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:85dvh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet h3{font:800 22px/1.15 Outfit;margin:0 0 2px}
+.badge{display:inline-block;font:600 12px Inter;padding:3px 10px;border-radius:99px;background:var(--line);color:var(--mute);margin-top:6px}
+.badge.v{background:var(--vi);color:#fff}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.kv div{background:var(--bg);border-radius:12px;padding:10px;font-size:12px;color:var(--mute)}
+.kv b{display:block;font:600 15px Inter;color:var(--ink);overflow-wrap:anywhere}
+.btn{border:0;border-radius:12px;min-height:44px;padding:0 14px;font:600 15px Inter;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.vi{background:var(--vi);color:#fff}.btn.ghost{background:var(--line);color:var(--ink)}
+a.btn{display:grid;place-items:center;text-decoration:none;text-align:center}
+.place{background:var(--vi3);border-radius:14px;padding:12px 14px;margin:12px 0}
+.place small{color:var(--mute);font:600 12px Inter,sans-serif}
+.place h4{font:800 18px Outfit,'Noto Sans Kannada',sans-serif;margin:2px 0 4px}
+.place p{margin:0 0 10px;font-size:14px;line-height:1.45}
+.place p.best b{display:block;font:600 12px Inter,sans-serif;color:var(--mute);margin-bottom:1px}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.row>*{flex:1}
+pre{background:var(--bg);border-radius:12px;padding:10px;font-size:12px;max-height:220px;overflow:auto;margin:10px 0 0}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+input.f{width:100%;font:16px Inter;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+.bd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;font-size:12px;color:var(--mute)}
+.bd svg{width:52px;height:52px;display:block;margin:0 auto 6px}
+.bd b{display:block;color:var(--ink);font:600 13px/1.25 Inter;margin-bottom:2px}
+.bd.lock svg{filter:grayscale(1);opacity:.35}
+.pb{height:5px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.pb i{display:block;height:100%;background:var(--vi)}
+.exrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.exrow select{width:100%;font:500 14px Inter,'Noto Sans Kannada',sans-serif;padding:10px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;margin:6px 0;font:500 15px Inter,sans-serif;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--vi)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}
+.tags i{font:600 11px Inter,sans-serif;font-style:normal;border-radius:99px;padding:2px 8px;background:var(--line);color:var(--mute)}
+.tags i.in{background:var(--vi3);color:var(--ink)}.tags i.pk{background:var(--vi);color:#fff}.tags i.nw{background:var(--co);color:#fff}
+.plan{background:var(--vi3);border-radius:14px;padding:12px 14px;margin:12px 0}
+.plan h3{font:800 18px Outfit,sans-serif;margin:0 0 6px}
+.plan ol{margin:6px 0 10px;padding-left:20px}.plan li{margin-bottom:6px}.plan li small{color:var(--mute)}
+.seg{display:flex;gap:4px;background:var(--line);border-radius:12px;padding:4px;margin:0 0 12px}
+.seg button{flex:1;border:0;background:none;color:var(--mute);border-radius:9px;min-height:40px;font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.col{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.col h3{font:800 18px Outfit;margin:0;display:flex;justify-content:space-between;gap:8px}
+.col h3 span{font:600 14px Inter;color:var(--mute);white-space:nowrap}
+.ci{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:9px 0;min-height:44px;cursor:pointer}
+.ci i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--wline);display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
+.ci.ok i{background:var(--vi);border-color:var(--vi)}
+.ci small{display:block;color:var(--mute);font-size:12px}
+.shareimg{width:100%;border-radius:14px;display:block;margin-top:10px;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.day{font:600 13px Inter;color:var(--mute);margin:14px 2px 6px}
+img.sw{object-fit:cover}
+.box2{background:var(--bg);border-radius:14px;padding:4px 12px 12px;margin-top:10px}
+textarea.f{resize:vertical;min-height:70px}
+.tools{display:grid;gap:8px;margin:18px 0}
+.tools .btn{width:100%}
+.altn{font:600 16px Inter;color:var(--vi);margin:-2px 0 4px}
+.dist{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px;color:var(--ink);font:inherit;cursor:pointer}
+.dist .m{flex:1}.dist b{display:block;font-weight:600}.dist small{color:var(--mute);font-size:12px}.dist .n{flex:none;font:800 15px Outfit;white-space:nowrap}
+.trk{position:absolute;left:12px;right:12px;bottom:68px;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 14px;display:none;align-items:center;gap:10px;font:600 14px Inter,sans-serif;z-index:3}
+.trk.on{display:flex}.trk span#trkT{flex:1}.trk button{border:0;border-radius:10px;background:var(--co);color:#fff;font:700 14px Inter;min-height:38px;padding:0 14px;cursor:pointer}
+.trk .dot{width:10px;height:10px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.3);animation:pl 1.2s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 8px rgba(61,220,132,0)}}
+#gTr path{fill:none;stroke:#ff3d7f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none;opacity:.85}
+#gTr circle{fill:#ff3d7f;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.gps{display:inline-block;font:700 10px Inter;background:#ff3d7f;color:#fff;border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.offb{border:0;border-radius:10px;background:var(--vi);color:#fff;font:600 13px Inter,sans-serif;min-height:36px;padding:0 10px;cursor:pointer}
+.offb.done{background:#2e7d3a}
+#map .me{fill:#1a73e8!important}
+#gM .acc{fill:rgba(26,115,232,.15);stroke:#1a73e8;stroke-width:1;vector-effect:non-scaling-stroke}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:20;max-width:92vw}
+.toast.show{display:block}
+button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1 id="appT">Explored Karnataka</h1><span class="pct" id="pct">0%</span><button class="lang" id="instBtn" hidden>Install</button><button class="lang" id="langBtn" aria-label="Switch place names between English and Kannada">ಕ</button></div>
+  <div class="bar"><i id="barI" style="width:0"></i></div>
+  <p class="sub" id="sub">Loading boundaries…</p>
+</header>
+<main>
+  <section class="view on" id="mapV">
+    <svg id="map" xmlns="http://www.w3.org/2000/svg"><g id="gT"></g><g id="gMt"></g><g id="gV"></g><g id="gFo"></g><g id="gRd"></g><g id="gB"></g><g id="gG"></g><g id="gH"></g><g id="gW"></g><g id="gKW"></g><g id="gTO"></g><g id="gD"></g><g id="gMask"></g><g id="gPk"></g><g id="gTw"></g><g id="gTr"></g><g id="gL"></g><g id="gM"></g></svg>
+    <div class="load" id="load">Loading Karnataka boundaries…</div>
+    <div class="search"><input type="text" id="q" placeholder="Search a place or village" autocomplete="off"><div class="res" id="res"></div></div>
+    <div class="ctl"><button id="lyrBtn" aria-label="Map layers and jump to a place" style="font-size:12px">Layers</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
+    <div class="lyr" id="lyr"><h4>Show on map</h4>
+      <div class="filt" id="filt"></div>
+      <h4 style="margin-top:12px">Jump to</h4>
+      <div class="focus"><select id="fD" aria-label="Focus on a district"></select><select id="fT" aria-label="Focus on a taluk" hidden></select></div>
+      <div class="jump"><button id="zall" class="btn ghost">Whole state</button><button id="zblr" class="btn ghost">Bengaluru</button><button id="offBtn" class="offb" hidden>Save offline</button></div>
+      <details class="adv"><summary>Choose layers yourself</summary>
+      <h4>Boundaries</h4>
+      <label><input type="checkbox" data-l="D" checked><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--cD)" stroke-width="3.5"/></svg>District</label>
+      <label><input type="checkbox" data-l="T" checked><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--cT)" stroke-width="2.5"/></svg>Taluk</label>
+      <label><input type="checkbox" data-l="H" checked><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--cH)" stroke-width="2" stroke-dasharray="2 3"/></svg><span>Hobli<small>1,231 hoblis · KGIS map</small></span></label>
+      <label><input type="checkbox" data-l="G" checked><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--cG)" stroke-width="2" stroke-dasharray="6 3"/></svg><span>Gram panchayat<small>Zoom in to see</small></span></label>
+      <label><input type="checkbox" data-l="V" checked><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--cV)" stroke-width="1.5"/></svg><span>Village<small>Zoom in to see</small></span></label>
+      <label><input type="checkbox" data-l="W" checked><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--wline)" stroke-width="1.5"/></svg>Bengaluru wards</label>
+      <label><input type="checkbox" data-l="KW" checked><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="#8f86a3" stroke-width="1.5"/></svg><span>Town &amp; city wards<small>6,512 wards in 273 towns · zoom in</small></span></label>
+      <label class="off"><svg viewBox="0 0 34 10"><rect x="1" y="0" width="32" height="10" rx="3" fill="var(--vi2)"/></svg>Visited (fill)</label>
+      <h4 style="margin-top:8px">Base map</h4>
+      <label><input type="checkbox" data-l="NH" checked><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--nhc)" stroke-width="5"/><line x1="1" y1="5" x2="33" y2="5" stroke="var(--nh)" stroke-width="3"/></svg>National highways</label>
+      <label><input type="checkbox" data-l="RD"><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--sh)" stroke-width="2.5"/></svg><span>State &amp; major roads<small>© OpenStreetMap contributors</small></span></label>
+      <label><input type="checkbox" data-l="RL" checked><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--rl)" stroke-width="2" stroke-dasharray="5 3"/></svg>Railways</label>
+      <label><input type="checkbox" data-l="RV" checked><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--rv)" stroke-width="2.5"/></svg>Rivers &amp; lakes</label>
+      <label><input type="checkbox" data-l="FO" checked><svg viewBox="0 0 34 10"><rect x="1" y="1" width="32" height="8" rx="2" fill="var(--fo)" stroke="var(--foS)"/></svg><span>Forests<small>Reserved &amp; protected forests</small></span></label>
+      <label><input type="checkbox" data-l="PA" checked><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--paS)" stroke-width="2" stroke-dasharray="6 3"/></svg>National parks &amp; sanctuaries</label>
+      <label><input type="checkbox" data-l="MT" checked><svg viewBox="0 0 34 10"><rect x="1" y="1" width="32" height="8" rx="2" fill="var(--mt)" stroke="var(--mtS)" stroke-dasharray="1 2"/><path d="M12 9l5-7 5 7z" fill="var(--mtS)"/></svg><span>Mountains &amp; peaks<small>Ghats ranges (approximate)</small></span></label>
+      <label><input type="checkbox" data-l="TW" checked><svg viewBox="0 0 34 10"><circle cx="17" cy="5" r="4" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></svg>Towns &amp; cities</label>
+      </details>
+    </div>
+    <div class="lvl" id="lvl"></div>
+    <div class="hint" id="hint"><span>Tap the spot where you are or were</span><button id="coordBtn">Type coordinates</button><button id="hintX">Cancel</button></div>
+    <div class="trk" id="trk"><span class="dot"></span><span id="trkT">Tracking…</span><button id="trkStop">Stop</button></div>
+    <div class="acts"><button class="mbtn pri" id="tapBtn">I was here</button><button class="mbtn" id="gpsBtn">GPS trip</button></div>
+  </section>
+  <section class="view" id="exV"><div class="pad">
+    <h2>What to visit now</h2>
+    <p class="muted" id="exSub">Places you haven't explored yet, ranked by season, distance and how much new ground they add.</p>
+    <div class="exrow"><div><label for="exMonth">Month</label><select class="f" id="exMonth"></select></div><div><label for="exFrom">Starting from</label><select class="f" id="exFrom"></select></div></div>
+    <div class="seg" id="exRange" style="margin-top:12px"><button data-r="100">100 km</button><button data-r="250">250 km</button><button data-r="500">500 km</button><button data-r="0">Anywhere</button></div>
+    <label class="chk"><input type="checkbox" id="exSeason"> Only places in season</label>
+    <button class="btn vi" id="exPlan" style="width:100%">Plan a weekend trip</button>
+    <div id="exPlanOut"></div>
+    <h2 style="margin-top:18px">Ranked for you</h2>
+    <div id="exList"></div>
+  </div></section>
+  <section class="view" id="listV"><div class="pad">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>Your explored places</h2><button class="btn vi" data-share>Share my map</button></div>
+    <div class="stats"><div><b id="sA">0</b>km² explored</div><div><b id="sD">0/31</b>districts touched</div><div><b id="sT">0/234</b>taluks visited</div><div><b id="sW">0/243</b>Bengaluru wards</div><div><b id="sV">0</b>villages visited</div><div><b id="sPop">0</b>people in them (2011 census, where known)</div></div>
+    <h2 style="margin-top:18px">By district</h2><p class="muted">Villages explored in each district. Tap one to zoom in.</p><div id="dlist"></div>
+    <div class="tools"><button class="btn vi" id="nearMe">Nearby unexplored villages</button><label class="btn ghost" style="display:grid;place-items:center">Import visits from photos<input type="file" accept="image/jpeg,image/*" multiple id="phIn" hidden></label></div>
+    <div id="list"></div>
+    <h2 style="margin-top:22px">Backup & export</h2>
+    <p class="muted">Your visits are saved only in this browser. Copy a backup now and then, and paste it back on any phone.</p>
+    <div class="tools"><button class="btn ghost" id="bkCopy">Copy backup</button><button class="btn ghost" id="bkRest">Restore from backup</button><button class="btn ghost" id="gjCopy">Copy visited areas as GeoJSON</button></div>
+    <h2 style="margin-top:22px">Clear data</h2><p class="muted">Removes every visit, note and photo from this phone. Badges reset too.</p>
+    <div class="tools"><button class="btn" id="clrAll" style="background:var(--co);color:#fff">Clear all data</button></div>
+    <p class="muted">Boundaries: Government of India LGD / Bharat Maps (2023 data, with districts renamed to 2025 names), shared openly by ramSeraph and DataMeet. Bengaluru wards: BBMP 2022 map with 243 wards. The new Greater Bengaluru map with 369 wards (November 2025) isn’t included yet. Population: 2011 census, where it matches the village. Roads: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), simplified for this app.</p>
+  </div></section>
+  <section class="view" id="badgeV"><div class="pad">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 id="bTitle">Badges</h2><button class="btn vi" data-share>Share my map</button></div>
+    <p class="muted">Earn badges as you explore. Collections are famous places: visit the village or ward each one is in.</p>
+    <div class="bgrid" id="bgrid"></div>
+    <h2>Tourist places</h2>
+    <div class="seg" id="colMode"><button data-m="theme">By theme</button><button data-m="district">By district</button></div>
+    <div id="cols"></div>
+  </div></section>
+</main>
+<nav><button class="on" data-tab="mapV">Map</button><button data-tab="exV">Explore</button><button data-tab="listV">Visited</button><button data-tab="badgeV">Badges</button></nav>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let LANG='en';try{LANG=localStorage.getItem('explored-ka-lang')||'en'}catch(e){}
+const nm=u=>!u?'':LANG==='kn'&&u.k?u.k:u.n;
+const alt=u=>!u?'':LANG==='kn'?u.n:(u.k||'');
+const LAT0=15,LON0=76.2,KX=111.32*Math.cos(LAT0*Math.PI/180),KY=110.57;
+const P=(lo,la)=>[(lo-LON0)*KX,-(la-LAT0)*KY];
+const L=(x,y)=>[LON0+x/KX,LAT0-y/KY];
+const ALIAS={ramanagara:['Bengaluru South','Ramanagara'],hsr:['HSR - Singasandra'],bellandur:['Bellanduru'],bangalore:['Bengaluru Urban','Bengaluru North','Bengaluru South','Bengaluru East'],bengaluru:['Bengaluru Urban','Bengaluru North','Bengaluru South','Bengaluru East'],mysore:['Mysuru','Mysore'],mysuru:['Mysore'],mangalore:['Mangalore'],mangaluru:['Mangalore'],belgaum:['Belagavi','Belgaum'],gulbarga:['Kalaburagi','Gulbarga'],kalaburagi:['Gulbarga'],hubli:['Hubli'],hubballi:['Hubli'],shimoga:['Shivamogga','Shimoga'],shivamogga:['Shimoga'],coorg:['Kodagu'],bellary:['Ballari','Bellary'],ballari:['Bellary'],bijapur:['Vijayapura','Bijapur'],vijayapura:['Bijapur'],tumkur:['Tumakuru','Tumkur'],tumakuru:['Tumkur']};
+const KEY='explored-ka-v2';
+let D=[],T=[],Wd=[],byId={},TOTAL=0,detT=null,detW=null,sel=null,mode=false,me=null,tTimer;
+let V={};try{V=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}};
+const svg=$('map');let view={x:-300,y:-400,w:600,h:800};
+const isW=u=>u.id[0]==='w',isV=u=>u.id[0]==='v';
+const tiles={},tileP={};let VI=null,VIp=null;
+function loadTile(t){if(tiles[t])return Promise.resolve(tiles[t]);if(tileP[t])return tileP[t];
+  tileP[t]=fetch('v/'+t+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{const vs=Array.isArray(d)?d:d.v,gs=d.g||[],ws=d.w||[];
+    try{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=gs.map(x=>`<path d="${dpath(x.r)}"><title>${esc(x.n)} gram panchayat</title></path>`).join('');$('gG').appendChild(g)}catch(e){}
+    try{ws.forEach(w=>{w.tkk=t;w.xy=P(w.l[0],w.l[1]);byId[w.id]=w});KWT[t]=ws;const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=ws.map(w=>`<path d="${dpath(w.r)}" data-id="${w.id}"${V[w.id]?' class="v"':''}></path>`).join('');$('gKW').appendChild(g);labels()}catch(e){}
+tiles[t]=vs;vs.forEach(v=>{if(/^no data$/i.test(v.n))v.n='Unnamed area';v.tk=t;v.inW=!!(Wd.length&&hit(Wd,v.l[0],v.l[1]));v.xy=P(v.l[0],v.l[1]);byId[v.id]=v});
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.dataset.t=t;g.innerHTML=vs.map(v=>`<path d="${dpath(v.r)}" data-id="${v.id}"${V[v.id]?' class="v"':''}></path>`).join('');$('gV').appendChild(g);labels();return vs}).catch(e=>{delete tileP[t];throw e});return tileP[t]}
+let tl=0;function tilesInView(){if(view.w>=120)return;clearTimeout(tl);tl=setTimeout(()=>{const[lo0,la1]=L(view.x,view.y),[lo1,la0]=L(view.x+view.w,view.y+view.h);T.filter(t=>t.b[2]>=lo0&&t.b[0]<=lo1&&t.b[3]>=la0&&t.b[1]<=la1).slice(0,40).forEach(t=>loadTile(t.id).catch(()=>{}))},120)}
+
+function inRing(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+const hit=(arr,lo,la)=>arr.find(u=>la>=u.b[1]&&la<=u.b[3]&&lo>=u.b[0]&&lo<=u.b[2]&&u.r.some(r=>inRing(lo,la,r)));
+const findUnit=(lo,la)=>hit(Wd,lo,la)||hit(T,lo,la);
+const dpath=rs=>'M'+rs.map(r=>r.map(([lo,la])=>P(lo,la).map(v=>v.toFixed(2)).join(' ')).join('L')).join('ZM')+'Z';
+
+async function getJSON(url,cb){
+  const res=await fetch(url);if(!res.ok)throw new Error(res.status);
+  const rd=res.body.getReader();let got=0,ch=[];
+  for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;cb&&cb(got)}
+  return JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()));
+}
+async function load(){
+  let d;try{d=await getJSON('ka.json',g=>$('load').textContent=`Loading Karnataka boundaries… ${Math.round(g/1024)} KB`)}
+  catch(e){$('load').textContent='Could not load the map data. Reload to try again.';return}
+  D=d.d;T=d.t;Wd=d.w;
+  for(const u of[...T,...Wd]){byId[u.id]=u;u.xy=P(u.l[0],u.l[1])}
+  TOTAL=T.reduce((s,t)=>s+t.a,0);
+  D.forEach(x=>{x.xy=P(x.l[0],x.l[1]);let b=[1e9,1e9,-1e9,-1e9];x.r.forEach(r=>r.forEach(([lo,la])=>{b=[Math.min(b[0],lo),Math.min(b[1],la),Math.max(b[2],lo),Math.max(b[3],la)]}));x.b=b});
+  $('gT').innerHTML=T.map(u=>`<path d="${dpath(u.r)}" data-id="${u.id}"></path>`).join('');
+  $('gW').innerHTML=Wd.map(u=>`<path d="${dpath(u.r)}" data-id="${u.id}"></path>`).join('');
+  $('gD').innerHTML=D.map(x=>`<path d="${dpath(x.r)}"></path>`).join('');
+  $('gTO').innerHTML=T.map(u=>`<path d="${dpath(u.r)}"></path>`).join('');
+  $('load').remove();fitAll();paint();drawFocus();applyLY();
+  loadBase();
+}
+let BASE=null,RIV=[],TWN=[];
+async function loadBase(){
+  try{const[b,rv]=await Promise.all([getJSON('base.json'),getJSON('rivers.json')]);BASE=b;
+    const pl=ls=>ls.map(l=>'M'+l.map(([lo,la])=>P(lo,la).map(v=>v.toFixed(2)).join(' ')).join('L')).join('');
+    RIV=rv.filter(r=>r.km>=12);
+    let h=b.lk.map(l=>`<path class="lk" d="${dpath(l.r)}"/>`).join('');
+    h+=RIV.map(r=>`<path class="rv ${r.km>=150?'big':r.km>=50?'mid':'minor'}" d="${pl(r.l)}"/>`).join('');
+    h+=`<path class="rl" d="${pl(b.rl)}"/>`;
+    const nh=b.nh.map(r=>pl(r.l)).join('');h+=`<path class="nhc" d="${nh}"/><path class="nh" d="${nh}"/>`;
+    $('gB').innerHTML=h;
+    TWN=b.tw.map(t=>({...t,xy:P(t.l[0],t.l[1])}));
+    RIV.forEach(r=>{let best=null;for(const l of r.l)if(!best||l.length>best.length)best=l;const m=best[Math.floor(best.length/2)];r.xy=P(m[0],m[1])});
+    labels();
+  }catch(e){}
+}
+function totals(){
+  const ids=Object.keys(V).filter(id=>id[0]!=='v'&&byId[id]);
+  const vt=new Set(ids.filter(i=>i[0]==='t')),vw=ids.filter(i=>i[0]==='w'),vv=Object.keys(V).filter(i=>i[0]==='v');
+  let a=0,pop=0;vt.forEach(i=>a+=byId[i].a);vw.forEach(i=>{if(!vt.has(byId[i].pt))a+=byId[i].a});vv.forEach(i=>{pop+=V[i].pop||0;if(!vt.has(V[i].tk))a+=V[i].a});
+  const pv=new Set([...vw.map(i=>byId[i].pt),...vv.map(i=>V[i].tk)]);
+  const dists=new Set([...vt].map(i=>byId[i].dt));pv.forEach(t=>t&&byId[t]&&dists.add(byId[t].dt));
+  const vk=Object.keys(V).filter(i=>i[0]==='k');
+  ids.push(...vv,...vk);
+  return{ids,vt,vw,vv,vk,a,pv,dists,pop};
+}
+function paint(){
+  const s=totals();
+  for(const p of $('gT').children){const i=p.dataset.id;p.classList.toggle('v',s.vt.has(i));p.classList.toggle('pv',!s.vt.has(i)&&s.pv.has(i));p.classList.toggle('sel',sel?.id===i)}
+  for(const p of $('gW').children){const i=p.dataset.id;p.classList.toggle('v',!!V[i]);p.classList.toggle('sel',sel?.id===i)}
+  for(const p of $('gKW').querySelectorAll('path')){const i=p.dataset.id;p.classList.toggle('v',!!V[i]);p.classList.toggle('sel',sel?.id===i)}
+  if(HOB){const hv=new Set(Object.keys(V).filter(k=>k[0]==='v'&&V[k].h).map(k=>V[k].h));for(const p of $('gH').children)p.classList.toggle('hv',hv.has(p.dataset.h))}
+  for(const p of $('gV').querySelectorAll('path')){const i=p.dataset.id;p.classList.toggle('v',!!V[i]);p.classList.toggle('sel',sel?.id===i)}
+  if(sel){const p=$('map').querySelector(`[data-id="${sel.id}"]`);if(p)p.parentNode.appendChild(p)}
+  const pc=TOTAL?s.a/TOTAL*100:0,pcs=pc>0&&pc<.1?pc.toFixed(3):pc<1?pc.toFixed(2):pc.toFixed(1);
+  $('pct').textContent=pcs+'%';$('barI').style.width=Math.max(pc,s.ids.length?1:0)+'%';
+  const ak=s.a<100?s.a.toFixed(2):Math.round(s.a).toLocaleString();
+  $('sub').textContent=`${ak} of ${Math.round(TOTAL).toLocaleString()} km² explored`;
+  $('sA').textContent=ak;$('sD').textContent=s.dists.size+'/31';$('sT').textContent=s.vt.size+'/234';$('sW').textContent=s.vw.length+'/243';$('sV').textContent=s.vv.length+'/30,416';$('sPop').textContent=s.pop.toLocaleString();
+  const rows=s.ids.map(i=>i[0]==='v'?{id:i,n:V[i].n,a:V[i].a,vil:1}:i[0]==='k'?{id:i,n:V[i].n,a:V[i].a,kw:1,town:V[i].town}:byId[i]).sort((x,y)=>V[y.id].t-V[x.id].t);
+  let lastD='';
+  $('list').innerHTML=rows.length?rows.map(u=>{const dd=new Date(V[u.id].t).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'long',year:'numeric'}),hd=dd!==lastD?`<h4 class="day">${esc(dd)}</h4>`:'';lastD=dd;return hd+`<button class="item" data-id="${u.id}">${V[u.id].ph?`<img class="sw" src="${V[u.id].ph}" alt="">`:'<span class="sw"></span>'}<span class="m"><b>${esc(u.vil?(LANG==='kn'&&V[u.id].k?V[u.id].k:u.n):nm(u))}${V[u.id].src==='gps'?'<span class="gps">GPS</span>':''}</b><small>${u.kw?'Ward '+esc(V[u.id].no||'')+' · '+esc(u.town||'')+' town':u.vil?'Village · '+esc(nm(byId[V[u.id].tk]))+' taluk':isW(u)?'Bengaluru ward':'Taluk · '+esc(u.dt)}${V[u.id].note?' · '+esc(V[u.id].note.slice(0,40)):''}</small></span><span class="a">${fa(u.a)}</span></button>`}).join(''):'<p class="muted">Nothing yet. Search a taluk like “Mysuru”, an area like “HSR”, or tap “I was here”.</p>';
+  if($('bgrid'))drawBadges();
+  drawDistricts();
+  labels();
+}
+const fa=a=>(a<100?a.toFixed(2):Math.round(a).toLocaleString())+' km²';
+function labels(){
+  const z=view.w,s=svg.clientWidth?view.w/svg.clientWidth:1,inV=u=>u.xy[0]>view.x&&u.xy[0]<view.x+view.w&&u.xy[1]>view.y&&u.xy[1]<view.y+view.h;
+  svg.classList.toggle('zin',z<90);svg.classList.toggle('zv',z<120);svg.classList.toggle('zt',z<260);tilesInView();
+  $('lvl').textContent=FILTER?('Showing '+(FL.find(f=>f[0]===FILTER)||['',''])[1].toLowerCase()+(FILTER==='V'&&z>=120?' · zoom in':'')):z<120?'Showing villages'+(z<90?' and wards':''):z<260?'Showing taluks · zoom in for villages':'Showing districts';
+  const txt=(u,size,cls,dy=0)=>`<text ${cls?`class="${cls}"`:''} x="${u.xy[0]}" y="${u.xy[1]+dy*s}" style="font-size:${size*s}px;stroke-width:${3*s}px">${esc(nm(u))}</text>`;
+  let h='';
+  const F=FILTER,on=k=>!F||F===k;
+  if(F==='FO'&&FOR){h+=PRO.filter(u=>inV(u)&&(z<260||/national/i.test(u.cat||''))).map(u=>txt(u,11.5,'fo')).join('');if(z<200)h+=FOR.filter(u=>inV(u)&&(u.a>(z<60?2:z<120?15:40))).slice(0,200).map(u=>txt(u,9.5,'fo')).join('')}
+  if((F==='MT'||!F&&effLY().MT)&&MTN){h+=MTN.r.filter(r=>F==='MT'||z>=120).map(r=>txt(r,13,'mt')).join('');if(F==='MT'||z<260)h+=MTN.p.filter(inV).map(p=>txt(p,10.5,'mt',-10)).join('')}
+  if((on('RV'))&&z<300)h+=RIV.filter(r=>inV(r)&&(r.km>=(z>=120?150:z>=40?60:20))).map(r=>txt(r,10.5,'rvl')).join('');
+  if(F==='D'||F==='RV'||F==='FO'||F==='MT'||F==='H'&&z>=260)h+=D.filter(inV).map(x=>txt(x,11,'d')).join('');
+  else if(F==='T'||F==='W'&&z>=90)h+=T.filter(u=>inV(u)).map(u=>txt(u,z<120?12:10.5,z<120?'d':'')).join('');
+  else if(F==='H'){if(HOB)h+=HOB.filter(u=>inV(u)&&(z<200||u.a>250)).slice(0,300).map(u=>txt(u,z<120?11:9.5,'hb')).join('')}
+  else if(F==='V'&&z>=120)h+=T.filter(u=>inV(u)).map(u=>txt(u,10.5)).join('');
+  else if(F)h+='';
+  else if(z>=260)h+=D.filter(inV).map(x=>txt(x,11,'d')).join('');
+  else if(z>=120)h+=T.filter(u=>inV(u)&&(z<160||V[u.id]||sel?.id===u.id)).map(u=>txt(u,11)).join('');
+  else h+=T.filter(u=>inV(u)&&z>=40).map(u=>txt(u,12,'d')).join('');
+  if(on('V')&&z<120){let n=0;for(const t in tiles)for(const v of tiles[t])if(inV(v)&&!(v.inW&&z<90&&!V[v.id])&&(z<28||V[v.id]||sel?.id===v.id)&&n++<250)h+=txt(v,10)}
+  if(on('W')&&z<90){let n=0;for(const t in KWT)for(const w of KWT[t])if(inV(w)&&(z<6||V[w.id]||sel?.id===w.id)&&n++<200)h+=txt(w,9.5)}
+  if(on('W')&&z<90)h+=Wd.filter(u=>inV(u)&&(z<10||V[u.id]||sel?.id===u.id)).map(u=>txt(u,10.5)).join('');
+  const tws=(F&&F!=='V'&&F!=='W'||z>=260?[]:TWN).filter(t=>inV(t)&&t.rank>=(z>=120?3:z>=40?2:1));
+  $('gTw').innerHTML=tws.map(t=>`<circle cx="${t.xy[0]}" cy="${t.xy[1]}" r="${(t.rank>=3?4.5:3.2)*s}"/>`).join('');
+  h+=tws.map(t=>txt(t,t.rank>=3?12:10.5,'tw',-8)).join('');
+  $('gL').innerHTML=h;
+  $('gM').innerHTML=me?`<circle class="me" cx="${me[0]}" cy="${me[1]}" r="${6*s}"/>`:'';
+}
+const setVB=()=>svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);
+function fitB(b,pad){
+  const[a,c]=[P(b[0],b[3]),P(b[2],b[1])],cw=svg.clientWidth||360,ch=svg.clientHeight||600;
+  let w=Math.max(c[0]-a[0],.5)*pad,h=Math.max(c[1]-a[1],.5)*pad;if(w/h<cw/ch)w=h*cw/ch;else h=w*ch/cw;
+  view={x:(a[0]+c[0])/2-w/2,y:(a[1]+c[1])/2-h/2,w,h};setVB();labels();
+}
+const fitAll=()=>fitB([74.0,11.55,78.6,18.5],1.04);
+const fitBLR=()=>fitB([77.46,12.83,77.78,13.14],1.05);
+function zoom(f,cx,cy){const nw=Math.min(900,Math.max(.6,view.w*f)),k=nw/view.w;cx??=view.x+view.w/2;cy??=view.y+view.h/2;view={x:cx-(cx-view.x)*k,y:cy-(cy-view.y)*k,w:nw,h:view.h*k};setVB();labels()}
+function toMap(cx,cy){const pt=svg.createSVGPoint();pt.x=cx;pt.y=cy;return pt.matrixTransform(svg.getScreenCTM().inverse())}
+new ResizeObserver(()=>{if(!svg.clientWidth)return;const cy=view.y+view.h/2;view.h=view.w*svg.clientHeight/svg.clientWidth;view.y=cy-view.h/2;setVB();labels()}).observe(svg);
+
+const ptrs=new Map();let drag=null;
+svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===1)drag={sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y,moved:false,tgt:e.target.closest('[data-id],[data-h],[data-fo],[data-pa]')};
+  else{const[a,b]=[...ptrs.values()];drag={pinch:Math.hypot(a.x-b.x,a.y-b.y),w:view.w,moved:true}}});
+svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId)||!drag)return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(drag.pinch){const[a,b]=[...ptrs.values()];if(!b)return;const d=Math.hypot(a.x-b.x,a.y-b.y),m=toMap((a.x+b.x)/2,(a.y+b.y)/2);zoom(drag.w*drag.pinch/d/view.w,m.x,m.y);return}
+  const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(Math.hypot(dx,dy)>6)drag.moved=true;
+  if(drag.moved){const s=view.w/svg.clientWidth;view.x=drag.vx-dx*s;view.y=drag.vy-dy*s;setVB()}});
+const up=e=>{ptrs.delete(e.pointerId);if(!drag)return;
+  if(!drag.moved&&!drag.pinch){
+    if(mode){const m=toMap(e.clientX,e.clientY),[lo,la]=L(m.x,m.y);setMode(false);visitAt(lo,la)}
+    else if(drag.tgt){const d=drag.tgt.dataset;if(d.id)open(byId[d.id]);else if(d.h)info(HOB.find(x=>x.id===d.h),'h');else if(d.fo!=null)info(FOR[+d.fo],'fo');else if(d.pa!=null)info(PRO[+d.pa],'pa')}
+  } else if(drag.moved)labels();
+  if(!ptrs.size)drag=null};
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+svg.addEventListener('wheel',e=>{e.preventDefault();const m=toMap(e.clientX,e.clientY);zoom(e.deltaY>0?1.2:1/1.2,m.x,m.y)},{passive:false});
+
+function entry(u,t){return isV(u)?{t,a:u.a,tk:u.tk,n:u.n,k:u.k,pop:u.pop,b:u.b,h:u.h}:u.id[0]==='k'?{t,a:u.a,n:u.n,no:u.no,town:u.town,tk:u.tkk,b:u.b}:{t}}
+function mark(u){if(!V[u.id]){const before=earned();V[u.id]=entry(u,Date.now());save();const nb=badges().filter(b=>b.ok&&!before.has(b.id));toast(nb.length?`Badge unlocked: ${nb.map(b=>b.t).join(', ')}!`:`Explored ${u.n}! +${fa(u.a)}`)}}
+async function findAt(lo,la){let u=hit(Wd,lo,la);
+  if(!u){const t=hit(T,lo,la);if(t){try{u=hit(await loadTile(t.id),lo,la)}catch(e){}u??=t}}return u}
+async function visitAt(lo,la){
+  me=P(lo,la);const u=await findAt(lo,la);
+  if(!u){labels();toast('That spot is outside Karnataka');return}
+  mark(u);
+  const tt=hit(T,lo,la);if(tt){try{const ws=KWT[tt.id];const kw=ws&&hit(ws,lo,la);if(kw)mark(kw)}catch(e){}}
+  sel=u;paint();open(u);
+}
+function setMode(m){mode=m;$('hint').classList.toggle('show',m)}
+
+const openS=h=>{$('sheet').innerHTML=h;$('ov').classList.add('open')};
+const closeS=()=>$('ov').classList.remove('open');
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov'||e.target.closest('[data-close]'))closeS()});
+// tourist place (from the Tourist places lists) that this village or ward belongs to, if any
+let PBU=null;
+function placeOf(u){
+  if(!PBU){PBU={};for(const c of Object.values(COLS))for(const it of c.items){const k=it.w||it.v;if(k&&!PBU[k])PBU[k]={it,col:c.title}}}
+  return PBU[u.id]||null;
+}
+function open(u){
+  if(!u)return;if(u.id&&u.id[0]==='k')return info(u,'kw');sel=u;paint();const v=V[u.id],fm=x=>x.toFixed(5),par=isW(u)&&byId[u.pt];
+  const tk=isV(u)&&byId[u.tk];
+  const dk=n=>{const d=D.find(x=>x.n===n);return d?nm(d):n};
+  const where=isV(u)?`Village · ${tk?esc(nm(tk))+' taluk, '+esc(dk(tk.dt))+' district':''}`:isW(u)?`Bengaluru ward (BBMP 2022 map) · ${par?esc(nm(par))+' taluk':'Bengaluru'}`:`Taluk · ${esc(dk(u.dt))} district`;
+  const tkId=isV(u)?u.tk:!isW(u)?u.id:null,tkU=tkId&&byId[tkId],vis=tkId?vInTaluk(tkId):0;
+  const inside=!isW(u)&&!isV(u)?Wd.filter(w=>w.pt===u.id):[];
+  const nIn=inside.filter(w=>V[w.id]).length;
+  const pl=placeOf(u),plc=pl?`<div class="place"><small>Tourist place · ${esc(pl.col)}</small><h4>${esc(LANG==='kn'&&pl.it.k?pl.it.k:pl.it.n)}</h4>${pl.it.d?`<p>${esc(pl.it.d)}</p>`:''}${pl.it.s?`<p class="best"><b>Best time</b> ${esc(pl.it.s)}</p>`:''}<a class="btn vi" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${pl.it.ll[1]},${pl.it.ll[0]}">Directions in Google Maps</a></div>`:'';
+  openS(`<h3>${esc(nm(u))}</h3>${alt(u)?`<div class="altn">${esc(alt(u))}</div>`:''}<div class="muted">${where}</div><span class="badge ${v?'v':''}">${v?'Visited '+new Date(v.t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):nIn?`${nIn} ward${nIn>1?'s':''} inside visited`:'Not visited yet'}</span>${plc}
+  <div class="kv"><div>Area<b>${u.a<100?u.a.toFixed(3):Math.round(u.a).toLocaleString()} km²</b></div><div>Boundary length<b>${u.p.toFixed(1)} km</b></div>
+  <div>Centre point<b>${fm(u.c[1])}, ${fm(u.c[0])}</b></div><div>Boundary points<b>${u.v.toLocaleString()}</b></div>
+  <div>North-west corner<b>${fm(u.b[3])}, ${fm(u.b[0])}</b></div><div>South-east corner<b>${fm(u.b[1])}, ${fm(u.b[2])}</b></div></div>
+  ${isV(u)?`<div class="kv" style="margin-top:-6px"><div>Gram panchayat<b>${esc(LANG==='kn'&&u.gk?u.gk:u.gp||'—')}</b></div><div>LGD village code<b>${esc(u.lgd??'—')}</b></div>${u.pop!=null?`<div>Population (2011)<b>${(+u.pop).toLocaleString()}</b></div><div>Households (2011)<b>${(+u.hh||0).toLocaleString()}</b></div>`:''}</div>`:''}
+  ${tkU&&tkU.nv?`<div class="box"><div class="muted">Villages explored in ${esc(nm(tkU))} taluk</div><b style="font:800 22px Outfit">${vis} of ${tkU.nv}</b><div class="pb"><i style="width:${Math.min(100,vis/tkU.nv*100)}%"></i></div></div>`:''}
+  ${!isV(u)&&!isW(u)?`<p class="muted">Zoom in to mark its villages one by one${inside.length?`, or its ${inside.length} Bengaluru wards`:''}.</p>`:''}
+  <div class="row"><button class="btn ${v?'ghost':'vi'}" data-a="tog">${v?'Remove from visited':'Mark as visited'}</button><button class="btn ghost" data-a="zoom">Zoom to area</button></div>
+  ${v?`<div class="box2"><label for="nNote">My notes</label><textarea class="f" id="nNote" rows="3" placeholder="What did you see or eat here? Who were you with?">${esc(v.note||'')}</textarea>
+  ${v.ph?`<img class="shareimg" src="${v.ph}" alt="My photo of ${esc(u.n)}">`:''}
+  <div class="row"><label class="btn ghost" style="display:grid;place-items:center;margin:0">${v.ph?'Change photo':'Add a photo'}<input type="file" accept="image/*" id="nPh" hidden></label>${v.ph?'<button class="btn ghost" data-a="rmph">Remove photo</button>':''}</div></div>`:''}
+  <div class="row"><button class="btn ghost" data-a="near">Nearby unexplored villages</button></div><div id="nOut"></div>
+  <div class="row"><button class="btn ghost" data-a="coords">Show all boundary coordinates</button></div><div id="cOut"></div>
+  <div class="row"><button class="btn ghost" data-close>Close</button></div>`);
+}
+async function coords(u){
+  $('cOut').innerHTML='<p class="muted">Loading boundary coordinates…</p>';
+  let rings,note;
+  try{
+    if(isV(u)){rings=u.r;note='Simplified to about 15 m accuracy. Source: LGD / Bharat Maps, 2023.'}
+    else if(isW(u)){detW??=await getJSON('ward_full.json');rings=detW[u.id];note='Full precision from the BBMP ward map.'}
+    else{detT??=await getJSON('taluk_detail.json');rings=detT[u.id].map(r=>r);note='Simplified to about 30 m accuracy to keep the app light. Source: LGD / Bharat Maps, 2023.'}
+  }catch(e){$('cOut').innerHTML='<p class="muted">Could not load coordinates.</p>';return}
+  const polys=isW(u)?[rings]:rings.map(r=>[r]);
+  const gj=JSON.stringify({type:'Feature',properties:{name:u.n,area_km2:u.a,perimeter_km:u.p},geometry:polys.length>1?{type:'MultiPolygon',coordinates:polys}:{type:'Polygon',coordinates:polys[0]}});
+  const pts=polys.flatMap(p=>p[0]);
+  const lines=pts.map(([lo,la],i)=>`${String(i+1).padStart(5)}  ${la.toFixed(6)}, ${lo.toFixed(6)}`).join('\n');
+  $('cOut').innerHTML=`<pre>${esc(lines)}</pre><p class="muted">${pts.length.toLocaleString()} points (lat, lon). ${note}</p><div class="row"><button class="btn vi" id="cpG">Copy as GeoJSON</button><button class="btn ghost" id="cpL">Copy list</button></div>`;
+  const cp=async t=>{try{await navigator.clipboard.writeText(t);toast('Copied')}catch(err){toast('Copy blocked here')}};
+  $('cpG').onclick=()=>cp(gj);$('cpL').onclick=()=>cp(lines);
+}
+$('sheet').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,u=sel;
+  if(a==='tog'){if(V[u.id])delete V[u.id],save();else mark(u);paint();open(u)}
+  if(a==='zoom'){closeS();tab('mapV');fitB(u.b,isW(u)||isV(u)?2.2:1.6)}
+  if(a==='coords')coords(u);
+});
+function coordSheet(){
+  openS(`<h3>Enter coordinates</h3><p class="muted">Paste a location from Google Maps (long-press a spot, then copy the numbers), or from a photo's location info.</p>
+  <label for="cIn">Latitude, longitude</label><input class="f" id="cIn" placeholder="12.2958, 76.6394" inputmode="decimal" autocomplete="off">
+  <div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn vi" id="cGo">Find & mark area</button></div>`);
+  setTimeout(()=>$('cIn')?.focus(),60);
+  $('cGo').onclick=()=>{const m=$('cIn').value.match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/);if(!m){toast('Use the format 12.29, 76.63');return}
+    let la=+m[1],lo=+m[2];if(la>lo)[la,lo]=[lo,la];closeS();fitB([lo-.03,la-.03,lo+.03,la+.03],1);visitAt(lo,la)};
+}
+
+let GI=null;
+$('q').addEventListener('input',async()=>{
+  const raw=$('q').value.trim(),q=raw.toLowerCase();if(!q){$('res').innerHTML='';return}
+  if(q.length>=2&&!VI){VIp??=Promise.all([getJSON('vindex.json'),getJSON('gindex.json')]).then(([d,g])=>{VI=d;d.forEach(x=>x[6]=x[0].toLowerCase());GI=g;g.forEach(x=>x[6]=x[0].toLowerCase())}).catch(()=>{VIp=null});$('res').innerHTML='<button disabled><span>Loading 30,416 villages and 6,035 panchayats…</span></button>';await VIp;if($('q').value.trim().toLowerCase()!==q)return}
+  const al=Object.entries(ALIAS).filter(([k])=>k.startsWith(q)||q.startsWith(k)).flatMap(([,v])=>v.map(x=>x.toLowerCase()));
+  const m=x=>x.n.toLowerCase().includes(q)||(x.k&&x.k.includes(raw))||al.some(a=>x.n.toLowerCase()===a);
+  const lab=(x,t)=>(V[x.id]?'Visited · ':'')+t;
+  const r=[];
+  if(/^\d{4,}$/.test(q)&&VI){for(const x of VI)if(x[4]==='v'+q)r.push({k:'v',x,lab:lab({id:x[4]},'Village · LGD '+q)});for(const g of GI||[])if(String(g[4])===q)r.push({k:'g',x:g,lab:'Gram panchayat · LGD '+q})}
+  r.push(...D.filter(m).map(x=>({k:'d',x,lab:'District'})),...T.filter(m).map(x=>({k:'u',x,lab:lab(x,'Taluk, '+x.dt)})),...Wd.filter(m).map(x=>({k:'u',x,lab:lab(x,'Bengaluru ward')})));
+  if(VI&&q.length>=2){
+    const hitV=x=>x[6].startsWith(q)||(x[5]&&x[5].startsWith(raw)),inV2=x=>x[6].includes(q)||(x[5]&&x[5].includes(raw));
+    const st=VI.filter(hitV),inn=st.length<10?VI.filter(x=>!hitV(x)&&inV2(x)):[];
+    for(const x of[...st,...inn].slice(0,10))r.push({k:'v',x,lab:lab({id:x[4]},'Village, '+nm(byId[x[1]]))});
+    const gs=(GI||[]).filter(x=>x[6].startsWith(q)||(x[5]&&x[5].startsWith(raw))).slice(0,4);
+    for(const x of gs)r.push({k:'g',x,lab:'Gram panchayat, '+nm(byId[x[1]])});
+  }
+  r.splice(16);
+  const nameOf=o=>o.k==='v'||o.k==='g'?(LANG==='kn'&&o.x[5]?o.x[5]:o.x[0]):nm(o.x);
+  $('res').innerHTML=r.length?r.map((o,i)=>`<button data-i="${i}"><span>${esc(nameOf(o))}</span><small>${esc(o.lab)}</small></button>`).join(''):'<button disabled><span>No place found</span></button>';
+  $('res').r=r;
+});
+$('res').addEventListener('click',async e=>{const b=e.target.closest('[data-i]');if(!b)return;const o=$('res').r[+b.dataset.i];$('q').value='';$('res').innerHTML='';$('q').blur();
+  if(o.k==='d'){sel=null;fitB(o.x.b,1.15);paint();toast(nm(o.x)+' district: tap a taluk to mark it')}
+  else if(o.k==='v'){const[,t,lo,la,i]=o.x;fitB([lo-.04,la-.04,lo+.04,la+.04],1);try{await loadTile(t);const u=byId[i];if(u){fitB(u.b,2.2);open(u)}}catch(err){toast('Could not load that village')}}
+  else if(o.k==='g'){const[n,t,lo,la,,k]=o.x;fitB([lo-.05,la-.05,lo+.05,la+.05],1);loadTile(t).catch(()=>{});toast((LANG==='kn'&&k?k:n)+' gram panchayat (dashed green line)')}
+  else{fitB(o.x.b,isW(o.x)?2.2:1.6);open(o.x)}});
+$('list').addEventListener('click',async e=>{const b=e.target.closest('[data-id]');if(!b)return;tab('mapV');const id=b.dataset.id;
+  if(id[0]==='v'){fitB(V[id].b,2.2);try{await loadTile(V[id].tk);open(byId[id])}catch(err){toast('Could not load that village')}return}
+  const u=byId[id];fitB(u.b,isW(u)?2.2:1.6);open(u)});
+
+function tab(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id))}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab(b.dataset.tab);if(b.dataset.tab==='exV')exRender()}});
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove('show'),3000)}
+$('zin').onclick=()=>zoom(1/1.5);$('zout').onclick=()=>zoom(1.5);$('zall').onclick=fitAll;$('zblr').onclick=fitBLR;
+$('tapBtn').onclick=()=>setMode(true);$('hintX').onclick=()=>setMode(false);$('coordBtn').onclick=()=>{setMode(false);coordSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeS();setMode(false)}});
+// ---------- badges & collections ----------
+const COLS={"heritage":{"title":"Heritage trail","items":[{"n":"Hampi","w":null,"t":"t5498","v":"v604731","ll":[76.46,15.335],"vn":"Hampi","k":"ಹಂಪಿ","vk":"ಹಂಪಿ","d":"Ruins of the Vijayanagara capital, with the Virupaksha and Vittala temples and the stone chariot. A UNESCO World Heritage Site.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Badami caves","w":null,"t":"t5446","v":"v803046","ll":[75.6768,15.9149],"vn":"Badami (TMC)","k":"ಬದಾಮಿ ಗುಹೆಗಳು","vk":"ಬದಾಮಿ (ಪುರಸಭೆ)","d":"Rock-cut cave temples of the 6th-century Chalukyas, set in red sandstone cliffs above Agastya lake.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Pattadakal","w":null,"t":"t5446","v":"v598742","ll":[75.8167,15.9482],"vn":"Pattadakall","k":"ಪಟ್ಟದಕಲ್","vk":"ಪಟ್ಟದಕಲ್ಲ್","d":"Chalukya temple complex on the Malaprabha river, a UNESCO World Heritage Site.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Aihole","w":null,"t":"t5448","v":"v598884","ll":[75.8826,16.0198],"vn":"Aiahole","k":"ಐಹೊಳೆ","vk":"ಐಯಾಹೊಳೆ","d":"Cradle of Indian temple architecture, with more than a hundred early Chalukya-era temples.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Belur","w":null,"t":"t5554","v":"v803172","ll":[75.865,13.1625],"vn":"Belur (TMC)","k":"ಬೇಲೂರ್","vk":"ಬೇಲೂರ್ (ಪುರಸಭೆ)","d":"Chennakeshava Temple, a Hoysala masterpiece with richly carved pillars and bracket figures.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Halebidu","w":null,"t":"t5554","v":"v615273","ll":[75.994,13.213],"vn":"Halebeedu","k":"ಹಳೆಬಿಡು","vk":"ಹಳೆಬೀಡು","d":"Former Hoysala capital with the twin Hoysaleshwara temple, famed for its detailed carvings.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Shravanabelagola","w":null,"t":"t5560","v":"v617422","ll":[76.484,12.859],"vn":"Shravanabelgola (CT)","k":"ಶ್ರವಣಬೆಳಗೋಳ","vk":"ಶ್ರವಣಬೆಳ್ಗೊಳ (ಜನಗಣತಿ ಪಟ್ಟಣ)","d":"Jain pilgrimage site with the 57-foot Gommateshwara (Bahubali) statue on Vindhyagiri hill.","s":"Oct–Feb. The Mahamastakabhisheka is held about every 12 years.","m":"110000000111"},{"n":"Srirangapatna","w":null,"t":"t5549","v":"v803167","ll":[76.704,12.414],"vn":"Shrirangapattana (T","k":"ಶ್ರೀರಂಗಪಟ್ಟಣ","vk":"","d":"Island fortress town on the Kaveri, with the Ranganathaswamy Temple, Tipu Sultan's tomb and fort ruins.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Gol Gumbaz, Vijayapura","w":null,"t":"t5449","v":"v803051","ll":[75.736,16.8302],"vn":"Bijapur (CMC)","k":"ಗೋಲ್ ಗುಂಬಾಜ್, ವಿಜಯಪುರ","vk":"ವಿಜಯಪುರ (ನಗರಸಭೆ)","d":"Mausoleum of Muhammad Adil Shah with one of the world's largest domes and a famous whispering gallery.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Bidar Fort","w":null,"t":"t5457","v":"v803060","ll":[77.5175,17.9229],"vn":"Bidar (CMC + OG)","k":"ಬಿದರ್ ಕೋಟೆ","vk":"ಬಿದರ್ (ನಗರಸಭೆ)","d":"15th-century Bahmani fort with palaces, gateways, a moat and the Rangin Mahal.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"}]},"temples":{"title":"Temple towns","items":[{"n":"Udupi Krishna Matha","w":null,"t":"t5523","v":"v803141","ll":[74.7519,13.3409],"vn":"Udupi (CMC + OG)","k":"ಉಡುಪಿ ಕೃಷ್ಣ ಮಾಥಾ","vk":"ಉಡುಪಿ (ನಗರಸಭೆ)","d":"Krishna temple founded by Madhvacharya, where the deity is seen through the Kanakana Kindi window.","s":"Oct–Feb. The Paryaya festival is held every two years in January.","m":"110000000111"},{"n":"Kollur Mookambika","w":null,"t":"t7066","v":"v608681","ll":[74.8143,13.8634],"vn":"Kollur","k":"ಕೊಲ್ಲೂರ್ ಮೂಕಾಂಬಿಕ","vk":"ಕೊಲ್ಲೂರ್","d":"Shakti temple at the foot of the Kodachadri hills and a major pilgrimage site.","s":"Oct–Feb. Navaratri (Sep–Oct) is the busiest time.","m":"110000000111"},{"n":"Dharmasthala","w":null,"t":"t5563","v":"v617674","ll":[75.381,12.9516],"vn":"Dharmasthala","k":"ಧರ್ಮಸ್ಥಳ","vk":"ಧರ್ಮಸ್ಥಳ","d":"Pilgrimage town with the Manjunatha Temple, known for free meals for all visitors.","s":"Oct–Feb. Laksha Deepotsava is in Nov–Dec.","m":"110000000111"},{"n":"Kukke Subramanya","w":null,"t":"t7104","v":"v617787","ll":[75.6146,12.6634],"vn":"Subramanya","k":"ಕುಕ್ಕೆ ಸುಬ್ರಮಣ್ಯ","vk":"ಸುಬ್ರಮಣ್ಯ","d":"Temple of Lord Subramanya, known for naga worship and the start of the Kumara Parvata trek.","s":"Oct–Feb. Champa Shashti is in Nov–Dec.","m":"110000000111"},{"n":"Sringeri","w":null,"t":"t5525","v":"v803143","ll":[75.2525,13.4192],"vn":"Sringeri (TP)","k":"ಶೃಂಗೇರಿ","vk":"ಶೃಂಗೇರಿ (ಪಟ್ಟಣ ಪಂಚಾಯಿತಿ)","d":"Seat of the Sringeri Sharada Peetham founded by Adi Shankaracharya, beside the Tunga river.","s":"Oct–Feb. Navaratri (Sep–Oct) is festive.","m":"110000000111"},{"n":"Gokarna","w":null,"t":"t5485","v":"v603419","ll":[74.3188,14.5479],"vn":"Gokarn","k":"ಗೋಕರ್ಣ","vk":"ಗೋಕರ್ನ್","d":"Temple town and pilgrimage site with quiet beaches such as Om, Kudle and Paradise.","s":"Oct–Mar for the beaches. Shivaratri (Feb–Mar) draws crowds.","m":"111000000111"},{"n":"Murudeshwar","w":null,"t":"t5488","v":"v603819","ll":[74.4853,14.0943],"vn":"Mavalli","k":"ಮುರುಡೇಶ್ವರ","vk":"ಮಾವಳ್ಳಿ","d":"Tall Shiva statue and a temple tower beside the Arabian Sea.","s":"Oct–Feb. The sea is rough Jun–Aug.","m":"110000000111"},{"n":"Chamundi Hills","w":null,"t":"t5572","v":"v618837","ll":[76.6716,12.2724],"vn":"Chamundibetta (OG)","k":"ಚಾಮುಂಡಿ ಬೆಟ್ಟ","vk":"ಚಾಮುಂಡಿಬೆಟ್ಟ (ಹೊರವಲಯ)","d":"Hilltop Chamundeshwari temple above Mysuru, with a giant Nandi bull on the way up.","s":"Oct–Feb. Dasara (Sep–Oct) and Ashada Fridays (July) are busy.","m":"110000000111"},{"n":"Nanjangud","w":null,"t":"t5574","v":"v803197","ll":[76.683,12.1197],"vn":"Nanjangud (TMC)","k":"ನಂಜನಗುಡ್","vk":"ನಂಜನಗುಡ್ (ಪುರಸಭೆ)","d":"Srikanteshwara Temple on the Kapila river, a major Shaiva pilgrimage centre.","s":"Year-round; Oct–Feb is more comfortable.","m":"111111111111"},{"n":"Horanadu","w":null,"t":"t7194","v":"v609894","ll":[75.3311,13.2558],"vn":"Hornadu","k":"ಹೊರನಾಡು","vk":"ಹೊರ್ನಾಡು","d":"Annapoorneshwari Temple in the Western Ghats, known for free meals for pilgrims.","s":"Year-round; Oct–Feb is more comfortable.","m":"111111111111"},{"n":"Sandur Kumaraswamy Temple","w":null,"t":"t5501","v":"v803115","ll":[76.547,15.087],"vn":"Sandur (TMC)","k":"ಸಂಡೂರು ಕುಮಾರಸ್ವಾಮಿ ದೇವಸ್ಥಾನ","vk":"ಸಂದೂರ್ (ಪುರಸಭೆ)","d":"Hill temple of Kumaraswamy set among the forested Sandur hills.","s":"Year-round; Oct–Feb is more comfortable.","m":"111111111111"}]},"hills":{"title":"Hills & ghats","items":[{"n":"Madikeri (Coorg)","w":null,"t":"t5566","v":"v617827","ll":[75.7382,12.4244],"vn":"Karnangeri","k":"ಮಡಿಕೇರಿ","vk":"ಕರ್ಣಂಗೇರಿ","d":"Hill town and capital of Kodagu, with coffee estates, Raja's Seat and misty viewpoints.","s":"Oct–Mar. Jun–Sep is very wet.","m":"111000000111"},{"n":"Chikkamagaluru","w":null,"t":"t5530","v":"v938946","ll":[75.772,13.3161],"vn":"Basavanahalli","k":"ಚಿಕ್ಕಮಗಳೂರು","vk":"ಬಸವನಹಳ್ಳಿ","d":"Coffee country and base for Mullayanagiri, Baba Budangiri and nearby waterfalls.","s":"Oct–Feb for clear views; Jun–Sep for misty green hills.","m":"110001111111"},{"n":"Kudremukh","w":null,"t":"t7194","v":"v609892","ll":[75.2507,13.2245],"vn":"Samse","k":"ಕುದ್ರೆಮುಖ್","vk":"ಸಂಸೆ","d":"Horse-face shaped peak in the Western Ghats, with a national park and grassland treks.","s":"Oct–Feb. Monsoon brings leeches and slippery trails.","m":"110000000111"},{"n":"Agumbe","w":null,"t":"t5519","v":"v608286","ll":[75.0905,13.5027],"vn":"Talluru","k":"ಆಗುಂಬೆ","vk":"ತಲ್ಲೂರು","d":"Rainforest village known for sunsets and nearby waterfalls, one of India's wettest places.","s":"Oct–Feb for sunsets. Jun–Sep has heavy rain.","m":"110000000111"},{"n":"Nandi Hills","w":null,"t":"t5596","v":"v623621","ll":[77.6835,13.3702],"vn":"Nandi Hills","k":"ನಂದಿ ಬೆಟ್ಟ","vk":"ನಂದಿ ಬೆಟ್ಟ","d":"Hill fortress near Bengaluru, popular for sunrise above the clouds.","s":"Oct–Feb. Go before sunrise; Jun–Sep is cloudy.","m":"110000000111"},{"n":"BR Hills","w":null,"t":"t5578","v":"v619798","ll":[77.1386,11.9939],"vn":"Biligiriranganabetta","k":"ಬಿಆರ್ ಬೆಟ್ಟ","vk":"ಬಿಳಿಗಿರಿರಂಗನಬೆಟ್ಟ","d":"Biligiriranga hills, where the Western and Eastern Ghats meet, with forest and a hilltop temple.","s":"Oct–Feb; Mar–May for wildlife.","m":"111110000111"},{"n":"Kemmangundi","w":null,"t":"t5528","v":"v609341","ll":[75.7568,13.5453],"vn":"Thigada","k":"ಕೆಮ್ಮಂಗುಂಡಿ","vk":"ತಿಗದ","d":"Hill station in the Baba Budan range with viewpoints, gardens and Hebbe Falls.","s":"Oct–Feb for clear views; Jun–Sep for misty green hills.","m":"110001111111"},{"n":"Sakleshpur","w":null,"t":"t5553","v":"v803171","ll":[75.785,12.944],"vn":"Sakleshpur (TMC)","k":"ಸಕ್ಲೇಶಪುರ","vk":"ಸಕ್ಲೇಶಪುರ (ಪುರಸಭೆ)","d":"Coffee and spice town in the Western Ghats, with misty ghat roads and the Manjarabad fort.","s":"Oct–Feb for clear views; Jun–Sep for misty green hills.","m":"110001111111"}]},"blr":{"title":"Bengaluru classics","items":[{"n":"Lalbagh","w":"w174","t":"t5542","v":"v939455","ll":[77.5848,12.9507],"vn":"Lalbagh","k":"ಲಾಲ್ಬಾಗ್","vk":"ಲಾಲ್ಬಾಗ್","d":"Botanical garden dating to the 1760s, known for its glass house and flower shows.","s":"Year-round. Flower shows run around Republic Day (Jan) and Independence Day (Aug).","m":"111111111111"},{"n":"Cubbon Park","w":"w129","t":"t5542","v":"v803162","ll":[77.5929,12.9763],"vn":"BBMP (M Corp. + OG)","k":"ಕಬ್ಬನ್ ಉದ್ಯಾನ","vk":"ಬಿಬಿಎಂಪಿ","d":"Large green park in central Bengaluru with old trees, bamboo groves and heritage buildings.","s":"Year-round; Oct–Feb is coolest.","m":"111111111111"},{"n":"Bangalore Palace","w":"w60","t":"t5542","v":"v939463","ll":[77.5921,12.9987],"vn":"Rajamahal","k":"ಬೆಂಗಳೂರು ಅರಮನೆ","vk":"ರಾಜಮಹಲ್","d":"Tudor-style palace built in 1887, inspired by Windsor Castle.","s":"Year-round; Oct–Feb is coolest.","m":"111111111111"},{"n":"MG Road","w":"w181","t":"t5542","v":"v803162","ll":[77.6066,12.9756],"vn":"BBMP (M Corp. + OG)","k":"ಎಂಜಿ ರಸ್ತೆ","vk":"ಬಿಬಿಎಂಪಿ","d":"Central boulevard of shops, cafés and pubs, close to Brigade Road and Church Street.","s":"Year-round; Oct–Feb is coolest.","m":"111111111111"},{"n":"Bull Temple, Basavanagudi","w":"w210","t":"t5542","v":"v939473","ll":[77.5682,12.9426],"vn":"Sunkenahalli","k":"ಬುಲ್ ದೇವಸ್ಥಾನ, ಬಸವನಗುಡಿ","vk":"ಸುಂಕೇನಹಳ್ಳಿ","d":"Dodda Basavana Gudi, home of a huge monolithic Nandi bull from the 16th century.","s":"Year-round; Oct–Feb is coolest.","m":"111111111111"},{"n":"Koramangala","w":"w186","t":"t5543","v":"v938406","ll":[77.6245,12.9352],"vn":"Eejipura","k":"ಕೋರಮಂಗಲ","vk":"ಈಜಿಪುರ","d":"Busy south Bengaluru neighbourhood of cafés, restaurants and startups.","s":"Year-round; Oct–Feb is coolest.","m":"111111111111"},{"n":"Whitefield","w":"w111","t":"t5544","v":"v938253","ll":[77.75,12.9698],"vn":"White Field","k":"ವೈಟ್ಫೀಲ್ಡ್","vk":"ವೈಟ್ ಫೀಲ್ಡ್","d":"East Bengaluru's tech and residential hub, with malls, lakes and ashrams.","s":"Year-round; Oct–Feb is coolest.","m":"111111111111"},{"n":"Malleshwaram","w":"w64","t":"t5542","v":"v939464","ll":[77.5709,13.0035],"vn":"K.G.Ranganathapura","k":"ಮಲ್ಲೇಶ್ವರಂ","vk":"","d":"Old north Bengaluru neighbourhood known for the Kadu Malleshwara Temple and its markets.","s":"Year-round; Oct–Feb is coolest.","m":"111111111111"}]},"forts":{"title":"Forts of Karnataka","items":[{"n":"Chitradurga Fort","w":null,"t":"t5505","v":"v803120","ll":[76.4006,14.2215],"vn":"Chitradurga (CMC +","k":"ಚಿತ್ರದುರ್ಗ ಕೋಟೆ","vk":"","d":"Stone fortress of seven concentric walls, with temples, granaries and Onake Obavva's Kindi.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Gulbarga Fort","w":null,"t":"t5582","v":"v803207","ll":[76.8337,17.339],"vn":"Gulbarga (M Corp.)","k":"ಕಲಬುರಗಿ ಕೋಟೆ","vk":"ಕಲಬುರಗಿ (ಮಹಾನಗರ ಪಾಲಿಕೆ)","d":"Bahmani-era fortress with a distinctive covered Jama Masjid inside.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Ballari Fort","w":null,"t":"t5500","v":"v803114","ll":[76.9269,15.1405],"vn":"Bellary (M Corp.)","k":"ಬಳ್ಳಾರಿ ಕೋಟೆ","vk":"ಬಳ್ಳಾರಿ (ಮಹಾನಗರ ಪಾಲಿಕೆ)","d":"Hill fort on twin rocks above Ballari city, with views across the town.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Belagavi Fort","w":null,"t":"t5438","v":"v803034","ll":[74.52,15.8645],"vn":"Belgaum Cantonment","k":"ಬೆಳಗಾವಿ ಕೋಟೆ","vk":"ಬೆಳಗಾವಿ ಕಂಟೋನ್ಮೆಂಟ್","d":"Moated fort containing the Kamal Basadi and the Safa Masjid.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Basavakalyan Fort","w":null,"t":"t5454","v":"v803057","ll":[76.95,17.87],"vn":"Basavakalyan (CMC)","k":"ಬಸವಕಲ್ಯಾಣ್ ಕೋಟೆ","vk":"ಬಸವಕಲ್ಯಾಣ್ (ನಗರಸಭೆ)","d":"Historic fort of the Kalyani Chalukya capital, linked to the 12th-century saint Basavanna.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Devanahalli Fort","w":null,"t":"t5603","v":"v803235","ll":[77.7116,13.2475],"vn":"Devanahalli (TMC)","k":"ದೇವನಹಳ್ಳಿ ಕೋಟೆ","vk":"ದೇವನಹಳ್ಳಿ (ಪುರಸಭೆ)","d":"Fort where Tipu Sultan was born, close to Kempegowda International Airport.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Savandurga","w":null,"t":"t5605","v":"v626038","ll":[77.293,12.9197],"vn":"Savanadurga State Forest","k":"","vk":"ಸಾವನದುರ್ಗ ರಾಜ್ಯ ಅರಣ್ಯ","d":"Huge monolithic hill near Magadi with a ruined fort and a popular trek.","s":"Oct–Feb. Avoid Mar–May heat and heavy monsoon rain.","m":"110000000111"},{"n":"Kavaledurga","w":null,"t":"t5519","v":"v608180","ll":[75.13,13.7213],"vn":"Kavaledurga","k":"ಕವಲೆದುರ್ಗ","vk":"ಕವಲೆದುರ್ಗ","d":"Hill fort in the Western Ghats with a ruined temple and wide forest views.","s":"Oct–Feb. Avoid Mar–May heat and heavy monsoon rain.","m":"110000000111"},{"n":"Madhugiri Fort","w":null,"t":"t5535","v":"v803155","ll":[77.2085,13.6607],"vn":"Madhugiri (TMC)","k":"ಮಧುಗಿರಿ ಕೋಟೆ","vk":"ಮಧುಗಿರಿ (ಪುರಸಭೆ)","d":"Fort on a huge monolithic hill, said to be among the largest in Asia.","s":"Oct–Feb. Avoid Mar–May heat and heavy monsoon rain.","m":"110000000111"},{"n":"Manjarabad Fort","w":null,"t":"t5553","v":"v614867","ll":[75.7272,12.9447],"vn":"Raxidi Estate","k":"","vk":"ರಕ್ಷಿದಿ ಎಸ್ಟೇಟ್","d":"Star-shaped fort built by Tipu Sultan in 1792, near Sakleshpur.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Raichur Fort","w":null,"t":"t5461","v":"v803067","ll":[77.356,16.208],"vn":"Raichur (CMC)","k":"ರಾಯ್ಚೂರ್ ಕೋಟೆ","vk":"ರಾಯ್ಚೂರ್ (ನಗರಸಭೆ)","d":"13th-century fort of the Kakatiyas, with Persian inscriptions and long walls.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Yadgir Fort","w":null,"t":"t5589","v":"v621297","ll":[77.14,16.77],"vn":"Yadgir(K)(Rural)","k":"ಯಾದಗಿರಿ ಕೋಟೆ","vk":"ಯಾದ್ಗೀರ್ (ಗ್ರಾಮಾಂತರ)","d":"Hill fort overlooking Yadgir town.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Shorapur Fort","w":null,"t":"t5587","v":"v803215","ll":[76.76,16.52],"vn":"Shorapur (TMC)","k":"ಶೋರಾಪುರ ಕೋಟೆ","vk":"ಶೋರಾಪುರ (ಪುರಸಭೆ)","d":"Hill fort of the Beda rulers, linked to Raja Venkatappa Nayaka and the 1858 revolt.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Bankapur Fort","w":null,"t":"t5489","v":"v603964","ll":[75.12,14.95],"vn":"Hale Bankapur","k":"ಬಂಕಾಪುರ ಕೋಟೆ","vk":"ಹಾಲೆ ಬಂಕಾಪುರ","d":"Historic fort and temple town in Haveri district.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Malkhed Fort","w":null,"t":"t5584","v":"v620493","ll":[77.153,17.198],"vn":"Malkhed (J)","k":"ಮಳಖೇಡ ಕೋಟೆ","vk":"ಮಾಲ್ಖೇಡ್","d":"Ancient Rashtrakuta capital, with a fort on the Kagina river and old temples.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Gudibande Fort","w":null,"t":"t5597","v":"v623712","ll":[77.69,13.67],"vn":"Gudibanda [R]","k":"ಗುಡಿಬಂಡೆ ಕೋಟೆ","vk":"ಗುಡಿಬಂದ [ರ್]","d":"Hill fort above Gudibande town in Chikkaballapura district.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Mudgal Fort","w":null,"t":"t5459","v":"v803063","ll":[76.44,16.01],"vn":"Mudgal (TP)","k":"ಮುದಗಲ್ ಕೋಟೆ","vk":"ಮುದ್ಗಲ್ (ಪಟ್ಟಣ ಪಂಚಾಯಿತಿ)","d":"Hill fort with long walls and gateways, from the Bahmani and Vijayanagara period.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Koppal Fort","w":null,"t":"t5467","v":"v803073","ll":[76.15,15.35],"vn":"Koppal (CMC)","k":"ಕೊಪ್ಪಳ ಕೋಟೆ","vk":"ಕೊಪ್ಪಲ್ (ನಗರಸಭೆ)","d":"Fort on a rocky hill above Koppal town.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Pavagada Fort","w":null,"t":"t5534","v":"v803154","ll":[77.28,14.101],"vn":"Pavagada (TMC)","k":"ಪಾವಗಡ ಕೋಟೆ","vk":"ಪವಾಗದ (ಪುರಸಭೆ)","d":"Hill fort overlooking Pavagada town, near the large Pavagada solar park.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"},{"n":"Mirjan Fort","w":null,"t":"t5485","v":"v603462","ll":[74.43,14.485],"vn":"Mirjan","k":"ಮಿರ್ಜಾನ್ ಕೋಟೆ","vk":"ಮಿರ್ಜಾನ್","d":"16th-century laterite fort near Kumta, built by Queen Chennabhairadevi.","s":"Oct–Feb. March–May is very hot.","m":"110000000111"}]},"wild":{"title":"Wildlife & birds","items":[{"n":"Bandipur","w":null,"t":"t5576","v":"v619598","ll":[76.63,11.665],"vn":"Bandipura State Forest","k":"","vk":"ಬಂಡಿಪುರ ರಾಜ್ಯ ಅರಣ್ಯ","d":"Tiger reserve and national park in the Nilgiri biosphere, known for elephants, gaur and tigers.","s":"Mar–May for waterhole sightings; Oct–Feb is also good.","m":"111110000111"},{"n":"Nagarhole (Kabini)","w":null,"t":"t7125","v":"v618072","ll":[76.12,11.985],"vn":"Nalkeri Forest","k":"","vk":"ನಾಲ್ಕೇರಿ ಅರಣ್ಯ","d":"National park with the Kabini backwaters, known for elephant herds and black panther sightings.","s":"Mar–May for waterhole sightings; Oct–Feb is also good.","m":"111110000111"},{"n":"Dandeli","w":null,"t":"t7064","v":"v803089","ll":[74.62,15.25],"vn":"Dandeli (CMC)","k":"ದಂಡೇಲಿ","vk":"ದಂಡೇಲಿ (ನಗರಸಭೆ)","d":"Forest town on the Kali river, known for rafting and the Dandeli wildlife sanctuary.","s":"Oct–Feb. Rafting depends on river flow after the monsoon.","m":"110000000111"},{"n":"Bhadra Tiger Reserve","w":null,"t":"t5530","v":"v609676","ll":[75.63,13.55],"vn":"Hipla","k":"ಭದ್ರ ಹುಲಿ ಮೀಸಲು","vk":"ಹಿಪ್ಲಾ","d":"Tiger reserve around the Bhadra river and reservoir near Chikkamagaluru.","s":"Oct–May; the dry months are best for sightings.","m":"111110000111"},{"n":"Ranganathittu","w":null,"t":"t5549","v":"v614290","ll":[76.656,12.424],"vn":"Karimanti","k":"","vk":"ಕರಿಮಂತಿ","d":"Bird sanctuary on islets in the Kaveri, with painted storks and marsh crocodiles.","s":"Nov–Feb for migrant birds; Jun–Nov for nesting storks.","m":"110001111111"},{"n":"Bannerghatta","w":null,"t":"t5545","v":"v613131","ll":[77.577,12.8],"vn":"Byrappanahalli","k":"","vk":"ಬೈರಪ್ಪನಹಳ್ಳಿ","d":"National park near Bengaluru with a zoo, safari and butterfly park.","s":"Oct–May; the dry months are best for sightings.","m":"111110000111"},{"n":"Dubare Elephant Camp","w":null,"t":"t5568","v":null,"ll":[75.903,12.37],"vn":"","k":"","vk":"","d":"Forest camp on the Kaveri where visitors can bathe and feed elephants.","s":"Oct–Mar.","m":"111000000111"},{"n":"Daroji Bear Sanctuary","w":null,"t":"t5498","v":"v604740","ll":[76.53,15.25],"vn":"Byluvadigeri","k":"ದರೋಜಿ ಕರಡಿ ಧಾಮ","vk":"ಬೈಲುವಾಡಿಗೇರಿ","d":"Sloth bear sanctuary near Hampi with a watch tower.","s":"Oct–Feb.","m":"110000000111"},{"n":"Magadi Bird Sanctuary","w":null,"t":"t7083","v":"v602057","ll":[75.582,15.175],"vn":"Magadi","k":"ಮಾಗಡಿ ಪಕ್ಷಿಧಾಮ","vk":"ಮಗಡಿ","d":"Wetland near Gadag where bar-headed geese spend the winter.","s":"Nov–Mar for bar-headed geese.","m":"111000000011"}]},"falls":{"title":"Waterfalls","items":[{"n":"Jog Falls","w":null,"t":"t5515","v":"v938605","ll":[74.812,14.229],"vn":"Kargallu","k":"ಜೋಗ್ ಜಲಪಾತ","vk":"ಕಾರ್ಗಲ್ಲು","d":"The Sharavathi river plunges about 250 m in four streams: Raja, Rani, Roarer and Rocket.","s":"Jul–Oct for the fullest flow; it thins out from Feb.","m":"000000111100"},{"n":"Shivanasamudra (Gaganachukki)","w":null,"t":"t5552","v":"v614807","ll":[77.168,12.293],"vn":"Belakavadi","k":"","vk":"ಬೆಳಕವಾಡಿ","d":"Twin falls of Gaganachukki and Bharachukki on the Kaveri, with one of Asia's earliest hydroelectric stations nearby.","s":"Jul–Nov, while the Kaveri is in flow.","m":"000000111110"},{"n":"Abbey Falls","w":null,"t":"t5566","v":"v617824","ll":[75.719,12.456],"vn":"Kalakeri Nidugane (Rural)","k":"","vk":"ಕಲಕೇರಿ ನಿಡುಗಣೆ (ಗ್ರಾಮಾಂತರ)","d":"Waterfall amid coffee estates close to Madikeri.","s":"Jul–Oct, during and just after the monsoon.","m":"000000111100"},{"n":"Unchalli Falls","w":null,"t":"t5486","v":"v603534","ll":[74.73,14.4],"vn":"Shivalmane","k":"ಉಂಚಲ್ಲಿ ಜಲಪಾತ","vk":"ಶಿವಲ್ಮನೆ","d":"Also called Lushington Falls, on the Aghanashini river near Siddapur.","s":"Jul–Oct, during and just after the monsoon.","m":"000000111100"},{"n":"Gokak Falls","w":null,"t":"t5436","v":"v597442","ll":[74.78,16.195],"vn":"Dhupadal","k":"ಗೋಕಾಕ್ ಜಲಪಾತ","vk":"ಧೂಪದಲ್","d":"The Ghataprabha river drops about 50 m near Gokak, with a hanging bridge.","s":"Jul–Oct, during and just after the monsoon.","m":"000000111100"},{"n":"Iruppu Falls","w":null,"t":"t7125","v":"v618076","ll":[75.993,11.975],"vn":"Kurchi","k":"","vk":"ಕುರ್ಚಿ","d":"Falls on the Lakshmana Tirtha river near Brahmagiri, with a Rameshwara temple nearby.","s":"Jul–Oct, during and just after the monsoon.","m":"000000111100"},{"n":"Magod Falls","w":null,"t":"t5481","v":"v602957","ll":[74.775,14.865],"vn":"Kampli","k":"ಮಗೋಡ್ ಜಲಪಾತ","vk":"ಕಂಪ್ಲಿ","d":"The Bedti river falls in two stages near Yellapur.","s":"Jul–Oct, during and just after the monsoon.","m":"000000111100"},{"n":"Godachinamalaki Falls","w":null,"t":"t5436","v":"v597456","ll":[74.85,16.12],"vn":"Godachinamalaki","k":"ಗೋಡಚಿನಮಲಕಿ ಜಲಪಾತ","vk":"ಗೋಡಚಿನಮಾಲಕಿ","d":"Twin-tier falls on the Markandeya river near Gokak.","s":"Jul–Oct, during and just after the monsoon.","m":"000000111100"}]},"coast":{"title":"Beaches & coast","items":[{"n":"Malpe Beach","w":null,"t":"t5523","v":"v938677","ll":[74.704,13.349],"vn":"Kodavuru","k":"ಮಲ್ಪೆ ಬೀಚ್","vk":"ಕೊಡವೂರು","d":"Udupi's port beach, and the starting point for boats to St Mary's Island.","s":"Oct–Mar. The sea is rough Jun–Aug and swimming is unsafe.","m":"111000000111"},{"n":"Kaup Beach & Lighthouse","w":null,"t":"t7067","v":"v608832","ll":[74.747,13.216],"vn":"Padu","k":"ಕಾಪು ಬೀಚ್","vk":"ಪಡು","d":"Beach with a century-old lighthouse and rock formations.","s":"Oct–Mar. The sea is rough Jun–Aug and swimming is unsafe.","m":"111000000111"},{"n":"Padubidri Beach","w":null,"t":"t7067","v":"v608858","ll":[74.76,13.141],"vn":"Nadsal (CT)","k":"ಪಡುಬಿದ್ರಿ ಬೀಚ್","vk":"ನಡ್ಸಲ್ (ಜನಗಣತಿ ಪಟ್ಟಣ)","d":"Blue Flag certified beach on the Udupi coast.","s":"Oct–Mar. The sea is rough Jun–Aug and swimming is unsafe.","m":"111000000111"},{"n":"Maravanthe Beach","w":null,"t":"t7066","v":"v608672","ll":[74.634,13.715],"vn":"Maravanthe","k":"ಮರವಂತೆ ಬೀಚ್","vk":"ಮರವಂತೆ","d":"Beach where the highway runs between the Arabian Sea and the Souparnika river.","s":"Oct–Mar. The sea is rough Jun–Aug and swimming is unsafe.","m":"111000000111"},{"n":"Kodi Beach, Kundapura","w":null,"t":"t7068","v":"v608764","ll":[74.683,13.615],"vn":"Kodi","k":"ಕೋಡಿ ಬೀಚ್","vk":"ಕೋಡಿ","d":"Long beach where the Panchagangavali river meets the Arabian Sea at Kundapura.","s":"Oct–Mar. The sea is rough Jun–Aug and swimming is unsafe.","m":"111000000111"},{"n":"Panambur Beach","w":null,"t":"t5561","v":"v938804","ll":[74.81,12.944],"vn":"54 Panamburu","k":"ಪಣಂಬೂರು ಬೀಚ್","vk":"54 ಪನಂಬೂರು","d":"Mangaluru's main city beach, known for water sports and its kite festival.","s":"Oct–Mar. The sea is rough Jun–Aug and swimming is unsafe.","m":"111000000111"},{"n":"Tannirbhavi Beach","w":null,"t":"t5561","v":"v938805","ll":[74.813,12.918],"vn":"55 Tanneerubavi","k":"ತಣ್ಣೀರುಬಾವಿ ಬೀಚ್","vk":"55 ತಣ್ಣೀರುಬಾವಿ","d":"Beach and tree park on the Mangaluru coast.","s":"Oct–Mar. The sea is rough Jun–Aug and swimming is unsafe.","m":"111000000111"},{"n":"Someshwar Beach, Ullal","w":null,"t":"t5561","v":"v617517","ll":[74.841,12.797],"vn":"Someshwar (CT)","k":"ಸೋಮೇಶ್ವರ ಬೀಚ್","vk":"ಸೋಮೇಶ್ವರ (ಜನಗಣತಿ ಪಟ್ಟಣ)","d":"Rocky beach and temple at Ullal, near Mangaluru.","s":"Oct–Mar. The sea is rough Jun–Aug and swimming is unsafe.","m":"111000000111"},{"n":"Karwar Beach","w":null,"t":"t5478","v":"v803090","ll":[74.12,14.813],"vn":"Karwar (CMC + OG)","k":"ಕಾರವಾರ ಬೀಚ್","vk":"ಕಾರವಾರ (ನಗರಸಭೆ)","d":"Beach town at the mouth of the Kali river, near Devbagh.","s":"Oct–Mar. The sea is rough Jun–Aug and swimming is unsafe.","m":"111000000111"},{"n":"Kasarkod Eco Beach, Honnavar","w":null,"t":"t5487","v":"vx27779","ll":[74.414,14.282],"vn":"Kasarkod","k":"ಕಾಸರಕೋಡ್ ಬೀಚ್","vk":"ಕಾಸರ್ಕೋಡ್","d":"Quiet beach near Honnavar on the Uttara Kannada coast.","s":"Oct–Mar. The sea is rough Jun–Aug and swimming is unsafe.","m":"111000000111"}]},"palaces":{"title":"Palaces & royal tombs","items":[{"n":"Mysore Palace","w":null,"t":"t5572","v":"v803194","ll":[76.6552,12.3052],"vn":"Mysore (M Corp.)","k":"ಮೈಸೂರು ಅರಮನೆ","vk":"ಮೈಸೂರು (ಮಹಾನಗರ ಪಾಲಿಕೆ)","d":"Wadiyar royal residence and centre of Dasara, lit with lakhs of bulbs on Sundays and festivals.","s":"Oct–Feb. Dasara (Sep–Oct) is grandest, and the palace is lit on Sunday evenings.","m":"110000000111"},{"n":"Lalitha Mahal Palace","w":null,"t":"t5572","v":"v939292","ll":[76.6881,12.2877],"vn":"Kurubarahalli","k":"ಲಲಿತ ಮಹಲ್ ಅರಮನೆ","vk":"ಕುರುಬರಹಳ್ಳಿ","d":"Palace of 1921 at the foot of Chamundi Hills, now a heritage hotel.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Tipu Sultan's Summer Palace","w":"w165","t":"t5542","v":"v803162","ll":[77.5736,12.9595],"vn":"BBMP (M Corp. + OG)","k":"ಟಿಪ್ಪು ಸುಲ್ತಾನ್ ಬೇಸಿಗೆ ಅರಮನೆ","vk":"ಬಿಬಿಎಂಪಿ","d":"Wooden Indo-Islamic palace completed in 1791, in the old Bengaluru fort area.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Mahmud Gawan Madrasa, Bidar","w":null,"t":"t5457","v":"v938370","ll":[77.519,17.914],"vn":"Seri Huseni","k":"ಮಹಮೂದ್ ಗವಾನ್ ಮದ್ರಸಾ, ಬೀದರ್","vk":"ಸೇರಿ ಹುಸೇನಿ","d":"Ruined 15th-century Persian-style madrasa with a tall minaret.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Bahmani Tombs, Ashtur","w":null,"t":"t5457","v":"v600179","ll":[77.558,17.939],"vn":"Ashtoor","k":"ಬಹಮನಿ ಗೋರಿಗಳು, ಅಷ್ಟೂರು","vk":"ಅಷ್ಟೂರ್","d":"Domed tombs of the Bahmani sultans at Ashtur, just east of Bidar.","s":"Oct–Feb. March–May is hot.","m":"110000000111"}]},"sites":{"title":"Ancient temples & sites","items":[{"n":"Somanathapura (Chennakesava)","w":null,"t":"t5575","v":"v619351","ll":[76.868,12.279],"vn":"Somanathapura","k":"ಸೋಮನಾಥಪುರ","vk":"ಸೋಮನಾಥಪುರ","d":"13th-century Hoysala Chennakesava temple on a star-shaped platform, richly carved.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Talakadu","w":null,"t":"t5575","v":"v619437","ll":[77.03,12.187],"vn":"Talakadu","k":"ತಲಕಾಡು","vk":"ತಳಕದು","d":"Temple town on the Kaveri once buried under sand, with the Panchalinga darshana held at intervals.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Melukote","w":null,"t":"t5548","v":"v614053","ll":[76.648,12.659],"vn":"Melukote","k":"ಮೇಲುಕೋಟೆ","vk":"ಮೇಲುಕೋಟೆ","d":"Hill temple town with the Cheluvanarayana and Yoganarasimha temples, linked to Ramanujacharya.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Lakkundi","w":null,"t":"t5470","v":"v602019","ll":[75.7,15.392],"vn":"Lakkundi","k":"ಲಕ್ಕುಂಡಿ","vk":"ಲಕ್ಕುಂಡಿ","d":"Town of Chalukya and Hoysala temples and stepped wells, near Gadag.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Itagi Mahadeva Temple","w":null,"t":"t7093","v":"v601354","ll":[76.03,15.4033],"vn":"Itagi","k":"ಇಟಗಿ","vk":"ಇಟಗಿ","d":"Mahadeva Temple of 1112, called the 'emperor of temples' for its detailed carving.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Kudalasangama","w":null,"t":"t5448","v":"v598918","ll":[76.04,16.2],"vn":"Sangam","k":"ಕೂಡಲಸಂಗಮ","vk":"ಸಂಗಮ್","d":"Where the Krishna and Malaprabha meet, with the Sangameshwara temple and Basavanna's samadhi.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Banavasi","w":null,"t":"t5483","v":"v603318","ll":[75.012,14.539],"vn":"Banavasi","k":"ಬನವಾಸಿ","vk":"ಬನವಾಸಿ","d":"Ancient Kadamba capital with the Madhukeshwara temple on the Varada river.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Maski (Ashoka edict)","w":null,"t":"t7101","v":"v600520","ll":[76.65,15.95],"vn":"Maski","k":"ಮಸ್ಕಿ","vk":"ಮಸ್ಕಿ","d":"Site of a minor rock edict of Ashoka, found in 1915 naming him 'Devanampiya Piyadasi'.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Kittur Fort","w":null,"t":"t7043","v":"v598110","ll":[74.784,15.609],"vn":"Kittur","k":"ಕಿತ್ತೂರು ಕೋಟೆ","vk":"ಕಿತ್ತೂರ್","d":"Fort of Rani Chennamma, who led a revolt against the British in 1824.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Anegundi","w":null,"t":"t5466","v":"v601639","ll":[76.49,15.35],"vn":"Anegundi","k":"ಆನೆಗೊಂದಿ","vk":"ಆನೆಗುಂಡಿ","d":"Village across the Tungabhadra from Hampi, with Anjanadri hill and ancient ruins.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Doddagaddavalli (Lakshmidevi)","w":null,"t":"t5556","v":"v615860","ll":[76.128,13.075],"vn":"Doddagadduvalli","k":"ದೊಡ್ಡಗದ್ದವಳ್ಳಿ","vk":"ದೊಡ್ಡಗದ್ದುವಲ್ಲಿ","d":"Lakshmidevi temple of 1113, a four-shrine Hoysala temple.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Arasikere Ishwara Temple","w":null,"t":"t5555","v":"v803173","ll":[76.257,13.314],"vn":"Arsikere (TMC + OG)","k":"ಅರಸೀಕೆರೆ","vk":"ಅರ್ಸಿಕೆರೆ (ಪುರಸಭೆ)","d":"12th-century Hoysala temple with a star-shaped plan.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Nuggehalli","w":null,"t":"t5560","v":"v617269","ll":[76.44,12.93],"vn":"Nuggehalli","k":"ನುಗ್ಗೇಹಳ್ಳಿ","vk":"ನುಗ್ಗೆಹಳ್ಳಿ","d":"Hoysala temples of Sadashiva and Lakshminarasimha.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Hangal","w":null,"t":"t5491","v":"v803103","ll":[75.125,14.77],"vn":"Hangal (TMC)","k":"ಹಾನಗಲ್","vk":"ಹಂಗಲ್ (ಪುರಸಭೆ)","d":"Kadamba-era town with the Tarakeshwara temple and its carved ceilings.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Basavana Bagewadi","w":null,"t":"t5452","v":"v803054","ll":[75.97,16.575],"vn":"Basavana Bagevadi (","k":"ಬಸವನ ಬಾಗೇವಾಡಿ","vk":"","d":"Birthplace of Basaveshwara, with the Sangameshwara temple.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Saundatti Yellamma","w":null,"t":"t5441","v":"v598246","ll":[75.09,15.75],"vn":"Saundatti (Rural)","k":"ಸೌದತ್ತಿ ಯಲ್ಲಮ್ಮ","vk":"ಸೌಂದತ್ತಿ (ಗ್ರಾಮಾಂತರ)","d":"Renuka Yellamma hill temple above the Malaprabha reservoir, with a large fair on full-moon days.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Chandravalli Caves","w":null,"t":"t5505","v":"v605600","ll":[76.427,14.202],"vn":"Chitradurga (Rural)","k":"ಚಂದ್ರವಳ್ಳಿ","vk":"ಚಿತ್ರದುರ್ಗ (ಗ್ರಾಮಾಂತರ)","d":"Archaeological site with ancient caves and old finds near Chitradurga.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Navalgund","w":null,"t":"t5474","v":"v803085","ll":[75.36,15.56],"vn":"Navalgund (TMC)","k":"ನವಲಗುಂದ","vk":"ನವಲಗುಂಡ್ (ಪುರಸಭೆ)","d":"Town known for its handwoven jamkhana carpets and old temples.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Kundgol","w":null,"t":"t5477","v":"v803088","ll":[75.245,15.258],"vn":"Kundgol (TP)","k":"ಕುಂದಗೋಳ","vk":"ಕುಂದ್ಗೋಳ್ (ಪಟ್ಟಣ ಪಂಚಾಯಿತಿ)","d":"Town with the old Shambulinga temple.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Annigeri Amruteshwara Temple","w":null,"t":"t7080","v":"v803086","ll":[75.425,15.426],"vn":"Annigeri (TMC)","k":"ಅಣ್ಣಿಗೇರಿ","vk":"ಅಣ್ಣಿಗೇರಿ (ಪುರಸಭೆ)","d":"Chalukya Amruteshwara Temple of 1050.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Trikuteshwara Temple, Gadag","w":null,"t":"t5470","v":"v803078","ll":[75.633,15.43],"vn":"Gadag-Betigeri (CMC)","k":"ತ್ರಿಕೂಟೇಶ್ವರ ದೇವಸ್ಥಾನ, ಗದಗ","vk":"ಗಡಗ್-ಬೇಟಿಗೇರಿ (ನಗರಸಭೆ)","d":"Chalukya temple with three shrines, beside the Saraswati temple.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Lakshmeshwar Someshwara Temple","w":null,"t":"t7083","v":"v803081","ll":[75.467,15.128],"vn":"Lakshmeshwar (TMC)","k":"ಲಕ್ಷ್ಮೇಶ್ವರ","vk":"ಲಕ್ಷ್ಮೇಶ್ವರ (ಪುರಸಭೆ)","d":"Temple town with the Someshwara Temple and Jain bastis.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Galaganatha Temple","w":null,"t":"t5492","v":"v604264","ll":[75.43,14.8],"vn":"Galaganath","k":"ಗಳಗನಾಥ","vk":"ಗಳಗನಾಥ್","d":"Chalukya-style temple on the bank of the Tungabhadra.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Siddheshwara Temple, Haveri","w":null,"t":"t5492","v":"v803104","ll":[75.4,14.795],"vn":"Haveri (CMC)","k":"ಸಿದ್ಧೇಶ್ವರ ದೇವಸ್ಥಾನ, ಹಾವೇರಿ","vk":"ಹಾವೇರಿ (ನಗರಸಭೆ)","d":"12th-century Chalukya temple in Haveri town.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Kanaganahalli Buddhist Stupa","w":null,"t":"t5585","v":"v620709","ll":[76.95,16.95],"vn":"Kanganahalli","k":"ಕನಗನಹಳ್ಳಿ ಬೌದ್ಧ ಸ್ತೂಪ","vk":"ಕಂಗನಹಳ್ಳಿ","d":"Buddhist stupa site near Sannati, known for Satavahana-era carved slabs.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Avani Rama Temple","w":null,"t":"t5594","v":"v622935","ll":[78.3,13.1],"vn":"Avani","k":"ಅವನಿ","vk":"ಅವನಿ","d":"Ancient Shiva temples at Avani, associated with the Ramayana.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Talikota","w":null,"t":"t7073","v":"v803056","ll":[76.311,16.472],"vn":"Talikota (TMC)","k":"ತಾಳಿಕೋಟೆ","vk":"ತಾಳಿಕೋಟ (ಪುರಸಭೆ)","d":"Town where the Battle of Talikota in 1565 led to the fall of the Vijayanagara empire.","s":"Oct–Feb. March–May is hot.","m":"110000000111"},{"n":"Kaidala Chennakeshava Temple","w":null,"t":"t5537","v":"v611555","ll":[77.1,13.3],"vn":"Kaidala","k":"ಕೈದಾಳ","vk":"ಕೈದಳ","d":"Hoysala-era Chennakeshava temple, linked to the sculptor Jakanachari.","s":"Oct–Feb. March–May is hot.","m":"110000000111"}]},"faith":{"title":"Faith & pilgrimage","items":[{"n":"Karkala Gommateshwara","w":null,"t":"t5524","v":"v803142","ll":[74.993,13.213],"vn":"Karkal (TMC)","k":"ಕಾರ್ಕಳ ಗೊಮ್ಮಟೇಶ್ವರ","vk":"ಕರ್ಕಲ್ (ಪುರಸಭೆ)","d":"Monolithic 42-foot Gommateshwara statue of 1432 on Gommatagiri hill.","s":"Oct–Feb. The Mahamastakabhisheka is held about every 12 years.","m":"110000000111"},{"n":"Moodabidri Thousand Pillar Basadi","w":null,"t":"t7102","v":"v803180","ll":[74.999,13.069],"vn":"Mudbidri (TMC)","k":"ಮೂಡುಬಿದಿರೆ ಸಾವಿರ ಕಂಬದ ಬಸದಿ","vk":"ಮುಡ್ಬಿದ್ರಿ (ಪುರಸಭೆ)","d":"Tribhuvana Tilaka Chudamani, a Jain temple known as the 'Thousand Pillar Basadi'.","s":"Year-round; Oct–Feb is more comfortable.","m":"111111111111"},{"n":"Venur Gommata","w":null,"t":"t5563","v":"v617618","ll":[75.09,13],"vn":"Venooru","k":"ವೇಣೂರು ಗೊಮ್ಮಟ","vk":"ವೇಣೂರು","d":"35-foot Bahubali statue of 1604 beside the Phalguni river.","s":"Oct–Feb. The Mahamastakabhisheka is held about every 12 years.","m":"110000000111"},{"n":"Humcha Jain Math","w":null,"t":"t5518","v":"v607997","ll":[75.22,13.85],"vn":"Humcha","k":"ಹುಂಚ","vk":"ಹುಮ್ಚ","d":"Jain math with the Padmavati temple and the Panchakuta Basadi.","s":"Year-round; Oct–Feb is more comfortable.","m":"111111111111"},{"n":"Namdroling Golden Temple, Bylakuppe","w":null,"t":"t5569","v":"v618108","ll":[76.2833,12.4333],"vn":"Vaddarabylakuppe","k":"ಬೈಲಕುಪ್ಪೆ ಗೋಲ್ಡನ್ ಟೆಂಪಲ್","vk":"ವಡ್ಡರಬೈಲಕುಪ್ಪೆ","d":"Tibetan Buddhist monastery at Bylakuppe, with the Golden Temple and large statues.","s":"Oct–Mar. Losar (Tibetan New Year) is in Feb–Mar.","m":"111000000111"},{"n":"Sirsi Marikamba Temple","w":null,"t":"t5483","v":"v803094","ll":[74.835,14.62],"vn":"Sirsi (CMC)","k":"ಸಿರ್ಸಿ ಮಾರಿಕಾಂಬಾ","vk":"ಸಿರ್ಸಿ (ನಗರಸಭೆ)","d":"Marikamba Temple, famous for the Sirsi jatre held every two years.","s":"Oct–Feb. The grand jatre is held every second year around Feb–Mar.","m":"110000000111"},{"n":"Siddaganga Mutt, Tumakuru","w":null,"t":"t5537","v":"v611384","ll":[77.1581,13.3965],"vn":"Siddaganga Matha","k":"ಸಿದ್ದಗಂಗಾ ಮಠ","vk":"ಸಿದ್ದಗಂಗಾ ಮಾಥಾ","d":"Lingayat monastery known for its free schools and free food for students.","s":"Year-round. The Siddaganga jatre is in Feb–Mar.","m":"111111111111"},{"n":"St Aloysius Chapel, Mangaluru","w":null,"t":"t5561","v":"v803181","ll":[74.842,12.875],"vn":"Mangalore (M Corp.)","k":"ಸೇಂಟ್ ಅಲೋಶಿಯಸ್ ಚಾಪೆಲ್","vk":"ಮಂಗಳೂರು (ಮಹಾನಗರ ಪಾಲಿಕೆ)","d":"Chapel with ceiling and wall paintings by the Italian Jesuit Antonio Moscheni, 1899.","s":"Year-round; Oct–Feb is more comfortable.","m":"111111111111"},{"n":"Kadri Manjunath Temple, Mangaluru","w":null,"t":"t5561","v":"v938767","ll":[74.85,12.887],"vn":"87 Kadri B","k":"ಕದ್ರಿ ಮಂಜುನಾಥ ದೇವಸ್ಥಾನ","vk":"87 ಕದ್ರಿ ಬ್","d":"Ancient Shaiva temple in Mangaluru, known for its bronze Lokeshwara statue.","s":"Year-round; Oct–Feb is more comfortable.","m":"111111111111"},{"n":"Harihareshwara Temple, Harihar","w":null,"t":"t5509","v":"v606263","ll":[75.805,14.515],"vn":"Harihar (Rural)","k":"ಹರಿಹರೇಶ್ವರ ದೇವಸ್ಥಾನ","vk":"ಹರಿಹರ್ (ಗ್ರಾಮಾಂತರ)","d":"Hoysala-era temple on the Tungabhadra, dedicated to the combined Hari-Hara deity.","s":"Year-round; Oct–Feb is more comfortable.","m":"111111111111"},{"n":"Mailapur Mailaralingeshwara","w":null,"t":"t5589","v":"v621305","ll":[77.17,16.78],"vn":"Mailapur","k":"ಮೈಲಾಪುರ ಮೈಲಾರಲಿಂಗೇಶ್ವರ","vk":"ಮೈಲಾಪುರ","d":"Temple of Mailara, a form of Shiva, known for its annual fair.","s":"Year-round; Oct–Feb is more comfortable.","m":"111111111111"},{"n":"Kotturu Basaveshwara","w":null,"t":"t7108","v":"v803117","ll":[76.1,14.83],"vn":"Kotturu (TP)","k":"ಕೊಟ್ಟೂರು ಬಸವೇಶ್ವರ","vk":"ಕೊಟ್ಟೂರು (ಪಟ್ಟಣ ಪಂಚಾಯಿತಿ)","d":"Temple of Kotturuswamy, known for its annual chariot festival.","s":"Year-round; Oct–Feb is more comfortable.","m":"111111111111"},{"n":"Kotilingeshwara, Kammasandra","w":null,"t":"t7002","v":"v622740","ll":[78.3,12.99],"vn":"Kammasandra","k":"ಕೋಟಿಲಿಂಗೇಶ್ವರ","vk":"ಕಮ್ಮಸಂದ್ರ","d":"Temple site with a 108-foot linga, surrounded by lakhs of small lingas.","s":"Year-round; Oct–Feb is more comfortable.","m":"111111111111"},{"n":"Kaiwara Yogi Nareyana Math","w":null,"t":"t5600","v":"v624600","ll":[77.92,13.35],"vn":"Kaiwara","k":"ಕೈವಾರ","vk":"ಕೈವಾರ","d":"Home of the saint Yogi Nareyana, with the Amara Narayana temple and a hill climb.","s":"Year-round; Oct–Feb is more comfortable.","m":"111111111111"},{"n":"Banashankari Temple, Cholachagudda","w":null,"t":"t5446","v":"v598756","ll":[75.675,15.906],"vn":"Cholachagudda","k":"ಬನಶಂಕರಿ ದೇವಸ್ಥಾನ","vk":"ಚೊಲಚಗುಡ್ಡ","d":"Temple of the goddess Banashankari near Badami, with a large temple tank.","s":"Year-round; Oct–Feb is more comfortable.","m":"111111111111"},{"n":"M M Hills (Male Mahadeshwara)","w":null,"t":"t5579","v":"v619887","ll":[77.5,12.11],"vn":"Mahadeshwarabetta","k":"ಮಲೆ ಮಹದೇಶ್ವರ ಬೆಟ್ಟ","vk":"ಮಹದೇಶ್ವರಬೆಟ್ಟ","d":"Male Mahadeshwara temple on a forested hill, a major Shaiva pilgrimage site.","s":"Oct–Feb. Ugadi, Shivaratri and Deepavali are busy.","m":"110000000111"},{"n":"Chamarajeshwara Temple, Chamarajanagara","w":null,"t":"t5577","v":"v803201","ll":[76.94,11.926],"vn":"Chamarajanagar (CMC)","k":"ಚಾಮರಾಜೇಶ್ವರ ದೇವಸ್ಥಾನ","vk":"ಚಾಮರಾಜನಗರ (ನಗರಸಭೆ)","d":"Dravidian-style temple of the Wadiyar period in Chamarajanagara.","s":"Year-round; Oct–Feb is more comfortable.","m":"111111111111"}]},"lakes":{"title":"Lakes, dams & backwaters","items":[{"n":"KRS Dam & Brindavan Gardens","w":null,"t":"t5548","v":"v614144","ll":[76.572,12.425],"vn":"Kannambadi","k":"ಕೆಆರ್‌ಎಸ್ ಮತ್ತು ಬೃಂದಾವನ ಉದ್ಯಾನ","vk":"ಕಣ್ಣಂಬಾಡಿ","d":"Krishnaraja Sagara dam on the Kaveri, with the musical fountains of Brindavan Gardens.","s":"Aug–Dec when the dam is full; the gardens are lit in the evening.","m":"000000011111"},{"n":"Tungabhadra Dam, Hosapete","w":null,"t":"t5467","v":"v601859","ll":[76.332,15.27],"vn":"Holemudlapur","k":"ತುಂಗಭದ್ರಾ ಅಣೆಕಟ್ಟು","vk":"ಹೊಳೆಮುದ್ಲಾಪುರ","d":"Large dam near Hosapete, close to Hampi, with a hilltop garden.","s":"Aug–Jan, when reservoirs are full after the monsoon.","m":"100000011111"},{"n":"Linganamakki Dam","w":null,"t":"t5515","v":"v938607","ll":[74.834,14.177],"vn":"Linganamakki","k":"ಲಿಂಗನಮಕ್ಕಿ ಅಣೆಕಟ್ಟು","vk":"ಲಿಂಗನಾಮಕ್ಕಿ","d":"Dam across the Sharavathi that feeds Jog Falls, with wide backwaters.","s":"Aug–Jan, when reservoirs are full after the monsoon.","m":"100000011111"},{"n":"Almatti Dam","w":null,"t":"t7075","v":"v599489","ll":[75.887,16.332],"vn":"Almatti","k":"ಆಲಮಟ್ಟಿ ಅಣೆಕಟ್ಟು","vk":"ಅಲ್ಮಟ್ಟಿ","d":"Dam across the Krishna with large gardens at the Upper Krishna Project.","s":"Aug–Jan, when reservoirs are full after the monsoon.","m":"100000011111"},{"n":"Harangi Dam","w":null,"t":"t5567","v":"v939265","ll":[75.9,12.5],"vn":"Harangi","k":"ಹಾರಂಗಿ ಅಣೆಕಟ್ಟು","vk":"ಹರಂಗಿ","d":"Dam on the Harangi river near Kushalnagar, with views of forested hills.","s":"Aug–Jan, when reservoirs are full after the monsoon.","m":"100000011111"},{"n":"Hesaraghatta Lake","w":null,"t":"t7103","v":"v612865","ll":[77.4906,13.1383],"vn":"Hesaraghatta","k":"ಹೆಸರಘಟ್ಟ ಕೆರೆ","vk":"ಹೆಸರಘಟ್ಟ","d":"Lake and grassland on the edge of Bengaluru, popular for birdwatching.","s":"Nov–Feb for birds.","m":"110000000011"},{"n":"Ulsoor Lake","w":"w131","t":"t5542","v":"v803162","ll":[77.62,12.983],"vn":"BBMP (M Corp. + OG)","k":"ಹಲಸೂರು ಕೆರೆ","vk":"ಬಿಬಿಎಂಪಿ","d":"Lake in central Bengaluru with boating, near MG Road.","s":"Year-round; early mornings and evenings are best.","m":"111111111111"},{"n":"Honnemaradu, Sharavathi Backwaters","w":null,"t":"t5515","v":"v607152","ll":[74.85,14.15],"vn":"Honnemaradu","k":"ಹೊನ್ನೆಮರಡು","vk":"ಹೊನ್ನೆಮರದು","d":"Island and backwaters of the Sharavathi near Sagara, known for water sports and camping.","s":"Oct–Feb for water sports and camping.","m":"110000000111"},{"n":"Mekedatu","w":null,"t":"t5608","v":"v626579","ll":[77.448,12.264],"vn":"Mugguru  Forest","k":"ಮೇಕೆದಾಟು","vk":"ಮುಗ್ಗೂರು ಅರಣ್ಯ","d":"Kaveri gorge near Sangama where the river squeezes through a narrow chasm.","s":"Aug–Dec for strong flow; take care when the river is high.","m":"000000011111"},{"n":"Kaveri Nisargadhama","w":null,"t":"t5567","v":"vx27926","ll":[75.922,12.463],"vn":"Atthuru","k":"ಕಾವೇರಿ ನಿಸರ್ಗಧಾಮ","vk":"ಅತ್ತೂರು","d":"River island forest park near Kushalnagar with bamboo groves and a deer park.","s":"Oct–Mar.","m":"111000000111"},{"n":"Bhadra Dam","w":null,"t":"t5528","v":"v609114","ll":[75.64,13.705],"vn":"Lakkavalli","k":"ಭದ್ರಾ ಅಣೆಕಟ್ಟು","vk":"ಲಕ್ಕವಳ್ಳಿ","d":"Reservoir on the Bhadra river near Lakkavalli, at the edge of the Bhadra Tiger Reserve.","s":"Aug–Jan, when reservoirs are full after the monsoon.","m":"100000011111"},{"n":"Kundavada Lake, Davanagere","w":null,"t":"t5512","v":"v938395","ll":[75.944,14.48],"vn":"Kundavada","k":"ಕುಂದವಾಡ ಕೆರೆ","vk":"ಕುಂದವದ","d":"Large lake on Davanagere's edge, popular for walks and birdwatching.","s":"Oct–Feb.","m":"110000000111"},{"n":"Vani Vilasa Sagara (Marikanive)","w":null,"t":"t5508","v":"v606146","ll":[76.58,13.75],"vn":"Vanivilasapura","k":"ವಾಣಿ ವಿಲಾಸ ಸಾಗರ","vk":"ವಾಣಿವಿಲಾಸಪುರ","d":"Reservoir on the Vedavathi river, completed in 1907 and among the oldest dams in Karnataka.","s":"Aug–Jan, when reservoirs are full after the monsoon.","m":"100000011111"},{"n":"Chandrampalli Dam","w":null,"t":"t5583","v":"v620363","ll":[77.4,17.45],"vn":"Chandrampalli","k":"ಚಂದ್ರಂಪಳ್ಳಿ ಜಲಾಶಯ","vk":"ಚಂದ್ರಂಪಲ್ಲಿ","d":"Reservoir amid hills near Chincholi.","s":"Aug–Jan, when reservoirs are full after the monsoon.","m":"100000011111"},{"n":"Hidkal Dam","w":null,"t":"t5437","v":"v597617","ll":[74.59,15.97],"vn":"Hidkal","k":"ಹಿಡಕಲ್ ಜಲಾಶಯ","vk":"ಹಿಡ್ಕಲ್","d":"Dam on the Ghataprabha river near Hukkeri.","s":"Aug–Jan, when reservoirs are full after the monsoon.","m":"100000011111"}]},"peaks":{"title":"Peaks & treks","items":[{"n":"Mullayanagiri","w":null,"t":"t5530","v":"v609729","ll":[75.722,13.392],"vn":"Aralaguppe","k":"ಮುಳ್ಳಯ್ಯನಗಿರಿ","vk":"ಅರಳಗುಪ್ಪೆ","d":"Karnataka's highest peak at about 1,930 m, in the Baba Budan range.","s":"Oct–Feb. Jun–Sep is misty and slippery.","m":"110000000111"},{"n":"Baba Budangiri","w":null,"t":"t5530","v":"v609690","ll":[75.75,13.445],"vn":"Bisagnimutt","k":"ಬಾಬಾ ಬುಡನ್‌ಗಿರಿ","vk":"ಬಿಸಾಗ್ನಿಮುಟ್ಟ್","d":"Hill revered by Hindus and Muslims, with the Dattatreya Peetha cave shrine.","s":"Oct–Feb. Jun–Sep is misty and slippery.","m":"110000000111"},{"n":"Kodachadri","w":null,"t":"t5515","v":"v607361","ll":[74.866,13.863],"vn":"Valur","k":"ಕೊಡಚಾದ್ರಿ","vk":"ವಾಲೂರ್","d":"Peak of about 1,343 m in the Western Ghats above Kollur, with a popular trek.","s":"Oct–Feb. Avoid Jun–Sep (leeches and slippery trails).","m":"110000000111"},{"n":"Kumara Parvata","w":null,"t":"t5567","v":"v617918","ll":[75.684,12.674],"vn":"Kumaralli","k":"ಕುಮಾರ ಪರ್ವತ","vk":"ಕುಮಾರಲ್ಲಿ","d":"Challenging trek to a peak of about 1,700 m near Kukke Subramanya.","s":"Oct–Feb. Avoid Jun–Sep (leeches and slippery trails).","m":"110000000111"},{"n":"Tadiandamol","w":null,"t":"t5566","v":"v617847","ll":[75.618,12.226],"vn":"Yevakapadi","k":"ತಡಿಯಂಡಮೋಳ್","vk":"ಯೇವಕಪಡಿ","d":"Highest peak in Kodagu, at about 1,750 m.","s":"Oct–Feb. Avoid Jun–Sep (leeches and slippery trails).","m":"110000000111"},{"n":"Talakaveri","w":null,"t":"t5566","v":"v617795","ll":[75.493,12.383],"vn":"Cherangala","k":"ತಲಕಾವೇರಿ","vk":"ಚೇರಂಗಳ","d":"Source of the river Kaveri, on the Brahmagiri hills, with a temple.","s":"Oct–Feb. Avoid Jun–Sep (leeches and slippery trails).","m":"110000000111"},{"n":"Mandalpatti","w":null,"t":"t5566","v":"v938971","ll":[75.723,12.489],"vn":"Niduvattu","k":"ಮಂದಲಪಟ್ಟಿ","vk":"ನೀಡುವತ್ತು","d":"Grassy viewpoint in Kodagu, reached by a jeep track.","s":"Oct–Feb. Avoid Jun–Sep (leeches and slippery trails).","m":"110000000111"},{"n":"Devarayanadurga","w":null,"t":"t5537","v":"v611374","ll":[77.209,13.364],"vn":"Devarayanadurga","k":"ದೇವರಾಯನದುರ್ಗ","vk":"ದೇವರಾಯನದುರ್ಗ","d":"Hill with temples and a hill fort near Tumakuru.","s":"Oct–Feb. Avoid Jun–Sep (leeches and slippery trails).","m":"110000000111"},{"n":"Skandagiri","w":null,"t":"t5596","v":"v623609","ll":[77.682,13.408],"vn":"Suddahalli","k":"ಸ್ಕಂದಗಿರಿ","vk":"ಸುದ್ದಹಳ್ಳಿ","d":"Ruined hill fortress near Chikkaballapura, popular for sunrise treks.","s":"Oct–Feb. Start before dawn for sunrise.","m":"110000000111"},{"n":"Antaragange","w":null,"t":"t5591","v":"v622006","ll":[78.158,13.128],"vn":"Tamaka","k":"ಅಂತರಗಂಗೆ","vk":"ತಮಕ","d":"Cave hill near Kolar with a spring that flows all year into a tank.","s":"Oct–Feb. Avoid Jun–Sep (leeches and slippery trails).","m":"110000000111"},{"n":"Ramadevara Betta","w":null,"t":"t5606","v":"v626166","ll":[77.267,12.687],"vn":"Vibhuthikere","k":"ರಾಮದೇವರ ಬೆಟ್ಟ","vk":"ವಿಭೂತಿಕೆರೆ","d":"Hill near Ramanagara, known as the vulture sanctuary and the Sholay film location.","s":"Oct–Feb. Avoid Jun–Sep (leeches and slippery trails).","m":"110000000111"},{"n":"Shivagange","w":null,"t":"t5601","v":"v624762","ll":[77.2142,13.2556],"vn":"Shivagange","k":"ಶಿವಗಂಗೆ","vk":"ಶಿವಗಂಗೆ","d":"Hill with a temple and caves near Nelamangala, known as Dakshina Kashi.","s":"Oct–Feb. Avoid Jun–Sep (leeches and slippery trails).","m":"110000000111"},{"n":"Yana Rocks","w":null,"t":"t5485","v":"v603472","ll":[74.568,14.571],"vn":"Yana","k":"ಯಾಣ","vk":"ಯಾನ","d":"Black limestone rock pinnacles in the forest near Kumta, with shrines beneath.","s":"Oct–Feb. Avoid Jun–Sep (leeches and slippery trails).","m":"110000000111"},{"n":"Jogimatti Hills","w":null,"t":"t5505","v":"v605616","ll":[76.43,14.11],"vn":"Kenne Hadlu","k":"ಜೋಗಿಮಟ್ಟಿ","vk":"ಕೆನ್ನೆ ಹಡ್ಲು","d":"Forested hill reserve near Chitradurga with a cooler climate and views.","s":"Oct–Feb. Avoid Jun–Sep (leeches and slippery trails).","m":"110000000111"},{"n":"Avalabetta","w":null,"t":"t5596","v":"v623540","ll":[77.73,13.5],"vn":"Avalagurki","k":"ಅವಲಬೆಟ್ಟ","vk":"ಅವಳಗುರ್ಕಿ","d":"Hill with a Lakshmi Narasimha temple near Chikkaballapura.","s":"Oct–Feb. Avoid Jun–Sep (leeches and slippery trails).","m":"110000000111"}]},"city":{"title":"City sights","items":[{"n":"Vidhana Soudha","w":"w128","t":"t5542","v":"v803162","ll":[77.5907,12.9795],"vn":"BBMP (M Corp. + OG)","k":"ವಿಧಾನ ಸೌಧ","vk":"ಬಿಬಿಎಂಪಿ","d":"Karnataka's legislature building, a granite landmark completed in 1956.","s":"Year-round; Oct–Feb is pleasant.","m":"111111111111"},{"n":"ISKCON Temple, Bengaluru","w":"w51","t":"t5542","v":"v939453","ll":[77.5511,13.0098],"vn":"Kethamaranahalli","k":"ಇಸ್ಕಾನ್ ದೇವಾಲಯ","vk":"ಕೇತಮಾರನಹಳ್ಳಿ","d":"Large Krishna temple on Hare Krishna Hill in Rajajinagar.","s":"Year-round; Oct–Feb is pleasant.","m":"111111111111"},{"n":"Wonderla, Bidadi","w":null,"t":"t5606","v":"v626186","ll":[77.401,12.834],"vn":"Bidadi (CT)","k":"ವಂಡರ್‌ಲಾ","vk":"ಬಿಡದಿ (ಜನಗಣತಿ ಪಟ್ಟಣ)","d":"Amusement park on the Mysuru road near Bidadi.","s":"Oct–Feb. Weekdays are quieter.","m":"110000000111"},{"n":"Pilikula Nisargadhama, Mangaluru","w":null,"t":"t5561","v":"v938755","ll":[74.897,12.919],"vn":"74 Tiruvailu","k":"ಪಿಲಿಕುಳ ನಿಸರ್ಗಧಾಮ","vk":"74 ತಿರುವೈಲು","d":"Nature park near Mangaluru with a zoo, planetarium and heritage village.","s":"Year-round; Oct–Feb is pleasant.","m":"111111111111"},{"n":"Gavi Gangadhareshwara Cave Temple","w":"w211","t":"t5542","v":"v939436","ll":[77.563,12.948],"vn":"Gavipura","k":"ಗವಿ ಗಂಗಾಧರೇಶ್ವರ ದೇವಸ್ಥಾನ","vk":"ಗವಿಪುರ","d":"Cave temple in Bengaluru where the sun lines up with the deity on Makara Sankranti.","s":"Makara Sankranti (mid-January), when sunlight enters the shrine.","m":"111111111111"},{"n":"Lumbini Gardens, Nagawara","w":"w10","t":"t5542","v":"v938328","ll":[77.608,13.043],"vn":"Nagavara","k":"ಲುಂಬಿನಿ ಗಾರ್ಡನ್ಸ್","vk":"ನಾಗವರ","d":"Lakeside park on Nagawara Lake with boating and water sports.","s":"Year-round; Oct–Feb is pleasant.","m":"111111111111"},{"n":"Unkal Lake, Hubballi","w":null,"t":"t7079","v":"v803083","ll":[75.118,15.368],"vn":"Hubli-Dharwad (M Co","k":"ಉಣಕಲ್ ಕೆರೆ","vk":"","d":"Lake in Hubballi with a Swami Vivekananda statue and a walking path.","s":"Year-round; Oct–Feb is pleasant.","m":"111111111111"},{"n":"Kolar Gold Fields","w":null,"t":"t7002","v":"v803224","ll":[78.275,12.956],"vn":"Robertson Pet (CMC)","k":"ಕೋಲಾರ ಚಿನ್ನದ ಗಣಿ","vk":"ರಾಬರ್ಟ್ಸನ್ ಪೆಟ್ (ನಗರಸಭೆ)","d":"Former gold mining town, once among the deepest mines in the world, closed in 2001.","s":"Year-round; Oct–Feb is pleasant.","m":"111111111111"},{"n":"Muddenahalli (Visvesvaraya's birthplace)","w":null,"t":"t5596","v":"v623608","ll":[77.7,13.44],"vn":"Muddenahalli","k":"ಮುದ್ದೇನಹಳ್ಳಿ","vk":"ಮುದ್ದೇನಹಳ್ಳಿ","d":"Birthplace of the engineer M. Visvesvaraya, with a memorial and museum.","s":"Year-round; Oct–Feb is pleasant.","m":"111111111111"}]}};
+const itemDone=it=>!!(V[it.v]||(it.w&&V[it.w])||(it.t&&V[it.t]));
+function stats(){const s=totals();const tt=new Set([...s.vt,...s.pv].filter(Boolean));return{...s,tt}}
+function badges(){
+  const s=stats(),D=s.dists,has=l=>l.filter(d=>D.has(d)).length;
+  const B=[
+    ['first','First step','Mark your first place',s.ids.length,1,'1'],
+    ['v10','Village hopper','Visit 10 villages',s.vv.length,10,'10'],
+    ['v50','Village voyager','Visit 50 villages',s.vv.length,50,'50'],
+    ['v100','Century','Visit 100 villages',s.vv.length,100,'100'],
+    ['v500','Grand explorer','Visit 500 villages',s.vv.length,500,'500'],
+    ['d5','District hopper','Touch 5 districts',D.size,5,'D5'],
+    ['d15','Half the state','Touch 15 districts',D.size,15,'D15'],
+    ['d31','All of Karnataka','Touch all 31 districts',D.size,31,'31'],
+    ['t25','Taluk trekker','Touch 25 taluks',s.tt.size,25,'T25'],
+    ['coast','Coastal Karavali','Udupi, Dakshina & Uttara Kannada',has(['Udupi','Dakshina Kannada','Uttara Kannada']),3,'C'],
+    ['kk','Kalyana Karnataka','All 7 north-east districts',has(['Bidar','Kalaburagi','Yadgir','Raichur','Koppal','Ballari','Vijayanagara']),7,'KK'],
+    ['w25','Namma Bengaluru','Visit 25 Bengaluru wards',s.vw.length,25,'W25'],
+    ['k1000','1,000 km²','Explore 1,000 km²',Math.floor(s.a),1000,'1K'],
+    ['p100k','People person','Villages home to 1 lakh people',s.pop,100000,'1L'],
+    ...Object.entries(COLS).map(([k,c])=>['c_'+k,c.title,'Finish the collection',c.items.filter(itemDone).length,c.items.length,c.title[0]])
+  ];
+  return B.map(([id,t,d,have,need,g])=>({id,t,d,have:Math.min(have,need),need,g,ok:have>=need}));
+}
+const earned=()=>new Set(badges().filter(b=>b.ok).map(b=>b.id));
+const medal=(g,i)=>{const hue=[262,12,200,140,35,320][i%6];return`<svg viewBox="0 0 52 52"><path d="M16 30 10 50l9-4 5 6 5-16zM36 30l6 20-9-4-5 6-5-16z" fill="hsl(${hue} 55% 45%)"/><circle cx="26" cy="22" r="19" fill="hsl(${hue} 70% 58%)"/><circle cx="26" cy="22" r="14.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><text x="26" y="27.5" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="${g.length>2?12:15}" fill="#fff">${esc(g)}</text></svg>`};
+function drawBadges(){
+  const B=badges(),n=B.filter(b=>b.ok).length;
+  $('bTitle').textContent=`Badges · ${n} of ${B.length}`;
+  $('bgrid').innerHTML=B.map((b,i)=>`<div class="bd ${b.ok?'':'lock'}">${medal(b.g,i)}<b>${esc(b.t)}</b>${esc(b.d)}${b.ok?'':`<div class="pb"><i style="width:${b.have/b.need*100}%"></i></div>${b.need>=1000?'':b.have+' / '+b.need}`}</div>`).join('');
+  const ci=(k,j,it)=>`<button class="ci ${itemDone(it)?'ok':''}" data-col="${k}" data-j="${j}"><i>${itemDone(it)?'✓':''}</i><span><b>${esc(LANG==='kn'&&it.k?it.k:it.n)}</b><small>${it.w?'Bengaluru ward or ':''}${esc(LANG==='kn'&&it.vk?it.vk:it.vn||'')}${it.t&&byId[it.t]?', '+esc(nm(byId[it.t]))+' taluk':''}</small></span></button>`;
+  document.querySelectorAll('#colMode [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===COLMODE));
+  if(COLMODE==='district'){
+    const g={};Object.entries(COLS).forEach(([k,c])=>c.items.forEach((it,j)=>{const dn=byId[it.t]?.dt;if(dn)(g[dn]??=[]).push([k,j,it])}));
+    $('cols').innerHTML=D.slice().sort((a,b)=>nm(a).localeCompare(nm(b))).filter(d=>g[d.n]).map(d=>{const its=g[d.n],n=its.filter(x=>itemDone(x[2])).length;return`<div class="col"><h3>${esc(nm(d))}<span>${n} / ${its.length}</span></h3>${its.map(x=>ci(...x)).join('')}</div>`}).join('');
+  }else $('cols').innerHTML=Object.entries(COLS).map(([k,c])=>{const d=c.items.filter(itemDone).length;return`<div class="col"><h3>${esc(c.title)}<span>${d} / ${c.items.length}</span></h3>${c.items.map((it,j)=>ci(k,j,it)).join('')}</div>`}).join('');
+}
+let COLMODE='theme';try{COLMODE=localStorage.getItem('explored-ka-colmode')||'theme'}catch(e){}
+$('colMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;COLMODE=b.dataset.m;try{localStorage.setItem('explored-ka-colmode',COLMODE)}catch(err){}drawBadges()});
+async function goPlace(it){
+  tab('mapV');const[lo,la]=it.ll;fitB([lo-.02,la-.02,lo+.02,la+.02],1);
+  if(it.w&&byId[it.w]){fitB(byId[it.w].b,2.2);open(byId[it.w]);return}
+  try{await loadTile(it.t);const u=byId[it.v];if(u){fitB(u.b,2.2);open(u)}}catch(err){toast('Could not load that place')}
+}
+const onPlaceTap=e=>{const b=e.target.closest('[data-col]');if(b)e.preventDefault();if(b)goPlace(COLS[b.dataset.col].items[+b.dataset.j])};
+$('cols').addEventListener('click',onPlaceTap);$('exList').addEventListener('click',onPlaceTap);$('exPlanOut').addEventListener('click',onPlaceTap);
+
+// ---------- what to visit now ----------
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const hav=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[1]-a[1])*r/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin((b[0]-a[0])*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const EXK='explored-ka-explore';
+let EX={from:'',range:250,season:true,gps:null};
+try{const s=JSON.parse(localStorage.getItem(EXK));if(s)EX={...EX,...s}}catch(e){}
+EX.m=new Date().getMonth()+1;
+const exSave=()=>{try{localStorage.setItem(EXK,JSON.stringify({from:EX.from,range:EX.range,season:EX.season,gps:EX.gps}))}catch(e){}};
+const BLRT=x=>/^(bbmp|bengaluru|bangalore)/i.test(x.n);
+const tn=t=>/^BBMP/.test(t.n)?(LANG==='kn'?'ಬೆಂಗಳೂರು':'Bengaluru'):nm(t);
+function exOrigin(){
+  if(EX.from==='gps'&&EX.gps)return{ll:EX.gps,name:'your location'};
+  const t=TWN.find(x=>x.id===EX.from)||TWN.find(BLRT);
+  return t?{ll:t.l,name:tn(t)}:{ll:[77.5946,12.9716],name:'Bengaluru'};
+}
+function exItems(){
+  const o=exOrigin().ll,s=totals(),out=[];
+  for(const[k,c]of Object.entries(COLS))c.items.forEach((it,j)=>{
+    if(itemDone(it))return;
+    const km=hav(o,it.ll),inS=!it.m||it.m[EX.m-1]==='1',tk=byId[it.t];
+    if(EX.season&&!inS)return;if(EX.range&&km>EX.range)return;
+    const nd=!!tk&&!s.dists.has(tk.dt),nt=!s.vt.has(it.t)&&!s.pv.has(it.t);
+    const pk=inS&&!!it.m&&it.m.split('1').length-1<=6;   // only good for 6 months or fewer of the year
+    const base=(inS?50:0)+(pk?20:0)+(nd?15:0)+(nt?10:0);
+    out.push({k,j,it,km,inS,pk,nd,nt,base,score:base-km*.08,col:c.title,dt:tk?.dt||''});
+  });
+  return out.sort((a,b)=>b.score-a.score);
+}
+const exDist=n=>{const d=D.find(x=>x.n===n);return d?nm(d):n};
+const exName=it=>LANG==='kn'&&it.k?it.k:it.n;
+function exRender(){
+  if(!D.length)return;
+  const fm=$('exFrom');
+  if(fm.options.length<2&&TWN.length)fm.innerHTML='<option value="gps">My location (GPS)</option>'+[...TWN].filter(t=>t.rank>=2).sort((a,b)=>tn(a).localeCompare(tn(b))).map(t=>`<option value="${t.id}">${esc(tn(t))}</option>`).join('');
+  if(!$('exMonth').options.length)$('exMonth').innerHTML=MON.map((m,i)=>`<option value="${i+1}">${m}${i+1===new Date().getMonth()+1?' (now)':''}</option>`).join('');
+  $('exMonth').value=EX.m;
+  const o=exOrigin();
+  fm.value=EX.from==='gps'&&!EX.gps?'':EX.from||TWN.find(BLRT)?.id||'';
+  $('exRange').querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===EX.range));
+  $('exSeason').checked=EX.season;
+  const all=exItems(),cnt={},list=all.filter(r=>(cnt[r.dt]=(cnt[r.dt]||0)+1)<=4);
+  $('exSub').textContent=`${all.length} unexplored place${all.length===1?'':'s'}${EX.season?' in season in '+MON[EX.m-1]:''} ${EX.range?'within '+EX.range+' km of':'from'} ${o.name}. Showing up to 4 per district; distances are in a straight line.`;
+  $('exList').innerHTML=list.slice(0,30).map(r=>`<button class="item" data-col="${r.k}" data-j="${r.j}"><span class="m"><b>${esc(exName(r.it))}</b><small>${esc(exDist(r.dt))} · ${esc(r.col)}</small><span class="tags">${r.pk?'<i class="pk">Peak season</i>':r.inS?'<i class="in">In season</i>':'<i>Off season</i>'}${r.nd?'<i class="nw">New district</i>':r.nt?'<i class="nw">New taluk</i>':''}</span><small>${esc(r.it.s||'')}</small></span><span class="a">${Math.round(r.km)} km</span></button>`).join('')||'<p class="muted">Nothing matches. Try a longer distance, another month, or turn off “Only places in season”.</p>';
+  $('exPlanOut').innerHTML='';
+}
+function exPlan(){
+  const o=exOrigin(),all=exItems();
+  if(!all.length){$('exPlanOut').innerHTML='<p class="muted">No places to plan with. Try a longer distance or another month.</p>';return}
+  const stops=[all[0]];let cur=all[0].it.ll;
+  while(stops.length<3){
+    let best=null,bs=-1e9;
+    for(const r of all){if(stops.includes(r))continue;const d=hav(cur,r.it.ll);if(d>120)continue;const sc=r.base+20-d*.15;if(sc>bs){bs=sc;best=r}}
+    if(!best)break;stops.push(best);cur=best.it.ll;
+  }
+  let prev=o.ll,tot=0;
+  const legs=stops.map(r=>{const d=hav(prev,r.it.ll);prev=r.it.ll;tot+=d;return d});
+  tot+=hav(prev,o.ll);const road=Math.round(tot*1.3/10)*10;
+  const w=stops.map(r=>r.it.ll[1]+','+r.it.ll[0]).join('%7C'),oc=o.ll[1]+','+o.ll[0];
+  const newT=stops.filter(r=>r.nt).length,newD=stops.filter(r=>r.nd).length;
+  $('exPlanOut').innerHTML=`<div class="plan"><h3>Your ${stops.length===1?'trip':'weekend trip'} from ${esc(o.name)}</h3>
+  <ol>${stops.map((r,i)=>`<li><a href="#" data-col="${r.k}" data-j="${r.j}" style="color:var(--vi);font-weight:600">${esc(exName(r.it))}</a><br><small>${Math.round(legs[i])} km ${i?'from the previous stop':'from the start'} · ${esc(r.it.s||'')}</small></li>`).join('')}</ol>
+  <p class="muted" style="margin:0 0 10px">About ${road} km by road there and back${newT?`, adding ${newT} new taluk${newT>1?'s':''}`:''}${newD?` and ${newD} new district${newD>1?'s':''}`:''}. Road distance is estimated.</p>
+  <a class="btn vi" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&origin=${oc}&destination=${oc}&waypoints=${w}">Open route in Google Maps</a></div>`;
+  $('exPlanOut').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+$('exMonth').onchange=()=>{EX.m=+$('exMonth').value;exRender()};
+$('exRange').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;EX.range=+b.dataset.r;exSave();exRender()});
+$('exSeason').onchange=()=>{EX.season=$('exSeason').checked;exSave();exRender()};
+$('exPlan').onclick=exPlan;
+$('exFrom').onchange=()=>{
+  const v=$('exFrom').value;
+  if(v!=='gps'){EX.from=v;exSave();exRender();return}
+  if(!navigator.geolocation){toast('This browser has no GPS access');exRender();return}
+  toast('Finding your location…');
+  navigator.geolocation.getCurrentPosition(p=>{EX.gps=[p.coords.longitude,p.coords.latitude];EX.from='gps';exSave();exRender()},()=>{toast('Could not get your location. Pick a city instead.');exRender()},{timeout:15000,maximumAge:60000});
+};
+
+// ---------- share card ----------
+async function shareCard(){
+  openS('<h3>Your map card</h3><p class="muted">Drawing your map…</p>');
+  const s=stats(),B=badges().filter(b=>b.ok).length;
+  try{await Promise.all([...new Set(s.vv.map(i=>V[i].tk))].map(t=>loadTile(t)));}catch(e){}
+  try{await document.fonts.ready}catch(e){}
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const VI='#7b4fd6',VI2='#a585ee',VI3='#dcccfb';
+  x.fillStyle='#fbfaf7';x.fillRect(0,0,W,H);
+  x.fillStyle=VI;x.fillRect(0,0,W,300);
+  const pc=TOTAL?s.a/TOTAL*100:0,pcs=pc>0&&pc<.1?pc.toFixed(3):pc<1?pc.toFixed(2):pc.toFixed(1);
+  x.fillStyle='#fff';x.font='600 40px Inter, sans-serif';x.fillText("I've explored",64,96);
+  x.font='800 130px Outfit, sans-serif';x.fillText(pcs+'%',58,222);
+  x.font='600 40px Inter, sans-serif';x.fillText('of Karnataka',64,272);
+  // map
+  const bx=[74.0,11.55,78.6,18.5],top=330,bot=1060,[ax,ay]=P(bx[0],bx[3]),[cx2,cy2]=P(bx[2],bx[1]);
+  const k=Math.min((W-120)/(cx2-ax),(bot-top)/(cy2-ay)),ox=(W-(cx2-ax)*k)/2,oy=top;
+  const tr=(lo,la)=>{const[px,py]=P(lo,la);return[ox+(px-ax)*k,oy+(py-ay)*k]};
+  const path=rs=>{x.beginPath();for(const r of rs){r.forEach(([lo,la],i)=>{const[a,b]=tr(lo,la);i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath()}};
+  for(const t of T){path(t.r);x.fillStyle=s.vt.has(t.id)?VI2:s.pv.has(t.id)?VI3:'#efecf3';x.fill();x.strokeStyle='#d6d0df';x.lineWidth=1;x.stroke()}
+  x.fillStyle=VI;
+  for(const i of s.vv){const u=byId[i];if(u){path(u.r);x.fill()}}
+  for(const i of s.vw){const u=byId[i];if(u){path(u.r);x.fill()}}
+  // make tiny visits visible
+  for(const i of[...s.vv,...s.vw]){const u=byId[i];if(!u)continue;const[a,b]=tr(u.l[0],u.l[1]);x.beginPath();x.arc(a,b,7,0,7);x.fill()}
+  for(const d of D){path(d.r);x.strokeStyle='#8c839a';x.lineWidth=2;x.stroke()}
+  // stats
+  const st=[[s.vv.length.toLocaleString(),'villages'],[s.tt.size+'/234','taluks'],[s.dists.size+'/31','districts'],[s.a<100?s.a.toFixed(1):Math.round(s.a).toLocaleString(),'km²']];
+  const bw=(W-64*2-3*16)/4;
+  st.forEach(([v,l],i)=>{const X=64+i*(bw+16),Y=1090;x.fillStyle='#fff';x.strokeStyle='#e6e2ec';x.lineWidth=2;x.beginPath();x.roundRect(X,Y,bw,140,22);x.fill();x.stroke();
+    x.fillStyle='#1f1c24';x.font='800 50px Outfit, sans-serif';x.textAlign='center';x.fillText(v,X+bw/2,Y+72,bw-20);x.fillStyle='#686272';x.font='500 28px Inter, sans-serif';x.fillText(l,X+bw/2,Y+112);x.textAlign='left'});
+  x.fillStyle='#686272';x.font='500 30px Inter, sans-serif';x.fillText(`${B} badge${B===1?'':'s'} earned · Explored Karnataka`,64,1300);
+  const url=c.toDataURL('image/png');
+  const txt=`I've explored ${pcs}% of Karnataka: ${s.vv.length} villages, ${s.tt.size} taluks and ${s.dists.size} of 31 districts, with ${B} badges earned.`;
+  openS(`<h3>Your map card</h3><p class="muted">Long-press the image to save it or share it to WhatsApp or Instagram.</p><img class="shareimg" src="${url}" alt="Your Karnataka exploration map: ${esc(pcs)}% explored">
+  <div class="row"><button class="btn vi" id="cpT">Copy caption</button><button class="btn ghost" data-close>Close</button></div>`);
+  $('cpT').onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast('Caption copied')}catch(e){toast('Copy blocked here')}};
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-share]'))shareCard()});
+
+// ---------- notes & photos ----------
+$('sheet').addEventListener('input',e=>{if(e.target.id==='nNote'&&sel&&V[sel.id]){V[sel.id].note=e.target.value.slice(0,1000);save();clearTimeout(window._nt);window._nt=setTimeout(paint,600)}});
+function shrink(file,max){return new Promise((res,rej)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.72))};img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
+$('sheet').addEventListener('change',async e=>{if(e.target.id!=='nPh'||!sel||!V[sel.id])return;const f=e.target.files[0];if(!f)return;
+  try{const prev=V[sel.id].ph;V[sel.id].ph=await shrink(f,560);try{localStorage.setItem(KEY,JSON.stringify(V))}catch(err){V[sel.id].ph=prev;toast('Phone storage is full. Remove some photos first.');return}paint();open(sel)}catch(err){toast('Could not read that photo')}});
+$('sheet').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
+  if(b.dataset.a==='rmph'&&sel&&V[sel.id]){delete V[sel.id].ph;save();paint();open(sel)}
+  if(b.dataset.a==='near'&&sel)nearby(sel.c||sel.l,'nOut')});
+
+// ---------- nearby unexplored ----------
+const DIR8=['N','NE','E','SE','S','SW','W','NW'];
+function dkm(a,b){const kx=111.32*Math.cos(a[1]*Math.PI/180);return Math.hypot((b[0]-a[0])*kx,(b[1]-a[1])*110.57)}
+function brg(a,b){const kx=Math.cos(a[1]*Math.PI/180);let d=Math.atan2((b[0]-a[0])*kx,b[1]-a[1])*180/Math.PI;return DIR8[Math.round((d+360)%360/45)%8]}
+async function nearby(pt,outId){
+  const out=$(outId);out.innerHTML='<p class="muted">Looking for nearby villages…</p>';
+  const ts=T.filter(t=>t.b[0]-.35<pt[0]&&t.b[2]+.35>pt[0]&&t.b[1]-.35<pt[1]&&t.b[3]+.35>pt[1]).slice(0,14);
+  try{await Promise.all(ts.map(t=>loadTile(t.id)))}catch(e){}
+  const c=[];for(const t of ts)for(const v of tiles[t.id]||[])if(!V[v.id]&&!V[v.tk]&&!/^unnamed/i.test(v.n))c.push([dkm(pt,v.l),v]);
+  c.sort((a,b)=>a[0]-b[0]);const top=c.filter(x=>x[0]>.3).slice(0,6);
+  out.innerHTML=top.length?top.map(([d,v])=>`<button class="item" data-go="${v.id}"><span class="sw" style="background:var(--vi3)"></span><span class="m"><b>${esc(v.n)}</b><small>${esc(byId[v.tk]?.n||'')} taluk${v.pop?` · ${(+v.pop).toLocaleString()} people`:''}</small></span><span class="a">${d<10?d.toFixed(1):Math.round(d)} km ${brg(pt,v.l)}</span></button>`).join(''):'<p class="muted">No unexplored villages found nearby.</p>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const u=byId[b.dataset.go];if(!u)return;closeS();tab('mapV');fitB(u.b,2.2);open(u)});
+$('nearMe').onclick=()=>{
+  let pt=me?L(me[0],me[1]):null;
+  if(!pt){const last=Object.keys(V).sort((a,b)=>V[b].t-V[a].t)[0];const u=last&&(byId[last]||null);if(u)pt=u.c||u.l;else if(last&&V[last].b){const b=V[last].b;pt=[(b[0]+b[2])/2,(b[1]+b[3])/2]}}
+  if(!pt){toast('Mark a place first, then I can suggest villages near it');return}
+  openS('<h3>Nearby unexplored villages</h3><p class="muted">Closest villages you haven’t visited yet, from your last spot. Distances are straight-line.</p><div id="nOut2"></div><div class="row"><button class="btn ghost" data-close>Close</button></div>');nearby(pt,'nOut2')};
+
+// ---------- import from photo locations (EXIF GPS) ----------
+function exif(buf){
+  const d=new DataView(buf);if(d.getUint16(0)!==0xFFD8)return null;let o=2;
+  while(o<d.byteLength-4){const m=d.getUint16(o);if((m&0xFF00)!==0xFF00)return null;const len=d.getUint16(o+2);
+    if(m===0xFFE1&&d.getUint32(o+4)===0x45786966){const t=o+10,le=d.getUint16(t)===0x4949,u16=p=>d.getUint16(p,le),u32=p=>d.getUint32(p,le);
+      const ifd=(p)=>{const n=u16(p),r={};for(let i=0;i<n;i++){const e=p+2+i*12;r[u16(e)]={type:u16(e+2),count:u32(e+4),off:e+8}}return r};
+      const ent=(e)=>{if(!e)return null;const v=e.count*({2:1,5:8,10:8,3:2,4:4}[e.type]||1)>4?t+u32(e.off):e.off;return v};
+      const rat=(e)=>{const p=ent(e);return[0,1,2].map(i=>u32(p+i*8)/u32(p+i*8+4))};
+      const str=(e)=>{const p=ent(e);let s='';for(let i=0;i<e.count-1;i++)s+=String.fromCharCode(d.getUint8(p+i));return s};
+      const i0=ifd(t+u32(t+4));let date=null;
+      if(i0[0x8769]){const ex=ifd(t+u32(i0[0x8769].off));if(ex[0x9003])date=str(ex[0x9003])}
+      if(!date&&i0[0x0132])date=str(i0[0x0132]);
+      if(!i0[0x8825])return{date};const g=ifd(t+u32(i0[0x8825].off));if(!g[2]||!g[4])return{date};
+      const dm=a=>a[0]+a[1]/60+a[2]/3600;let la=dm(rat(g[2])),lo=dm(rat(g[4]));
+      if(g[1]&&String.fromCharCode(d.getUint8(g[1].off))==='S')la=-la;if(g[3]&&String.fromCharCode(d.getUint8(g[3].off))==='W')lo=-lo;
+      return{la,lo,date}}
+    o+=2+len}
+  return null}
+$('phIn').addEventListener('change',async e=>{
+  const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
+  openS(`<h3>Importing from ${fs.length} photo${fs.length>1?'s':''}</h3><p class="muted" id="impP">Reading photo locations…</p>`);
+  const before=earned();let geo=0,inKA=0,added=[],seen=new Set();
+  for(let i=0;i<fs.length;i++){
+    $('impP')&&($('impP').textContent=`Reading photo ${i+1} of ${fs.length}…`);
+    let r=null;try{r=exif(await fs[i].slice(0,262144).arrayBuffer())}catch(err){}
+    if(!r||r.la==null||!(r.la||r.lo))continue;geo++;
+    const u=await findAt(r.lo,r.la);if(!u)continue;inKA++;
+    const m=r.date&&r.date.match(/(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d)/),t=m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]).getTime():fs[i].lastModified||Date.now();
+    if(V[u.id]){if(t<V[u.id].t)V[u.id].t=t;continue}
+    if(seen.has(u.id))continue;seen.add(u.id);V[u.id]=entry(u,t);added.push(u);
+  }
+  save();paint();
+  const nb=badges().filter(b=>b.ok&&!before.has(b.id));
+  openS(`<h3>${added.length?`${added.length} new place${added.length>1?'s':''} explored!`:'No new places'}</h3>
+  <p class="muted">${fs.length} photos checked · ${geo} had a location · ${inKA} were in Karnataka. Visit dates come from when each photo was taken.</p>
+  ${nb.length?`<div class="box">Badges unlocked: <b>${nb.map(b=>esc(b.t)).join(', ')}</b></div>`:''}
+  ${added.slice(0,30).map(u=>`<button class="item" data-go="${u.id}"><span class="sw"></span><span class="m"><b>${esc(u.n)}</b><small>${isV(u)?esc(byId[u.tk]?.n||'')+' taluk':isW(u)?'Bengaluru ward':'Taluk'}</small></span><span class="a">${fa(u.a)}</span></button>`).join('')}
+  ${geo===0?'<p class="muted">None of these photos had location data. Check that your camera saves location, and share the original photo (WhatsApp and screenshots remove it). On iPhone, pick photos from the Files app or set Camera format to “Most Compatible” so they are JPEG.</p>':''}
+  <div class="row"><button class="btn ghost" data-close>Done</button></div>`);
+});
+
+// ---------- backup, restore, export ----------
+const cp=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){openS(`<h3>Copy this text</h3><p class="muted">Copying is blocked here. Select all and copy it by hand.</p><textarea class="f" rows="8" readonly>${esc(t)}</textarea><div class="row"><button class="btn ghost" data-close>Close</button></div>`)}};
+$('bkCopy').onclick=()=>{const b={};for(const k in V){const{ph,...r}=V[k];b[k]=r}cp(JSON.stringify({app:'explored-ka',v:2,visits:b}),`Backup of ${Object.keys(b).length} places copied (photos not included)`)};
+$('bkRest').onclick=()=>{openS(`<h3>Restore from backup</h3><p class="muted">Paste a backup you copied earlier. It is merged with what you already have.</p><textarea class="f" id="rsIn" rows="6" placeholder='{"app":"explored-ka",...}'></textarea><div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn vi" id="rsGo">Restore</button></div>`);
+  $('rsGo').onclick=()=>{try{const j=JSON.parse($('rsIn').value);if(j.app!=='explored-ka'||typeof j.visits!=='object')throw 0;let n=0;for(const k in j.visits){const e=j.visits[k];if(!/^[tvw][\w]+$/.test(k)||typeof e!=='object'||typeof e.t!=='number')continue;if(!V[k]){V[k]={t:e.t,a:+e.a||undefined,tk:typeof e.tk==='string'?e.tk:undefined,n:typeof e.n==='string'?e.n.slice(0,80):undefined,pop:+e.pop||undefined,b:Array.isArray(e.b)?e.b.map(Number):undefined,note:typeof e.note==='string'?e.note.slice(0,1000):undefined};n++}}save();paint();closeS();toast(`Restored ${n} new place${n===1?'':'s'}`)}catch(e){toast('That doesn’t look like a backup from this app')}}};
+$('gjCopy').onclick=async()=>{const ids=Object.keys(V);if(!ids.length){toast('Nothing visited yet');return}
+  try{await Promise.all([...new Set(ids.filter(i=>i[0]==='v').map(i=>V[i].tk))].map(t=>loadTile(t)))}catch(e){}
+  let tal=null;if(ids.some(i=>i[0]==='t')){try{detT??=await getJSON('taluk_detail.json')}catch(e){}}
+  const feats=ids.map(i=>{const u=byId[i];if(!u)return null;const rs=i[0]==='t'&&detT?detT[i]:u.r;
+    return{type:'Feature',properties:{name:u.n,kind:isV(u)?'village':isW(u)?'ward':'taluk',visited:new Date(V[i].t).toISOString().slice(0,10),area_km2:u.a,note:V[i].note||undefined},geometry:rs.length>1?{type:'MultiPolygon',coordinates:rs.map(r=>[r])}:{type:'Polygon',coordinates:[rs[0]]}}}).filter(Boolean);
+  cp(JSON.stringify({type:'FeatureCollection',features:feats}),`${feats.length} areas copied as GeoJSON`)};
+
+// ---------- clear all data ----------
+$('clrAll').onclick=()=>{const n=Object.keys(V).length;
+  if(!n){toast('There is nothing to clear');return}
+  openS(`<h3>Clear all data?</h3><p>This deletes <b>${n} visited place${n===1?'':'s'}</b>, with all notes and photos, from this phone. Badges and progress go back to zero.</p><p class="muted">Copy a backup first if you might want them back later.</p>
+  <div class="row"><button class="btn ghost" id="clrBk">Copy backup first</button></div>
+  <div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="clrGo" style="background:var(--co);color:#fff">Delete everything</button></div>`);
+  $('clrBk').onclick=()=>$('bkCopy').click();
+  $('clrGo').onclick=()=>{const old=JSON.stringify(V);V={};me=null;sel=null;try{localStorage.removeItem(KEY)}catch(e){}TRK=[];saveTrk();drawTracks();paint();
+    openS(`<h3>All data cleared</h3><p class="muted">Changed your mind? You can undo this until you close or reload the page.</p><div class="row"><button class="btn ghost" id="clrUndo">Undo</button><button class="btn vi" data-close>Done</button></div>`);
+    $('clrUndo').onclick=()=>{V=JSON.parse(old);save();paint();closeS();toast('Your data is back')}}};
+
+// ---------- layer toggles ----------
+const LK='explored-ka-layers';let LY={};try{LY=JSON.parse(localStorage.getItem(LK))||{}}catch(e){}
+// Quiet by default: only districts, taluks, villages, wards and towns. Everything else is opt-in via Layers.
+const DEF_OFF=['H','G','NH','RD','RL','RV','FO','PA','MT'];
+const isOn=k=>LY[k]===undefined?!DEF_OFF.includes(k):LY[k]!==false;
+function applyLY(){if(!LKEYS)return;const E=effLY();for(const k of LKEYS)svg.classList.toggle('hide'+k,!E[k]);document.querySelectorAll('#lyr [data-l]').forEach(i=>i.checked=isOn(i.dataset.l));lazyLayers()}
+$('lyr').addEventListener('change',e=>{const i=e.target.closest('[data-l]');if(!i)return;LY[i.dataset.l]=i.checked;try{localStorage.setItem(LK,JSON.stringify(LY))}catch(err){}applyLY()});
+$('lyrBtn').onclick=e=>{e.stopPropagation();$('lyr').classList.toggle('open')};
+// close the panel once a choice is made so the map is visible again
+$('lyr').addEventListener('click',e=>{if(e.target.closest('[data-f],#zall,#zblr'))setTimeout(()=>$('lyr').classList.remove('open'),0)});
+$('lyr').addEventListener('change',e=>{if(e.target.closest('#fD,#fT'))$('lyr').classList.remove('open')});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#lyr,#lyrBtn'))$('lyr').classList.remove('open')});
+applyLY();
+
+// ---------- progress by taluk & district ----------
+function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
+function drawDistricts(){
+  if(!$('dlist')||!T.length)return;
+  const vt={};for(const k in V)if(k[0]==='v')vt[V[k].tk]=(vt[V[k].tk]||0)+1;
+  const rows=D.map(d=>{const ts=T.filter(t=>t.dt===d.n);const tot=ts.reduce((a,t)=>a+(t.nv||0),0),vis=ts.reduce((a,t)=>a+(V[t.id]?t.nv:(vt[t.id]||0)),0);return{d,tot,vis,tal:ts.length,tv:ts.filter(t=>V[t.id]||vt[t.id]).length}}).sort((a,b)=>b.vis/b.tot-a.vis/a.tot||a.d.n.localeCompare(b.d.n));
+  $('dlist').innerHTML=rows.map(r=>`<button class="dist" data-dn="${esc(r.d.n)}"><span class="m"><b>${esc(nm(r.d))}</b><small>${r.tv} of ${r.tal} taluks touched</small><div class="pb"><i style="width:${r.tot?Math.min(100,r.vis/r.tot*100):0}%"></i></div></span><span class="n">${r.vis.toLocaleString()} / ${r.tot.toLocaleString()}</span></button>`).join('');
+}
+$('dlist').addEventListener('click',e=>{const b=e.target.closest('[data-dn]');if(!b)return;const d=D.find(x=>x.n===b.dataset.dn);if(d){tab('mapV');fitB(d.b,1.15);toast(nm(d)+' district')}});
+
+// ---------- language ----------
+function applyLang(){
+  $('langBtn').textContent=LANG==='kn'?'EN':'ಕ';
+  $('appT').textContent=LANG==='kn'?'ಕರ್ನಾಟಕ ಅನ್ವೇಷಣೆ':'Explored Karnataka';
+  document.documentElement.lang=LANG==='kn'?'kn':'en';
+}
+$('langBtn').onclick=()=>{LANG=LANG==='kn'?'en':'kn';try{localStorage.setItem('explored-ka-lang',LANG)}catch(e){}applyLang();drawFilt();drawFocus();paint();if($('ov').classList.contains('open')&&sel&&$('sheet').querySelector('[data-a="tog"]'))open(sel);toast(LANG==='kn'?'ಸ್ಥಳದ ಹೆಸರುಗಳು ಕನ್ನಡದಲ್ಲಿ':'Place names in English')};
+applyLang();
+
+// ---------- extra layers, filters & focus ----------
+var LKEYS=['D','T','H','G','V','W','KW','NH','RD','RL','RV','TW','FO','PA','MT'];
+var FILTER='',HOB=null,FOR=null,PRO=[],MTN=null,KWT={};
+var PRESET={D:['D'],T:['D','T'],H:['D','T','H'],V:['D','T','V','G'],W:['D','T','W','KW'],RV:['D','RV'],FO:['D','FO','PA'],MT:['D','MT']};
+function effLY(){const E={};for(const k of LKEYS)E[k]=isOn(k);if(FILTER){for(const k of LKEYS)E[k]=false;for(const k of PRESET[FILTER])E[k]=true}return E}
+const pathOf=rs=>dpath(rs);
+async function loadHob(){HOB=[];try{const d=await getJSON('hobli.json');HOB=d;d.forEach(h=>h.xy=P(h.l[0],h.l[1]));$('gH').innerHTML=d.map(h=>`<path d="${pathOf(h.r)}" data-h="${h.id}"></path>`).join('');paint()}catch(e){HOB=null}}
+async function loadFor(){FOR=[];try{const[f,p]=await Promise.all([getJSON('forests.json'),getJSON('protected.json')]);FOR=f;PRO=p;f.forEach(x=>x.xy=P(x.l[0],x.l[1]));p.forEach(x=>x.xy=P(x.l[0],x.l[1]));$('gFo').innerHTML=f.map((x,i)=>`<path d="${pathOf(x.r)}" data-fo="${i}"></path>`).join('')+p.map((x,i)=>`<path class="pa" d="${pathOf(x.r)}" data-pa="${i}"></path>`).join('');labels()}catch(e){FOR=null}}
+async function loadMtn(){MTN={r:[],p:[]};try{const m=await getJSON('mountains.json');MTN=m;m.r.forEach(r=>{let b=null;for(const ring of r.r)if(!b||ring.length>b.length)b=ring;let sx=0,sy=0;b.forEach(([lo,la])=>{sx+=lo;sy+=la});r.xy=P(sx/b.length,sy/b.length);r.n=r.n});m.p.forEach(p=>p.xy=P(p.l[0],p.l[1]));$('gMt').innerHTML=m.r.map(r=>`<path d="${pathOf(r.r)}"></path>`).join('');drawPeaks();labels()}catch(e){MTN=null}}
+function drawPeaks(){if(!MTN)return;const s=svg.clientWidth?view.w/svg.clientWidth:1,k=6*s;$('gPk').innerHTML=MTN.p.map(p=>`<path d="M${p.xy[0]-k} ${p.xy[1]+k*.8}L${p.xy[0]} ${p.xy[1]-k}L${p.xy[0]+k} ${p.xy[1]+k*.8}Z"/>`).join('')}
+const FL=[['','All','ಎಲ್ಲಾ'],['D','Districts','ಜಿಲ್ಲೆಗಳು'],['T','Taluks','ತಾಲ್ಲೂಕುಗಳು'],['H','Hoblis','ಹೋಬಳಿಗಳು'],['V','Villages','ಗ್ರಾಮಗಳು'],['W','Wards','ವಾರ್ಡ್‌ಗಳು'],['RV','Rivers','ನದಿಗಳು'],['FO','Forests','ಅರಣ್ಯಗಳು'],['MT','Mountains','ಪರ್ವತಗಳು']];
+function drawFilt(){$('filt').innerHTML=FL.map(([k,e,kn])=>`<button data-f="${k}" class="${FILTER===k?'on':''}">${LANG==='kn'?kn:e}</button>`).join('')}
+function setFilter(k){
+  FILTER=k;for(const [f] of FL)if(f)svg.classList.toggle('f-'+f,f===k);svg.classList.toggle('f-on',!!k);
+  drawFilt();applyLY();
+  if(k==='V'&&view.w>=120)zoom(90/view.w);
+  if(k==='W'&&view.w>=90)fitBLR();
+  labels();
+  const msg={H:'Tap a hobli to see its details',FO:'Tap a forest or park for details',V:'Zoom in further to see village names',W:'Wards of Bengaluru and 273 towns · zoom into a town',MT:'Western Ghats and Eastern Ghats (approximate) with main peaks',RV:'Major rivers and streams'}[k];if(msg)toast(msg);
+}
+$('filt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)setFilter(b.dataset.f===FILTER?'':b.dataset.f)});
+// focus on a district / taluk
+function drawFocus(){
+  const dn=$('fD').value;
+  $('fD').innerHTML=`<option value="">${LANG==='kn'?'ಇಡೀ ಕರ್ನಾಟಕ':'All Karnataka'}</option>`+[...D].sort((a,b)=>nm(a).localeCompare(nm(b))).map(d=>`<option value="${esc(d.n)}">${esc(nm(d))}</option>`).join('');$('fD').value=dn;
+}
+function setMask(rs){$('gMask').innerHTML=rs?`<path d="M-3000 -3000H3000V3000H-3000Z${dpath(rs)}"/>`:''}
+$('fD').addEventListener('change',()=>{const d=D.find(x=>x.n===$('fD').value);try{offState()}catch(e){}
+  if(!d){$('fT').hidden=true;setMask(null);fitAll();return}
+  const ts=T.filter(t=>t.dt===d.n).sort((a,b)=>nm(a).localeCompare(nm(b)));
+  $('fT').innerHTML=`<option value="">${LANG==='kn'?'ಎಲ್ಲಾ ತಾಲ್ಲೂಕು':'All taluks'}</option>`+ts.map(t=>`<option value="${t.id}">${esc(nm(t))}</option>`).join('');$('fT').hidden=false;
+  setMask(d.r);fitB(d.b,1.1)});
+$('fT').addEventListener('change',()=>{const t=byId[$('fT').value];if(!t){$('fD').dispatchEvent(new Event('change'));return}setMask(t.r);fitB(t.b,1.25)});
+// info sheet for hobli / forest / park / town ward
+function vInHobli(h){let n=0;for(const k in V)if(k[0]==='v'&&V[k].h===h)n++;return n}
+function info(u,kind){
+  if(!u)return;const fm=x=>x.toFixed(5),tk=byId[u.t||u.tkk];sel=kind==='kw'?u:null;
+  const title={h:'Hobli',fo:'Forest',pa:u.cat||'Protected area',kw:'Ward'}[kind];
+  let rows=`<div>Area<b>${u.a<100?(+u.a).toFixed(2):Math.round(u.a).toLocaleString()} km²</b></div>`;
+  if(u.p)rows+=`<div>Boundary length<b>${(+u.p).toFixed(1)} km</b></div>`;
+  if(u.c)rows+=`<div>Centre point<b>${fm(u.c[1])}, ${fm(u.c[0])}</b></div>`;
+  if(kind==='fo')rows+=`<div>Type<b>${esc(u.ty||'—')}</b></div>`;
+  if(kind==='pa'&&u.yr)rows+=`<div>Established<b>${esc(u.yr)}</b></div>`;
+  if(tk)rows+=`<div>Taluk<b>${esc(nm(tk))}</b></div><div>District<b>${esc(nm(D.find(d=>d.n===tk.dt)))}</b></div>`;
+  let extra='';
+  if(kind==='h'&&u.nv){const n=vInHobli(u.id);extra=`<div class="box"><div class="muted">Villages explored in this hobli</div><b style="font:800 22px Outfit">${n} of ${u.nv}</b><div class="pb"><i style="width:${Math.min(100,n/u.nv*100)}%"></i></div></div>`}
+  const v=V[u.id];
+  const nmU=kind==='kw'?(u.n+(u.no?` (ward ${u.no})`:'')):LANG==='kn'&&u.k?u.k:u.n;
+  openS(`<h3>${esc(nmU)}</h3>${kind==='h'&&alt(u)?`<div class="altn">${esc(alt(u))}</div>`:''}<div class="muted">${title}${kind==='kw'?` · ${esc(LANG==='kn'&&u.tk?u.tk:u.town)} ${esc(u.ty||'')}`:''}</div>
+  ${kind==='kw'?`<span class="badge ${v?'v':''}">${v?'Visited '+new Date(v.t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'Not visited yet'}</span>`:''}
+  <div class="kv">${rows}</div>${extra}
+  <div class="row">${kind==='kw'?`<button class="btn ${v?'ghost':'vi'}" data-i="kwtog">${v?'Remove from visited':'Mark as visited'}</button>`:''}<button class="btn ghost" data-i="zoom">Zoom to area</button></div>
+  ${kind==='h'?'<div class="row"><button class="btn ghost" data-i="hv">Show its villages</button></div>':''}
+  <div class="row"><button class="btn ghost" data-i="gj">Copy boundary as GeoJSON</button><button class="btn ghost" data-close>Close</button></div>`);
+  $('sheet').dataset.kind=kind;$('sheet')._u=u;paint();
+}
+$('sheet').addEventListener('click',async e=>{const b=e.target.closest('[data-i]');if(!b)return;const u=$('sheet')._u,kind=$('sheet').dataset.kind;if(!u)return;
+  const bb=u.b||(()=>{let b=[1e9,1e9,-1e9,-1e9];u.r.forEach(r=>r.forEach(([lo,la])=>{b=[Math.min(b[0],lo),Math.min(b[1],la),Math.max(b[2],lo),Math.max(b[3],la)]}));return b})();
+  if(b.dataset.i==='zoom'||b.dataset.i==='hv'){closeS();tab('mapV');fitB(bb,1.4);if(b.dataset.i==='hv'){setMask(u.r);if(FILTER!=='V')setFilter('V')}}
+  if(b.dataset.i==='kwtog'){if(V[u.id]){delete V[u.id];save()}else mark(u);paint();info(u,kind)}
+  if(b.dataset.i==='gj'){const g={type:'Feature',properties:{name:u.n,kind},geometry:u.r.length>1?{type:'MultiPolygon',coordinates:u.r.map(r=>[r])}:{type:'Polygon',coordinates:[u.r[0]]}};try{await navigator.clipboard.writeText(JSON.stringify(g));toast('Boundary copied')}catch(err){toast('Copy blocked here')}}
+});
+const _labels=labels;labels=function(){_labels();if(MTN)drawPeaks();lazyLayers()};
+function lazyLayers(){if(!T.length)return;const E=effLY(),z=view.w;if(E.H&&!HOB&&(FILTER==='H'||z<260))loadHob();if((E.FO||E.PA)&&!FOR&&(FILTER==='FO'||z<300))loadFor();if(E.MT&&!MTN)loadMtn();if(E.RD&&!ROADS)loadRoads()}
+let ROADS=null;
+async function loadRoads(){
+  ROADS=[];
+  try{const r=await getJSON('roads.json'),pl=ls=>'M'+ls.map(l=>l.map(([lo,la])=>P(lo,la).map(v=>v.toFixed(2)).join(' ')).join('L')).join('M');
+    $('gRd').innerHTML=['sc','pr','sh'].map(k=>`<path class="${k}" d="${pl(r[k]||[])}"/>`).join('');ROADS=r}
+  catch(e){ROADS=null;toast('Could not load the roads layer')}
+}
+drawFilt();applyLY();
+
+// ---------- GPS auto-marking: live tracking, track import, trip simulator ----------
+var TRK=[];try{TRK=JSON.parse(localStorage.getItem('explored-ka-tracks'))||[]}catch(e){}
+const saveTrk=()=>{try{localStorage.setItem('explored-ka-tracks',JSON.stringify(TRK.slice(-30)))}catch(e){}};
+function drawTracks(live){
+  const pl=pts=>pts.length>1?'M'+pts.map(([lo,la])=>P(lo,la).map(v=>v.toFixed(3)).join(' ')).join('L'):'';
+  let h=TRK.map(t=>`<path d="${pl(t.p)}"/>`).join('');
+  if(live&&live.length){h+=`<path d="${pl(live)}"/>`;const[x,y]=P(...live[live.length-1]);const s=svg.clientWidth?view.w/svg.clientWidth:1;h+=`<circle cx="${x}" cy="${y}" r="${7*s}"/>`}
+  $('gTr').innerHTML=h;
+}
+function km2pts(a,b){const kx=111.32*Math.cos(a[1]*Math.PI/180);return Math.hypot((b[0]-a[0])*kx,(b[1]-a[1])*110.57)}
+// one track engine for live GPS, imported files and the simulator
+function Engine(){
+  const st={prev:null,cur:null,curW:null,added:[],skipped:0,jumps:0,pts:[],lastKept:null};
+  async function unitsAt(lo,la){
+    if(st.cur&&st.cur.r.some(r=>inRing(lo,la,r))&&(!st.curW||st.curW.r.some(r=>inRing(lo,la,r))))return null;
+    let u=hit(Wd,lo,la),kw=null;
+    if(!u){const t=hit(T,lo,la);if(!t)return{u:null};try{const vs=await loadTile(t.id);u=hit(vs,lo,la);const ws=KWT[t.id];kw=ws&&hit(ws,lo,la)}catch(e){}}
+    return{u,kw};
+  }
+  async function add(lo,la,time,acc){
+    if(acc!=null&&acc>150){st.skipped++;return}
+    const p=[lo,la];
+    if(st.prev){const d=km2pts(st.prev.p,p),dt=(time-st.prev.t)/3600000;
+      if(dt>0&&d/dt>180&&d>2){st.jumps++;st.prev={p,t:time};return}   // unrealistic jump: skip, restart from here
+      if(d>0.15&&d<8&&dt<1){const n=Math.min(60,Math.floor(d/0.15));for(let i=1;i<n;i++){const f=i/n;await hitPt(st.prev.p[0]+(lo-st.prev.p[0])*f,st.prev.p[1]+(la-st.prev.p[1])*f,st.prev.t+(time-st.prev.t)*f)}}
+    }
+    await hitPt(lo,la,time);st.prev={p,t:time};
+    if(!st.lastKept||km2pts(st.lastKept,p)>0.05){st.pts.push([+lo.toFixed(5),+la.toFixed(5)]);st.lastKept=p}
+  }
+  async function hitPt(lo,la,time){
+    const r=await unitsAt(lo,la);if(!r)return;
+    if(r.u){st.cur=r.u;if(!V[r.u.id]){V[r.u.id]={...entry(r.u,time),src:'gps'};st.added.push(r.u)}}
+    st.curW=r.kw||null;if(r.kw&&!V[r.kw.id]){V[r.kw.id]={...entry(r.kw,time),src:'gps'};st.added.push(r.kw)}
+  }
+  return{st,add};
+}
+function finishTrip(st,name,showSum=true){
+  if(st.pts.length>1){TRK.push({n:name,d:Date.now(),p:st.pts});saveTrk()}
+  save();paint();drawTracks();
+  if(!showSum)return;
+  const nb=badges().filter(b=>b.ok&&!finishTrip.before?.has(b.id));
+  const vil=st.added.filter(u=>isV(u)).length,wd=st.added.length-vil;
+  openS(`<h3>${st.added.length?`${st.added.length} new place${st.added.length>1?'s':''} explored!`:'No new places on this trip'}</h3>
+  <p class="muted">${esc(name)} · ${vil} village${vil===1?'':'s'}${wd?` and ${wd} ward${wd===1?'':'s'}`:''} coloured in automatically, marked <span class="gps">GPS</span>.${st.skipped?` ${st.skipped} inaccurate point${st.skipped>1?'s':''} ignored.`:''}${st.jumps?` ${st.jumps} unrealistic jump${st.jumps>1?'s':''} (faster than 180 km/h) skipped.`:''}</p>
+  ${nb.length?`<div class="box">Badges unlocked: <b>${nb.map(b=>esc(b.t)).join(', ')}</b></div>`:''}
+  ${st.added.slice(0,40).map(u=>`<button class="item" data-go="${u.id}"><span class="sw"></span><span class="m"><b>${esc(u.id[0]==='k'?u.n:nm(u))}</b><small>${isV(u)?esc(nm(byId[u.tk]))+' taluk':u.id[0]==='k'?'Ward · '+esc(u.town):'Bengaluru ward'}</small></span><span class="a">${fa(u.a)}</span></button>`).join('')}
+  <div class="row"><button class="btn ghost" data-close>Done</button></div>`);
+}
+// replay a list of [lo,la,t] with an animated marker
+async function runTrip(points,name){
+  closeS();tab('mapV');finishTrip.before=earned();
+  const E=Engine(),n=points.length;if(!n){toast('No usable points found');return}
+  let b=[1e9,1e9,-1e9,-1e9];points.forEach(([lo,la])=>{b=[Math.min(b[0],lo),Math.min(b[1],la),Math.max(b[2],lo),Math.max(b[3],la)]});fitB(b,1.25);
+  $('trk').classList.add('on');let stop=false;$('trkStop').onclick=()=>{stop=true};
+  const step=Math.max(1,Math.ceil(n/400));
+  for(let i=0;i<n&&!stop;i++){
+    const[lo,la,t,acc]=points[i];await E.add(lo,la,t,acc);
+    if(i%step===0||i===n-1){$('trkT').textContent=`Replaying ${esc(name)} · ${Math.round(i/n*100)}% · ${E.st.added.length} new`;paint();drawTracks(E.st.pts);await new Promise(r=>setTimeout(r,16))}
+  }
+  $('trk').classList.remove('on');finishTrip(E.st,name);
+}
+// live GPS
+let WATCH=null,LIVE=null;
+function startLive(){
+  closeS();tab('mapV');
+  if(!('geolocation' in navigator)){liveBlocked();return}
+  finishTrip.before=earned();LIVE=Engine();let first=true;
+  $('trk').classList.add('on');$('trkT').textContent='Waiting for GPS…';
+  $('trkStop').onclick=stopLive;
+  try{
+    WATCH=navigator.geolocation.watchPosition(async pos=>{
+      const{longitude:lo,latitude:la,accuracy:acc}=pos.coords;
+      await LIVE.add(lo,la,pos.timestamp||Date.now(),acc);me=P(lo,la);
+      if(first){first=false;fitB([lo-.03,la-.03,lo+.03,la+.03],1)}
+      $('trkT').textContent=`Tracking · ±${Math.round(acc)} m · ${LIVE.st.added.length} new place${LIVE.st.added.length===1?'':'s'}`;
+      save();paint();drawTracks(LIVE.st.pts);
+      if(LIVE.st.added.length&&LIVE._n!==LIVE.st.added.length){LIVE._n=LIVE.st.added.length;const u=LIVE.st.added.at(-1);toast('Explored '+(u.id[0]==='k'?u.n:nm(u))+'!')}
+    },err=>{if(err&&err.code!==1&&LIVE&&LIVE.st.prev){$('trkT').textContent='Weak GPS signal · still tracking · '+LIVE.st.added.length+' new';return}stopLive(true);liveBlocked(err)},{enableHighAccuracy:true,maximumAge:5000,timeout:30000});
+  }catch(e){stopLive(true);liveBlocked(e)}
+}
+function stopLive(silent){
+  if(WATCH!=null){try{navigator.geolocation.clearWatch(WATCH)}catch(e){}WATCH=null}
+  $('trk').classList.remove('on');
+  if(LIVE){const st=LIVE.st;LIVE=null;finishTrip(st,'Live trip '+new Date().toLocaleDateString(undefined,{day:'numeric',month:'short'}),silent!==true)}
+}
+function liveBlocked(err){
+  openS(`<h3>Live GPS isn't available</h3><p class="muted">${err&&err.code===1?'Location permission was refused. Allow location for this site in your browser’s site settings, then try again.':!window.isSecureContext?'Location only works when the app is opened over https://.':'This window is not allowed to read your phone’s location (for example inside a preview).'} You can still colour in villages from a recorded trip:</p>
+  <div class="box"><b>1. Record your trip</b><br><span class="muted">Use any free GPS logger app (for example “GPS Logger” or “Geo Tracker” on Android), or Google Maps Timeline.</span></div>
+  <div class="box"><b>2. Import the file here</b><br><span class="muted">GPX, KML, GeoJSON or Google Timeline JSON. Every village along the route gets marked with the real time.</span></div>
+  <div class="row"><label class="btn vi" style="display:grid;place-items:center;margin:0">Import a GPS track<input type="file" id="trkIn2" accept=".gpx,.kml,.json,.geojson,application/gpx+xml,application/json,application/vnd.google-earth.kml+xml" hidden></label></div>
+  <div class="row"><button class="btn ghost" data-close>Close</button></div>`);
+  $('trkIn2').addEventListener('change',e=>importTrack(e.target.files[0]));
+}
+// file parsing
+function parseTrack(text,name){
+  const pts=[];const pt=(lo,la,t,acc)=>{if(isFinite(lo)&&isFinite(la)&&Math.abs(la)<=90&&Math.abs(lo)<=180)pts.push([+lo,+la,t||null,acc==null?null:+acc])};
+  const tt=s=>{const v=Date.parse(s);return isNaN(v)?null:v};
+  if(/<gpx[\s>]/i.test(text)||/<trkpt|<rtept|<wpt/i.test(text)){
+    const d=new DOMParser().parseFromString(text,'application/xml');
+    d.querySelectorAll('trkpt,rtept').forEach(p=>pt(parseFloat(p.getAttribute('lon')),parseFloat(p.getAttribute('lat')),tt(p.querySelector('time')?.textContent)));
+    if(!pts.length)d.querySelectorAll('wpt').forEach(p=>pt(parseFloat(p.getAttribute('lon')),parseFloat(p.getAttribute('lat')),tt(p.querySelector('time')?.textContent)));
+  }else if(/<kml[\s>]/i.test(text)){
+    const d=new DOMParser().parseFromString(text,'application/xml');
+    const gx=d.getElementsByTagNameNS('*','coord');
+    if(gx.length){const whens=d.getElementsByTagNameNS('*','when');for(let i=0;i<gx.length;i++){const[a,b]=gx[i].textContent.trim().split(/\s+/).map(Number);pt(a,b,tt(whens[i]?.textContent))}}
+    else d.querySelectorAll('coordinates').forEach(c=>c.textContent.trim().split(/\s+/).forEach(q=>{const[a,b]=q.split(',').map(Number);pt(a,b,null)}));
+  }else{
+    let j;try{j=JSON.parse(text)}catch(e){throw new Error('This file is not GPX, KML or JSON')}
+    const geo=g=>{if(!g)return;if(g.type==='FeatureCollection')g.features.forEach(f=>geo(f));else if(g.type==='Feature'){const ts=g.properties?.coordTimes||g.properties?.times;geo2(g.geometry,ts)}else geo2(g)};
+    const geo2=(g,ts)=>{if(!g)return;const c=g.coordinates;if(g.type==='Point')pt(c[0],c[1]);else if(g.type==='LineString'||g.type==='MultiPoint')c.forEach((q,i)=>pt(q[0],q[1],ts?tt(ts[i]):null));else if(g.type==='MultiLineString')c.forEach((l,k)=>l.forEach((q,i)=>pt(q[0],q[1],ts&&ts[k]?tt(ts[k][i]):null)));else if(g.type==='GeometryCollection')g.geometries.forEach(x=>geo2(x))};
+    if(j.type)geo(j);
+    else if(Array.isArray(j.locations))j.locations.forEach(l=>pt(l.longitudeE7/1e7,l.latitudeE7/1e7,l.timestamp?tt(l.timestamp):l.timestampMs?+l.timestampMs:null,l.accuracy));   // Google Takeout Records.json
+    else{const segs=j.semanticSegments||j.timelineObjects||(Array.isArray(j)?j:[]);const ll=s=>{const m=String(s||'').replace(/geo:/,'').match(/(-?\d+\.\d+)°?,\s*(-?\d+\.\d+)/);return m?[+m[2],+m[1]]:null};
+      segs.forEach(s=>{(s.timelinePath||[]).forEach(p=>{const q=ll(p.point);if(q)pt(q[0],q[1],tt(p.time))});const v=s.visit?.topCandidate?.placeLocation?.latLng||s.visit?.topCandidate?.placeLocation;const q=ll(typeof v==='string'?v:v?.latLng);if(q)pt(q[0],q[1],tt(s.startTime));
+        const ap=s.activitySegment||s.placeVisit;if(ap){(ap.waypointPath?.waypoints||ap.simplifiedRawPath?.points||[]).forEach(w=>pt((w.lngE7||w.longitudeE7)/1e7,(w.latE7||w.latitudeE7)/1e7,w.timestamp?tt(w.timestamp):null));const l=ap.location||ap.startLocation;if(l&&l.latitudeE7)pt(l.longitudeE7/1e7,l.latitudeE7/1e7,tt(ap.duration?.startTimestamp))}})}
+  }
+  // fill missing times so speed checks don't misfire
+  let base=Date.now()-pts.length*1000;pts.forEach((p,i)=>{if(p[2]==null)p[2]=null});
+  const allNull=pts.every(p=>p[2]==null);pts.forEach((p,i)=>{if(p[2]==null)p[2]=allNull?base+i*1000:(pts[i-1]?.[2]??base)});
+  if(!allNull)pts.sort((a,b)=>a[2]-b[2]);
+  return{pts,timed:!allNull};
+}
+async function importTrack(f){
+  if(!f)return;
+  openS(`<h3>Reading ${esc(f.name)}</h3><p class="muted">Finding every village along your route…</p>`);
+  try{const text=await f.text();const{pts,timed}=parseTrack(text,f.name);
+    if(!pts.length)throw new Error('No GPS points found in this file');
+    const inKA=pts.filter(([lo,la])=>lo>73.9&&lo<78.7&&la>11.4&&la<18.6);
+    if(!inKA.length)throw new Error(`${pts.length} points found, but none are in Karnataka`);
+    if(!timed)inKA.forEach((p,i)=>p[2]=Date.now()-(inKA.length-i)*60000);
+    await runTrip(inKA,f.name.replace(/\.[^.]+$/,''));
+  }catch(e){openS(`<h3>Couldn’t import that file</h3><p class="muted">${esc(e.message||'Unknown error')}</p><div class="row"><button class="btn ghost" data-close>Close</button></div>`)}
+}
+// simulator: road-like path between two towns
+function simSheet(){
+  const opts=[...TWN].filter(t=>t.rank>=2).sort((a,b)=>nm(a).localeCompare(nm(b))).map((t,i)=>`<option value="${t.id}">${esc(nm(t))}</option>`).join('');
+  openS(`<h3>Simulate a trip</h3><p class="muted">See auto-marking in action: a marker travels between two towns and colours in every village it crosses. Simulated visits count like GPS visits, so use Clear data to remove them afterwards if you like.</p>
+  <label for="sA">From</label><select class="f" id="sA">${opts}</select><label for="sB">To</label><select class="f" id="sB">${opts}</select>
+  <div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn vi" id="sGo">Start trip</button></div>`);
+  const ids=[...TWN].filter(t=>t.rank>=2);const pick=n=>ids.find(t=>/^(Mysore|Mysuru)$/i.test(t.n))?.id;
+  const a=ids.find(t=>/^Mandya$/i.test(t.n)),b=ids.find(t=>/^(Mysore|Mysuru)$/i.test(t.n));if(a)$('sA').value=a.id;if(b)$('sB').value=b.id;
+  $('sGo').onclick=()=>{const A=TWN.find(t=>t.id===$('sA').value),B=TWN.find(t=>t.id===$('sB').value);if(!A||!B||A===B){toast('Pick two different towns');return}
+    const d=km2pts(A.l,B.l),n=Math.max(20,Math.round(d/0.12)),pts=[];const t0=Date.now()-d/50*3600000;
+    const nx=-(B.l[1]-A.l[1]),ny=B.l[0]-A.l[0],len=Math.hypot(nx,ny)||1;
+    for(let i=0;i<=n;i++){const f=i/n,w=Math.sin(f*Math.PI*3)*Math.sin(f*Math.PI)*0.04*Math.min(1,d/40);pts.push([A.l[0]+(B.l[0]-A.l[0])*f+nx/len*w,A.l[1]+(B.l[1]-A.l[1])*f+ny/len*w,t0+f*(d/50)*3600000,10])}
+    runTrip(pts,`Simulated: ${A.n} → ${B.n}`)}
+}
+function gpsSheet(){
+  openS(`<h3>GPS trip</h3><p class="muted">Colour in villages automatically from your movement. Visits are tagged <span class="gps">GPS</span> and checked: inaccurate points and jumps faster than 180 km/h are ignored.</p>
+  <button class="opt" id="gLive"><b>Start live tracking</b><span>Uses your phone’s GPS while this page stays open.</span></button>
+  <label class="opt" style="margin-top:8px;cursor:pointer"><b>Import a GPS track</b><span>GPX, KML, GeoJSON or Google Maps Timeline JSON from any tracker app.</span><input type="file" id="trkIn" accept=".gpx,.kml,.json,.geojson,application/gpx+xml,application/json,application/vnd.google-earth.kml+xml" hidden></label>
+  <button class="opt" id="gSim"><b>Simulate a trip</b><span>Watch villages fill in between two towns.</span></button>
+  ${TRK.length?`<p class="muted" style="margin-top:12px">${TRK.length} saved trip${TRK.length>1?'s':''} on the map. <button class="btn ghost" id="gClr" style="min-height:34px">Hide trip lines</button></p>`:''}
+  <div class="row"><button class="btn ghost" data-close>Close</button></div>`);
+  $('gLive').onclick=startLive;$('gSim').onclick=simSheet;$('trkIn').addEventListener('change',e=>importTrack(e.target.files[0]));
+  if($('gClr'))$('gClr').onclick=()=>{TRK=[];saveTrk();drawTracks();closeS()};
+}
+$('gpsBtn').onclick=gpsSheet;
+const _lb2=labels;labels=function(){_lb2();if(LIVE)drawTracks(LIVE.st.pts);else if(TRK.length&&!$('gTr').innerHTML)drawTracks()};
+
+// ---------- installable web app: service worker, install, offline, locate, wake lock ----------
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+let DEFER=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;$('instBtn').hidden=false});
+$('instBtn').onclick=async()=>{if(!DEFER)return;DEFER.prompt();try{await DEFER.userChoice}catch(e){}DEFER=null;$('instBtn').hidden=true};
+window.addEventListener('appinstalled',()=>{$('instBtn').hidden=true;toast('Installed! Open Explored Karnataka from your home screen')});
+window.addEventListener('offline',()=>toast('You are offline · saved maps still work'));
+window.addEventListener('online',()=>toast('Back online'));
+// offline districts
+let OFF=[];try{OFF=JSON.parse(localStorage.getItem('explored-ka-offline'))||[]}catch(e){}
+function offState(){const d=$('fD').value;$('offBtn').hidden=!d||!('serviceWorker' in navigator);const done=OFF.includes(d);$('offBtn').textContent=done?'Saved offline ✓':'Save offline';$('offBtn').classList.toggle('done',done)}
+$('fD').addEventListener('change',offState);
+$('offBtn').onclick=async()=>{
+  const dn=$('fD').value,d=D.find(x=>x.n===dn);if(!d)return;
+  const ts=T.filter(t=>t.dt===dn),urls=[...ts.map(t=>'v/'+t.id+'.json'),'hobli.json','forests.json','protected.json','roads.json','vindex.json','gindex.json','taluk_detail.json'];
+  let n=0;$('offBtn').disabled=true;
+  for(const u of urls){try{const r=await fetch(u);await r.arrayBuffer()}catch(e){}n++;$('offBtn').textContent=`Saving ${Math.round(n/urls.length*100)}%`}
+  $('offBtn').disabled=false;if(!OFF.includes(dn))OFF.push(dn);try{localStorage.setItem('explored-ka-offline',JSON.stringify(OFF))}catch(e){}
+  offState();toast(`${nm(d)} saved: ${ts.length} taluks work without internet`);
+};
+// locate me
+function showMe(lo,la,acc){me=P(lo,la);const s=svg.clientWidth?view.w/svg.clientWidth:1;labels();$('gM').insertAdjacentHTML('afterbegin',`<circle class="acc" cx="${me[0]}" cy="${me[1]}" r="${Math.max(acc/1000,6*s)}"/>`)}
+$('locBtn').onclick=()=>{
+  if(!navigator.geolocation){toast('This browser has no GPS access');return}
+  toast('Finding your location…');
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    const{longitude:lo,latitude:la,accuracy:acc}=pos.coords;fitB([lo-.02,la-.02,lo+.02,la+.02],1);showMe(lo,la,acc);
+    const u=await findAt(lo,la);
+    if(!u){toast('You are outside Karnataka');return}
+    sel=u;paint();showMe(lo,la,acc);
+    openS(`<h3>You are in ${esc(u.id[0]==='k'?u.n:nm(u))}</h3><p class="muted">GPS accuracy ±${Math.round(acc)} m${isV(u)&&byId[u.tk]?' · '+esc(nm(byId[u.tk]))+' taluk':''}</p>
+    <div class="row">${V[u.id]?'<button class="btn ghost" data-close>Already explored ✓</button>':'<button class="btn vi" id="locMark">Mark as visited (GPS)</button>'}<button class="btn ghost" id="locMore">Details</button></div>
+    <div class="row"><button class="btn ghost" id="locLive">Start live tracking</button></div>`);
+    if($('locMark'))$('locMark').onclick=()=>{V[u.id]={...entry(u,Date.now()),src:'gps'};save();paint();closeS();toast(`Explored ${nm(u)}! (GPS)`)};
+    $('locMore').onclick=()=>open(u);$('locLive').onclick=startLive;
+  },err=>liveBlocked(err),{enableHighAccuracy:true,timeout:20000,maximumAge:10000});
+};
+// keep the screen on while tracking
+let WL=null;
+async function wakeOn(){try{WL=await navigator.wakeLock?.request('screen')}catch(e){}}
+function wakeOff(){try{WL?.release()}catch(e){}WL=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&LIVE)wakeOn()});
+const _sl=startLive;startLive=function(){_sl();if('geolocation' in navigator){wakeOn();toast('Tracking on · keep this app open; the screen will stay on')}};
+const _st=stopLive;stopLive=function(x){wakeOff();_st(x)};
+
+load();
+}
+</script>
+</body>
+</html>

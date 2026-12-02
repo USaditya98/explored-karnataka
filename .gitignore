@@ -1,0 +1,16 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# Local tool settings and logs
+.claude/settings.local.json
+*.log
+node_modules/
+
+# Scratch copies and downloaded raw data (keep only the processed JSON files)
+*.before-*.html
+osm-raw/
