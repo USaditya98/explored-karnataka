@@ -12,8 +12,15 @@
 <meta name="apple-mobile-web-app-title" content="Explored KA">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
+<!-- start downloading the map data while the page is still being read -->
+<link rel="preload" href="ka.json" as="fetch" crossorigin>
+<link rel="preload" href="base.json" as="fetch" crossorigin>
+<link rel="preload" href="rivers.json" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load without blocking the first paint (the text shows in a system font, then swaps) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@500;700&display=swap"></noscript>
 <style>
 /* VOICE: playful explorer's journal, precise underneath
    IDEA: a scratch-off map of Karnataka — every taluk or Bengaluru ward you visit gets coloured in, boundary and all
@@ -102,7 +109,20 @@ main{flex:1;position:relative;overflow:hidden}
 .hideRD #gRd{display:none}
 .hideNH #gB .nh,.hideNH #gB .nhc,.hideRL #gB .rl,.hideRV #gB .rv,.hideRV #gB .lk,.hideRV text.rvl,.hideTW #gTw,.hideTW text.tw{display:none}
 .lang{flex:none;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:10px;min-height:36px;min-width:44px;font:700 15px Inter;cursor:pointer;margin-left:8px}
-.lang svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;display:block;margin:auto}
+.top{align-items:center}
+.lang{display:grid;place-items:center;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;line-height:1;font-size:16px}
+#instBtn{width:auto;padding:0 12px;font-size:14px}#instBtn[hidden]{display:none}
+.lang svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;display:block}
+.sset{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 16px;margin:8px 0}
+.row2{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;margin:0;cursor:pointer;border-top:1px solid var(--line)}
+.sset>.row2:first-child{border-top:0}
+.row2 b{display:block;font:600 15px/1.3 Inter,sans-serif;color:var(--ink)}
+.row2 small{display:block;color:var(--mute);font:400 13px/1.4 Inter,sans-serif;margin-top:2px}
+.row2.stack{flex-wrap:wrap;cursor:default}.row2.stack b{flex:1 1 90px}.row2.stack .seg{margin:0;flex:0 0 210px}
+.row2 select{font:600 13px Inter,sans-serif;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:2px 4px}
+.sw2{appearance:none;-webkit-appearance:none;flex:none;width:48px;height:28px;border-radius:99px;background:var(--wline);position:relative;cursor:pointer;transition:background .2s;margin:0}
+.sw2::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.sw2:checked{background:var(--vi)}.sw2:checked::after{transform:translateX(20px)}.sw2:disabled{opacity:.4;cursor:default}
 .sh{font:800 17px Outfit;margin:24px 0 4px}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;flex-wrap:wrap}.srow .seg{margin:0;flex:1;min-width:210px;max-width:320px}
 .chk select{margin:0 4px;font:600 14px Inter,sans-serif;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:4px 6px}
@@ -247,7 +267,6 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
   .top{flex-wrap:wrap;row-gap:6px}
   h1{font-size:24px;white-space:normal;flex:1 0 100%}
   .pct{font-size:34px;flex:1}
-  .lang{margin-left:0}
   .bar{height:10px;margin:14px 0 8px}
   .sub{font-size:14px}
   main{grid-column:2;grid-row:1/3}
@@ -350,28 +369,33 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
   <section class="view" id="setV"><div class="pad">
     <h2>Settings</h2>
     <h3 class="sh">Visits</h3>
-    <label class="chk"><input type="checkbox" id="stDbl"> Double-tap a village or ward on the map to mark it visited</label>
-    <p class="muted">A single tap still opens the place. Turn this off if you keep marking places by accident.</p>
-    <label class="chk"><input type="checkbox" id="stProof"> Require a photo to mark a place visited</label>
-    <p class="muted">Off: “Mark as visited” is one tap. On: it asks for a photo taken at the place (checked against its location when the photo has one), and each visit gets a photo and notes box.</p>
+    <div class="sset">
+      <label class="row2"><span><b>Double-tap to mark</b><small>Double-tap a village or ward on the map to mark it visited. A single tap still opens the place.</small></span><input type="checkbox" class="sw2" id="stDbl"></label>
+      <label class="row2"><span><b>Require a photo</b><small>Marking a place asks for a photo taken there, checked against its location when the photo has one.</small></span><input type="checkbox" class="sw2" id="stProof"></label>
+    </div>
     <h3 class="sh">Map</h3>
-    <label class="chk"><input type="checkbox" id="stTrips"> Show my GPS trips on the map</label>
-    <div class="srow"><b>Fog darkness</b><div class="seg" id="stFog"><button data-v="0.7">Light</button><button data-v="0.9">Medium</button><button data-v="0.97">Dark</button></div></div>
-    <div class="srow"><b>Pin size</b><div class="seg" id="stPin"><button data-v="0.8">Small</button><button data-v="1">Medium</button><button data-v="1.4">Large</button></div></div>
+    <div class="sset">
+      <label class="row2"><span><b>Show my GPS trips</b><small>Draw recorded trips as lines on the map.</small></span><input type="checkbox" class="sw2" id="stTrips"></label>
+      <div class="row2 stack"><b>Fog darkness</b><div class="seg" id="stFog"><button data-v="0.7">Light</button><button data-v="0.9">Medium</button><button data-v="0.97">Dark</button></div></div>
+      <div class="row2 stack"><b>Pin size</b><div class="seg" id="stPin"><button data-v="0.8">Small</button><button data-v="1">Medium</button><button data-v="1.4">Large</button></div></div>
+    </div>
     <h3 class="sh">My trips</h3>
     <div id="tripList"></div>
     <h3 class="sh">Notifications</h3>
-    <label class="chk"><input type="checkbox" id="nfTrip"> Alert me about new places and badges while I track a trip</label>
-    <label class="chk"><input type="checkbox" id="nfTip"> Show a season tip once a day when I open the app</label>
+    <div class="sset">
+      <label class="row2"><span><b>Trip alerts</b><small>New places and badges while you track a trip with the app in the background.</small></span><input type="checkbox" class="sw2" id="nfTrip"></label>
+      <label class="row2"><span><b>Season tip</b><small>Once a day, suggest a place that is in season near you.</small></span><input type="checkbox" class="sw2" id="nfTip"></label>
+    </div>
     <p class="muted" id="nfSt"></p>
-    <h3 class="sh">Backup & restore</h3>
-    <p class="muted">Your visits are saved only in this browser. A backup file holds your visits, photos and trips, and restoring merges it with what is already here.</p>
-    <p class="muted" id="bkStat"></p>
-    <label class="chk"><input type="checkbox" id="stBk"> Remind me to back up after every <select id="stBkN" aria-label="Places between reminders"><option>10</option><option>25</option><option>50</option></select> new places</label>
+    <h3 class="sh">Backup &amp; restore</h3>
+    <div class="sset">
+      <div class="row2 stack"><span><b>Your data stays on this device</b><small id="bkStat"></small></span></div>
+      <label class="row2"><span><b>Backup reminder</b><small>Remind me after every <select id="stBkN" aria-label="Places between reminders"><option>10</option><option>25</option><option>50</option></select> new places.</small></span><input type="checkbox" class="sw2" id="stBk"></label>
+    </div>
     <div class="tools"><button class="btn vi" id="bkFile">Download backup file</button><label class="btn ghost" style="display:grid;place-items:center">Restore from backup file<input type="file" id="bkIn" accept=".json,application/json" hidden></label><button class="btn ghost" id="bkCopy">Copy backup as text</button><button class="btn ghost" id="bkRest">Restore from pasted text</button><button class="btn ghost" id="gjCopy">Copy visited areas as GeoJSON</button></div>
     <h3 class="sh">Clear data</h3><p class="muted">Removes every visit, note, photo and trip from this phone. Badges reset too.</p>
     <div class="tools"><button class="btn" id="clrAll" style="background:var(--co);color:#fff">Clear all data</button></div>
-    <p class="muted">Boundaries:Government of India LGD / Bharat Maps (2023 data, with districts renamed to 2025 names), shared openly by ramSeraph and DataMeet. Bengaluru wards: BBMP 2022 map with 243 wards. The new Greater Bengaluru map with 369 wards (November 2025) isn’t included yet. Population: 2011 census, where it matches the village. Roads: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), simplified for this app.</p>
+    <p class="muted">Boundaries: Government of India LGD / Bharat Maps (2023 data, with districts renamed to 2025 names), shared openly by ramSeraph and DataMeet. Bengaluru wards: BBMP 2022 map with 243 wards. The new Greater Bengaluru map with 369 wards (November 2025) isn’t included yet. Population: 2011 census, where it matches the village. Roads: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), simplified for this app.</p>
   </div></section>
   <section class="view" id="badgeV"><div class="pad">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 id="bTitle">Badges</h2><button class="btn vi" data-share>Share my map</button></div>
@@ -424,10 +448,10 @@ const isW=u=>u.id[0]==='w',isV=u=>u.id[0]==='v';
 const tiles={},tileP={};let VI=null,VIp=null;
 function loadTile(t){if(tiles[t])return Promise.resolve(tiles[t]);if(tileP[t])return tileP[t];
   tileP[t]=fetch('v/'+t+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{const vs=Array.isArray(d)?d:d.v,gs=d.g||[],ws=d.w||[];
-    try{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=gs.map(x=>`<path d="${dpath(x.r)}"><title>${esc(x.n)} gram panchayat</title></path>`).join('');$('gG').appendChild(g)}catch(e){}
-    try{ws.forEach(w=>{w.tkk=t;w.xy=P(w.l[0],w.l[1]);byId[w.id]=w});KWT[t]=ws;const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=ws.map(w=>`<path d="${dpath(w.r)}" data-id="${w.id}"${V[w.id]?' class="v"':''}></path>`).join('');$('gKW').appendChild(g);labels()}catch(e){}
+    try{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=gs.map(x=>`<path d="${dpath(x.r)}"></path>`).join('');$('gG').appendChild(g)}catch(e){}
+    try{ws.forEach(w=>{w.tkk=t;w.xy=P(w.l[0],w.l[1]);byId[w.id]=w});KWT[t]=ws;const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=ws.map(w=>`<path d="${dpath(w.r)}" data-id="${w.id}"${V[w.id]?' class="v"':''}></path>`).join('');$('gKW').appendChild(g)}catch(e){}
 tiles[t]=vs;vs.forEach(v=>{if(/^no data$/i.test(v.n))v.n='Unnamed area';v.tk=t;v.inW=!!(Wd.length&&hit(Wd,v.l[0],v.l[1]));v.xy=P(v.l[0],v.l[1]);byId[v.id]=v});
-    const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.dataset.t=t;g.innerHTML=vs.map(v=>`<path d="${dpath(v.r)}" data-id="${v.id}"${V[v.id]?' class="v"':''}></path>`).join('');$('gV').appendChild(g);labels();return vs}).catch(e=>{delete tileP[t];throw e});return tileP[t]}
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.dataset.t=t;g.innerHTML=vs.map(v=>`<path d="${dpath(v.r)}" data-id="${v.id}"${V[v.id]?' class="v"':''}></path>`).join('');$('gV').appendChild(g);labelsSoon();return vs}).catch(e=>{delete tileP[t];throw e});return tileP[t]}
 let tl=0;function tilesInView(){if(view.w>=120)return;clearTimeout(tl);tl=setTimeout(()=>{const[lo0,la1]=L(view.x,view.y),[lo1,la0]=L(view.x+view.w,view.y+view.h);T.filter(t=>t.b[2]>=lo0&&t.b[0]<=lo1&&t.b[3]>=la0&&t.b[1]<=la1).slice(0,40).forEach(t=>loadTile(t.id).catch(()=>{}))},120)}
 
 function inRing(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
@@ -444,15 +468,22 @@ async function getJSON(url,cb){
 async function load(){
   let d;try{d=await getJSON('ka.json',g=>$('load').textContent=`Loading Karnataka boundaries… ${Math.round(g/1024)} KB`)}
   catch(e){$('load').textContent='Could not load the map data. Reload to try again.';return}
+  performance.mark('ka-data');
   D=d.d;T=d.t;Wd=d.w;
   for(const u of[...T,...Wd]){byId[u.id]=u;u.xy=P(u.l[0],u.l[1])}
   TOTAL=T.reduce((s,t)=>s+t.a,0);
   D.forEach(x=>{x.xy=P(x.l[0],x.l[1]);let b=[1e9,1e9,-1e9,-1e9];x.r.forEach(r=>r.forEach(([lo,la])=>{b=[Math.min(b[0],lo),Math.min(b[1],la),Math.max(b[2],lo),Math.max(b[3],la)]}));x.b=b});
-  $('gT').innerHTML=T.map(u=>`<path d="${dpath(u.r)}" data-id="${u.id}"></path>`).join('');
+  const tp=T.map(u=>dpath(u.r));   // each taluk's outline is built once and used by both taluk layers
+  $('gT').innerHTML=T.map((u,i)=>`<path d="${tp[i]}" data-id="${u.id}"></path>`).join('');
   $('gW').innerHTML=Wd.map(u=>`<path d="${dpath(u.r)}" data-id="${u.id}"></path>`).join('');
   $('gD').innerHTML=D.map(x=>`<path d="${dpath(x.r)}"></path>`).join('');
-  $('gTO').innerHTML=T.map(u=>`<path d="${dpath(u.r)}"></path>`).join('');
-  $('load').remove();fitAll();paint();drawFocus();applyLY();
+  $('gTO').innerHTML=tp.map(d=>`<path d="${d}"></path>`).join('');
+  $('load').remove();fitAll();
+  // bring back where you left the map: position, zoom and the chosen quick filter
+  try{const sv=JSON.parse(localStorage.getItem('explored-ka-view'));
+    if(Array.isArray(sv)&&sv.length===3&&sv.every(Number.isFinite)&&sv[2]>=.6&&sv[2]<=900&&Math.abs(sv[0])<3000&&Math.abs(sv[1])<3000){view={x:sv[0],y:sv[1],w:sv[2],h:sv[2]*(svg.clientHeight||600)/(svg.clientWidth||360)};setVB()}}catch(e){}
+  paint();drawFocus();applyLY();performance.mark('ka-drawn');
+  try{const f0=localStorage.getItem('explored-ka-filter');if(f0&&FL.some(f=>f[0]===f0))setFilter(f0,true)}catch(e){}
   Promise.resolve(loadBase()).then(()=>setTimeout(tipInit,600)).catch(()=>{});
 }
 let BASE=null,RIV=[],TWN=[];
@@ -497,8 +528,10 @@ function paint(){
   $('sA').textContent=ak;$('sD').textContent=s.dists.size+'/31';$('sT').textContent=s.vt.size+'/234';$('sW').textContent=s.vw.length+'/243';$('sV').textContent=s.vv.length+'/30,416';$('sPop').textContent=s.pop.toLocaleString();
   const rows=s.ids.map(i=>i[0]==='v'?{id:i,n:V[i].n,a:V[i].a,vil:1}:i[0]==='k'?{id:i,n:V[i].n,a:V[i].a,kw:1,town:V[i].town}:byId[i]).sort((x,y)=>V[y.id].t-V[x.id].t);
   let lastD='';
-  $('list').innerHTML=rows.length?rows.map(u=>{const dd=new Date(V[u.id].t).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'long',year:'numeric'}),hd=dd!==lastD?`<h4 class="day">${esc(dd)}</h4>`:'';lastD=dd;return hd+`<button class="item" data-id="${u.id}">${V[u.id].ph?`<img class="sw" data-ph="${u.id}" alt="">`:'<span class="sw"></span>'}<span class="m"><b>${esc(u.vil?(LANG==='kn'&&V[u.id].k?V[u.id].k:u.n):nm(u))}${V[u.id].src==='gps'?'<span class="gps">GPS</span>':''}</b><small>${u.kw?'Ward '+esc(V[u.id].no||'')+' · '+esc(u.town||'')+' town':u.vil?'Village · '+esc(nm(byId[V[u.id].tk]))+' taluk':isW(u)?'Bengaluru ward':'Taluk · '+esc(u.dt)}${V[u.id].note?' · '+esc(V[u.id].note.slice(0,40)):''}</small></span><span class="a">${fa(u.a)}</span></button>`}).join(''):'<p class="muted">Nothing yet. Search a taluk like “Mysuru”, an area like “HSR”, or tap “I was here”.</p>';
-  document.querySelectorAll('#list img[data-ph]').forEach(i=>PH.get(i.dataset.ph).then(s=>{if(s)i.src=s}).catch(()=>{}));
+  const listHtml=rows.length?rows.map(u=>{const dd=new Date(V[u.id].t).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'long',year:'numeric'}),hd=dd!==lastD?`<h4 class="day">${esc(dd)}</h4>`:'';lastD=dd;return hd+`<button class="item" data-id="${u.id}">${V[u.id].ph?`<img class="sw" data-ph="${u.id}" alt="">`:'<span class="sw"></span>'}<span class="m"><b>${esc(u.vil?(LANG==='kn'&&V[u.id].k?V[u.id].k:u.n):nm(u))}${V[u.id].src==='gps'?'<span class="gps">GPS</span>':''}</b><small>${u.kw?'Ward '+esc(V[u.id].no||'')+' · '+esc(u.town||'')+' town':u.vil?'Village · '+esc(nm(byId[V[u.id].tk]))+' taluk':isW(u)?'Bengaluru ward':'Taluk · '+esc(u.dt)}${V[u.id].note?' · '+esc(V[u.id].note.slice(0,40)):''}</small></span><span class="a">${fa(u.a)}</span></button>`}).join(''):'<p class="muted">Nothing yet. Search a taluk like “Mysuru”, an area like “HSR”, or tap “I was here”.</p>';
+  if(listHtml!==paint.lh){paint.lh=listHtml;   // redraw the Visited list only when it really changed (paint runs often)
+    $('list').innerHTML=listHtml;
+    document.querySelectorAll('#list img[data-ph]').forEach(i=>PH.get(i.dataset.ph).then(s=>{if(s)i.src=s}).catch(()=>{}))}
   if($('bgrid'))drawBadges();
   drawDistricts();
   labels();
@@ -534,7 +567,9 @@ function labels(){
   $('gL').innerHTML=h;
   $('gM').innerHTML=me?`<circle class="me" cx="${me[0]}" cy="${me[1]}" r="${6*s}"/>`:'';
 }
-const setVB=()=>svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);
+let vwT=0;
+const setVB=()=>{svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);
+  clearTimeout(vwT);vwT=setTimeout(()=>{try{localStorage.setItem('explored-ka-view',JSON.stringify([view.x,view.y,view.w]))}catch(e){}},500)};   // remembered for next time
 function fitB(b,pad){
   const[a,c]=[P(b[0],b[3]),P(b[2],b[1])],cw=svg.clientWidth||360,ch=svg.clientHeight||600;
   let w=Math.max(c[0]-a[0],.5)*pad,h=Math.max(c[1]-a[1],.5)*pad;if(w/h<cw/ch)w=h*cw/ch;else h=w*ch/cw;
@@ -542,9 +577,12 @@ function fitB(b,pad){
 }
 const fitAll=()=>fitB([74.0,11.55,78.6,18.5],1.04);
 const fitBLR=()=>fitB([77.46,12.83,77.78,13.14],1.05);
-function zoom(f,cx,cy){const nw=Math.min(900,Math.max(.6,view.w*f)),k=nw/view.w;cx??=view.x+view.w/2;cy??=view.y+view.h/2;view={x:cx-(cx-view.x)*k,y:cy-(cy-view.y)*k,w:nw,h:view.h*k};setVB();labels()}
+// labels() is the heavy redraw. Wheel, pinch, tile loads and resizes can fire many times per frame, so they ask for it
+// "soon" and it runs once per frame instead.
+let lbRaf=0;const labelsSoon=()=>{if(lbRaf)return;lbRaf=requestAnimationFrame(()=>{lbRaf=0;labels()})};
+function zoom(f,cx,cy){const nw=Math.min(900,Math.max(.6,view.w*f)),k=nw/view.w;cx??=view.x+view.w/2;cy??=view.y+view.h/2;view={x:cx-(cx-view.x)*k,y:cy-(cy-view.y)*k,w:nw,h:view.h*k};setVB();labelsSoon()}
 function toMap(cx,cy){const pt=svg.createSVGPoint();pt.x=cx;pt.y=cy;return pt.matrixTransform(svg.getScreenCTM().inverse())}
-new ResizeObserver(()=>{if(!svg.clientWidth)return;const cy=view.y+view.h/2;view.h=view.w*svg.clientHeight/svg.clientWidth;view.y=cy-view.h/2;setVB();labels()}).observe(svg);
+new ResizeObserver(()=>{if(!svg.clientWidth)return;const cy=view.y+view.h/2;view.h=view.w*svg.clientHeight/svg.clientWidth;view.y=cy-view.h/2;setVB();labelsSoon()}).observe(svg);
 
 const ptrs=new Map();let drag=null;
 svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -578,7 +616,10 @@ function dblMark(u){
   needPhoto([u],()=>paint());   // with “require a photo” on, this asks for the photo first
 }
 svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
-svg.addEventListener('wheel',e=>{e.preventDefault();const m=toMap(e.clientX,e.clientY);zoom(e.deltaY>0?1.2:1/1.2,m.x,m.y)},{passive:false});
+// a fast wheel or trackpad sends many events per frame: add them up and zoom once per frame
+let wheelF=1,wheelM=null,wheelRaf=0;
+svg.addEventListener('wheel',e=>{e.preventDefault();wheelM=toMap(e.clientX,e.clientY);wheelF*=e.deltaY>0?1.2:1/1.2;
+  if(!wheelRaf)wheelRaf=requestAnimationFrame(()=>{wheelRaf=0;const f=wheelF,m=wheelM;wheelF=1;zoom(f,m.x,m.y)})},{passive:false});
 
 function entry(u,t){return isV(u)?{t,a:u.a,tk:u.tk,n:u.n,k:u.k,pop:u.pop,b:u.b,h:u.h}:u.id[0]==='k'?{t,a:u.a,n:u.n,no:u.no,town:u.town,tk:u.tkk,b:u.b}:{t}}
 // PROOF: set to true to require a photo for every manual visit (photo storage, location check and proof tags are all built)
@@ -1088,9 +1129,11 @@ const LB=[['D','District names','ಜಿಲ್ಲೆ ಹೆಸರುಗಳು'],[
 function drawLbl(){$('lbl').innerHTML=LB.map(([k,e,kn])=>`<button data-lb="${k}" class="${LBL[k]?'on':''}">${LANG==='kn'?kn:e}</button>`).join('')}
 $('lbl').addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b)return;LBL[b.dataset.lb]=!LBL[b.dataset.lb];try{localStorage.setItem('explored-ka-labels',JSON.stringify(LBL))}catch(err){}drawLbl();lazyLayers();labels();const kz=b.dataset.lb;if(LBL[kz]&&((kz==='V'&&view.w>=120)||(kz==='W'&&view.w>=90)))toast('Zoom in to see '+(kz==='V'?'village':'ward')+' names')});
 function drawFilt(){$('filt').innerHTML=FL.map(([k,e,kn])=>`<button data-f="${k}" class="${FILTER===k?'on':''}">${LANG==='kn'?kn:e}</button>`).join('')}
-function setFilter(k){
+function setFilter(k,quiet){   // quiet: restoring the saved choice on start-up, so no zooming and no tip
   FILTER=k;for(const [f] of FL)if(f)svg.classList.toggle('f-'+f,f===k);svg.classList.toggle('f-on',!!k);
+  try{localStorage.setItem('explored-ka-filter',k)}catch(e){}
   drawFilt();applyLY();if(k==='HM')paint();if(k==='FG')drawFog();
+  if(quiet){labels();return}
   if(k==='V'&&view.w>=120)zoom(90/view.w);
   if(k==='W'&&view.w>=90)fitBLR();
   labels();
