@@ -1,0 +1,73 @@
+# Explored Karnataka
+
+An installable web app (PWA) that colours in every taluk, village and Bengaluru ward of Karnataka you visit.
+It is plain HTML, CSS and JavaScript with static data files: no build step and no server code.
+
+**Live site:** https://usaditya98.github.io/explored-karnataka/
+
+## Using the app
+
+- **Map.** It starts empty. Open **Layers** and pick a *Show on map* chip (Districts, Taluks, Hoblis, Villages,
+  Wards, Places, Progress, Fog, Rivers, Forests, Mountains), or tick layers yourself under *Choose layers yourself*.
+  **Names only** switches label one level each (District, Taluk, Hobli, Village, Ward) and nothing else adds names.
+- **Mark a place.** Double-tap a village or ward on the map (a single tap opens its details), or tap a place and
+  choose *Mark as visited*, use the pin button ("I was here") to tap the map, or
+  use the arrow button for a GPS trip (live tracking, importing a GPS track, or a simulated trip).
+- **Explore** ranks the 173 tourist places by season, distance and how much new ground they add.
+- **Visited** lists your places by date and by district. **Badges** has achievements and tourist-place collections.
+- **Settings** (sliders icon in the header):
+  - *Require a photo to mark a place visited* (off by default)
+  - Show or hide GPS trips on the map, fog darkness, pin size
+  - **My trips**: show, replay or delete each recorded trip
+  - Notifications: trip alerts while tracking, and a once-a-day season tip
+  - **Backup & restore**: download a backup file (visits, photos, trips), restore from a file or pasted text,
+    and an optional reminder after every 10, 25 or 50 new places
+  - Clear all data (with undo until you reload)
+
+Your visits are stored only in your browser (localStorage and IndexedDB). Nothing is sent to a server, so
+**download a backup now and then**; clearing browser data or switching phones starts you from zero.
+
+## Run it on your computer
+
+Any static file server works. With Node installed, from this folder:
+
+```
+npx http-server . -p 8000 -c-1
+```
+
+then open http://localhost:8000. Opening `index.html` straight from disk does not work because the browser
+blocks the data files. GPS, install and offline mode need `https://` or `localhost`.
+
+## Publish updates
+
+The site is served by GitHub Pages from the `main` branch. To publish a change:
+
+```
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+Pages rebuilds in about a minute. The service worker (`sw.js`) shows saved data straight away and refreshes it in
+the background; when a data file has changed, the app tells the user to reload. To force every phone to drop its
+saved copy, change the cache names at the top of `sw.js` (`ka-shell-v2`, `ka-data-v2`).
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | the whole app (UI, map, logic) |
+| `sw.js`, `manifest.webmanifest`, `icon-*.png` | offline support and install |
+| `ka.json` | district, taluk and Bengaluru ward boundaries |
+| `v/t*.json`, `vindex.json` | village boundaries by taluk, and the search index |
+| `hobli.json`, `gindex.json` | hoblis and gram panchayats |
+| `base.json`, `rivers.json`, `forests.json`, `protected.json`, `mountains.json`, `roads.json` | base map layers |
+| `taluk_detail.json`, `ward_full.json` | detailed boundaries for the coordinates export |
+
+## Data sources and credits
+
+- Boundaries: Government of India LGD / Bharat Maps (2023 data, districts renamed to 2025 names), shared openly by
+  ramSeraph and DataMeet. Bengaluru wards: BBMP 2022 map with 243 wards (the 369-ward map of November 2025 is not
+  included yet). Population: 2011 census, where it matches the village.
+- Roads: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), simplified for this app.
+- Tourist places, descriptions and best-season notes were compiled for this app; please report mistakes.

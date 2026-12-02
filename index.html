@@ -102,8 +102,14 @@ main{flex:1;position:relative;overflow:hidden}
 .hideRD #gRd{display:none}
 .hideNH #gB .nh,.hideNH #gB .nhc,.hideRL #gB .rl,.hideRV #gB .rv,.hideRV #gB .lk,.hideRV text.rvl,.hideTW #gTw,.hideTW text.tw{display:none}
 .lang{flex:none;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:10px;min-height:36px;min-width:44px;font:700 15px Inter;cursor:pointer;margin-left:8px}
+.lang svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;display:block;margin:auto}
+.sh{font:800 17px Outfit;margin:24px 0 4px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;flex-wrap:wrap}.srow .seg{margin:0;flex:1;min-width:210px;max-width:320px}
+.chk select{margin:0 4px;font:600 14px Inter,sans-serif;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:4px 6px}
+.trip{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;flex-wrap:wrap}
+.trip .m{flex:1;min-width:150px}.trip b{display:block;font-weight:600}.trip small{color:var(--mute)}.trip .btn{min-height:38px;padding:0 12px;font-size:14px}
 .hidePL #gPl{display:none}
-#gFog{display:none;pointer-events:none}.f-FG #gFog{display:inline}#gFog rect{fill:var(--bg);fill-opacity:.9;pointer-events:none}
+#gFog{display:none;pointer-events:none}.f-FG #gFog{display:inline}#gFog rect{fill:var(--bg);fill-opacity:var(--fogo,.9);pointer-events:none}
 #gPl .pin{cursor:pointer}#gPl .pin circle:first-child{stroke:#fff;stroke-width:1.6;vector-effect:non-scaling-stroke}
 #gPl circle:last-child:not(:first-child){pointer-events:none}
 #map text.pn{font-size:11px;font-weight:700}
@@ -278,7 +284,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
 </head>
 <body>
 <header>
-  <div class="top"><h1 id="appT">Explored Karnataka</h1><span class="pct" id="pct">0%</span><button class="lang" id="instBtn" hidden>Install</button><button class="lang" id="langBtn" aria-label="Switch place names between English and Kannada">ಕ</button></div>
+  <div class="top"><h1 id="appT">Explored Karnataka</h1><span class="pct" id="pct">0%</span><button class="lang" id="instBtn" hidden>Install</button><button class="lang" id="langBtn" aria-label="Switch place names between English and Kannada">ಕ</button><button class="lang" id="setBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"/><circle cx="16" cy="6" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="17.5" cy="18" r="2.2"/></svg></button></div>
   <div class="bar"><i id="barI" style="width:0"></i></div>
   <p class="sub" id="sub">Loading boundaries…</p>
 </header>
@@ -340,16 +346,32 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
     <h2 style="margin-top:18px">By district</h2><p class="muted">Villages explored in each district. Tap one to zoom in.</p><div id="dlist"></div>
     <div class="tools"><button class="btn vi" id="nearMe">Nearby unexplored villages</button><label class="btn ghost" style="display:grid;place-items:center">Import visits from photos<input type="file" accept="image/jpeg,image/*" multiple id="phIn" hidden></label></div>
     <div id="list"></div>
-    <h2 style="margin-top:22px">Notifications</h2>
+  </div></section>
+  <section class="view" id="setV"><div class="pad">
+    <h2>Settings</h2>
+    <h3 class="sh">Visits</h3>
+    <label class="chk"><input type="checkbox" id="stDbl"> Double-tap a village or ward on the map to mark it visited</label>
+    <p class="muted">A single tap still opens the place. Turn this off if you keep marking places by accident.</p>
+    <label class="chk"><input type="checkbox" id="stProof"> Require a photo to mark a place visited</label>
+    <p class="muted">Off: “Mark as visited” is one tap. On: it asks for a photo taken at the place (checked against its location when the photo has one), and each visit gets a photo and notes box.</p>
+    <h3 class="sh">Map</h3>
+    <label class="chk"><input type="checkbox" id="stTrips"> Show my GPS trips on the map</label>
+    <div class="srow"><b>Fog darkness</b><div class="seg" id="stFog"><button data-v="0.7">Light</button><button data-v="0.9">Medium</button><button data-v="0.97">Dark</button></div></div>
+    <div class="srow"><b>Pin size</b><div class="seg" id="stPin"><button data-v="0.8">Small</button><button data-v="1">Medium</button><button data-v="1.4">Large</button></div></div>
+    <h3 class="sh">My trips</h3>
+    <div id="tripList"></div>
+    <h3 class="sh">Notifications</h3>
     <label class="chk"><input type="checkbox" id="nfTrip"> Alert me about new places and badges while I track a trip</label>
     <label class="chk"><input type="checkbox" id="nfTip"> Show a season tip once a day when I open the app</label>
     <p class="muted" id="nfSt"></p>
-    <h2 style="margin-top:22px">Backup & export</h2>
-    <p class="muted">Your visits are saved only in this browser. Copy a backup now and then, and paste it back on any phone.</p>
-    <div class="tools"><button class="btn ghost" id="bkCopy">Copy backup</button><button class="btn ghost" id="bkRest">Restore from backup</button><button class="btn ghost" id="gjCopy">Copy visited areas as GeoJSON</button></div>
-    <h2 style="margin-top:22px">Clear data</h2><p class="muted">Removes every visit, note and photo from this phone. Badges reset too.</p>
+    <h3 class="sh">Backup & restore</h3>
+    <p class="muted">Your visits are saved only in this browser. A backup file holds your visits, photos and trips, and restoring merges it with what is already here.</p>
+    <p class="muted" id="bkStat"></p>
+    <label class="chk"><input type="checkbox" id="stBk"> Remind me to back up after every <select id="stBkN" aria-label="Places between reminders"><option>10</option><option>25</option><option>50</option></select> new places</label>
+    <div class="tools"><button class="btn vi" id="bkFile">Download backup file</button><label class="btn ghost" style="display:grid;place-items:center">Restore from backup file<input type="file" id="bkIn" accept=".json,application/json" hidden></label><button class="btn ghost" id="bkCopy">Copy backup as text</button><button class="btn ghost" id="bkRest">Restore from pasted text</button><button class="btn ghost" id="gjCopy">Copy visited areas as GeoJSON</button></div>
+    <h3 class="sh">Clear data</h3><p class="muted">Removes every visit, note, photo and trip from this phone. Badges reset too.</p>
     <div class="tools"><button class="btn" id="clrAll" style="background:var(--co);color:#fff">Clear all data</button></div>
-    <p class="muted">Boundaries: Government of India LGD / Bharat Maps (2023 data, with districts renamed to 2025 names), shared openly by ramSeraph and DataMeet. Bengaluru wards: BBMP 2022 map with 243 wards. The new Greater Bengaluru map with 369 wards (November 2025) isn’t included yet. Population: 2011 census, where it matches the village. Roads: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), simplified for this app.</p>
+    <p class="muted">Boundaries:Government of India LGD / Bharat Maps (2023 data, with districts renamed to 2025 names), shared openly by ramSeraph and DataMeet. Bengaluru wards: BBMP 2022 map with 243 wards. The new Greater Bengaluru map with 369 wards (November 2025) isn’t included yet. Population: 2011 census, where it matches the village. Roads: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), simplified for this app.</p>
   </div></section>
   <section class="view" id="badgeV"><div class="pad">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 id="bTitle">Badges</h2><button class="btn vi" data-share>Share my map</button></div>
@@ -392,6 +414,11 @@ const PH={db:null,open(){return this.db??=new Promise((res,rej)=>{if(!window.ind
   try{const ks=await PH.tx('readonly',s=>s.getAllKeys());for(const k of ks)if(!V[k])await PH.del(k)}catch(err){}})();   // sweep photos of places no longer visited
 let LBL={};try{LBL=JSON.parse(localStorage.getItem('explored-ka-labels'))||{}}catch(e){}   // names-only switches: D T H V W
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}};
+// Settings (the gear in the header). Everything below reads these, so changing one takes effect straight away.
+const SK='explored-ka-settings';
+let ST={proof:false,dbl:true,trips:true,fog:.9,pin:1,bkRemind:true,bkEvery:10,bkAt:0,bkDate:0,bkAsk:0};
+try{ST={...ST,...JSON.parse(localStorage.getItem(SK))}}catch(e){}
+const stSave=()=>{try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}};
 const svg=$('map');let view={x:-300,y:-400,w:600,h:800};
 const isW=u=>u.id[0]==='w',isV=u=>u.id[0]==='v';
 const tiles={},tileP={};let VI=null,VIp=null;
@@ -530,15 +557,32 @@ svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId)||!drag)return;p
 const up=e=>{ptrs.delete(e.pointerId);if(!drag)return;
   if(!drag.moved&&!drag.pinch){
     if(mode){const m=toMap(e.clientX,e.clientY),[lo,la]=L(m.x,m.y);setMode(false);visitAt(lo,la)}
-    else if(drag.tgt){const d=drag.tgt.dataset;if(d.pl){const[pk,pj]=d.pl.split(':');goPlace(COLS[pk].items[+pj])}else if(d.id)open(byId[d.id]);else if(d.h)info(HOB.find(x=>x.id===d.h),'h');else if(d.fo!=null)info(FOR[+d.fo],'fo');else if(d.pa!=null)info(PRO[+d.pa],'pa')}
+    else if(drag.tgt){const d=drag.tgt.dataset;if(d.pl){const[pk,pj]=d.pl.split(':');goPlace(COLS[pk].items[+pj])}else if(d.id)tapUnit(d.id);else if(d.h)info(HOB.find(x=>x.id===d.h),'h');else if(d.fo!=null)info(FOR[+d.fo],'fo');else if(d.pa!=null)info(PRO[+d.pa],'pa')}
   } else if(drag.moved)labels();
   if(!ptrs.size)drag=null};
+// One tap opens a place; a quick second tap on the same village or ward marks it visited (Settings → Visits).
+// The opening waits a moment so a double tap is not mistaken for two single taps.
+const DBL_MS=450;
+let lastTap={id:null,t:0,timer:0};
+function tapUnit(id){
+  const u=byId[id];if(!u)return;
+  const markable=isV(u)||isW(u)||u.id[0]==='k';
+  if(!ST.dbl||!markable){open(u);return}
+  const now=Date.now();clearTimeout(lastTap.timer);
+  if(lastTap.id===id&&now-lastTap.t<DBL_MS){lastTap.id=null;dblMark(u);return}
+  lastTap={id,t:now,timer:setTimeout(()=>{lastTap.id=null;open(u)},DBL_MS)};   // same wait for both, so a slow mouse double-click never opens the popup
+}
+function dblMark(u){
+  sel=u;
+  if(V[u.id]){paint();toast(nm(u)+' is already visited');return}
+  needPhoto([u],()=>paint());   // with “require a photo” on, this asks for the photo first
+}
 svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
 svg.addEventListener('wheel',e=>{e.preventDefault();const m=toMap(e.clientX,e.clientY);zoom(e.deltaY>0?1.2:1/1.2,m.x,m.y)},{passive:false});
 
 function entry(u,t){return isV(u)?{t,a:u.a,tk:u.tk,n:u.n,k:u.k,pop:u.pop,b:u.b,h:u.h}:u.id[0]==='k'?{t,a:u.a,n:u.n,no:u.no,town:u.town,tk:u.tkk,b:u.b}:{t}}
 // PROOF: set to true to require a photo for every manual visit (photo storage, location check and proof tags are all built)
-const PROOF=false;
+let PROOF=ST.proof;   // now a setting (Settings → Visits)
 function mark(u,p){if(!V[u.id]&&(p||!PROOF)){const before=earned();V[u.id]={...entry(u,p?.t||Date.now()),...(p?{ph:1,pf:p.pf}:{})};save();const nb=badges().filter(b=>b.ok&&!before.has(b.id));toast(nb.length?`Badge unlocked: ${nb.map(b=>b.t).join(', ')}!`:`Explored ${u.n}! +${fa(u.a)}`)}}
 async function findAt(lo,la){let u=hit(Wd,lo,la);
   if(!u){const t=hit(T,lo,la);if(t){try{u=hit(await loadTile(t.id),lo,la)}catch(e){}u??=t}}return u}
@@ -931,9 +975,50 @@ $('phIn').addEventListener('change',async e=>{
 
 // ---------- backup, restore, export ----------
 const cp=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){openS(`<h3>Copy this text</h3><p class="muted">Copying is blocked here. Select all and copy it by hand.</p><textarea class="f" rows="8" readonly>${esc(t)}</textarea><div class="row"><button class="btn ghost" data-close>Close</button></div>`)}};
-$('bkCopy').onclick=()=>{const b={};for(const k in V){const{ph,...r}=V[k];b[k]=r}cp(JSON.stringify({app:'explored-ka',v:2,visits:b}),`Backup of ${Object.keys(b).length} places copied (photos not included)`)};
-$('bkRest').onclick=()=>{openS(`<h3>Restore from backup</h3><p class="muted">Paste a backup you copied earlier. It is merged with what you already have.</p><textarea class="f" id="rsIn" rows="6" placeholder='{"app":"explored-ka",...}'></textarea><div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn vi" id="rsGo">Restore</button></div>`);
-  $('rsGo').onclick=()=>{try{const j=JSON.parse($('rsIn').value);if(j.app!=='explored-ka'||typeof j.visits!=='object')throw 0;let n=0;for(const k in j.visits){const e=j.visits[k];if(!/^[tvw][\w]+$/.test(k)||typeof e!=='object'||typeof e.t!=='number')continue;if(!V[k]){V[k]={t:e.t,a:+e.a||undefined,tk:typeof e.tk==='string'?e.tk:undefined,n:typeof e.n==='string'?e.n.slice(0,80):undefined,pop:+e.pop||undefined,b:Array.isArray(e.b)?e.b.map(Number):undefined,note:typeof e.note==='string'?e.note.slice(0,1000):undefined};n++}}save();paint();closeS();toast(`Restored ${n} new place${n===1?'':'s'}`)}catch(e){toast('That doesn’t look like a backup from this app')}}};
+// A backup holds visits, photos and trips. Restoring merges: places you already have are never overwritten.
+async function bkBuild(withPhotos=true){
+  const visits={},photos={};
+  for(const k in V){visits[k]={...V[k]};if(withPhotos&&V[k].ph){try{const p=await PH.get(k);if(p)photos[k]=p}catch(e){}}}
+  return{app:'explored-ka',v:3,when:new Date().toISOString(),visits,photos,tracks:TRK};
+}
+function bkStat(){
+  const n=Object.keys(V).length,s=$('bkStat');if(!s)return;
+  s.textContent=ST.bkDate?`Last backup: ${new Date(ST.bkDate).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})} · ${Math.max(0,n-ST.bkAt)} new place${n-ST.bkAt===1?'':'s'} since.`:n?`You have ${n} place${n===1?'':'s'} and no backup yet.`:'Nothing to back up yet.';
+}
+async function bkDownload(){
+  const n=Object.keys(V).length;if(!n){toast('Nothing to back up yet');return}
+  const blob=new Blob([JSON.stringify(await bkBuild())],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=`explored-karnataka-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  ST.bkAt=ST.bkAsk=n;ST.bkDate=Date.now();stSave();bkStat();toast(`Backup saved: ${n} place${n===1?'':'s'}, ${(blob.size/1048576).toFixed(1)} MB`);
+}
+const bkNum=x=>Number.isFinite(+x)&&x!==null&&x!==''?+x:undefined,bkStr=(x,n=80)=>typeof x==='string'?x.slice(0,n):undefined;
+async function bkRestore(j){
+  if(!j||j.app!=='explored-ka'||!j.visits||typeof j.visits!=='object')throw 0;
+  let n=0,ph=0,tn=0;
+  for(const k in j.visits){const e=j.visits[k];
+    if(!/^[tvwk]\w*$/.test(k)||!e||typeof e!=='object'||typeof e.t!=='number'||V[k])continue;
+    const o={t:e.t,a:bkNum(e.a),tk:bkStr(e.tk),n:bkStr(e.n),k:bkStr(e.k),pop:bkNum(e.pop),h:bkStr(e.h),no:bkStr(e.no,10),town:bkStr(e.town),note:bkStr(e.note,1000),src:e.src==='gps'?'gps':undefined,
+      b:Array.isArray(e.b)&&e.b.length===4&&e.b.every(x=>bkNum(x)!==undefined)?e.b.map(Number):undefined};
+    const p=j.photos&&j.photos[k];
+    if(e.ph&&typeof p==='string'&&/^data:image\/(jpeg|png);base64,/.test(p)&&p.length<3e6){try{await PH.put(k,p);o.ph=1;ph++;if(e.pf==='exif'||e.pf==='photo')o.pf=e.pf}catch(err){}}
+    if(e.pf==='gps')o.pf='gps';
+    for(const x in o)if(o[x]===undefined)delete o[x];
+    V[k]=o;n++}
+  if(Array.isArray(j.tracks))for(const t of j.tracks.slice(-30)){
+    if(!t||!Array.isArray(t.p)||TRK.some(x=>x.d===t.d))continue;
+    const p=t.p.filter(q=>Array.isArray(q)&&bkNum(q[0])!==undefined&&bkNum(q[1])!==undefined).map(q=>[+q[0],+q[1]]).slice(0,6000);
+    if(p.length>1){TRK.push({n:bkStr(t.n)||'Trip',d:bkNum(t.d)||Date.now(),p});tn++}}
+  TRK.sort((a,b)=>a.d-b.d);saveTrk();save();
+  ST.bkAt=ST.bkAsk=Object.keys(V).length;stSave();   // what you just restored counts as backed up
+  paint();drawTracks();tripsDraw();bkStat();return{n,ph,tn};
+}
+const bkDone=r=>{closeS();toast(`Restored ${r.n} place${r.n===1?'':'s'}${r.ph?`, ${r.ph} photo${r.ph===1?'':'s'}`:''}${r.tn?` and ${r.tn} trip${r.tn===1?'':'s'}`:''}`)};
+$('bkFile').onclick=bkDownload;
+$('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{bkDone(await bkRestore(JSON.parse(await f.text())))}catch(err){toast('That doesn’t look like a backup from this app')}});
+$('bkCopy').onclick=async()=>{const b=await bkBuild(false);cp(JSON.stringify(b),`Backup of ${Object.keys(b.visits).length} places copied (no photos)`)};
+$('bkRest').onclick=()=>{openS(`<h3>Restore from pasted text</h3><p class="muted">Paste a backup you copied earlier. It is merged with what you already have.</p><textarea class="f" id="rsIn" rows="6" placeholder='{"app":"explored-ka",...}'></textarea><div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn vi" id="rsGo">Restore</button></div>`);
+  $('rsGo').onclick=async()=>{try{bkDone(await bkRestore(JSON.parse($('rsIn').value)))}catch(err){toast('That doesn’t look like a backup from this app')}}};
 $('gjCopy').onclick=async()=>{const ids=Object.keys(V);if(!ids.length){toast('Nothing visited yet');return}
   try{await Promise.all([...new Set(ids.filter(i=>i[0]==='v').map(i=>V[i].tk))].map(t=>loadTile(t)))}catch(e){}
   let tal=null;if(ids.some(i=>i[0]==='t')){try{detT??=await getJSON('taluk_detail.json')}catch(e){}}
@@ -945,12 +1030,12 @@ $('gjCopy').onclick=async()=>{const ids=Object.keys(V);if(!ids.length){toast('No
 $('clrAll').onclick=()=>{const n=Object.keys(V).length;
   if(!n){toast('There is nothing to clear');return}
   openS(`<h3>Clear all data?</h3><p>This deletes <b>${n} visited place${n===1?'':'s'}</b>, with all notes and photos, from this phone. Badges and progress go back to zero.</p><p class="muted">Copy a backup first if you might want them back later.</p>
-  <div class="row"><button class="btn ghost" id="clrBk">Copy backup first</button></div>
+  <div class="row"><button class="btn ghost" id="clrBk">Download a backup first</button></div>
   <div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="clrGo" style="background:var(--co);color:#fff">Delete everything</button></div>`);
-  $('clrBk').onclick=()=>$('bkCopy').click();
-  $('clrGo').onclick=()=>{const old=JSON.stringify(V);V={};me=null;sel=null;try{localStorage.removeItem(KEY)}catch(e){}/* the photos stay until the next start, so Undo can bring them back; then orphans are swept */TRK=[];saveTrk();drawTracks();paint();
+  $('clrBk').onclick=()=>bkDownload();
+  $('clrGo').onclick=()=>{const old=JSON.stringify(V),oldTrk=TRK;V={};me=null;sel=null;try{localStorage.removeItem(KEY)}catch(e){}/* the photos stay until the next start, so Undo can bring them back; then orphans are swept */TRK=[];saveTrk();drawTracks();paint();
     openS(`<h3>All data cleared</h3><p class="muted">Changed your mind? You can undo this until you close or reload the page.</p><div class="row"><button class="btn ghost" id="clrUndo">Undo</button><button class="btn vi" data-close>Done</button></div>`);
-    $('clrUndo').onclick=()=>{V=JSON.parse(old);save();paint();closeS();toast('Your data is back')}}};
+    $('clrUndo').onclick=()=>{V=JSON.parse(old);TRK=oldTrk;saveTrk();save();paint();drawTracks();tripsDraw();closeS();toast('Your data is back')}}};
 
 // ---------- layer toggles ----------
 const LK='explored-ka-layers';let LY={};try{LY=JSON.parse(localStorage.getItem(LK))||{}}catch(e){}
@@ -1054,12 +1139,12 @@ $('sheet').addEventListener('click',async e=>{const b=e.target.closest('[data-i]
   if(b.dataset.i==='gj'){const g={type:'Feature',properties:{name:u.n,kind},geometry:u.r.length>1?{type:'MultiPolygon',coordinates:u.r.map(r=>[r])}:{type:'Polygon',coordinates:[u.r[0]]}};try{await navigator.clipboard.writeText(JSON.stringify(g));toast('Boundary copied')}catch(err){toast('Copy blocked here')}}
 });
 const _labels=labels;labels=function(){_labels();if(MTN)drawPeaks();lazyLayers()};
-const _paint=paint;paint=function(){_paint();drawPins();drawFog()};
+const _paint=paint;paint=function(){_paint();drawPins();drawFog();if(typeof bkCheck==='function')bkCheck()};
 // tourist-place pins: one per place, coloured by collection, with a white dot once you have been there
 const PIN_HUE=[262,12,200,140,35,320];
 function drawPins(){
   if(!T.length||svg.classList.contains('hidePL')||typeof COLS==='undefined'){if($('gPl').firstChild)$('gPl').innerHTML='';return}
-  const s=svg.clientWidth?view.w/svg.clientWidth:1,r=7*s,nameZ=view.w<110;let h='';
+  const s=svg.clientWidth?view.w/svg.clientWidth:1,r=7*s*ST.pin,nameZ=view.w<110;let h='';
   Object.entries(COLS).forEach(([k,c],ci)=>c.items.forEach((it,j)=>{
     it.xy??=P(it.ll[0],it.ll[1]);const[x,y]=it.xy;
     if(x<view.x-r||x>view.x+view.w+r||y<view.y-r||y>view.y+view.h+r)return;
@@ -1094,9 +1179,9 @@ drawFilt();drawLbl();applyLY();
 // ---------- GPS auto-marking: live tracking, track import, trip simulator ----------
 var TRK=[];try{TRK=JSON.parse(localStorage.getItem('explored-ka-tracks'))||[]}catch(e){}
 const saveTrk=()=>{try{localStorage.setItem('explored-ka-tracks',JSON.stringify(TRK.slice(-30)))}catch(e){}};
-function drawTracks(live){
+function drawTracks(live,only){
   const pl=pts=>pts.length>1?'M'+pts.map(([lo,la])=>P(lo,la).map(v=>v.toFixed(3)).join(' ')).join('L'):'';
-  let h=TRK.map(t=>`<path d="${pl(t.p)}"/>`).join('');
+  let h=ST.trips&&!only?TRK.map(t=>`<path d="${pl(t.p)}"/>`).join(''):'';
   if(live&&live.length){h+=`<path d="${pl(live)}"/>`;const[x,y]=P(...live[live.length-1]);const s=svg.clientWidth?view.w/svg.clientWidth:1;h+=`<circle cx="${x}" cy="${y}" r="${7*s}"/>`}
   $('gTr').innerHTML=h;
 }
@@ -1332,10 +1417,57 @@ function tipInit(){
   if(!NF.tip||NF.tipDay===todayKey()||!D.length||!$('tip'))return;
   const r=tipPick();if(!r)return;
   $('tipT').innerHTML=`<b>${r.pk?'Peak season':'In season'} near ${esc(exOrigin().name)}</b><br>${esc(exName(r.it))} <small>· ${Math.round(r.km)} km</small>`;
-  $('tipGo').onclick=()=>{$('tip').hidden=true;goPlace(r.it)};
+  $('tipGo').textContent='See place';$('tipGo').onclick=()=>{$('tip').hidden=true;goPlace(r.it)};
   $('tip').hidden=false;NF.tipDay=todayKey();nfSave();
 }
 $('tipX').onclick=()=>{$('tip').hidden=true};
+
+// ---------- settings page, backup reminder, trips ----------
+function bkCheck(){
+  const n=Object.keys(V).length;
+  if(!ST.bkRemind||n-ST.bkAt<ST.bkEvery||n-ST.bkAsk<ST.bkEvery)return;
+  ST.bkAsk=n;stSave();
+  $('tipT').innerHTML=`<b>${n-ST.bkAt} new places since your last backup</b><br><small>Download a file so they are safe</small>`;
+  $('tipGo').textContent='Back up';$('tipGo').onclick=()=>{$('tip').hidden=true;bkDownload()};$('tip').hidden=false;
+}
+const tripKm=p=>{let k=0;for(let i=1;i<p.length;i++)k+=dkm(p[i-1],p[i]);return k};
+function tripBounds(p){let b=[1e9,1e9,-1e9,-1e9];p.forEach(([lo,la])=>{b=[Math.min(b[0],lo),Math.min(b[1],la),Math.max(b[2],lo),Math.max(b[3],la)]});return b}
+function tripsDraw(){
+  const el=$('tripList');if(!el)return;
+  el.innerHTML=TRK.length?TRK.map((t,i)=>({t,i})).reverse().map(({t,i})=>`<div class="trip"><span class="m"><b>${esc(t.n)}</b><small>${new Date(t.d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})} · ${tripKm(t.p).toFixed(1)} km</small></span><button class="btn ghost" data-trip="show" data-i="${i}">Show</button><button class="btn vi" data-trip="play" data-i="${i}">Replay</button><button class="btn ghost" data-trip="del" data-i="${i}" aria-label="Delete this trip">Delete</button></div>`).join('')
+    :'<p class="muted">No trips yet. Start a “GPS trip” on the map, or import a GPS track, and it will be listed here.</p>';
+}
+let REPLAY=null;
+async function tripReplay(i){
+  const t=TRK[i];if(!t)return;if(LIVE){toast('Stop tracking first');return}
+  tab('mapV');fitB(tripBounds(t.p),1.3);
+  if(REPLAY)REPLAY.stop=true;const R=REPLAY={stop:false};
+  $('trk').classList.add('on');$('trkStop').onclick=()=>{R.stop=true};
+  const n=t.p.length,step=Math.max(1,Math.ceil(n/260));
+  for(let k=0;k<n&&!R.stop;k+=step){
+    drawTracks(t.p.slice(0,k+1),true);$('trkT').textContent=`Replaying ${t.n} · ${Math.round(k/n*100)}%`;
+    await new Promise(r=>setTimeout(r,35));
+  }
+  if(REPLAY===R){REPLAY=null;$('trk').classList.remove('on');drawTracks()}
+}
+$('tripList').addEventListener('click',e=>{const b=e.target.closest('[data-trip]');if(!b)return;const i=+b.dataset.i,t=TRK[i];if(!t)return;
+  if(b.dataset.trip==='show'){tab('mapV');fitB(tripBounds(t.p),1.3);if(!ST.trips)toast('Trip lines are hidden. Turn them on in Settings.')}
+  if(b.dataset.trip==='play')tripReplay(i);
+  if(b.dataset.trip==='del'){TRK.splice(i,1);saveTrk();drawTracks();tripsDraw()}});
+function stDraw(){
+  $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkN').value=String(ST.bkEvery);
+  for(const[id,key]of[['stFog','fog'],['stPin','pin']])document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-ST[key])<.01));
+  svg.style.setProperty('--fogo',ST.fog);bkStat();tripsDraw();
+}
+$('setBtn').onclick=()=>{tab('setV');stDraw()};
+$('stProof').onchange=e=>{ST.proof=PROOF=e.target.checked;stSave();toast(PROOF?'A photo is now needed to mark a place visited':'Marking a place visited is one tap again')};
+$('stDbl').onchange=e=>{ST.dbl=e.target.checked;stSave();toast(ST.dbl?'Double-tap a village or ward to mark it':'Double-tap marking is off')};
+$('stTrips').onchange=e=>{ST.trips=e.target.checked;stSave();drawTracks()};
+$('stBk').onchange=e=>{ST.bkRemind=e.target.checked;stSave()};
+$('stBkN').onchange=e=>{ST.bkEvery=+e.target.value;stSave()};
+$('stFog').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;ST.fog=+b.dataset.v;stSave();stDraw()});
+$('stPin').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;ST.pin=+b.dataset.v;stSave();stDraw();drawPins()});
+stDraw();
 
 load();
 }
