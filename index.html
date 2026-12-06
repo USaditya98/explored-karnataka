@@ -223,7 +223,7 @@ input.f{width:100%;font:16px Inter;padding:11px 12px;border-radius:12px;border:1
 .plan{background:var(--vi3);border-radius:14px;padding:12px 14px;margin:12px 0}
 .plan h3{font:800 18px Outfit,sans-serif;margin:0 0 6px}
 .plan ol{margin:6px 0 10px;padding-left:20px}.plan li{margin-bottom:6px}.plan li small{color:var(--mute)}
-.seg{display:flex;gap:4px;background:var(--line);border-radius:12px;padding:4px;margin:0 0 12px}
+.seg[hidden]{display:none}.seg{display:flex;gap:4px;background:var(--line);border-radius:12px;padding:4px;margin:0 0 12px}
 .seg button{flex:1;border:0;background:none;color:var(--mute);border-radius:9px;min-height:40px;font:600 14px Inter,sans-serif;cursor:pointer}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .col{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
@@ -1692,6 +1692,8 @@ let SCNID=0;
 function scene(key,cls=''){key=sk(key);const h=SCH[key],c=(l,s=45,a=1)=>`hsl(${h} ${s}% ${l}%${a<1?` / ${a}`:''})`,[t,b,body]=SCN[key](c),id='sg'+(++SCNID);
   return`<svg class="scn ${cls}" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="160" height="90" fill="url(#${id})"/>${body}</svg>`}
 
+// the picture each district card gets, chosen for what the district is known for
+const DSCENE={Belagavi:'falls',Bagalkote:'caves',Vijayapura:'heritage',Bidar:'heritage',Raichur:'rivers',Koppal:'adventure',Gadag:'temples',Dharwad:'city','Uttara Kannada':'coast',Haveri:'wild',Ballari:'peaks',Chitradurga:'heritage',Davanagere:'lakes',Shivamogga:'falls',Udupi:'islands',Chikkamagaluru:'peaks',Tumakuru:'temples','Bengaluru Urban':'city',Mandya:'dams',Hassan:'temples','Dakshina Kannada':'coast',Kodagu:'hills',Mysuru:'heritage',Chamarajanagara:'wild',Kalaburagi:'heritage',Yadgir:'heritage',Kolar:'temples',Chikkaballapura:'hills','Bengaluru Rural':'gardens','Bengaluru South':'adventure',Vijayanagara:'heritage'};
 const CFIRST=['falls','heritage','temples','coast','hills'];   // the bucket lists travellers ask for first
 let COLSEL=null;   // 'falls' (a curated theme) or 'u_<id>' (one of your own)
 let CV={view:'grid',cc:null,title:''};
@@ -1731,16 +1733,23 @@ function drawCols(){
   if(!T.length)return;
   document.querySelectorAll('#colMode [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===COLMODE));
   let cc=null;if(COLSEL&&COLSEL.startsWith('u_')){cc=CUST.find(c=>'u_'+c.id===COLSEL)||null;if(!cc)COLSEL=null}
-  const by=COLMODE==='district'&&!COLSEL,one=!by&&!cc&&COLSEL&&COLS[COLSEL]?COLSEL:null;
-  const view=by?'district':cc?'custom':one?'one':'grid';
-  $('colMode').hidden=view==='one'||view==='custom';$('colSearch').hidden=view==='one'||view==='custom';if($('colSearch').hidden)$('colQ').value='';colFind();
+  let dsel=null;if(COLSEL&&COLSEL.startsWith('d:')){dsel=D.find(d=>'d:'+d.n===COLSEL)||null;if(!dsel)COLSEL=null}
+  const by=COLMODE==='district'&&!COLSEL,one=!by&&!cc&&!dsel&&COLSEL&&COLS[COLSEL]?COLSEL:null;
+  const view=by?'dgrid':dsel?'district':cc?'custom':one?'one':'grid',inner=view==='one'||view==='custom'||view==='district';
+  $('colMode').hidden=inner;$('colSearch').hidden=inner;if($('colSearch').hidden)$('colQ').value='';colFind();
   const all=allPlaces();
   $('colTitle').textContent='Collections';
   let grid='',single='',dist='',sum='',rows=[],title='';
+  const tile=(k,ic,hue,title,n,of)=>`<button class="ctile big" data-cset="${k}" style="--h:${hue}"><span class="im">${ic}</span><span class="tx"><b>${esc(title)}</b><small>${of?`${n} of ${of} visited`:'No places yet'}</small><div class="pb"><i style="width:${of?n/of*100:0}%"></i></div></span></button>`;
+  const inD=d=>all.filter(p=>byId[p.it.t]?.dt===d.n);
   if(by){
-    const g={};all.forEach(p=>{const dn=byId[p.it.t]?.dt;if(dn)(g[dn]??=[]).push(p)});
-    const ds=D.slice().sort((a,b)=>nm(a).localeCompare(nm(b))).filter(d=>g[d.n]);ds.forEach(d=>rows.push(...g[d.n]));
-    dist=ds.map(d=>{const its=g[d.n],n=its.filter(p=>itemDone(p.it)).length;return`<div class="col"><h3>${esc(nm(d))}<span>${n} / ${its.length}</span></h3>${its.map(p=>placeRow(p,'',p.col)).join('')}</div>`}).join('');
+    const ds=D.slice().sort((a,b)=>nm(a).localeCompare(nm(b))).map(d=>({d,its:inD(d)})).filter(x=>x.its.length);
+    const nDone=all.filter(p=>itemDone(p.it)).length;
+    sum=`<div class="csum"><div><b>${nDone}</b> of ${all.length} places visited</div><div class="pb"><i style="width:${all.length?nDone/all.length*100:0}%"></i></div><small class="muted">${ds.length} districts. Tap one to see its places.</small></div>`;
+    grid=`<div class="cgrid">${ds.map(({d,its})=>{const sc=DSCENE[d.n]||'pin';return tile('d:'+d.n,scene(sc),SCH[sc],nm(d),its.filter(p=>itemDone(p.it)).length,its.length)}).join('')}</div>`;
+  }else if(dsel){
+    const sc=DSCENE[dsel.n]||'pin',o=nearOrigin();title=nm(dsel);rows=inD(dsel);const n=rows.filter(p=>itemDone(p.it)).length;
+    single=`<button class="back" data-cback>← All districts</button><div class="hero">${scene(sc)}</div><div class="col"><h3>${esc(title)}<span>${n} / ${rows.length}</span></h3><div class="pb"><i style="width:${rows.length?n/rows.length*100:0}%"></i></div></div><div class="plist">${rows.map(p=>placeRow(p,Math.round(dkm(o.ll,p.it.ll))+' km',p.col)).join('')}</div><p class="muted">Distances are straight-line from ${esc(o.name)}.</p>`;
   }else if(one){
     const c=COLS[one];title=c.title;rows=c.items.map((it,j)=>({k:one,j,it,col:c.title}));const n=rows.filter(p=>itemDone(p.it)).length,o=nearOrigin();
     single=`<button class="back" data-cback>← All collections</button><div class="hero">${scene(one)}</div><div class="col"><h3>${esc(c.title)}<span>${n} / ${rows.length}</span></h3><div class="pb"><i style="width:${n/rows.length*100}%"></i></div></div><div class="plist">${rows.map(p=>placeRow(p,Math.round(dkm(o.ll,p.it.ll))+' km')).join('')}</div><p class="muted">Distances are straight-line from ${esc(o.name)}.</p>`;
@@ -1749,7 +1758,6 @@ function drawCols(){
     single=`<button class="back" data-cback>← All collections</button><div class="hero">${scene(cc.e)}</div><div class="col"><h3>${esc(cc.n)}<span>${n} / ${rows.length}</span></h3><div class="pb"><i style="width:${rows.length?n/rows.length*100:0}%"></i></div></div><div class="plist">${rows.map(p=>placeRow(p,Math.round(dkm(o.ll,p.it.ll))+' km','',true)).join('')||'<p class="muted">Nothing here yet. Search above to add places, or pick places in any collection with Select → Collection.</p>'}</div>`;
   }else{
     const ck=Object.keys(COLS),keys=ck.slice().sort((a,b)=>((CFIRST.indexOf(a)+1)||99)-((CFIRST.indexOf(b)+1)||99)||COLS[b].items.length-COLS[a].items.length);
-    const tile=(k,ic,hue,title,n,of)=>`<button class="ctile big" data-cset="${k}" style="--h:${hue}"><span class="im">${ic}</span><span class="tx"><b>${esc(title)}</b><small>${of?`${n} of ${of} visited`:'No places yet'}</small><div class="pb"><i style="width:${of?n/of*100:0}%"></i></div></span></button>`;
     const mine=CUST.map((c,i)=>{const rs=custRows(c);return tile('u_'+c.id,scene(c.e),(i*47+200)%360,c.n,rs.filter(p=>itemDone(p.it)).length,rs.length)}).join('');
     const nDone=all.filter(p=>itemDone(p.it)).length;
     sum=`<div class="csum"><div><b>${nDone}</b> of ${all.length} places visited</div><div class="pb"><i style="width:${all.length?nDone/all.length*100:0}%"></i></div><small class="muted">Visit the village or ward a place is in to tick it off.</small></div>`;
@@ -1761,12 +1769,12 @@ function drawCols(){
   for(const k of[...SEL.keys])if(!CURROWS.has(k))SEL.keys.delete(k);
   $('colSum').innerHTML=sum;$('colGrid').innerHTML=grid;$('colOne').innerHTML=single;$('cols').innerHTML=dist;
   $('ccAdd').hidden=!cc;
-  $('selTools').innerHTML=view==='grid'?'':SEL.on?`<div class="selrow"><button class="btn ghost" data-sel="all">Select all unvisited</button><button class="btn ghost" data-sel="none">Clear</button><button class="btn vi" data-sel="off">Done</button></div>`
-    :`<div class="selrow"><button class="btn vi" data-sel="on">Select</button>${view==='district'?'':'<button class="btn ghost" data-cmap>Show on map</button>'}${view==='custom'?'<button class="btn ghost" data-ccedit>Edit</button>':''}</div>`;
+  $('selTools').innerHTML=view==='grid'||view==='dgrid'?'':SEL.on?`<div class="selrow"><button class="btn ghost" data-sel="all">Select all unvisited</button><button class="btn ghost" data-sel="none">Clear</button><button class="btn vi" data-sel="off">Done</button></div>`
+    :`<div class="selrow"><button class="btn vi" data-sel="on">Select</button><button class="btn ghost" data-cmap>Show on map</button>${view==='custom'?'<button class="btn ghost" data-ccedit>Edit</button>':''}</div>`;
   drawSelBar();
 }
 function drawSelBar(){
-  const b=$('selBar');if(!SEL.on||XT!=='col'||CV.view==='grid'){b.hidden=true;return}
+  const b=$('selBar');if(!SEL.on||XT!=='col'||CV.view==='grid'||CV.view==='dgrid'){b.hidden=true;return}
   const n=SEL.keys.size,keep=$('selDate')&&$('selDate').value,off=n?'':' disabled';
   b.hidden=false;
   b.innerHTML=`<div class="top2"><span>${n} selected</span><label>Visited on <input type="date" id="selDate" max="${isoDay(Date.now())}" value="${keep||isoDay(Date.now())}"></label></div>
