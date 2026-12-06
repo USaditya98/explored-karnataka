@@ -73,6 +73,7 @@ saved copy, change the cache names at the top of `sw.js` (`ka-shell-v3`, `ka-dat
 | `riverdb.json` | River explorer: 30 major rivers with course, districts, taluks, tributaries, flow direction and notes. Computed from the river lines in `rivers.json`; source and end notes are hand-written |
 | `riverfeat.json` | 45 dams, reservoirs and waterfalls on the explorer rivers, with positions (from OpenStreetMap) |
 | `rivervil.json` | About 3,500 villages within 2 km of the explorer rivers, in order from the source (picked from the village points in `vindex.json`) |
+| `badgedata.json` | What the river, peak and history badges count: villages on river banks, villages near the five highest peaks, and the tourist places each era page lists |
 | `eras.json` | 27 history periods: approximate district shading, capitals, sites, trade routes |
 | `base.json`, `rivers.json`, `forests.json`, `protected.json`, `mountains.json`, `roads.json` | base map layers |
 | `taluk_detail.json`, `ward_full.json` | detailed boundaries for the coordinates export |

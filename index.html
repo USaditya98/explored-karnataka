@@ -898,6 +898,33 @@ const pid=it=>it.n+'@'+it.ll.join(',');   // one id per real place, whatever col
 const MEM=new Map(),UNIQ=[];Object.entries(COLS).forEach(([k,c])=>c.items.forEach((it,j)=>{const id=pid(it);if(!MEM.has(id)){MEM.set(id,[]);UNIQ.push({k,j,it,col:c.title})}MEM.get(id).push(k)}));
 const itemDone=it=>!!(V[it.v]||(it.w&&V[it.w])||(it.t&&V[it.t]));
 function stats(){const s=totals();const tt=new Set([...s.vt,...s.pv].filter(Boolean));return{...s,tt}}
+// river, terrain and history badges use badgedata.json (villages along each river, villages near the five highest peaks, the places each era page lists)
+let BDATA=null;getJSON('badgedata.json').then(d=>{BDATA=d;if($('bgrid'))drawBadges()}).catch(()=>{});
+const UBY=new Map(UNIQ.map(p=>[pid(p.it),p.it]));
+function trailBadges(){
+  const bd=BDATA||{rv:{},pk:{},er:{}},vis=l=>l.filter(i=>V[i]).length,rn=Object.entries(bd.rv),on=rn.filter(([,l])=>vis(l)>0).length;
+  const all=new Set(rn.flatMap(([,l])=>l)),west=['Sharavati','Kalinadi','Netravati','Kumaradhari','Gangavalli Or Bedti R','Aghnashini Or Tadri','Sita'];
+  const pk=Object.entries(bd.pk).filter(([,l])=>vis(l)>0).length;
+  const tr=id=>{const l=bd.er[id]||[];return l.filter(p=>UBY.has(p)&&itemDone(UBY.get(p))).length};
+  const eraN=Object.keys(bd.er).filter(id=>tr(id)>0).length;
+  return[
+    ['rv1','Riverside','Visit a village on the bank of a major river',vis([...all]),1,'R'],
+    ['rv10','River wanderer','Visit 10 villages on river banks',vis([...all]),10,'R10'],
+    ['rvc','Cauvery trail','Visit 5 villages along the Cauvery',vis(bd.rv.Cauvery||[]),5,'C'],
+    ['rvk','Krishna trail','Visit 5 villages along the Krishna',vis(bd.rv.Krishna||[]),5,'K'],
+    ['rvt','Tungabhadra trail','Visit 5 villages along the Tungabhadra',vis(bd.rv.Tungabhadra||[]),5,'TB'],
+    ['rvn','Many rivers','Visit river-bank villages on 5 different rivers',on,5,'R5'],
+    ['rvw','Coastal rivers','River-bank villages on 3 west-flowing rivers',west.filter(n=>vis(bd.rv[n]||[])>0).length,3,'W'],
+    ['pk1','Hill walker','Visit a village near one of the 5 highest peaks',pk,1,'P1'],
+    ['pk3','Peak chaser','Villages near 3 of the 5 highest peaks',pk,3,'P3'],
+    ['pk5','Roof of Karnataka','Villages near all 5 highest peaks',pk,5,'P5'],
+    ['ermau','Mauryan trail','Visit all 3 Mauryan places',tr('mauryan'),3,'MA'],
+    ['erbad','Badami Chalukya trail','Visit Aihole, Pattadakal and Mahakuta',tr('badami'),3,'BC'],
+    ['erwc','Kalyani Chalukya trail','Visit all 4 Western Chalukya places',tr('wchalukya'),4,'WC'],
+    ['erhoy','Hoysala trail','Visit Somanathapura, Shravanabelagola and Doddagaddavalli',tr('hoysala'),3,'H'],
+    ['ervij','Vijayanagara trail','Visit all 4 Vijayanagara places',tr('vijayanagara'),4,'VJ'],
+    ['erbr','Mysore and Raj trail','Visit all 4 British-era places',tr('british'),4,'MY'],
+    ['ertt','Time traveller','Visit places from 6 different history eras',eraN,6,'TT']]}
 function badges(){
   const s=stats(),D=s.dists,has=l=>l.filter(d=>D.has(d)).length;
   const B=[
@@ -915,6 +942,7 @@ function badges(){
     ['w25','Namma Bengaluru','Visit 25 Bengaluru wards',s.vw.length,25,'W25'],
     ['k1000','1,000 km²','Explore 1,000 km²',Math.floor(s.a),1000,'1K'],
     ['p100k','People person','Villages home to 1 lakh people',s.pop,100000,'1L'],
+    ...trailBadges(),
     ...Object.entries(COLS).filter(([k,c])=>c.items.length<=60).map(([k,c])=>['c_'+k,c.title,'Finish the collection',c.items.filter(itemDone).length,c.items.length,c.title[0]])
   ];
   return B.map(([id,t,d,have,need,g])=>({id,t,d,have:Math.min(have,need),need,g,ok:have>=need}));
@@ -1086,6 +1114,56 @@ async function shareCard(){
   $('cpT').onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast('Caption copied')}catch(e){toast('Copy blocked here')}};
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-share]'))shareCard()});
+// ---------- district share card ----------
+async function distCard(dn){
+  const d=D.find(x=>x.n===dn);if(!d)return;
+  if(!T.length){toast('The map is still loading');return}
+  openS('<h3>'+esc(nm(d))+' card</h3><p class="muted">Drawing the map…</p>');
+  await loadT().catch(()=>{});
+  const s=stats(),B=badges().filter(b=>b.ok).length,story=CARD==='story',tk=T.filter(t=>t.dt===dn),tkIds=new Set(tk.map(t=>t.id));
+  const vv=s.vv.filter(i=>V[i]&&tkIds.has(V[i].tk));
+  try{await Promise.all([...new Set(vv.map(i=>V[i].tk))].map(t=>loadTile(t)))}catch(e){}
+  try{await document.fonts.ready}catch(e){}
+  const nv=tk.reduce((a,t)=>a+(t.nv||0),0),tv=tk.filter(t=>V[t.id]||s.pv.has(t.id)).length,area=tk.reduce((a,t)=>a+t.a,0);
+  const its=allPlaces().filter(p=>byId[p.it.t]?.dt===dn),pd=its.filter(p=>itemDone(p.it)).length;
+  const W=1080,H=story?1920:1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const VI='#c2512f',VI2='#e58e6d',VI3='#fbe0d2',INK='#2a1f1a',MUTE='#76675d';
+  const box=(X,Y,w,h,r,fill)=>{x.fillStyle=fill;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);x.fill()};
+  x.fillStyle='#fbfaf7';x.fillRect(0,0,W,H);x.fillStyle=VI;x.fillRect(0,0,W,300);
+  x.fillStyle='#fff';x.font='600 36px Inter, sans-serif';x.fillText("I've been exploring",64,84);
+  x.font='800 112px Outfit, sans-serif';x.fillText(d.n,58,196,W-120);
+  x.font="600 44px Inter, 'Noto Sans Kannada', sans-serif";x.fillText((d.k?d.k+'  ·  ':'')+'Karnataka',64,262,W-128);
+  const bx=d.b,top=330,bot=1060,[ax,ay]=P(bx[0],bx[3]),[cx2,cy2]=P(bx[2],bx[1]);
+  const k=Math.min((W-140)/(cx2-ax),(bot-top)/(cy2-ay)),ox=(W-(cx2-ax)*k)/2,oy=top+((bot-top)-(cy2-ay)*k)/2;
+  const tr=(lo,la)=>{const[px,py]=P(lo,la);return[ox+(px-ax)*k,oy+(py-ay)*k]};
+  const path=rs=>{x.beginPath();for(const r of rs){r.forEach(([lo,la],i)=>{const[a,b]=tr(lo,la);i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath()}};
+  for(const t of tk){path(t.r);x.fillStyle=(V[t.id])?VI2:s.pv.has(t.id)?VI3:'#efecf3';x.fill();x.strokeStyle='#d6d0df';x.lineWidth=2;x.stroke()}
+  x.fillStyle=VI;for(const i of vv){const u=byId[i];if(u&&u.r){path(u.r);x.fill();const[a,b]=tr(u.l[0],u.l[1]);x.beginPath();x.arc(a,b,8,0,7);x.fill()}}
+  path(d.r);x.strokeStyle='#8c839a';x.lineWidth=4;x.stroke();
+  const st=[[vv.length.toLocaleString()+'/'+nv.toLocaleString(),'villages'],[tv+'/'+tk.length,'taluks'],[pd+'/'+its.length,'places'],[Math.round(area).toLocaleString(),'km²']];
+  const bw=(W-64*2-3*16)/4;
+  st.forEach(([v,l],i)=>{const X=64+i*(bw+16),Y=1090;box(X,Y,bw,140,22,'#fff');x.strokeStyle='#e6e2ec';x.lineWidth=2;x.stroke();
+    x.fillStyle=INK;x.font='800 44px Outfit, sans-serif';x.textAlign='center';x.fillText(v,X+bw/2,Y+72,bw-20);x.fillStyle=MUTE;x.font='500 28px Inter, sans-serif';x.fillText(l,X+bw/2,Y+112);x.textAlign='left'});
+  if(story){
+    x.fillStyle=INK;x.font='800 46px Outfit, sans-serif';x.fillText('Taluks',64,1322);
+    tk.map(t=>({n:nm(t),a:vInTaluk(t.id),of:t.nv||0})).sort((a,b)=>b.a/(b.of||1)-a.a/(a.of||1)||b.a-a.a).slice(0,7).forEach((t,i)=>{const Y=1392+i*62;
+      x.fillStyle=INK;x.font="600 30px Inter, 'Noto Sans Kannada', sans-serif";x.fillText(t.n,64,Y,430);
+      box(520,Y-20,380,18,9,'#e6e2ec');if(t.a)box(520,Y-20,Math.max(18,380*t.a/(t.of||1)),18,9,VI);
+      x.fillStyle=MUTE;x.textAlign='right';x.fillText(t.a+'/'+t.of,W-64,Y);x.textAlign='left'})}
+  x.fillStyle=MUTE;x.font='500 30px Inter, sans-serif';x.fillText(B+' badge'+(B===1?'':'s')+' · Explored Karnataka',64,H-(story?36:50),W-128);
+  const url=c.toDataURL('image/png'),pct=nv?(vv.length/nv*100).toFixed(1):'0';
+  const txt='I\'ve explored '+vv.length+' of '+nv+' villages ('+pct+'%) and '+tv+' of '+tk.length+' taluks in '+d.n+' district, Karnataka.';
+  const file=await new Promise(r=>c.toBlob(b=>r(b&&new File([b],'explored-'+dn.toLowerCase().replace(/[^a-z]+/g,'-')+'.png',{type:'image/png'})),'image/png'));
+  const canShare=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
+  openS(`<button class="xb" data-close aria-label="Close">✕</button><h3>${esc(nm(d))} card</h3><div class="seg" id="cardF"><button data-f="post" class="${story?'':'on'}">Post</button><button data-f="story" class="${story?'on':''}">Story</button></div>
+  <img class="shareimg" src="${url}" alt="Your ${esc(d.n)} district card: ${vv.length} of ${nv} villages explored">
+  <div class="row">${canShare?'<button class="btn vi" id="cardShare">Share</button>':''}<a class="btn ${canShare?'ghost':'vi'}" download="${esc(file.name)}" href="${url}" style="display:grid;place-items:center;text-decoration:none">Save image</a></div>
+  <div class="row"><button class="btn ghost" id="cpT">Copy caption</button><button class="btn ghost" data-dinfo2="${esc(dn)}">Back to district</button></div>`);
+  if(canShare)$('cardShare').onclick=async()=>{try{await navigator.share({files:[file],text:txt})}catch(e){if(e.name!=='AbortError')toast('Sharing failed. Use Save image instead.')}};
+  $('cardF').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||b.dataset.f===CARD)return;CARD=b.dataset.f;try{localStorage.setItem('explored-ka-card',CARD)}catch(err){}distCard(dn)};
+  $('cpT').onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast('Caption copied')}catch(e){toast('Copy blocked here')}};
+}
+
 
 // ---------- notes & photos ----------
 $('sheet').addEventListener('input',e=>{if(e.target.id==='nNote'&&sel&&V[sel.id]){V[sel.id].note=e.target.value.slice(0,2000);save();clearTimeout(window._nt);window._nt=setTimeout(paint,600)}});
@@ -2060,7 +2138,7 @@ async function distInfo(dn){
   const th={};its.forEach(p=>(MEM.get(pid(p.it))||[p.k]).forEach(k=>{const c=COLS[k];if(c)th[c.title]=(th[c.title]||0)+1}));
   const o=nearOrigin(),pct=(a,b)=>b?Math.min(100,a/b*100):0;
   openS(`<button class="xb" data-close aria-label="Close">✕</button><div class="hero">${scene(sc)}</div><h3>${esc(nm(d))} district</h3>${alt(d)?`<div class="altn">${esc(alt(d))}</div>`:''}
-  <div class="fl"><b>${Math.round(area).toLocaleString()}</b> km² · <b>${tk.length}</b> taluks · <b>${nv.toLocaleString()}</b> villages</div>
+  <div class="fl"><b>${Math.round(area).toLocaleString()}</b> km² · <b>${tk.length}</b> taluks · <b>${nv.toLocaleString()}</b> villages</div><div class="lnks"><button data-dshare="${esc(dn)}">Share card</button></div>
   ${DPROF&&DPROF[dn]&&(DPROF[dn].hq||DPROF[dn].best||DPROF[dn].reach)?`<div class="facts">${DPROF[dn].hq?`<div><span>Headquarters</span>${esc(DPROF[dn].hq)}</div>`:''}${DPROF[dn].best?`<div><span>Best time to visit</span>${esc(DPROF[dn].best)}</div>`:''}${DPROF[dn].reach?`<div><span>How to reach</span>${esc(DPROF[dn].reach)}</div>`:''}</div>`:''}
   <div class="pg"><span><b>${vv}</b> of ${nv.toLocaleString()} villages explored · ${tv} of ${tk.length} taluks${wd.length?` · ${wv} of ${wd.length} wards`:''}</span><div class="pb"><i style="width:${pct(vv,nv)}%"></i></div></div>
   ${its.length?`<div class="pg"><span><b>${pd}</b> of ${its.length} places visited</span><div class="pb"><i style="width:${pct(pd,its.length)}%"></i></div></div>`:''}
@@ -2071,6 +2149,7 @@ async function distInfo(dn){
   <div class="row"><button class="btn vi" data-dz="${esc(dn)}">Show on map</button></div>`);
 }
 $('sheet').addEventListener('click',e=>{
+  const sh=e.target.closest('[data-dshare]');if(sh){distCard(sh.dataset.dshare);return}
   const z=e.target.closest('[data-dz]');if(z){const tk=T.filter(t=>t.dt===z.dataset.dz);if(!tk.length)return;closeS();tab('mapV');fitB([Math.min(...tk.map(t=>t.b[0])),Math.min(...tk.map(t=>t.b[1])),Math.max(...tk.map(t=>t.b[2])),Math.max(...tk.map(t=>t.b[3]))],1.1);return}
   const t=e.target.closest('[data-dtk]');if(t){open(byId[t.dataset.dtk]);return}
   const d2=e.target.closest('[data-dinfo2]');if(d2)distInfo(d2.dataset.dinfo2)});
