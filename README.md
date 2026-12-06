@@ -8,7 +8,7 @@ It is plain HTML, CSS and JavaScript with static data files: no build step and n
 ## Using the app
 
 - **Map.** It starts empty. Open **Layers** and pick a *Show on map* chip (Districts, Taluks, Hoblis, Villages,
-  Wards, Places, Progress, Fog, Rivers, Forests, Mountains), or tick layers yourself under *Choose layers yourself*.
+  Wards, Places, Progress, District places, Taluk places, Fog, History eras, Terrain, Rivers, Forests, Mountains), or tick layers yourself under *Choose layers yourself*.
   **Names only** switches label one level each (District, Taluk, Hobli, Village, Ward) and nothing else adds names.
 - **Mark a place.** Double-tap a village or ward on the map (a single tap opens its details), or tap a place and
   choose *Mark as visited*, use the pin button ("I was here") to tap the map, or
@@ -69,6 +69,8 @@ saved copy, change the cache names at the top of `sw.js` (`ka-shell-v3`, `ka-dat
 | `ka.json` | district, taluk and Bengaluru ward boundaries |
 | `v/t*.json`, `vindex.json` | village boundaries by taluk, and the search index |
 | `hobli.json`, `gindex.json` | hoblis and gram panchayats |
+| `elevation.json` | Terrain heights on a 0.1 degree grid (about 11 km), from Open-Meteo, for elevation, contours and slope |
+| `eras.json` | 27 history periods: approximate district shading, capitals, sites, trade routes |
 | `base.json`, `rivers.json`, `forests.json`, `protected.json`, `mountains.json`, `roads.json` | base map layers |
 | `taluk_detail.json`, `ward_full.json` | detailed boundaries for the coordinates export |
 
@@ -78,4 +80,5 @@ saved copy, change the cache names at the top of `sw.js` (`ka-shell-v3`, `ka-dat
   ramSeraph and DataMeet. Bengaluru wards: BBMP 2022 map with 243 wards (the 369-ward map of November 2025 is not
   included yet). Population: 2011 census, where it matches the village.
 - Roads: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), simplified for this app.
+- Terrain heights: Open-Meteo elevation service (SRTM-based), sampled on a 0.1 degree grid. Peak heights are rounded published figures.
 - Tourist places came from a Karnataka places sheet and were located using OpenStreetMap; some pins are approximate (see review-places.csv). Descriptions, district profiles and best-season notes were compiled for this app; please report mistakes.
