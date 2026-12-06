@@ -204,6 +204,7 @@ nav svg,.ctl svg,.acts svg{width:24px;height:24px;fill:none;stroke:currentColor;
 .f-ER~.tip,.f-TR~.tip,.f-RX~.tip{display:none!important}.rxbar{--h:208}.rxl{border:0;background:none;color:hsl(208 70% 42%);font:inherit;font-weight:600;text-decoration:underline;padding:0;cursor:pointer}.rxo{font-weight:600}#gRx .rxc{fill:none;stroke:#fff;stroke-width:6px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}#gRx .rxm{fill:none;stroke:#1d6fd6;stroke-width:3.4px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}#gRx .rxt{fill:none;stroke:#5aa9e6;stroke-width:1.8px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.f-RX #gB .rv{opacity:.35}.erap{font-size:11px;color:var(--mute);margin-top:2px}.erap summary{cursor:pointer;min-height:22px}
 @media(min-width:960px){.erbar{left:20px;right:auto;width:440px;bottom:60px}}
 .sh2{font:600 13px Inter;margin:10px 0 2px;color:var(--vt)}.dsec{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card);padding:0 12px}.dsec summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:12px 0;font:600 15px Inter}.dsec summary::-webkit-details-marker{display:none}.dsec summary span{margin-left:auto;font:600 12px Inter;color:var(--mute);background:var(--bg);border-radius:20px;padding:2px 9px}.dsec summary:after{content:'+';margin-left:10px;color:var(--vt);font-size:18px}.dsec[open] summary:after{content:'−'}.dsec .muted{margin:0 0 6px}.drow{padding:8px 0;border-top:1px solid var(--line)}.drow b{display:block;font:600 14px Inter}.drow small{color:var(--mute);font-size:12.5px;line-height:1.4}
+.xb{position:sticky;top:0;float:right;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:16px;margin:-4px -2px 0 8px;cursor:pointer}.sheet h3{padding-right:44px}.row.act{margin:12px 0 4px}.row.act .btn{min-height:48px}.fl{margin:10px 0 12px;font-size:14px;color:var(--mute)}.fl b{color:var(--ink);font-weight:700}.pg{margin:10px 0;font-size:13.5px;color:var(--mute)}.pg b{color:var(--ink)}.pg .pb{height:4px}.sheet .hero{height:76px;margin:2px 0 10px}.lnks{display:flex!important;flex-wrap:wrap;gap:8px}.lnks button{width:auto!important;min-height:38px!important;padding:0 14px!important;border:1px solid var(--line)!important;border-radius:20px;font-size:13.5px!important}.hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.hl div{background:var(--bg);border-radius:14px;padding:12px 6px;text-align:center;font-size:11.5px;color:var(--mute)}.hl b{display:block;font:800 18px/1.2 Outfit;color:var(--ink);margin-bottom:2px;overflow-wrap:anywhere}.facts{margin:4px 0 12px}.facts div{padding:6px 0;font-size:14px;line-height:1.4}.facts span{display:inline;font-size:14px;color:var(--mute)}.facts span::after{content:": "}.lnks{margin:12px 0}.lnks button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;padding:0 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:600 15px Inter;cursor:pointer;text-align:left}.lnks i{font-style:normal;font-size:22px;color:var(--mute)}details.more{margin:8px 0 14px;border:1px solid var(--line);border-radius:14px;padding:0 12px}details.more summary{min-height:46px;display:flex;align-items:center;font:600 14px Inter;color:var(--mute);cursor:pointer}details.more[open] summary{border-bottom:1px solid var(--line)}details.more .kv{margin:10px 0}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
 .kv div{background:var(--bg);border-radius:12px;padding:10px;font-size:12px;color:var(--mute)}
 .kv b{display:block;font:600 15px Inter;color:var(--ink);overflow-wrap:anywhere}
@@ -807,19 +808,18 @@ function open(u){
   const plc=placesOf(u).map(placeCard).join('');
   const isT=!isV(u)&&!isW(u),tp=isT&&TPROF&&TPROF[u.n+'|'+u.dt];if(isT&&!TPROF)loadT().then(()=>{if(sel===u)open(u)});
   const sib=isT?T.filter(x=>x.dt===u.dt).sort((a,b)=>b.a-a.a):[],dA=sib.reduce((a,x)=>a+x.a,0);
-  openS(`${isT?`<div class="hero">${scene(tscene(u))}</div>`:''}<h3>${esc(nm(u))}</h3>${alt(u)?`<div class="altn">${esc(alt(u))}</div>`:''}<div class="muted">${where}</div>${tp&&tp[1]?`<p class="tnote">${esc(tp[1])}</p>`:''}<span class="badge ${v?'v':''}">${v?'Visited '+new Date(v.t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):nIn?`${nIn} ward${nIn>1?'s':''} inside visited`:'Not visited yet'}</span> ${proofTag(v)}${v?journalBox(u):''}${plc}
-  <div class="kv"><div>Area<b>${u.a<100?u.a.toFixed(3):Math.round(u.a).toLocaleString()} km²</b></div><div>Boundary length<b>${u.p.toFixed(1)} km</b></div>
-  <div>Centre point<b>${fm(u.c[1])}, ${fm(u.c[0])}</b></div><div>Boundary points<b>${u.v.toLocaleString()}</b></div>
-  <div>North-west corner<b>${fm(u.b[3])}, ${fm(u.b[0])}</b></div><div>South-east corner<b>${fm(u.b[1])}, ${fm(u.b[2])}</b></div></div>
-  ${isT?`<div class="kv" style="margin-top:-6px"><div>Villages mapped<b>${(u.nv||0).toLocaleString()}</b></div><div>Share of district area<b>${dA?(u.a/dA*100).toFixed(1):'—'}%</b></div><div>Size rank in district<b>${sib.indexOf(u)+1} of ${sib.length}</b></div><div>District<b>${esc(nm(D.find(x=>x.n===u.dt)))}</b></div></div>`:''}
-  ${isV(u)?`<div class="kv" style="margin-top:-6px"><div>Gram panchayat<b>${esc(LANG==='kn'&&u.gk?u.gk:u.gp||'—')}</b></div><div>LGD village code<b>${esc(u.lgd??'—')}</b></div>${u.pop!=null?`<div>Population (2011)<b>${(+u.pop).toLocaleString()}</b></div><div>Households (2011)<b>${(+u.hh||0).toLocaleString()}</b></div>`:''}</div>`:''}
-  ${tkU&&tkU.nv?`<div class="box"><div class="muted">Villages explored in ${esc(nm(tkU))} taluk</div><b style="font:800 22px Outfit">${vis} of ${tkU.nv}</b><div class="pb"><i style="width:${Math.min(100,vis/tkU.nv*100)}%"></i></div></div>`:''}
-  ${!isV(u)&&!isW(u)?`<p class="muted">Zoom in to mark its villages one by one${inside.length?`, or its ${inside.length} Bengaluru wards`:''}.</p>`:''}
-  <div class="row"><button class="btn ${v?'ghost':'vi'}" data-a="tog">${v?'Remove from visited':markLbl()}</button><button class="btn ghost" data-a="zoom">Zoom to area</button></div>
-  
-  <div class="row"><button class="btn ghost" data-a="near">Nearby unexplored villages</button></div>${isT?`<div class="row"><button class="btn ghost" data-dinfo2="${esc(u.dt)}">About ${esc(nm(D.find(x=>x.n===u.dt)))} district</button></div>`:''}<div id="nOut"></div>
-  <div class="row"><button class="btn ghost" data-a="coords">Show all boundary coordinates</button></div><div id="cOut"></div>
-  <div class="row"><button class="btn ghost" data-close>Close</button></div>`);
+  const ar=u.a<100?u.a.toFixed(2):Math.round(u.a).toLocaleString();
+  const hl=isT?[['Area',ar+' km²'],['Villages',(u.nv||0).toLocaleString()],['by size',(sib.indexOf(u)+1)+' of '+sib.length]]:isV(u)?[['Area',ar+' km²'],...(u.pop!=null?[['Population',(+u.pop).toLocaleString()]]:[]),['Taluk',tk?esc(nm(tk)):'—']]:[['Area',ar+' km²'],['Taluk',par?esc(nm(par)):'Bengaluru']];
+  openS(`<button class="xb" data-close aria-label="Close">✕</button>${isT?`<div class="hero">${scene(tscene(u))}</div>`:''}<h3>${esc(nm(u))}</h3>${alt(u)?`<div class="altn">${esc(alt(u))}</div>`:''}<div class="muted">${where}</div>${tp&&tp[1]?`<p class="tnote">${esc(tp[1])}</p>`:''}<span class="badge ${v?'v':''}">${v?'Visited '+new Date(v.t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):nIn?`${nIn} ward${nIn>1?'s':''} inside visited`:'Not visited yet'}</span> ${proofTag(v)}${v?journalBox(u):''}${plc}
+  <div class="row act"><button class="btn ${v?'ghost':'vi'}" data-a="tog">${v?'Remove from visited':markLbl()}</button><button class="btn ghost" data-a="zoom">Zoom to area</button></div>
+  <div class="fl">${hl.map(([k,t])=>`<b>${t}</b> ${k.toLowerCase()}`).join(' · ')}</div>
+  ${tkU&&tkU.nv?`<div class="pg"><span><b>${vis}</b> of ${tkU.nv} villages explored</span><div class="pb"><i style="width:${Math.min(100,vis/tkU.nv*100)}%"></i></div></div>`:''}
+  ${plc}
+  <div class="lnks"><button data-a="near">Nearby unexplored</button>${isT?`<button data-dinfo2="${esc(u.dt)}">About ${esc(nm(D.find(x=>x.n===u.dt)))} district</button>`:''}</div><div id="nOut"></div>
+  <details class="more"><summary>More details</summary>${!isV(u)&&!isW(u)?`<p class="muted">Zoom in to mark its villages one by one${inside.length?`, or its ${inside.length} Bengaluru wards`:''}.</p>`:''}
+  <div class="kv"><div>Boundary length<b>${u.p.toFixed(1)} km</b></div><div>Boundary points<b>${u.v.toLocaleString()}</b></div><div>Centre point<b>${fm(u.c[1])}, ${fm(u.c[0])}</b></div>
+  <div>North-west corner<b>${fm(u.b[3])}, ${fm(u.b[0])}</b></div><div>South-east corner<b>${fm(u.b[1])}, ${fm(u.b[2])}</b></div>${isT?`<div>Share of district area<b>${dA?(u.a/dA*100).toFixed(1):'—'}%</b></div>`:''}${isV(u)?`<div>Gram panchayat<b>${esc(LANG==='kn'&&u.gk?u.gk:u.gp||'—')}</b></div><div>LGD village code<b>${esc(u.lgd??'—')}</b></div>${u.pop!=null?`<div>Households (2011)<b>${(+u.hh||0).toLocaleString()}</b></div>`:''}`:''}</div>
+  <div class="row"><button class="btn ghost" data-a="coords">Show all boundary coordinates</button></div><div id="cOut"></div></details>`);
   if(v)journalFill(u.id);
 }
 async function coords(u){
@@ -1400,7 +1400,8 @@ var RXD=null,RXN=null,RXMIN=true;const RXK='explored-ka-river';try{RXN=localStor
 const RXNAME={'Hagari Or Vedavati':['Vedavati (Hagari)','ವೇದಾವತಿ'],'Gangavalli Or Bedti R':['Gangavalli (Bedti)','ಗಂಗಾವಳಿ'],'Aghnashini Or Tadri':['Aghanashini (Tadri)','ಅಘನಾಶಿನಿ'],'Kalinadi':['Kali','ಕಾಳಿ'],'Sharavati':['Sharavathi','ಶರಾವತಿ'],'Malprabha':['Malaprabha','ಮಲಪ್ರಭಾ'],'Ghatprabha':['Ghataprabha','ಘಟಪ್ರಭಾ'],'Vardha':['Varada','ವರದಾ'],'Kumadvati':['Kumudvathi','ಕುಮುದ್ವತಿ'],'Netravati':['Netravathi','ನೇತ್ರಾವತಿ'],'Hemavathi':['Hemavathi','ಹೇಮಾವತಿ'],'Lakshmantirtha':['Lakshmanatirtha','ಲಕ್ಷ್ಮಣತೀರ್ಥ'],'Arkavati':['Arkavathi','ಅರ್ಕಾವತಿ'],'Kumaradhari':['Kumaradhara','ಕುಮಾರಧಾರಾ'],'Manjra':['Manjra','ಮಂಜ್ರಾ'],'Markandeya':['Markandeya','ಮಾರ್ಕಂಡೇಯ']};
 const rxNm=r=>{const x=RXNAME[r.n];return LANG==='kn'?(x?x[1]:r.kn||r.n):(x?x[0]:r.n)};
 const rxName=n=>{const r=RXD&&RXD.find(x=>x.n===n);return r?rxNm(r):n.replace(/ R$/,'')};
-function loadRx(){return RXD?Promise.resolve(RXD):getJSON('riverdb.json').then(x=>RXD=Array.isArray(x)?x:[]).catch(()=>RXD=[])}
+var RXF=[];
+function loadRx(){return RXD?Promise.resolve(RXD):Promise.all([getJSON('riverdb.json'),getJSON('riverfeat.json').catch(()=>[])]).then(([x,f])=>{RXF=Array.isArray(f)?f:[];return RXD=Array.isArray(x)?x:[]}).catch(()=>RXD=[])}
 const rxPl=ls=>ls.map(l=>'M'+l.map(([lo,la])=>P(lo,la).map(v=>v.toFixed(2)).join(' ')).join('L')).join('');
 const rxLines=n=>{const r=RIV.find(x=>x.n===n);return r?r.l:[]};
 function rxBounds(c){let b=[1e9,1e9,-1e9,-1e9];c.path.forEach(([lo,la])=>{b=[Math.min(b[0],lo),Math.min(b[1],la),Math.max(b[2],lo),Math.max(b[3],la)]});return b}
@@ -1429,10 +1430,10 @@ function drawRx(){
    `<p class="tnf"><b>Districts, from the source:</b> ${c.dists.map(esc).join(' → ')}</p>`+
    `<details class="erap"><summary>${c.tals.length} taluks on its course</summary>${c.tals.map(t=>{const[a,b]=t.split('|');return esc(a)+' ('+esc(b)+')'}).join(', ')}</details>`+
    (c.tribs.length?`<p class="tnf"><b>Main tributaries, in order from the source:</b> ${trs}${c.minor?` and ${c.minor} smaller streams`:''}.</p>`:c.minor?`<p class="tnf"><b>Tributaries:</b> ${c.minor} smaller streams.</p>`:'')+
-   (c.dams?`<p class="tnf"><b>Dams and falls:</b> ${esc(c.dams)}</p>`:'')+
+   (()=>{const ff=RXF.filter(x=>x.r===c.n),dm=ff.filter(x=>x.k==='dam').map(x=>x.n),fl=ff.filter(x=>x.k==='fall').map(x=>x.n);return (dm.length?`<p class="tnf"><b>Dams and reservoirs:</b> ${dm.map(esc).join(', ')}.</p>`:c.dams?`<p class="tnf"><b>Dams and falls:</b> ${esc(c.dams)}</p>`:'')+(fl.length?`<p class="tnf"><b>Waterfalls:</b> ${fl.map(esc).join(', ')}.</p>`:'')})()+
    (c.partial?`<p class="tnf">The river line in this map data has gaps, so its course may look broken.</p>`:'')+
    (c.dir?'':`<p class="tnf">The flow direction could not be worked out for this river.</p>`)+
-   `<div class="erap">The course, districts, taluks and tributaries come from the river lines in this app and may miss small streams. Source and end notes were written by hand; please report mistakes.</div></div>`;
+   `<div class="erap">The course, districts, taluks and tributaries come from the river lines in this app and may miss small streams. Brown squares are dams and reservoirs and teal diamonds are waterfalls, from OpenStreetMap (only those near these rivers are shown). Source and end notes were written by hand; please report mistakes.</div></div>`;
   bar.classList.toggle('min',RXMIN);
   drawRxM();
 }
@@ -1445,6 +1446,7 @@ function drawRxM(){
     pt=[[r,0],[-r*.8,r*.7],[-r*.8,-r*.7]].map(([x,y])=>`${(q[0]+x*Math.cos(ang)-y*Math.sin(ang)).toFixed(2)},${(q[1]+x*Math.sin(ang)+y*Math.cos(ang)).toFixed(2)}`).join(' ');
     h+=`<polygon points="${pt}" style="fill:#fff;stroke:#1d6fd6;stroke-width:${1.2*s}px;stroke-linejoin:round"/>`}
   c.tribs.forEach(t=>{const[a,b]=P(...t.at);h+=`<circle cx="${a}" cy="${b}" r="${3.4*s}" style="fill:#5aa9e6;stroke:#fff;stroke-width:${1*s}px"><title>${esc(rxName(t.n))} joins here</title></circle>`+(view.w<150||t.km>=100?tx(a,b-6*s,rxName(t.n),9.5):'')});
+  RXF.filter(x=>x.r===c.n).forEach(x=>{const[a,b]=P(...x.p);h+=x.k==='dam'?`<rect x="${a-4*s}" y="${b-4*s}" width="${8*s}" height="${8*s}" style="fill:#b5651d;stroke:#fff;stroke-width:${1.2*s}px"/>`:`<polygon points="${a},${b-5.5*s} ${a+4.5*s},${b} ${a},${b+5.5*s} ${a-4.5*s},${b}" style="fill:#0e9aa7;stroke:#fff;stroke-width:${1.2*s}px"/>`;if(view.w<120)h+=tx(a,b+(x.k==='dam'?-7:-8)*s,x.n.replace(/ (.*)/,''),9)});
   const[sa,sb]=P(...c.src),[ma,mb]=P(...c.mouth);
   h+=`<circle cx="${sa}" cy="${sb}" r="${5.5*s}" style="fill:#fff;stroke:#1d6fd6;stroke-width:${2.4*s}px"/>`+tx(sa,sb-9*s,c.lab[0],10.5);
   h+=`<rect x="${ma-5*s}" y="${mb-5*s}" width="${10*s}" height="${10*s}" rx="${2*s}" style="fill:#1d6fd6;stroke:#fff;stroke-width:${1.6*s}px"/>`+tx(ma,mb+16*s,c.lab[1],10.5);
@@ -2036,18 +2038,16 @@ async function distInfo(dn){
   const its=allPlaces().filter(p=>byId[p.it.t]?.dt===dn),pd=its.filter(p=>itemDone(p.it)).length,sc=DSCENE[dn]||'pin';
   const th={};its.forEach(p=>(MEM.get(pid(p.it))||[p.k]).forEach(k=>{const c=COLS[k];if(c)th[c.title]=(th[c.title]||0)+1}));
   const o=nearOrigin(),pct=(a,b)=>b?Math.min(100,a/b*100):0;
-  openS(`<div class="hero">${scene(sc)}</div><h3>${esc(nm(d))} district</h3>${alt(d)?`<div class="altn">${esc(alt(d))}</div>`:''}
-  <div class="kv"><div>Area<b>${Math.round(area).toLocaleString()} km²</b></div><div>Taluks<b>${tk.length}</b></div>
-  <div>Villages mapped<b>${nv.toLocaleString()}</b></div><div>Centre point<b>${d.l[1].toFixed(4)}, ${d.l[0].toFixed(4)}</b></div>
-  ${DPROF&&DPROF[dn]&&DPROF[dn].hq?`<div>Headquarters<b>${esc(DPROF[dn].hq)}</b></div><div>Division<b>${esc(DPROF[dn].div)}</b></div>`:''}<div>Share of Karnataka<b>${(area/TOTAL*100).toFixed(1)}%</b></div><div>Straight-line from ${esc(o.name)}<b>${Math.round(dkm(o.ll,[d.l[0],d.l[1]]))} km</b></div>${DPROF&&DPROF[dn]&&DPROF[dn].best?`<div style="grid-column:1/-1">Best time to visit<b>${esc(DPROF[dn].best)}</b></div><div style="grid-column:1/-1">How to reach<b>${esc(DPROF[dn].reach)}</b></div>`:''}</div>
-  <div class="box"><div class="muted">Villages explored</div><b style="font:800 22px Outfit">${vv} of ${nv.toLocaleString()}</b><div class="pb"><i style="width:${pct(vv,nv)}%"></i></div>
-  <div class="muted" style="margin-top:8px">${tv} of ${tk.length} taluks visited${wd.length?` · ${wv} of ${wd.length} Bengaluru wards`:''}</div></div>
-  ${its.length?`<div class="box" style="margin-top:10px"><div class="muted">Places to see</div><b style="font:800 22px Outfit">${pd} of ${its.length} visited</b><div class="pb"><i style="width:${pct(pd,its.length)}%"></i></div>
-  <div class="muted" style="margin-top:8px">${Object.entries(th).sort((a,b)=>b[1]-a[1]).map(([t,n])=>esc(t)+' '+n).join(' · ')}</div></div>`:''}
+  openS(`<button class="xb" data-close aria-label="Close">✕</button><div class="hero">${scene(sc)}</div><h3>${esc(nm(d))} district</h3>${alt(d)?`<div class="altn">${esc(alt(d))}</div>`:''}
+  <div class="fl"><b>${Math.round(area).toLocaleString()}</b> km² · <b>${tk.length}</b> taluks · <b>${nv.toLocaleString()}</b> villages</div>
+  ${DPROF&&DPROF[dn]&&(DPROF[dn].hq||DPROF[dn].best||DPROF[dn].reach)?`<div class="facts">${DPROF[dn].hq?`<div><span>Headquarters</span>${esc(DPROF[dn].hq)}</div>`:''}${DPROF[dn].best?`<div><span>Best time to visit</span>${esc(DPROF[dn].best)}</div>`:''}${DPROF[dn].reach?`<div><span>How to reach</span>${esc(DPROF[dn].reach)}</div>`:''}</div>`:''}
+  <div class="pg"><span><b>${vv}</b> of ${nv.toLocaleString()} villages explored · ${tv} of ${tk.length} taluks${wd.length?` · ${wv} of ${wd.length} wards`:''}</span><div class="pb"><i style="width:${pct(vv,nv)}%"></i></div></div>
+  ${its.length?`<div class="pg"><span><b>${pd}</b> of ${its.length} places visited</span><div class="pb"><i style="width:${pct(pd,its.length)}%"></i></div></div>`:''}
   ${profHTML(dn)}
+  <details class="more"><summary>More details</summary><div class="kv"><div>Centre point<b>${d.l[1].toFixed(4)}, ${d.l[0].toFixed(4)}</b></div>${DPROF&&DPROF[dn]&&DPROF[dn].div?`<div>Division<b>${esc(DPROF[dn].div)}</b></div>`:''}<div>Share of Karnataka<b>${(area/TOTAL*100).toFixed(1)}%</b></div><div>Straight-line from ${esc(o.name)}<b>${Math.round(dkm(o.ll,[d.l[0],d.l[1]]))} km</b></div></div></details>
   <h3 class="sh" style="margin-top:14px">Taluks</h3>
   ${tk.map(t=>`<button class="item" data-dtk="${t.id}"><span class="th">${scene(tscene(t))}</span><span class="m"><b>${esc(nm(t))}</b><small>${Math.round(t.a).toLocaleString()} km² · ${vInTaluk(t.id)} of ${t.nv||0} villages</small></span><span class="badge ${V[t.id]?'v':''}">${V[t.id]?'Visited':'Not yet'}</span></button>`).join('')}
-  <div class="row"><button class="btn vi" data-dz="${esc(dn)}">Show on map</button><button class="btn ghost" data-close>Close</button></div>`);
+  <div class="row"><button class="btn vi" data-dz="${esc(dn)}">Show on map</button></div>`);
 }
 $('sheet').addEventListener('click',e=>{
   const z=e.target.closest('[data-dz]');if(z){const tk=T.filter(t=>t.dt===z.dataset.dz);if(!tk.length)return;closeS();tab('mapV');fitB([Math.min(...tk.map(t=>t.b[0])),Math.min(...tk.map(t=>t.b[1])),Math.max(...tk.map(t=>t.b[2])),Math.max(...tk.map(t=>t.b[3]))],1.1);return}

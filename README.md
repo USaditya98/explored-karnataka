@@ -71,6 +71,7 @@ saved copy, change the cache names at the top of `sw.js` (`ka-shell-v3`, `ka-dat
 | `hobli.json`, `gindex.json` | hoblis and gram panchayats |
 | `elevation.json` | Terrain heights on a 0.1 degree grid (about 11 km), from Open-Meteo, for elevation, contours and slope |
 | `riverdb.json` | River explorer: 30 major rivers with course, districts, taluks, tributaries, flow direction and notes. Computed from the river lines in `rivers.json`; source and end notes are hand-written |
+| `riverfeat.json` | 45 dams, reservoirs and waterfalls on the explorer rivers, with positions (from OpenStreetMap) |
 | `eras.json` | 27 history periods: approximate district shading, capitals, sites, trade routes |
 | `base.json`, `rivers.json`, `forests.json`, `protected.json`, `mountains.json`, `roads.json` | base map layers |
 | `taluk_detail.json`, `ward_full.json` | detailed boundaries for the coordinates export |
@@ -81,5 +82,6 @@ saved copy, change the cache names at the top of `sw.js` (`ka-shell-v3`, `ka-dat
   ramSeraph and DataMeet. Bengaluru wards: BBMP 2022 map with 243 wards (the 369-ward map of November 2025 is not
   included yet). Population: 2011 census, where it matches the village.
 - Roads: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), simplified for this app.
+- Dams and waterfalls on the river explorer: OpenStreetMap contributors (ODbL), queried in December 2026 and filtered to named features near the rivers.
 - Terrain heights: Open-Meteo elevation service (SRTM-based), sampled on a 0.1 degree grid. Peak heights are rounded published figures.
 - Tourist places came from a Karnataka places sheet and were located using OpenStreetMap; some pins are approximate (see review-places.csv). Descriptions, district profiles and best-season notes were compiled for this app; please report mistakes.
