@@ -324,6 +324,17 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
 .jph figure.big img{aspect-ratio:auto;cursor:zoom-out}
 .jph .del{position:absolute;top:4px;right:4px;border:0;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;font:700 12px Inter,sans-serif;min-width:30px;height:30px;padding:0 8px;cursor:pointer}
 .jdate{display:flex;align-items:center;gap:10px;margin:6px 0 8px;font-size:14px}.jdate input{flex:1;margin:0;min-width:0}
+.selrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.selrow .btn{flex:1 1 auto;min-height:44px;padding:0 14px;font-size:14px}
+.selbar{position:sticky;bottom:10px;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-top:14px;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.selbar .top2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-weight:700}
+.selbar .top2 label{display:flex;align-items:center;gap:6px;font:500 13px Inter,sans-serif;color:var(--mute)}.selbar .top2 input{font:14px Inter,sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 8px;min-width:0}
+.selbar .acts2{display:flex;flex-wrap:wrap;gap:8px}.selbar .acts2 .btn{flex:1 1 auto;min-height:44px;padding:0 12px;font-size:14px}.selbar .btn[disabled]{opacity:.45;pointer-events:none}
+.ci.pick i{background:var(--co);border-color:var(--co)}
+.ctile.new{border-style:dashed;background:none}
+.star.rm{font-size:16px;color:var(--mute)}
+.emo{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.emo button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:22px;cursor:pointer;padding:0}.emo button.on{border-color:var(--vi);background:var(--vi3)}
+#ccAdd{margin:0 0 12px}#ccAdd label{font:600 13px Inter,sans-serif;color:var(--mute);display:block;margin-bottom:4px}#ccRes{margin-top:8px}
+#gNr .nrp.done circle{fill:#2e9d5b}
 @media(min-width:960px){.cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}#nrList,#nrTal,#wlList,#colOne .plist,#vJournal .jlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}#nrList>p,#nrTal>p,#wlList>p{grid-column:1/-1}.trk.nrbar{bottom:60px}}
 </style>
 </head>
@@ -400,9 +411,12 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
     </div>
     <div id="xCol" hidden>
     <h2 id="colTitle">Collections</h2>
-    <p class="muted">Visit the village or ward a place is in to tick it off. Tap ★ to add it to your list.</p>
+    <p class="muted">Visit the village or ward a place is in to tick it off. Tap ★ for your list, or Select to mark several at once. Make your own collections with ＋ New collection.</p>
     <div class="seg" id="colMode"><button data-m="theme">By theme</button><button data-m="district">By district</button></div>
+    <div id="selTools"></div>
+    <div id="ccAdd" hidden><label for="ccQ">Add places</label><input class="f" id="ccQ" placeholder="Search a place, village or taluk" autocomplete="off" aria-controls="ccRes"><div id="ccRes"></div></div>
     <div id="colGrid"></div><div id="colOne"></div><div id="cols"></div>
+    <div class="selbar" id="selBar" hidden></div>
     </div>
     <div id="xWish" hidden>
     <h2>My list</h2>
@@ -653,7 +667,7 @@ svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId)||!drag)return;p
 const up=e=>{ptrs.delete(e.pointerId);if(!drag)return;
   if(!drag.moved&&!drag.pinch){
     if(mode){const m=toMap(e.clientX,e.clientY),[lo,la]=L(m.x,m.y);setMode(false);visitAt(lo,la)}
-    else if(drag.tgt){const d=drag.tgt.dataset;if(d.pl){const[pk,pj]=d.pl.split(':');goPlace(COLS[pk].items[+pj])}else if(d.id)tapUnit(d.id);else if(d.h)info(HOB.find(x=>x.id===d.h),'h');else if(d.fo!=null)info(FOR[+d.fo],'fo');else if(d.pa!=null)info(PRO[+d.pa],'pa')}
+    else if(drag.tgt){const d=drag.tgt.dataset;if(d.pl){const[pk,pj]=d.pl.split(':');goPlace(colItem(pk,+pj))}else if(d.id)tapUnit(d.id);else if(d.h)info(HOB.find(x=>x.id===d.h),'h');else if(d.fo!=null)info(FOR[+d.fo],'fo');else if(d.pa!=null)info(PRO[+d.pa],'pa')}
   } else if(drag.moved)labels();
   if(!ptrs.size)drag=null};
 // One tap opens a place; a quick second tap on the same village or ward marks it visited (Settings → Visits).
@@ -744,7 +758,7 @@ function placesOf(u){
   if(!PBU){PBU={};for(const[k,c]of Object.entries(COLS))c.items.forEach((it,j)=>{for(const id of new Set([it.w,it.v]))if(id)(PBU[id]??=[]).push({k,j,it,col:c.title})})}
   return PBU[u.id]||[];
 }
-const placeCard=p=>`<div class="place"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div><small>Tourist place · ${esc(p.col)}</small><h4>${esc(exName(p.it))}</h4></div>${starBtn(p.k,p.it)}</div>${p.it.d?`<p>${esc(p.it.d)}</p>`:''}${p.it.s?`<p class="best"><b>Best time</b> ${esc(p.it.s)}</p>`:''}<a class="btn vi" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${p.it.ll[1]},${p.it.ll[0]}">Directions in Google Maps</a></div>`;
+const placeCard=p=>`<div class="place"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div><small>Tourist place · ${esc(p.col)}</small><h4>${esc(exName(p.it))}</h4></div>${starBtn(p.k,p.it)}</div>${p.it.d?`<p>${esc(p.it.d)}</p>`:''}${p.it.s?`<p class="best"><b>Best time</b> ${esc(p.it.s)}</p>`:''}<a class="btn vi" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${p.it.ll[1]},${p.it.ll[0]}">Directions in Google Maps</a><button class="btn ghost" data-addcol="${p.k}:${p.j}" style="margin-top:8px;width:100%">Add to collection</button></div>`;
 function open(u){
   if(!u)return;if(u.id&&u.id[0]==='k')return info(u,'kw');sel=u;paint();const v=V[u.id],fm=x=>x.toFixed(5),par=isW(u)&&byId[u.pt];
   const tk=isV(u)&&byId[u.tk];
@@ -872,13 +886,16 @@ function drawBadges(){
   drawCols();
 }
 let COLMODE='theme';try{COLMODE=localStorage.getItem('explored-ka-colmode')||'theme'}catch(e){}
-$('colMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;COLMODE=b.dataset.m;try{localStorage.setItem('explored-ka-colmode',COLMODE)}catch(err){}COLSEL=null;drawCols()});
+$('colMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;COLMODE=b.dataset.m;try{localStorage.setItem('explored-ka-colmode',COLMODE)}catch(err){}selReset();COLSEL=null;drawCols()});
 async function goPlace(it){
   tab('mapV');const[lo,la]=it.ll;fitB([lo-.02,la-.02,lo+.02,la+.02],1);
   if(it.w&&byId[it.w]){fitB(byId[it.w].b,2.2);open(byId[it.w]);return}
+  if(!it.v&&it.t&&byId[it.t]){fitB(byId[it.t].b,1.6);open(byId[it.t]);return}   // a taluk added to your own collection
   try{await loadTile(it.t);const u=byId[it.v];if(u){fitB(u.b,2.2);open(u)}}catch(err){toast('Could not load that place')}
 }
-const onPlaceTap=e=>{const b=e.target.closest('[data-col]');if(b)e.preventDefault();if(b)goPlace(COLS[b.dataset.col].items[+b.dataset.j])};
+const onPlaceTap=e=>{const b=e.target.closest('[data-col]');if(!b)return;e.preventDefault();
+  if(SEL.on&&XT==='col'&&b.closest('#xCol')){togglePick(b);return}   // while selecting, a tap picks instead of opening
+  goPlace(colItem(b.dataset.col,+b.dataset.j))};
 ['cols','colOne','nrList','wlList'].forEach(i=>$(i).addEventListener('click',onPlaceTap));$('exList').addEventListener('click',onPlaceTap);$('exPlanOut').addEventListener('click',onPlaceTap);
 
 // ---------- what to visit now ----------
@@ -1097,7 +1114,7 @@ const cp=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}ca
 async function bkBuild(withPhotos=true){
   const visits={},photos={};
   for(const k in V){visits[k]={...V[k]};if(withPhotos)for(const key of photoKeys(k)){try{const p=await PH.get(key);if(p)photos[key]=p}catch(e){}}}
-  return{app:'explored-ka',v:4,when:new Date().toISOString(),visits,photos,tracks:TRK,wish:[...WISH]};
+  return{app:'explored-ka',v:4,when:new Date().toISOString(),visits,photos,tracks:TRK,wish:[...WISH],custom:CUST};
 }
 function bkStat(){
   const n=Object.keys(V).length,s=$('bkStat');if(!s)return;
@@ -1129,6 +1146,7 @@ async function bkRestore(j){
     const p=t.p.filter(q=>Array.isArray(q)&&bkNum(q[0])!==undefined&&bkNum(q[1])!==undefined).map(q=>[+q[0],+q[1]]).slice(0,6000);
     if(p.length>1){TRK.push({n:bkStr(t.n)||'Trip',d:bkNum(t.d)||Date.now(),p});tn++}}
   if(Array.isArray(j.wish))for(const w of j.wish.slice(0,500))if(typeof w==='string'&&w.length<120)WISH.add(w);
+  if(Array.isArray(j.custom)){CUST.push(...cleanCust(j.custom));custSave()}
   wishSave();TRK.sort((a,b)=>a.d-b.d);saveTrk();save();
   ST.bkAt=ST.bkAsk=Object.keys(V).length;stSave();   // what you just restored counts as backed up
   paint();drawTracks();tripsDraw();bkStat();return{n,ph,tn};
@@ -1150,13 +1168,13 @@ $('gjCopy').onclick=async()=>{const ids=Object.keys(V);if(!ids.length){toast('No
 // ---------- clear all data ----------
 $('clrAll').onclick=()=>{const n=Object.keys(V).length;
   if(!n){toast('There is nothing to clear');return}
-  openS(`<h3>Clear all data?</h3><p>This deletes <b>${n} visited place${n===1?'':'s'}</b>, with all notes, photos, trips and your list, from this phone. Badges and progress go back to zero.</p><p class="muted">Copy a backup first if you might want them back later.</p>
+  openS(`<h3>Clear all data?</h3><p>This deletes <b>${n} visited place${n===1?'':'s'}</b>, with all notes, photos, trips, your list and your own collections, from this phone. Badges and progress go back to zero.</p><p class="muted">Copy a backup first if you might want them back later.</p>
   <div class="row"><button class="btn ghost" id="clrBk">Download a backup first</button></div>
   <div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="clrGo" style="background:var(--co);color:#fff">Delete everything</button></div>`);
   $('clrBk').onclick=()=>bkDownload();
-  $('clrGo').onclick=()=>{const old=JSON.stringify(V),oldTrk=TRK,oldWish=[...WISH];WISH.clear();wishSave();V={};me=null;sel=null;try{localStorage.removeItem(KEY)}catch(e){}/* the photos stay until the next start, so Undo can bring them back; then orphans are swept */TRK=[];saveTrk();drawTracks();paint();
+  $('clrGo').onclick=()=>{const old=JSON.stringify(V),oldTrk=TRK,oldWish=[...WISH],oldCust=JSON.stringify(CUST);WISH.clear();wishSave();CUST=[];custSave();COLSEL=null;V={};me=null;sel=null;try{localStorage.removeItem(KEY)}catch(e){}/* the photos stay until the next start, so Undo can bring them back; then orphans are swept */TRK=[];saveTrk();drawTracks();paint();
     openS(`<h3>All data cleared</h3><p class="muted">Changed your mind? You can undo this until you close or reload the page.</p><div class="row"><button class="btn ghost" id="clrUndo">Undo</button><button class="btn vi" data-close>Done</button></div>`);
-    $('clrUndo').onclick=()=>{V=JSON.parse(old);TRK=oldTrk;WISH=new Set(oldWish);wishSave();saveTrk();save();paint();drawTracks();tripsDraw();closeS();toast('Your data is back')}}};
+    $('clrUndo').onclick=()=>{V=JSON.parse(old);TRK=oldTrk;WISH=new Set(oldWish);wishSave();CUST=JSON.parse(oldCust);custSave();saveTrk();save();paint();drawTracks();tripsDraw();closeS();toast('Your data is back')}}};
 
 // ---------- layer toggles ----------
 const LK='explored-ka-layers';let LY={};try{LY=JSON.parse(localStorage.getItem(LK))||{}}catch(e){}
@@ -1610,42 +1628,198 @@ const starBtn=(k,it)=>{const on=wished(k,it);return`<button class="star ${on?'on
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wish]');if(!b)return;const id=b.dataset.wish,on=!WISH.has(id);on?WISH.add(id):WISH.delete(id);wishSave();
   document.querySelectorAll('[data-wish]').forEach(x=>{if(x.dataset.wish===id){x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)}});
   toast(on?'Added to your list':'Removed from your list');drawPins();if(XT==='wish')drawWish()});
-const allPlaces=()=>Object.entries(COLS).flatMap(([k,c])=>c.items.map((it,j)=>({k,j,it,col:c.title})));
+const allPlaces=(custom)=>[...Object.entries(COLS).flatMap(([k,c])=>c.items.map((it,j)=>({k,j,it,col:c.title}))),...(custom?CUST.flatMap(c=>custRows(c).filter(r=>r.k.startsWith("u_"))):[])];
 const placeWhere=it=>{const t=byId[it.t];return[LANG==='kn'&&it.vk?it.vk:it.vn,t?exDist(t.dt):''].filter(Boolean).join(', ')};
-const placeRow=(p,right='',sub)=>`<div class="pr"><button class="ci ${itemDone(p.it)?'ok':''}" data-col="${p.k}" data-j="${p.j}"><i>${itemDone(p.it)?'✓':''}</i><span class="m"><b>${esc(exName(p.it))}</b><small>${esc(sub??placeWhere(p.it))}</small></span>${right?`<span class="a">${esc(right)}</span>`:''}</button>${starBtn(p.k,p.it)}</div>`;
+const placeRow=(p,right='',sub,rm)=>{const on=SEL.on&&XT==='col',pk=on&&SEL.keys.has(pkey(p)),dn=itemDone(p.it);
+  return`<div class="pr"><button class="ci ${pk?'pick':dn?'ok':''}" data-col="${p.k}" data-j="${p.j}" data-d="${dn?1:0}"${on?` aria-pressed="${pk}"`:''}><i>${pk||dn?'✓':''}</i><span class="m"><b>${esc(exName(p.it))}</b><small>${esc(sub||placeWhere(p.it))}</small></span>${right?`<span class="a">${esc(right)}</span>`:''}</button>${rm?`<button class="star rm" data-crm="${p.ci}" aria-label="Remove ${esc(exName(p.it))} from this collection" title="Remove from this collection">✕</button>`:''}${starBtn(p.k,p.it)}</div>`};
 function drawWish(){
   if(!T.length)return;
-  const o=nearOrigin(),l=allPlaces().filter(p=>wished(p.k,p.it)).map(p=>({...p,km:dkm(o.ll,p.it.ll)})).sort((a,b)=>itemDone(a.it)-itemDone(b.it)||a.km-b.km);
+  const o=nearOrigin(),l=allPlaces(true).filter(p=>wished(p.k,p.it)).map(p=>({...p,km:dkm(o.ll,p.it.ll)})).sort((a,b)=>itemDone(a.it)-itemDone(b.it)||a.km-b.km);
   const done=l.filter(p=>itemDone(p.it)).length;
   $('wlSub').textContent=l.length?`${done} of ${l.length} done. Unvisited first, then nearest. Straight-line distance from ${o.name}.`:'Places you want to see.';
   $('wlList').innerHTML=l.map(p=>placeRow(p,Math.round(p.km)+' km',itemDone(p.it)?'Visited · '+placeWhere(p.it):p.it.s||placeWhere(p.it))).join('')||'<p class="muted">Nothing yet. Tap ★ on any place in Collections or Near me, or on a place you open from the map.</p>';
 }
 
-// ---------- collections ----------
+// ---------- collections: curated themes, your own collections, and select-to-mark ----------
 const CICON={heritage:'🏛️',temples:'🛕',hills:'⛰️',blr:'🌆',forts:'🏰',wild:'🐘',falls:'💧',coast:'🏖️',palaces:'👑',sites:'🏺',faith:'🙏',lakes:'🌊',peaks:'🥾',city:'🏙️'};
 const CFIRST=['falls','forts','temples','coast','hills'];   // the bucket lists travellers ask for first
-let COLSEL=null;
+let COLSEL=null;   // 'falls' (a curated theme) or 'u_<id>' (one of your own)
+let CV={view:'grid',cc:null,title:''};
+
+// --- your own collections. An item is either the name-key of a curated place ("falls:Jog Falls") or a small object for any village, taluk or ward.
+const CK2='explored-ka-custom';let CUST=[];try{const c=JSON.parse(localStorage.getItem(CK2));if(Array.isArray(c))CUST=c}catch(e){}
+const custSave=()=>{try{localStorage.setItem(CK2,JSON.stringify(CUST))}catch(e){}};
+const EMO=['📍','🌿','🏖️','🏔️','🏰','🛕','💧','🐘','☕','🍛','🏍️','🚆','📸','⭐'];
+let REFS=null;
+const refOf=w=>{if(!REFS){REFS={};for(const[k,c]of Object.entries(COLS))c.items.forEach((it,j)=>{REFS[wid(k,it)]={k,j,it,col:c.title}})}return REFS[w]};
+const custRows=c=>c.items.map((x,i)=>{if(typeof x==='string'){const r=refOf(x);return r&&{...r,ci:i}}return{k:'u_'+c.id,j:i,it:x,col:c.n,ci:i}}).filter(Boolean);
+function colItem(k,j){if(k.startsWith('u_')){const c=CUST.find(x=>'u_'+x.id===k);return c&&c.items[j]}return COLS[k]&&COLS[k].items[j]}
+const itKey=x=>typeof x==='string'?x:'o:'+(x.v||x.w||x.t);
+function addItems(c,items){const have=new Set(c.items.map(itKey));let n=0;for(const x of items){if(c.items.length>=300)break;const k=itKey(x);if(have.has(k))continue;have.add(k);c.items.push(x);n++}if(n)custSave();return n}
+// a backup file is untrusted: keep only the fields we know, with sane types
+function cleanItem(x){
+  if(typeof x==='string')return x.length<120?x:null;
+  if(!x||typeof x!=='object'||typeof x.n!=='string'||!Array.isArray(x.ll)||x.ll.length!==2||!x.ll.every(Number.isFinite))return null;
+  const id=v=>typeof v==='string'&&/^[tvwk]\w{0,20}$/.test(v)?v:undefined,o={n:bkStr(x.n,80),k:bkStr(x.k,80),ll:[+x.ll[0],+x.ll[1]],t:id(x.t),v:id(x.v),w:id(x.w),vn:bkStr(x.vn,80),vk:bkStr(x.vk,80)};
+  if(!o.t&&!o.v&&!o.w)return null;for(const f in o)if(o[f]===undefined)delete o[f];return o}
+function cleanCust(list){const out=[];for(const c of(Array.isArray(list)?list:[]).slice(0,50)){
+  if(!c||typeof c!=='object'||typeof c.id!=='string'||!/^c\w{1,20}$/.test(c.id)||CUST.some(x=>x.id===c.id)||out.some(x=>x.id===c.id))continue;
+  out.push({id:c.id,n:bkStr(c.n,40)||'Collection',e:bkStr(c.e,8)||'📍',items:(Array.isArray(c.items)?c.items:[]).slice(0,300).map(cleanItem).filter(Boolean)})}return out}
+
+// --- selecting several places
+const SEL={on:false,keys:new Set()};let CURROWS=new Map();
+function selReset(){SEL.on=false;SEL.keys.clear()}
+const pkey=p=>p.k+':'+p.j;
+
 function drawCols(){
   if(!T.length)return;
   document.querySelectorAll('#colMode [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===COLMODE));
-  const by=COLMODE==='district',one=!by&&COLSEL&&COLS[COLSEL];
-  $('colMode').hidden=!!one;
+  let cc=null;if(COLSEL&&COLSEL.startsWith('u_')){cc=CUST.find(c=>'u_'+c.id===COLSEL)||null;if(!cc)COLSEL=null}
+  const by=COLMODE==='district'&&!COLSEL,one=!by&&!cc&&COLSEL&&COLS[COLSEL]?COLSEL:null;
+  const view=by?'district':cc?'custom':one?'one':'grid';
+  $('colMode').hidden=view==='one'||view==='custom';
   const all=allPlaces();
   $('colTitle').textContent=`Collections · ${all.filter(p=>itemDone(p.it)).length} of ${all.length}`;
-  let grid='',single='',dist='';
+  let grid='',single='',dist='',rows=[],title='';
   if(by){
     const g={};all.forEach(p=>{const dn=byId[p.it.t]?.dt;if(dn)(g[dn]??=[]).push(p)});
-    dist=D.slice().sort((a,b)=>nm(a).localeCompare(nm(b))).filter(d=>g[d.n]).map(d=>{const its=g[d.n],n=its.filter(p=>itemDone(p.it)).length;return`<div class="col"><h3>${esc(nm(d))}<span>${n} / ${its.length}</span></h3>${its.map(p=>placeRow(p,'',p.col)).join('')}</div>`}).join('');
+    const ds=D.slice().sort((a,b)=>nm(a).localeCompare(nm(b))).filter(d=>g[d.n]);ds.forEach(d=>rows.push(...g[d.n]));
+    dist=ds.map(d=>{const its=g[d.n],n=its.filter(p=>itemDone(p.it)).length;return`<div class="col"><h3>${esc(nm(d))}<span>${n} / ${its.length}</span></h3>${its.map(p=>placeRow(p,'',p.col)).join('')}</div>`}).join('');
   }else if(one){
-    const c=COLS[COLSEL],l=c.items.map((it,j)=>({k:COLSEL,j,it,col:c.title})),n=l.filter(p=>itemDone(p.it)).length,o=nearOrigin();
-    single=`<button class="back" data-cback>← All collections</button><div class="col"><h3>${CICON[COLSEL]||'📍'} ${esc(c.title)}<span>${n} / ${l.length}</span></h3><div class="pb"><i style="width:${n/l.length*100}%"></i></div></div><div class="plist">${l.map(p=>placeRow(p,Math.round(dkm(o.ll,p.it.ll))+' km')).join('')}</div><p class="muted">Distances are straight-line from ${esc(o.name)}.</p>`;
+    const c=COLS[one];title=c.title;rows=c.items.map((it,j)=>({k:one,j,it,col:c.title}));const n=rows.filter(p=>itemDone(p.it)).length,o=nearOrigin();
+    single=`<button class="back" data-cback>← All collections</button><div class="col"><h3>${CICON[one]||'📍'} ${esc(c.title)}<span>${n} / ${rows.length}</span></h3><div class="pb"><i style="width:${n/rows.length*100}%"></i></div></div><div class="plist">${rows.map(p=>placeRow(p,Math.round(dkm(o.ll,p.it.ll))+' km')).join('')}</div><p class="muted">Distances are straight-line from ${esc(o.name)}.</p>`;
+  }else if(cc){
+    title=cc.n;rows=custRows(cc);const n=rows.filter(p=>itemDone(p.it)).length,o=nearOrigin();
+    single=`<button class="back" data-cback>← All collections</button><div class="col"><h3>${esc(cc.e)} ${esc(cc.n)}<span>${n} / ${rows.length}</span></h3><div class="pb"><i style="width:${rows.length?n/rows.length*100:0}%"></i></div></div><div class="plist">${rows.map(p=>placeRow(p,Math.round(dkm(o.ll,p.it.ll))+' km','',true)).join('')||'<p class="muted">Nothing here yet. Search above to add places, or pick places in any collection with Select → Collection.</p>'}</div>`;
   }else{
     const keys=Object.keys(COLS).sort((a,b)=>((CFIRST.indexOf(a)+1)||99)-((CFIRST.indexOf(b)+1)||99));
-    grid=`<div class="cgrid">${keys.map(k=>{const c=COLS[k],n=c.items.filter(itemDone).length;return`<button class="ctile" data-cset="${k}"><span class="ic" aria-hidden="true">${CICON[k]||'📍'}</span><b>${esc(c.title)}</b><small>${n} of ${c.items.length} visited</small><div class="pb"><i style="width:${n/c.items.length*100}%"></i></div></button>`}).join('')}</div>`;
+    const mine=CUST.map(c=>{const rs=custRows(c),n=rs.filter(p=>itemDone(p.it)).length;return`<button class="ctile" data-cset="u_${c.id}"><span class="ic" aria-hidden="true">${esc(c.e)}</span><b>${esc(c.n)}</b><small>${n} of ${rs.length} visited</small><div class="pb"><i style="width:${rs.length?n/rs.length*100:0}%"></i></div></button>`}).join('');
+    grid=`<h3 class="sh">My collections</h3><div class="cgrid">${mine}<button class="ctile new" data-ccnew><span class="ic" aria-hidden="true">＋</span><b>New collection</b><small>Choose your own places</small></button></div><h3 class="sh">Curated collections</h3><div class="cgrid">${keys.map(k=>{const c=COLS[k],n=c.items.filter(itemDone).length;return`<button class="ctile" data-cset="${k}"><span class="ic" aria-hidden="true">${CICON[k]||'📍'}</span><b>${esc(c.title)}</b><small>${n} of ${c.items.length} visited</small><div class="pb"><i style="width:${n/c.items.length*100}%"></i></div></button>`}).join('')}</div>`;
   }
+  CV={view,cc,title};CURROWS=new Map(rows.map(r=>[pkey(r),r]));
+  for(const k of[...SEL.keys])if(!CURROWS.has(k))SEL.keys.delete(k);
   $('colGrid').innerHTML=grid;$('colOne').innerHTML=single;$('cols').innerHTML=dist;
+  $('ccAdd').hidden=!cc;
+  $('selTools').innerHTML=view==='grid'?'':SEL.on?`<div class="selrow"><button class="btn ghost" data-sel="all">Select all unvisited</button><button class="btn ghost" data-sel="none">Clear</button><button class="btn vi" data-sel="off">Done</button></div>`
+    :`<div class="selrow"><button class="btn vi" data-sel="on">Select</button>${view==='district'?'':'<button class="btn ghost" data-cmap>Show on map</button>'}${view==='custom'?'<button class="btn ghost" data-ccedit>Edit</button>':''}</div>`;
+  drawSelBar();
 }
-$('xCol').addEventListener('click',e=>{const b=e.target.closest('[data-cset]'),back=e.target.closest('[data-cback]');if(!b&&!back)return;COLSEL=b?b.dataset.cset:null;drawCols();$('exV').scrollTop=0});
+function drawSelBar(){
+  const b=$('selBar');if(!SEL.on||XT!=='col'||CV.view==='grid'){b.hidden=true;return}
+  const n=SEL.keys.size,keep=$('selDate')&&$('selDate').value,off=n?'':' disabled';
+  b.hidden=false;
+  b.innerHTML=`<div class="top2"><span>${n} selected</span><label>Visited on <input type="date" id="selDate" max="${isoDay(Date.now())}" value="${keep||isoDay(Date.now())}"></label></div>
+  <div class="acts2"><button class="btn vi" data-sa="mark"${off}>Mark visited</button><button class="btn ghost" data-sa="list"${off}>★ My list</button><button class="btn ghost" data-sa="col"${off}>Add to collection</button>${CV.view==='custom'?`<button class="btn ghost" data-sa="rm"${off}>Remove</button>`:''}</div>`;
+}
+function togglePick(btn){
+  const k=btn.dataset.col+':'+btn.dataset.j,on=!SEL.keys.has(k);on?SEL.keys.add(k):SEL.keys.delete(k);
+  btn.classList.toggle('pick',on);btn.setAttribute('aria-pressed',on);btn.querySelector('i').textContent=on||btn.dataset.d==='1'?'✓':'';
+  drawSelBar();
+}
+// unit (village, ward or taluk) that a place stands for; villages need their taluk's file loaded first
+const unitOf=it=>(it.w&&byId[it.w])||(it.v&&byId[it.v])||(it.t&&byId[it.t])||null;
+async function bulkMark(rows){
+  if(PROOF){toast('A photo is needed to mark places (Settings), so they have to be marked one at a time');return}
+  const todo=rows.filter(r=>!itemDone(r.it));
+  if(!todo.length){toast('Those places are already visited');return}
+  const ds=$('selDate')&&$('selDate').value,m=ds&&ds.match(/^(\d{4})-(\d\d)-(\d\d)$/);
+  let t=m?new Date(+m[1],m[2]-1,+m[3],12,0).getTime():Date.now();if(t>Date.now())t=Date.now();
+  toast('Marking places…');
+  await Promise.all([...new Set(todo.filter(r=>r.it.v&&!r.it.w).map(r=>r.it.t))].map(x=>loadTile(x).catch(()=>{})));
+  const before=earned();let n=0,fail=0;
+  for(const r of todo){const u=unitOf(r.it);if(!u){fail++;continue}if(!V[u.id]){V[u.id]={...entry(u,t)};n++}}
+  save();selReset();paint();
+  const nb=badges().filter(b=>b.ok&&!before.has(b.id));
+  toast(`${n} place${n===1?'':'s'} marked visited${nb.length?` · Badge unlocked: ${nb.map(b=>b.t).join(', ')}`:''}${fail?` · ${fail} could not be loaded`:''}`);
+}
+function bulk(a){
+  const rows=[...SEL.keys].map(k=>CURROWS.get(k)).filter(Boolean);
+  if(!rows.length){toast('Pick some places first');return}
+  if(a==='mark')return bulkMark(rows);
+  if(a==='list'){let n=0;rows.forEach(r=>{const id=wid(r.k,r.it);if(!WISH.has(id)){WISH.add(id);n++}});wishSave();drawPins();selReset();drawCols();toast(n?`${n} added to My list`:'They are already in My list');return}
+  if(a==='col'){ccPick(rows.map(r=>r.k.startsWith('u_')?{...r.it}:wid(r.k,r.it)));return}
+  if(a==='rm'&&CV.cc){const idx=new Set(rows.map(r=>r.ci));CV.cc.items=CV.cc.items.filter((_,i)=>!idx.has(i));custSave();selReset();drawCols();toast(`${rows.length} removed from ${CV.cc.n}`)}
+}
+
+// --- creating, renaming and filling your own collections
+let ADDQ=null,CCE=null,CCEMO='📍';
+function ccSheet(edit){
+  CCE=edit;CCEMO=edit?edit.e:'📍';
+  openS(`<h3>${edit?'Edit collection':'New collection'}</h3><label for="ccName">Name</label><input class="f" id="ccName" maxlength="40" placeholder="For example: Coorg weekend" value="${esc(edit?edit.n:'')}" autocomplete="off">
+  <label style="margin-top:12px">Icon</label><div class="emo" id="ccEmo">${EMO.map(x=>`<button type="button" data-ce="${x}" class="${x===CCEMO?'on':''}" aria-label="Icon ${x}">${x}</button>`).join('')}</div>
+  <div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn vi" data-cc="${edit?'save':'create'}">${edit?'Save':'Create'}</button></div>
+  ${edit?'<div class="row"><button class="btn ghost" data-cc="del">Delete collection</button></div>':''}`);
+  setTimeout(()=>$('ccName')&&$('ccName').focus(),60);
+}
+function ccPick(items){
+  ADDQ=items;
+  if(!CUST.length){ccSheet(null);return}
+  openS(`<h3>Add ${items.length} place${items.length===1?'':'s'} to…</h3>${CUST.map(c=>`<button class="item" data-cc="pick:${c.id}"><span class="m"><b>${esc(c.e)} ${esc(c.n)}</b><small>${c.items.length} place${c.items.length===1?'':'s'}</small></span></button>`).join('')}
+  <div class="row"><button class="btn vi" data-cc="new">New collection</button></div><div class="row"><button class="btn ghost" data-close>Cancel</button></div>`);
+}
+function ccReset(){const q=$('ccQ');if(q){q.value='';$('ccRes').innerHTML=''}}
+$('sheet').addEventListener('click',e=>{
+  const ce=e.target.closest('[data-ce]');if(ce){CCEMO=ce.dataset.ce;$('ccEmo').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===ce));return}
+  const b=e.target.closest('[data-cc]');if(!b)return;const a=b.dataset.cc;
+  if(a==='new'){ccSheet(null);return}
+  if(a==='create'||a==='save'){
+    const n=$('ccName').value.trim().slice(0,40);if(!n){toast('Give it a name');return}
+    if(a==='save'){CCE.n=n;CCE.e=CCEMO;custSave();closeS();drawCols();return}
+    if(CUST.length>=50){toast('That is the most collections you can keep');return}
+    const c={id:'c'+Date.now().toString(36)+Math.floor(Math.random()*36).toString(36),n,e:CCEMO,items:[]};CUST.push(c);
+    const pend=ADDQ;ADDQ=null;closeS();
+    if(pend){const k=addItems(c,pend);selReset();drawCols();toast(`${k} place${k===1?'':'s'} added to ${n}`);return}
+    custSave();selReset();COLSEL='u_'+c.id;ccReset();drawCols();$('exV').scrollTop=0;setTimeout(()=>$('ccQ').focus(),150);return}
+  if(a==='del'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete';return}
+    CUST=CUST.filter(c=>c!==CCE);custSave();closeS();COLSEL=null;selReset();ccReset();drawCols();toast('Collection deleted');return}
+  if(a.startsWith('pick:')){const c=CUST.find(x=>x.id===a.slice(5));if(!c||!ADDQ)return;const k=addItems(c,ADDQ);ADDQ=null;closeS();selReset();drawCols();
+    toast(k?`${k} place${k===1?'':'s'} added to ${c.n}`:`Already in ${c.n}`)}
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-addcol]');if(!b)return;const[k,j]=b.dataset.addcol.split(':'),it=colItem(k,+j);if(it)ccPick([typeof it==='string'||k.startsWith('u_')?{...it}:wid(k,it)])});
+$('xCol').addEventListener('click',e=>{
+  const set=e.target.closest('[data-cset]'),back=e.target.closest('[data-cback]');
+  if(set||back){selReset();ccReset();COLSEL=set?set.dataset.cset:null;drawCols();$('exV').scrollTop=0;return}
+  if(e.target.closest('[data-ccnew]')){ADDQ=null;ccSheet(null);return}
+  if(e.target.closest('[data-ccedit]')){if(CV.cc)ccSheet(CV.cc);return}
+  if(e.target.closest('[data-cmap]')){showOnMap(CV.title,[...CURROWS.values()]);return}
+  const rm=e.target.closest('[data-crm]');if(rm&&CV.cc){const i=+rm.dataset.crm;CV.cc.items.splice(i,1);custSave();SEL.keys.clear();drawCols();toast('Removed from '+CV.cc.n);return}
+  const s=e.target.closest('[data-sel]');
+  if(s){const a=s.dataset.sel;
+    if(a==='on'){SEL.on=true;SEL.keys.clear()}
+    else if(a==='off')selReset();
+    else if(a==='none')SEL.keys.clear();
+    else if(a==='all'){SEL.keys.clear();CURROWS.forEach((r,k)=>{if(!itemDone(r.it))SEL.keys.add(k)})}
+    drawCols();return}
+  const sa=e.target.closest('[data-sa]');if(sa)bulk(sa.dataset.sa)});
+// search box for adding places to your own collection: curated places first, then taluks, wards and any village
+let ccTok=0,ccT=0;
+async function ensureVI(){if(VI)return;VIp??=Promise.all([getJSON('vindex.json'),getJSON('gindex.json')]).then(([d,g])=>{VI=d;d.forEach(x=>x[6]=x[0].toLowerCase());GI=g;g.forEach(x=>x[6]=x[0].toLowerCase())}).catch(()=>{VIp=null});await VIp}
+async function ccSearch(){
+  const raw=$('ccQ').value.trim(),q=raw.toLowerCase(),tok=++ccTok,out=$('ccRes'),cc=CV.cc;
+  if(q.length<2||!cc){out.innerHTML='';return}
+  const have=new Set(cc.items.map(itKey)),r=[];
+  allPlaces().filter(p=>p.it.n.toLowerCase().includes(q)||(p.it.k&&p.it.k.includes(raw))).slice(0,6).forEach(p=>r.push({add:wid(p.k,p.it),name:exName(p.it),label:p.col+' · '+placeWhere(p.it)}));
+  T.filter(t=>t.n.toLowerCase().includes(q)||(t.k&&t.k.includes(raw))).slice(0,3).forEach(t=>r.push({add:{n:t.n,k:t.k,ll:t.l,t:t.id,vn:'Taluk'},name:nm(t),label:'Taluk, '+exDist(t.dt)}));
+  Wd.filter(w=>w.n.toLowerCase().includes(q)).slice(0,3).forEach(w=>r.push({add:{n:w.n,ll:w.l,w:w.id,t:w.pt,vn:'Bengaluru ward'},name:nm(w),label:'Bengaluru ward'}));
+  const paint2=()=>{out.r=r;out.innerHTML=r.map((x,i)=>`<button class="item" data-ccadd="${i}"><span class="m"><b>${esc(x.name)}</b><small>${esc(x.label)}</small></span><span class="a">${have.has(itKey(x.add))?'Added ✓':'Add'}</span></button>`).join('')||'<p class="muted">No match yet.</p>'};
+  paint2();
+  if(q.length<3)return;
+  try{await ensureVI()}catch(e){}
+  if(tok!==ccTok||!VI)return;
+  const vs=VI.filter(x=>x[6].startsWith(q)||(x[5]&&x[5].startsWith(raw))).slice(0,8);
+  vs.forEach(x=>r.push({add:{n:x[0],k:x[5]||undefined,ll:[x[2],x[3]],t:x[1],v:x[4],vn:x[0],vk:x[5]||undefined},name:LANG==='kn'&&x[5]?x[5]:x[0],label:'Village, '+nm(byId[x[1]]||{n:''})}));
+  paint2();
+}
+$('ccQ').addEventListener('input',()=>{clearTimeout(ccT);ccT=setTimeout(ccSearch,180)});
+$('ccRes').addEventListener('click',e=>{const b=e.target.closest('[data-ccadd]');if(!b||!CV.cc)return;const x=$('ccRes').r[+b.dataset.ccadd];
+  if(addItems(CV.cc,[x.add])){b.querySelector('.a').textContent='Added ✓';drawCols();toast('Added to '+CV.cc.n)}else toast('Already in '+CV.cc.n)});
+// pins on the map for a whole collection (reuses the near-me overlay)
+function showOnMap(title,rows){
+  if(!rows.length){toast('Nothing to show on the map yet');return}
+  NEARMAP={pts:rows.map(r=>({k:r.k,j:r.j,it:r.it})),name:title};tab('mapV');$('nrBar').classList.add('on');
+  requestAnimationFrame(()=>{let b=[1e9,1e9,-1e9,-1e9];rows.forEach(r=>{const[lo,la]=r.it.ll;b=[Math.min(b[0],lo),Math.min(b[1],la),Math.max(b[2],lo),Math.max(b[3],la)]});
+    fitB([b[0]-.04,b[1]-.04,b[2]+.04,b[3]+.04],1.2);drawNear()});
+}
 
 // ---------- unvisited near me ----------
 const NRK='explored-ka-near';let NR={from:'auto',r:50,cat:''};try{NR={...NR,...JSON.parse(localStorage.getItem(NRK))}}catch(e){}
@@ -1660,7 +1834,7 @@ function nearOrigin(){
   if(EX.gps)return{ll:EX.gps,name:'your location'};
   return exOrigin();
 }
-const nearItems=(pt,r)=>allPlaces().filter(p=>!itemDone(p.it)&&(!NR.cat||p.k===NR.cat)).map(p=>({...p,km:dkm(pt,p.it.ll),dir:brg(pt,p.it.ll)})).filter(p=>p.km<=r).sort((a,b)=>a.km-b.km);
+const nearItems=(pt,r)=>allPlaces(true).filter(p=>!itemDone(p.it)&&(!NR.cat||p.k===NR.cat)).map(p=>({...p,km:dkm(pt,p.it.ll),dir:brg(pt,p.it.ll)})).filter(p=>p.km<=r).sort((a,b)=>a.km-b.km);
 function nearTaluks(pt,r){const s=totals();return T.filter(t=>!s.vt.has(t.id)&&!s.pv.has(t.id)).map(t=>({t,km:dkm(pt,t.l),dir:brg(pt,t.l)})).filter(x=>x.km<=r).sort((a,b)=>a.km-b.km)}
 function drawNr(){
   if(!T.length)return;
@@ -1689,10 +1863,15 @@ $('nrMap').onclick=()=>{const o=nearOrigin();NEARMAP={ll:o.ll,r:NR.r,name:o.name
 $('nrBarX').onclick=()=>{NEARMAP=null;$('nrBar').classList.remove('on');drawNear()};
 function drawNear(){
   const g=$('gNr');if(!NEARMAP||!T.length){if(g.firstChild)g.innerHTML='';return}
-  const[x,y]=P(...NEARMAP.ll),e=P(NEARMAP.ll[0]+NEARMAP.r/(111.32*Math.cos(NEARMAP.ll[1]*Math.PI/180)),NEARMAP.ll[1]),s=svg.clientWidth?view.w/svg.clientWidth:1;
-  const l=nearItems(NEARMAP.ll,NEARMAP.r);
-  $('nrBarT').textContent=`${l.length} unvisited within ${NEARMAP.r} km of ${NEARMAP.name}`;
-  g.innerHTML=`<circle class="rad" cx="${x}" cy="${y}" r="${Math.abs(e[0]-x)}"/><circle class="from" cx="${x}" cy="${y}" r="${6*s}"/>`+l.map(p=>{const[a,b]=P(...p.it.ll);return`<g class="nrp" data-pl="${p.k}:${p.j}"><circle cx="${a}" cy="${b}" r="${6.5*s}"/><title>${esc(exName(p.it))}</title></g>`+(view.w<130||l.length<=10?`<text class="pn" x="${a}" y="${b-11*s}" style="font-size:${11*s}px;stroke-width:${3*s}px">${esc(exName(p.it))}</text>`:'')}).join('');
+  const s=svg.clientWidth?view.w/svg.clientWidth:1,pts=NEARMAP.pts;let ring='';
+  const l=pts||nearItems(NEARMAP.ll,NEARMAP.r);
+  if(pts)$('nrBarT').textContent=`${NEARMAP.name}: ${l.filter(p=>itemDone(p.it)).length} of ${l.length} visited`;
+  else{
+    const[x,y]=P(...NEARMAP.ll),e=P(NEARMAP.ll[0]+NEARMAP.r/(111.32*Math.cos(NEARMAP.ll[1]*Math.PI/180)),NEARMAP.ll[1]);
+    ring=`<circle class="rad" cx="${x}" cy="${y}" r="${Math.abs(e[0]-x)}"/><circle class="from" cx="${x}" cy="${y}" r="${6*s}"/>`;
+    $('nrBarT').textContent=`${l.length} unvisited within ${NEARMAP.r} km of ${NEARMAP.name}`;
+  }
+  g.innerHTML=ring+l.map(p=>{const[a,b]=P(...p.it.ll);return`<g class="nrp${itemDone(p.it)?' done':''}" data-pl="${p.k}:${p.j}"><circle cx="${a}" cy="${b}" r="${6.5*s}"/><title>${esc(exName(p.it))}</title></g>`+(view.w<130||l.length<=10?`<text class="pn" x="${a}" y="${b-11*s}" style="font-size:${11*s}px;stroke-width:${3*s}px">${esc(exName(p.it))}</text>`:'')}).join('');
 }
 
 // ---------- Explore sub-tabs ----------
@@ -1700,6 +1879,7 @@ let XT='for';try{const x=localStorage.getItem('explored-ka-xtab');if(['for','nea
 const XBOX={for:'xFor',near:'xNear',col:'xCol',wish:'xWish'};
 function exShow(x){
   if(x){XT=x;try{localStorage.setItem('explored-ka-xtab',x)}catch(e){}}
+  if(XT!=='col')selReset();
   $('exTab').querySelectorAll('[data-x]').forEach(b=>b.classList.toggle('on',b.dataset.x===XT));
   for(const k in XBOX)$(XBOX[k]).hidden=k!==XT;
   if(XT==='for')exRender();if(XT==='near')drawNr();if(XT==='col')drawCols();if(XT==='wish')drawWish();
