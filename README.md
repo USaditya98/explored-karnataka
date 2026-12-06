@@ -13,15 +13,21 @@ It is plain HTML, CSS and JavaScript with static data files: no build step and n
 - **Mark a place.** Double-tap a village or ward on the map (a single tap opens its details), or tap a place and
   choose *Mark as visited*, use the pin button ("I was here") to tap the map, or
   use the arrow button for a GPS trip (live tracking, importing a GPS track, or a simulated trip).
-- **Explore** ranks the 173 tourist places by season, distance and how much new ground they add.
-- **Visited** lists your places by date and by district. **Badges** has achievements and tourist-place collections.
+- **Explore** has four tabs:
+  - *For you* ranks the 173 tourist places by season, distance and how much new ground they add.
+  - *Near me* lists unvisited places, untouched taluks and villages within 25 to 200 km, and shows them on the map.
+  - *Collections* groups places into themes (waterfalls, forts, temples, beaches, hill stations and more) or by district.
+  - *My list* is your bucket list: tap ★ on any place to add it.
+- **Visited** lists your places by date and by district. Its *Journal* tab keeps a visit date, notes and up to 8 photos
+  for each place. **Badges** has achievements.
+- **Share my map** makes a progress card in post (4:5) or story (9:16) size to share or save.
 - **Settings** (sliders icon in the header):
   - *Require a photo to mark a place visited* (off by default)
   - Show or hide GPS trips on the map, fog darkness, pin size
   - **My trips**: show, replay or delete each recorded trip
   - Notifications: trip alerts while tracking, and a once-a-day season tip
-  - **Backup & restore**: download a backup file (visits, photos, trips), restore from a file or pasted text,
-    and an optional reminder after every 10, 25 or 50 new places
+  - **Backup & restore**: download a backup file (visits, journal, photos, trips, your list), restore from a file or pasted text,
+    and an automatic backup (or just a reminder) after every 10, 25 or 50 new places
   - Clear all data (with undo until you reload)
 
 Your visits are stored only in your browser (localStorage and IndexedDB). Nothing is sent to a server, so
@@ -50,7 +56,7 @@ git push
 
 Pages rebuilds in about a minute. The service worker (`sw.js`) shows saved data straight away and refreshes it in
 the background; when a data file has changed, the app tells the user to reload. To force every phone to drop its
-saved copy, change the cache names at the top of `sw.js` (`ka-shell-v2`, `ka-data-v2`).
+saved copy, change the cache names at the top of `sw.js` (`ka-shell-v3`, `ka-data-v2`).
 
 ## Files
 
