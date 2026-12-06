@@ -8,7 +8,7 @@ It is plain HTML, CSS and JavaScript with static data files: no build step and n
 ## Using the app
 
 - **Map.** It starts empty. Open **Layers** and pick a *Show on map* chip (Districts, Taluks, Hoblis, Villages,
-  Wards, Places, Progress, District places, Taluk places, Fog, History eras, Terrain, Rivers, Forests, Mountains), or tick layers yourself under *Choose layers yourself*.
+  Wards, Places, Progress, District places, Taluk places, Fog, History eras, Terrain, River explorer, Rivers, Forests, Mountains), or tick layers yourself under *Choose layers yourself*.
   **Names only** switches label one level each (District, Taluk, Hobli, Village, Ward) and nothing else adds names.
 - **Mark a place.** Double-tap a village or ward on the map (a single tap opens its details), or tap a place and
   choose *Mark as visited*, use the pin button ("I was here") to tap the map, or
@@ -70,6 +70,7 @@ saved copy, change the cache names at the top of `sw.js` (`ka-shell-v3`, `ka-dat
 | `v/t*.json`, `vindex.json` | village boundaries by taluk, and the search index |
 | `hobli.json`, `gindex.json` | hoblis and gram panchayats |
 | `elevation.json` | Terrain heights on a 0.1 degree grid (about 11 km), from Open-Meteo, for elevation, contours and slope |
+| `riverdb.json` | River explorer: 30 major rivers with course, districts, taluks, tributaries, flow direction and notes. Computed from the river lines in `rivers.json`; source and end notes are hand-written |
 | `eras.json` | 27 history periods: approximate district shading, capitals, sites, trade routes |
 | `base.json`, `rivers.json`, `forests.json`, `protected.json`, `mountains.json`, `roads.json` | base map layers |
 | `taluk_detail.json`, `ward_full.json` | detailed boundaries for the coordinates export |
