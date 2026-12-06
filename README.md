@@ -14,9 +14,9 @@ It is plain HTML, CSS and JavaScript with static data files: no build step and n
   choose *Mark as visited*, use the pin button ("I was here") to tap the map, or
   use the arrow button for a GPS trip (live tracking, importing a GPS track, or a simulated trip).
 - **Explore** has four tabs:
-  - *For you* ranks the 173 tourist places by season, distance and how much new ground they add.
+  - *For you* ranks about 550 tourist places by season, distance and how much new ground they add.
   - *Near me* lists unvisited places, untouched taluks and villages within 25 to 200 km, and shows them on the map.
-  - *Collections* groups places into themes (waterfalls, forts, temples, beaches, hill stations and more) or by district.
+  - *Collections* groups places into 16 illustrated themes (temples, waterfalls, forts, beaches, hill stations and more) or by district. Each district has a card, a profile sheet (history, food, heritage, nature, best time to visit) and taluk pages with their own pictures.
   - Tap **Select** in a collection to pick several places and mark them all visited at once (with a date you choose), add them to *My list*, or add them to another collection.
   - Make your own collections with **＋ New collection**: name it, pick an icon, then search for places, taluks, wards or villages to add. You can rename, remove places, show the collection on the map, or delete it.
   - *My list* is your bucket list: tap ★ on any place to add it.
@@ -78,4 +78,4 @@ saved copy, change the cache names at the top of `sw.js` (`ka-shell-v3`, `ka-dat
   ramSeraph and DataMeet. Bengaluru wards: BBMP 2022 map with 243 wards (the 369-ward map of November 2025 is not
   included yet). Population: 2011 census, where it matches the village.
 - Roads: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), simplified for this app.
-- Tourist places, descriptions and best-season notes were compiled for this app; please report mistakes.
+- Tourist places came from a Karnataka places sheet and were located using OpenStreetMap; some pins are approximate (see review-places.csv). Descriptions, district profiles and best-season notes were compiled for this app; please report mistakes.
