@@ -72,6 +72,7 @@ saved copy, change the cache names at the top of `sw.js` (`ka-shell-v3`, `ka-dat
 | `elevation.json` | Terrain heights on a 0.1 degree grid (about 11 km), from Open-Meteo, for elevation, contours and slope |
 | `riverdb.json` | River explorer: 30 major rivers with course, districts, taluks, tributaries, flow direction and notes. Computed from the river lines in `rivers.json`; source and end notes are hand-written |
 | `riverfeat.json` | 45 dams, reservoirs and waterfalls on the explorer rivers, with positions (from OpenStreetMap) |
+| `rivervil.json` | About 3,500 villages within 2 km of the explorer rivers, in order from the source (picked from the village points in `vindex.json`) |
 | `eras.json` | 27 history periods: approximate district shading, capitals, sites, trade routes |
 | `base.json`, `rivers.json`, `forests.json`, `protected.json`, `mountains.json`, `roads.json` | base map layers |
 | `taluk_detail.json`, `ward_full.json` | detailed boundaries for the coordinates export |
