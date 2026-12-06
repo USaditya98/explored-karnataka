@@ -255,6 +255,7 @@ textarea.f{resize:vertical;min-height:70px;display:block;width:100%;font:16px In
 .offb.done{background:#2e7d3a}
 #map .me{fill:#1a73e8!important}
 #gM .acc{fill:rgba(26,115,232,.15);stroke:#1a73e8;stroke-width:1;vector-effect:non-scaling-stroke}
+.updbar{position:fixed;left:12px;right:12px;bottom:78px;z-index:19;display:flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--vi);border-radius:14px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:14px}.updbar[hidden]{display:none}.updbar span{flex:1}
 .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:20;max-width:92vw}
 .toast.show{display:block}
 button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
@@ -490,6 +491,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
 <nav><button class="on" data-tab="mapV" aria-label="Map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></button><button data-tab="exV" aria-label="Explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Explore</span></button><button data-tab="listV" aria-label="Visited"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Visited</span></button><button data-tab="badgeV" aria-label="Badges"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg><span>Badges</span></button></nav>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
+<div class="updbar" id="updBar" role="status" hidden><span>A new version of the app is ready.</span><button class="btn vi sm" id="updGo">Update</button><button class="btn ghost sm" id="updNo" aria-label="Not now">Later</button></div>
 
 <script>
 {
@@ -1510,7 +1512,20 @@ const _lb2=labels;labels=function(){_lb2();if(LIVE)drawTracks(LIVE.st.pts);else 
 
 // ---------- installable web app: service worker, install, offline, locate, wake lock ----------
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{});
-  navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='data-updated')toast('Newer map data was downloaded. Reload the app to use it.')})}
+  navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='data-updated')showUpd()})}
+// "A new version is ready": the app is network-first when opened, but a copy left open in the background never reloads itself.
+// sw.js carries a release number (SHELL), so we compare the one we started with against what the server has now.
+let updSeen=null,updAt=0,updHide=false;
+const shellOf=async()=>{try{const r=await fetch('sw.js',{cache:'no-store'});if(!r.ok)return null;const m=(await r.text()).match(/SHELL\s*=\s*'([^']+)'/);return m&&m[1]}catch(e){return null}};
+function showUpd(){if(!updHide)$('updBar').hidden=false}
+async function chkUpd(){
+  if(!location.protocol.startsWith('http')||!navigator.onLine||Date.now()-updAt<10*60*1000)return;updAt=Date.now();
+  const v=await shellOf();if(!v)return;if(updSeen===null){updSeen=v;return}if(v!==updSeen)showUpd()}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){chkUpd();
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chkUpd()});
+  window.addEventListener('online',chkUpd);setInterval(chkUpd,30*60*1000)}
+$('updGo').onclick=()=>{$('updGo').disabled=true;$('updGo').textContent='Updating…';location.reload()};
+$('updNo').onclick=()=>{updHide=true;$('updBar').hidden=true};
 let DEFER=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;$('instBtn').hidden=false});
 $('instBtn').onclick=async()=>{if(!DEFER)return;DEFER.prompt();try{await DEFER.userChoice}catch(e){}DEFER=null;$('instBtn').hidden=true};

@@ -1,6 +1,6 @@
 // Explored Karnataka service worker: app shell offline + map data cached as you use it.
 // Bump these names whenever you want every phone to throw away what it cached before.
-const SHELL = 'ka-shell-v6', DATA = 'ka-data-v2', FONTS = 'ka-fonts-v1';
+const SHELL = 'ka-shell-v7', DATA = 'ka-data-v2', FONTS = 'ka-fonts-v1';
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './ka.json', './base.json', './rivers.json', './mountains.json'];
 const SHELL_PATHS = new Set(SHELL_FILES.map(f => new URL(f, self.location).pathname));
@@ -45,6 +45,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
+  // The page asks the server for this file to learn whether a newer version exists, so never answer it from a saved copy
+  if (url.pathname.endsWith('/sw.js')) return;
 
   // The page itself: network first so updates arrive, cache when offline
   if (req.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/')) {
