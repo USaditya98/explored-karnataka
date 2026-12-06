@@ -192,6 +192,7 @@ nav svg,.ctl svg,.acts svg{width:24px;height:24px;fill:none;stroke:currentColor;
 .sheet h3{font:800 22px/1.15 Outfit;margin:0 0 2px}
 .badge{display:inline-block;font:600 12px Inter;padding:3px 10px;border-radius:99px;background:var(--line);color:var(--mute);margin-top:6px}
 .badge.v{background:var(--vi);color:#fff}.badge.pf{background:var(--vi3);color:var(--ink)}
+.tnote{margin:6px 0 10px;font-size:14px;line-height:1.5}.sh2{font:600 13px Inter;margin:10px 0 2px;color:var(--vt)}.dsec{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card);padding:0 12px}.dsec summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:12px 0;font:600 15px Inter}.dsec summary::-webkit-details-marker{display:none}.dsec summary span{margin-left:auto;font:600 12px Inter;color:var(--mute);background:var(--bg);border-radius:20px;padding:2px 9px}.dsec summary:after{content:'+';margin-left:10px;color:var(--vt);font-size:18px}.dsec[open] summary:after{content:'−'}.dsec .muted{margin:0 0 6px}.drow{padding:8px 0;border-top:1px solid var(--line)}.drow b{display:block;font:600 14px Inter}.drow small{color:var(--mute);font-size:12.5px;line-height:1.4}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
 .kv div{background:var(--bg);border-radius:12px;padding:10px;font-size:12px;color:var(--mute)}
 .kv b{display:block;font:600 15px Inter;color:var(--ink);overflow-wrap:anywhere}
@@ -781,16 +782,19 @@ function open(u){
   const inside=!isW(u)&&!isV(u)?Wd.filter(w=>w.pt===u.id):[];
   const nIn=inside.filter(w=>V[w.id]).length;
   const plc=placesOf(u).map(placeCard).join('');
-  openS(`<h3>${esc(nm(u))}</h3>${alt(u)?`<div class="altn">${esc(alt(u))}</div>`:''}<div class="muted">${where}</div><span class="badge ${v?'v':''}">${v?'Visited '+new Date(v.t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):nIn?`${nIn} ward${nIn>1?'s':''} inside visited`:'Not visited yet'}</span> ${proofTag(v)}${v?journalBox(u):''}${plc}
+  const isT=!isV(u)&&!isW(u),tp=isT&&TPROF&&TPROF[u.n+'|'+u.dt];if(isT&&!TPROF)loadT().then(()=>{if(sel===u)open(u)});
+  const sib=isT?T.filter(x=>x.dt===u.dt).sort((a,b)=>b.a-a.a):[],dA=sib.reduce((a,x)=>a+x.a,0);
+  openS(`${isT?`<div class="hero">${scene(tscene(u))}</div>`:''}<h3>${esc(nm(u))}</h3>${alt(u)?`<div class="altn">${esc(alt(u))}</div>`:''}<div class="muted">${where}</div>${tp&&tp[1]?`<p class="tnote">${esc(tp[1])}</p>`:''}<span class="badge ${v?'v':''}">${v?'Visited '+new Date(v.t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):nIn?`${nIn} ward${nIn>1?'s':''} inside visited`:'Not visited yet'}</span> ${proofTag(v)}${v?journalBox(u):''}${plc}
   <div class="kv"><div>Area<b>${u.a<100?u.a.toFixed(3):Math.round(u.a).toLocaleString()} km²</b></div><div>Boundary length<b>${u.p.toFixed(1)} km</b></div>
   <div>Centre point<b>${fm(u.c[1])}, ${fm(u.c[0])}</b></div><div>Boundary points<b>${u.v.toLocaleString()}</b></div>
   <div>North-west corner<b>${fm(u.b[3])}, ${fm(u.b[0])}</b></div><div>South-east corner<b>${fm(u.b[1])}, ${fm(u.b[2])}</b></div></div>
+  ${isT?`<div class="kv" style="margin-top:-6px"><div>Villages mapped<b>${(u.nv||0).toLocaleString()}</b></div><div>Share of district area<b>${dA?(u.a/dA*100).toFixed(1):'—'}%</b></div><div>Size rank in district<b>${sib.indexOf(u)+1} of ${sib.length}</b></div><div>District<b>${esc(nm(D.find(x=>x.n===u.dt)))}</b></div></div>`:''}
   ${isV(u)?`<div class="kv" style="margin-top:-6px"><div>Gram panchayat<b>${esc(LANG==='kn'&&u.gk?u.gk:u.gp||'—')}</b></div><div>LGD village code<b>${esc(u.lgd??'—')}</b></div>${u.pop!=null?`<div>Population (2011)<b>${(+u.pop).toLocaleString()}</b></div><div>Households (2011)<b>${(+u.hh||0).toLocaleString()}</b></div>`:''}</div>`:''}
   ${tkU&&tkU.nv?`<div class="box"><div class="muted">Villages explored in ${esc(nm(tkU))} taluk</div><b style="font:800 22px Outfit">${vis} of ${tkU.nv}</b><div class="pb"><i style="width:${Math.min(100,vis/tkU.nv*100)}%"></i></div></div>`:''}
   ${!isV(u)&&!isW(u)?`<p class="muted">Zoom in to mark its villages one by one${inside.length?`, or its ${inside.length} Bengaluru wards`:''}.</p>`:''}
   <div class="row"><button class="btn ${v?'ghost':'vi'}" data-a="tog">${v?'Remove from visited':markLbl()}</button><button class="btn ghost" data-a="zoom">Zoom to area</button></div>
   
-  <div class="row"><button class="btn ghost" data-a="near">Nearby unexplored villages</button></div><div id="nOut"></div>
+  <div class="row"><button class="btn ghost" data-a="near">Nearby unexplored villages</button></div>${isT?`<div class="row"><button class="btn ghost" data-dinfo2="${esc(u.dt)}">About ${esc(nm(D.find(x=>x.n===u.dt)))} district</button></div>`:''}<div id="nOut"></div>
   <div class="row"><button class="btn ghost" data-a="coords">Show all boundary coordinates</button></div><div id="cOut"></div>
   <div class="row"><button class="btn ghost" data-close>Close</button></div>`);
   if(v)journalFill(u.id);
@@ -1694,6 +1698,9 @@ function scene(key,cls=''){key=sk(key);const h=SCH[key],c=(l,s=45,a=1)=>`hsl(${h
 
 // the picture each district card gets, chosen for what the district is known for
 const DSCENE={Belagavi:'falls',Bagalkote:'caves',Vijayapura:'heritage',Bidar:'heritage',Raichur:'rivers',Koppal:'adventure',Gadag:'temples',Dharwad:'city','Uttara Kannada':'coast',Haveri:'wild',Ballari:'peaks',Chitradurga:'heritage',Davanagere:'lakes',Shivamogga:'falls',Udupi:'islands',Chikkamagaluru:'peaks',Tumakuru:'temples','Bengaluru Urban':'city',Mandya:'dams',Hassan:'temples','Dakshina Kannada':'coast',Kodagu:'hills',Mysuru:'heritage',Chamarajanagara:'wild',Kalaburagi:'heritage',Yadgir:'heritage',Kolar:'temples',Chikkaballapura:'hills','Bengaluru Rural':'gardens','Bengaluru South':'adventure',Vijayanagara:'heritage'};
+// short notes and a picture for each taluk: taluks.json, loaded the first time one is opened
+let TPROF=null;const loadT=()=>TPROF?Promise.resolve(TPROF):getJSON('taluks.json').then(x=>TPROF=x).catch(()=>TPROF={});
+const tscene=t=>{const e=TPROF&&TPROF[t.n+'|'+t.dt];if(e&&SCN[e[0]])return e[0];const c={};UNIQ.forEach(p=>{if(p.it.t===t.id)(MEM.get(pid(p.it))||[p.k]).forEach(k=>{if(SCN[k])c[k]=(c[k]||0)+1})});return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||DSCENE[t.dt]||'pin'};
 const CFIRST=['falls','heritage','temples','coast','hills'];   // the bucket lists travellers ask for first
 let COLSEL=null;   // 'falls' (a curated theme) or 'u_<id>' (one of your own)
 let CV={view:'grid',cc:null,title:''};
@@ -1749,7 +1756,7 @@ function drawCols(){
     grid=`<div class="cgrid">${ds.map(({d,its})=>{const sc=DSCENE[d.n]||'pin';return tile('d:'+d.n,scene(sc),SCH[sc],nm(d),its.filter(p=>itemDone(p.it)).length,its.length)}).join('')}</div>`;
   }else if(dsel){
     const sc=DSCENE[dsel.n]||'pin',o=nearOrigin();title=nm(dsel);rows=inD(dsel);const n=rows.filter(p=>itemDone(p.it)).length;
-    single=`<button class="back" data-cback>← All districts</button><div class="hero">${scene(sc)}</div><div class="col"><h3>${esc(title)}<span>${n} / ${rows.length}</span></h3><div class="pb"><i style="width:${rows.length?n/rows.length*100:0}%"></i></div></div><div class="plist">${rows.map(p=>placeRow(p,Math.round(dkm(o.ll,p.it.ll))+' km',p.col)).join('')}</div><p class="muted">Distances are straight-line from ${esc(o.name)}.</p>`;
+    single=`<button class="back" data-cback>← All districts</button><div class="hero">${scene(sc)}</div><div class="col"><h3>${esc(title)}<span>${n} / ${rows.length}</span></h3><div class="pb"><i style="width:${rows.length?n/rows.length*100:0}%"></i></div></div><div class="row"><button class="btn ghost" data-dinfo="${esc(dsel.n)}">View district info</button></div><div class="plist">${rows.map(p=>placeRow(p,Math.round(dkm(o.ll,p.it.ll))+' km',p.col)).join('')}</div><p class="muted">Distances are straight-line from ${esc(o.name)}.</p>`;
   }else if(one){
     const c=COLS[one];title=c.title;rows=c.items.map((it,j)=>({k:one,j,it,col:c.title}));const n=rows.filter(p=>itemDone(p.it)).length,o=nearOrigin();
     single=`<button class="back" data-cback>← All collections</button><div class="hero">${scene(one)}</div><div class="col"><h3>${esc(c.title)}<span>${n} / ${rows.length}</span></h3><div class="pb"><i style="width:${n/rows.length*100}%"></i></div></div><div class="plist">${rows.map(p=>placeRow(p,Math.round(dkm(o.ll,p.it.ll))+' km')).join('')}</div><p class="muted">Distances are straight-line from ${esc(o.name)}.</p>`;
@@ -1773,6 +1780,35 @@ function drawCols(){
     :`<div class="selrow"><button class="btn vi" data-sel="on">Select</button><button class="btn ghost" data-cmap>Show on map</button>${view==='custom'?'<button class="btn ghost" data-ccedit>Edit</button>':''}</div>`;
   drawSelBar();
 }
+// write-ups for each district live in districts.json and load the first time one is opened; rows are [name, detail] or [name, place, detail]
+let DPROF=null;const loadProf=()=>DPROF?Promise.resolve(DPROF):getJSON('districts.json').then(x=>DPROF=x).catch(()=>DPROF={});
+const profHTML=dn=>{const p=DPROF&&DPROF[dn];if(!p)return'';return`<h3 class="sh" style="margin-top:14px">About the district</h3><p class="muted"><b>${esc(p.tag)}.</b></p>${p.hist?`<h4 class="sh2">History</h4><p class="muted">${esc(p.hist)}</p>`:''}`+p.sec.map(x=>`<details class="dsec"><summary>${esc(x.t)}<span>${x.rows.length}</span></summary>${x.note?`<p class="muted">${esc(x.note)}</p>`:''}${x.rows.map(r=>`<div class="drow"><b>${esc(r[0])}</b>${r[2]?`<small>${esc(r[1])} · ${esc(r[2])}</small>`:r[1]?`<small>${esc(r[1])}</small>`:''}</div>`).join('')}</details>`).join('')+`<p class="muted">Compiled from public tourism listings. Please verify details before you travel.</p>`};
+// everything the app knows about one district
+async function distInfo(dn){
+  const d=D.find(x=>x.n===dn);if(!d)return;await Promise.all([loadProf(),loadT()]);
+  const tk=T.filter(t=>t.dt===dn).sort((a,b)=>nm(a).localeCompare(nm(b)));
+  const area=tk.reduce((a,t)=>a+t.a,0),nv=tk.reduce((a,t)=>a+(t.nv||0),0),vv=tk.reduce((a,t)=>a+vInTaluk(t.id),0),tv=tk.filter(t=>V[t.id]).length;
+  const wd=Wd.filter(w=>tk.some(t=>t.id===w.pt)),wv=wd.filter(w=>V[w.id]).length;
+  const its=allPlaces().filter(p=>byId[p.it.t]?.dt===dn),pd=its.filter(p=>itemDone(p.it)).length,sc=DSCENE[dn]||'pin';
+  const th={};its.forEach(p=>(MEM.get(pid(p.it))||[p.k]).forEach(k=>{const c=COLS[k];if(c)th[c.title]=(th[c.title]||0)+1}));
+  const o=nearOrigin(),pct=(a,b)=>b?Math.min(100,a/b*100):0;
+  openS(`<div class="hero">${scene(sc)}</div><h3>${esc(nm(d))} district</h3>${alt(d)?`<div class="altn">${esc(alt(d))}</div>`:''}
+  <div class="kv"><div>Area<b>${Math.round(area).toLocaleString()} km²</b></div><div>Taluks<b>${tk.length}</b></div>
+  <div>Villages mapped<b>${nv.toLocaleString()}</b></div><div>Centre point<b>${d.l[1].toFixed(4)}, ${d.l[0].toFixed(4)}</b></div>
+  ${DPROF&&DPROF[dn]&&DPROF[dn].hq?`<div>Headquarters<b>${esc(DPROF[dn].hq)}</b></div><div>Division<b>${esc(DPROF[dn].div)}</b></div>`:''}<div>Share of Karnataka<b>${(area/TOTAL*100).toFixed(1)}%</b></div><div>Straight-line from ${esc(o.name)}<b>${Math.round(dkm(o.ll,[d.l[0],d.l[1]]))} km</b></div>${DPROF&&DPROF[dn]&&DPROF[dn].best?`<div style="grid-column:1/-1">Best time to visit<b>${esc(DPROF[dn].best)}</b></div><div style="grid-column:1/-1">How to reach<b>${esc(DPROF[dn].reach)}</b></div>`:''}</div>
+  <div class="box"><div class="muted">Villages explored</div><b style="font:800 22px Outfit">${vv} of ${nv.toLocaleString()}</b><div class="pb"><i style="width:${pct(vv,nv)}%"></i></div>
+  <div class="muted" style="margin-top:8px">${tv} of ${tk.length} taluks visited${wd.length?` · ${wv} of ${wd.length} Bengaluru wards`:''}</div></div>
+  ${its.length?`<div class="box" style="margin-top:10px"><div class="muted">Places to see</div><b style="font:800 22px Outfit">${pd} of ${its.length} visited</b><div class="pb"><i style="width:${pct(pd,its.length)}%"></i></div>
+  <div class="muted" style="margin-top:8px">${Object.entries(th).sort((a,b)=>b[1]-a[1]).map(([t,n])=>esc(t)+' '+n).join(' · ')}</div></div>`:''}
+  ${profHTML(dn)}
+  <h3 class="sh" style="margin-top:14px">Taluks</h3>
+  ${tk.map(t=>`<button class="item" data-dtk="${t.id}"><span class="th">${scene(tscene(t))}</span><span class="m"><b>${esc(nm(t))}</b><small>${Math.round(t.a).toLocaleString()} km² · ${vInTaluk(t.id)} of ${t.nv||0} villages</small></span><span class="badge ${V[t.id]?'v':''}">${V[t.id]?'Visited':'Not yet'}</span></button>`).join('')}
+  <div class="row"><button class="btn vi" data-dz="${esc(dn)}">Show on map</button><button class="btn ghost" data-close>Close</button></div>`);
+}
+$('sheet').addEventListener('click',e=>{
+  const z=e.target.closest('[data-dz]');if(z){const tk=T.filter(t=>t.dt===z.dataset.dz);if(!tk.length)return;closeS();tab('mapV');fitB([Math.min(...tk.map(t=>t.b[0])),Math.min(...tk.map(t=>t.b[1])),Math.max(...tk.map(t=>t.b[2])),Math.max(...tk.map(t=>t.b[3]))],1.1);return}
+  const t=e.target.closest('[data-dtk]');if(t){open(byId[t.dataset.dtk]);return}
+  const d2=e.target.closest('[data-dinfo2]');if(d2)distInfo(d2.dataset.dinfo2)});
 function drawSelBar(){
   const b=$('selBar');if(!SEL.on||XT!=='col'||CV.view==='grid'||CV.view==='dgrid'){b.hidden=true;return}
   const n=SEL.keys.size,keep=$('selDate')&&$('selDate').value,off=n?'':' disabled';
@@ -1846,6 +1882,7 @@ $('sheet').addEventListener('click',e=>{
 });
 document.addEventListener('click',e=>{const b=e.target.closest('[data-addcol]');if(!b)return;const[k,j]=b.dataset.addcol.split(':'),it=colItem(k,+j);if(it)ccPick([typeof it==='string'||k.startsWith('u_')?{...it}:wid(k,it)])});
 $('xCol').addEventListener('click',e=>{
+  const di=e.target.closest('[data-dinfo]');if(di){distInfo(di.dataset.dinfo);return}
   const set=e.target.closest('[data-cset]'),back=e.target.closest('[data-cback]');
   if(set||back){selReset();ccReset();COLSEL=set?set.dataset.cset:null;drawCols();$('exV').scrollTop=0;return}
   if(e.target.closest('[data-ccnew]')){ADDQ=null;ccSheet(null);return}
