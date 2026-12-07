@@ -423,6 +423,15 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
 .gmL{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px;color:var(--ink);font:inherit;cursor:pointer}
 .gmL b{display:block;font:700 15px Inter,sans-serif}.gmL small{color:var(--mute);font-size:13px}.gmL.on{border-color:var(--vi);background:var(--vi3)}
 #gmSel label{display:block;font:600 13px Inter,sans-serif;margin-top:8px}#gmSel select{width:100%;margin-top:4px}
+
+.gmd{display:flex;align-items:center;gap:10px;background:var(--vi3);border:1.5px solid var(--vi);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.gmd>div{flex:1}.gmd b{display:block;font:700 15px Inter,sans-serif}.gmd small{color:var(--mute);font-size:13px}.gmd .btn{min-height:40px}.gmdone{font:700 14px Inter,sans-serif;color:#b86e00;white-space:nowrap}
+#gmMode button{font-size:13px;padding:0 4px}
+.gmqv.find path{cursor:pointer}.gmqv .ok{fill:#2e9d5b;stroke:#fff}.gmqv .no{fill:var(--co);stroke:#fff}
+.gmcard .row{flex-wrap:wrap}.gmcard .row .btn{flex:1 1 40%}
+.cf{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;animation:cf 2.6s ease-in forwards;pointer-events:none}
+@keyframes cf{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
+@media(prefers-reduced-motion:reduce){.cf{display:none}}
 </style>
 </head>
 <body>
@@ -498,8 +507,9 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
     </div>
     <div id="xGame" hidden>
     <h2>Map puzzle</h2>
-    <p class="muted">Put Karnataka back together piece by piece, or name the area that is lit up. Pick how small the pieces get: districts, taluks, hoblis or villages.</p>
-    <div class="seg" id="gmMode"><button data-gm="jig">Jigsaw</button><button data-gm="quiz">Name the shape</button></div>
+    <p class="muted">Put Karnataka back together piece by piece, name the area that is lit up, or find a named area on the map. Pick how small the pieces get: districts, taluks, hoblis or villages.</p>
+    <div id="gmDay"></div>
+    <div class="seg" id="gmMode"><button data-gm="jig">Jigsaw</button><button data-gm="quiz">Name it</button><button data-gm="find">Find it</button></div>
     <div id="gmLv"></div><div id="gmSel"></div><div id="gmOpt"></div>
     <button class="btn vi" id="gmGo" style="width:100%;margin-top:12px">Start puzzle</button>
     <p class="muted" id="gmStat" style="margin-top:10px"></p>
@@ -1018,7 +1028,7 @@ function trailBadges(){
     ['erhoy','Hoysala trail','Visit Somanathapura, Shravanabelagola and Doddagaddavalli',tr('hoysala'),3,'H'],
     ['ervij','Vijayanagara trail','Visit all 4 Vijayanagara places',tr('vijayanagara'),4,'VJ'],
     ['erbr','Mysore and Raj trail','Visit all 4 British-era places',tr('british'),4,'MY'],
-    ['ertt','Time traveller','Visit places from 6 different history eras',eraN,6,'TT']]}
+    ['ertt','Time traveller','Visit places from 6 different history eras',eraN,6,'TT'],...pzBadges()]}
 function badges(){
   const s=stats(),D=s.dists,has=l=>l.filter(d=>D.has(d)).length;
   const B=[
@@ -1478,15 +1488,21 @@ const GC={mode:'jig',lvl:0,d:'',t:'',h:'',easy:true,...GM.cfg};
 const GLV=[['Karnataka','31 districts'],['A district','its taluks'],['A taluk','its hoblis'],['A hobli','its villages']],GPL=['district','taluk','hobli','village'];
 let GMH=null,GMHT=null,G=null,Q=null,gmIv=0,gmT0=0;
 const gmHob=()=>GMH?Promise.resolve(GMH):getJSON('hobli.json').then(x=>{GMH=x;GMHT={};x.forEach(h=>(GMHT[h.t]??=[]).push(h));return x});
-const gmSh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const gmPick=a=>a[Math.floor(Math.random()*a.length)];
+let gmRnd=Math.random;   // the daily puzzle swaps in a generator seeded by the date, so everyone gets the same one
+const gmSeed=k=>{let h=1779033703^k.length;for(let i=0;i<k.length;i++){h=Math.imul(h^k.charCodeAt(i),3432918353);h=h<<13|h>>>19}let a=h>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const gmSh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(gmRnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gmPick=a=>a[Math.floor(gmRnd()*a.length)];
 const gmFmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const gmName=p=>LANG==='kn'&&p.k?p.k:p.n;
 // ----- menu (Explore > Puzzle) -----
 function gmMenu(){
+  if(!D.length){$('gmStat').textContent='Loading the map…';setTimeout(gmMenu,800);return}
   const c=GC,opt=(a,v,all)=>`<option value="">${all}</option>`+a.map(([val,t])=>`<option value="${esc(val)}"${val===v?' selected':''}>${esc(t)}</option>`).join('');
   $('gmMode').querySelectorAll('[data-gm]').forEach(b=>b.classList.toggle('on',b.dataset.gm===c.mode));
-  $('gmLv').innerHTML=GLV.map(([a,b],i)=>`<button class="gmL${i===c.lvl?' on':''}" data-gl="${i}"><b>${a}</b><small>${c.mode==='jig'?'Put together':'Name'} ${b}</small></button>`).join('');
+  const td=gmDay(Date.now()),dd=GM.daily&&GM.daily.d===td?GM.daily:null,lv=gmDailyLvl(),st=GM.lastDay===td||GM.lastDay===gmDay(Date.now()-864e5)?GM.streak||0:0;
+  $('gmDay').innerHTML=`<div class="gmd"><div><b>Today's challenge</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}${st?` · ${st}-day streak`:''}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi" id="gmDayGo">Play</button>'}</div>`;
+  const verb={jig:'Put together',quiz:'Name',find:'Find'}[c.mode];
+  $('gmLv').innerHTML=GLV.map(([a,b],i)=>`<button class="gmL${i===c.lvl?' on':''}" data-gl="${i}"><b>${a}</b><small>${verb} ${b}</small></button>`).join('');
   if(c.lvl>=3&&c.t&&!GMHT)gmHob().then(gmMenu).catch(()=>{});
   let h='';
   if(c.lvl>=1)h+=`<label>District<select class="f" id="gmD">${opt(D.map(d=>[d.n,d.n]),c.d,'Random district')}</select></label>`;
@@ -1494,12 +1510,13 @@ function gmMenu(){
   if(c.lvl>=3)h+=`<label>Hobli<select class="f" id="gmH"${c.t&&GMHT?'':' disabled'}>${opt(c.t&&GMHT?(GMHT[c.t]||[]).map(x=>[x.id,x.n]):[],c.h,c.t?(GMHT?'Random hobli':'Loading…'):'Pick a taluk first')}</select></label>`;
   $('gmSel').innerHTML=h;
   $('gmOpt').innerHTML=c.mode==='jig'?`<div class="seg" style="margin-top:12px"><button data-gd="1" class="${c.easy?'on':''}">Easy: outlines shown</button><button data-gd="0" class="${c.easy?'':'on'}">Hard: outline only</button></div>`:'';
-  $('gmStat').textContent=GM.done?`Puzzles solved: ${GM.done}`:'Drag each piece to where it belongs, or name the highlighted area.';
+  $('gmStat').textContent=GM.done?`Puzzles solved: ${GM.done}${st?` · Daily streak: ${st}`:''}`:'Drag each piece to where it belongs, or name or find the area.';
 }
 $('xGame').addEventListener('click',e=>{const c=GC;let b;
   if(b=e.target.closest('[data-gm]'))c.mode=b.dataset.gm;
   else if(b=e.target.closest('[data-gl]'))c.lvl=+b.dataset.gl;
   else if(b=e.target.closest('[data-gd]'))c.easy=b.dataset.gd==='1';
+  else if(e.target.closest('#gmDayGo')){gmGo({mode:'jig',lvl:gmDailyLvl(),d:'',t:'',h:'',easy:true,daily:gmDay(Date.now())});return}
   else if(e.target.closest('#gmGo')){gmGo({...c});return}
   else return;
   GM.cfg={...c};gmSave();gmMenu()});
@@ -1520,10 +1537,12 @@ async function gmParts(c){
   }
   let hl=null;
   if(c.h&&GMH.find(x=>x.id===c.h))hl=[GMH.find(x=>x.id===c.h)];
-  else{const pool=GMH.filter(h=>(!c.t||h.t===c.t)&&(c.t||byId[h.t]?.dt===dn)&&h.nv>=8&&h.nv<=70);hl=gmSh(pool).slice(0,6)}
+  else{const pool=GMH.filter(h=>(!c.t||h.t===c.t)&&(c.t||byId[h.t]?.dt===dn)&&h.nv>=8&&h.nv<=70);hl=gmSh(pool).slice(0,10)}
   for(const h of hl){
     const f=await getJSON('v/'+h.t+'.json'),vs=(Array.isArray(f)?f:f.v).filter(v=>v.h===h.id&&v.r&&v.r.length);
-    if(vs.length>=3)return{title:h.n+' hobli',key:'h:'+h.id,parts:vs.map(v=>({id:v.id,n:/^no data$/i.test(v.n)?'Unnamed area':v.n,k:v.k,r:v.r}))};
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,ar=0;vs.forEach(v=>{if(v.b){x0=Math.min(x0,v.b[0]);y0=Math.min(y0,v.b[1]);x1=Math.max(x1,v.b[2]);y1=Math.max(y1,v.b[3])}ar+=v.a||0});
+    const fill=ar/Math.max(.01,(x1-x0)*KX*(y1-y0)*KY);   // scattered villages make a poor puzzle: skip them unless the hobli was picked by hand or it is the last choice
+    if(vs.length>=3&&(c.h||fill>=.3||h===hl[hl.length-1]))return{title:h.n+' hobli',key:'h:'+h.id,parts:vs.map(v=>({id:v.id,n:/^no data$/i.test(v.n)?'Unnamed area':v.n,k:v.k,r:v.r}))};
   }
   return null;
 }
@@ -1537,14 +1556,15 @@ function gmGeo(ps){
   return{x0,y0,x1,y1,pw:x1-x0,ph:y1-y0};
 }
 const gmD=(p,ox,oy,s)=>p.pr.map(r=>'M'+r.map(([x,y])=>((x-ox)*s).toFixed(1)+' '+((y-oy)*s).toFixed(1)).join('L')+'Z').join('');
-function gmShow(m){$('gmB').hidden=m!=='jig';$('gmQ').hidden=m!=='quiz';$('gmR').hidden=true;$('gmHi').hidden=m!=='jig';$('gmSt').hidden=m!=='jig';$('gmNm').hidden=m!=='jig'}
+function gmShow(m){$('gmB').hidden=m!=='jig';$('gmQ').hidden=m==='jig';$('gmR').hidden=true;$('gmHi').hidden=m!=='jig';$('gmSt').hidden=m!=='jig';$('gmNm').hidden=m!=='jig'}
 function gmClose(){clearInterval(gmIv);G=null;Q=null;$('gm').hidden=true}
 async function gmGo(c){
   if(!D.length||!T.length){toast('The map is still loading. Try again in a moment.');return}
   clearInterval(gmIv);$('gm').hidden=false;gmShow(c.mode);$('gmTi').textContent='Loading…';$('gmSu').textContent='';$('gmTm').textContent='';
+  if(c.daily)gmRnd=gmSeed(c.daily+'|'+c.lvl);
   let r=null;try{r=await gmParts(c)}catch(e){}
-  if(!r||r.parts.length<3){gmClose();toast('Could not load that area. Check your connection or pick another one.');return}
-  c.mode==='jig'?gmJig(r,c):gmQuiz(r,c);
+  if(!r||r.parts.length<3){gmRnd=Math.random;gmClose();toast('Could not load that area. Check your connection or pick another one.');return}
+  try{c.mode==='jig'?gmJig(r,c):gmQuiz(r,c)}finally{gmRnd=Math.random}
 }
 function gmTick(){$('gmTm').textContent=gmFmt(Math.round((Date.now()-gmT0)/1000))}
 // ----- jigsaw -----
@@ -1591,21 +1611,27 @@ function gmShowName(p){$('gmNm').innerHTML=`<b>${esc(p.n)}</b>${p.k&&p.k!==p.n?`
 function gmDrop(p){
   const dist=Math.hypot(p.x-p.tx,p.y-p.ty),[a,b,w,h]=G.tR;
   if(dist<=p.tol){
-    p.placed=true;p.x=p.tx;p.y=p.ty;p.sc=1;G.left--;gmPos(p);p.g.classList.add('done');$('gmDn').appendChild(p.g);
+    gmBuzz(12);p.placed=true;p.x=p.tx;p.y=p.ty;p.sc=1;G.left--;gmPos(p);p.g.classList.add('done');$('gmDn').appendChild(p.g);
     if(p.bw*G.sb>=38){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.textContent=gmName(p);p.g.appendChild(t)}
     gmStatus();if(!G.left)gmWin();return}
   if(p.x>=a&&p.x<=a+w&&p.y>=b&&p.y<=b+h){p.sc=p.kT;p.x=p.sx;p.y=p.sy}   // dropped back in the tray
-  else{G.miss++;gmStatus();p.g.classList.add('bad');setTimeout(()=>p.g&&p.g.classList.remove('bad'),400)}
+  else{G.miss++;gmBuzz([30,40,30]);gmStatus();p.g.classList.add('bad');setTimeout(()=>p.g&&p.g.classList.remove('bad'),400)}
   gmPos(p)}
 $('gmHi').onclick=()=>{if(!G||G.over)return;const p=G.sel&&!G.sel.placed?G.sel:G.parts.find(x=>!x.placed);if(!p)return;G.hint++;gmStatus();gmShowName(p);
   const s=$('gmS'),el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d',gmD(p,G.x0,G.y0,G.sb));el.setAttribute('class','hint');s.appendChild(el);setTimeout(()=>el.remove(),1800)};
 function gmWin(){
   clearInterval(gmIv);G.over=true;
-  const t=Math.round((Date.now()-gmT0)/1000),bad=G.miss+2*G.hint,stars=bad<=Math.ceil(G.total*.2)?3:bad<=Math.ceil(G.total*.6)?2:1,
-    k=['jig',G.cfg.lvl,G.key,G.easy?'e':'h'].join('|'),old=GM.best[k],nb=!old||t<old.t;
-  if(nb)GM.best[k]={t,s:stars};GM.done=(GM.done||0)+1;gmSave();
-  gmResult(stars,'Puzzle solved!',[['Time',gmFmt(t)],['Slip-ups',G.miss],['Hints',G.hint]],nb?(old?'New best time!':'First time solved'):'Best: '+gmFmt(old.t));
+  const c=G.cfg,t=Math.round((Date.now()-gmT0)/1000),bad=G.miss+2*G.hint,stars=bad<=Math.ceil(G.total*.2)?3:bad<=Math.ceil(G.total*.6)?2:1,
+    k=['jig',c.lvl,G.key,G.easy?'e':'h'].join('|'),old=GM.best[k],nb=!old||t<old.t,b0=gmBadgeSet();
+  let note=nb?(old?'New best time!':'First time solved'):'Best: '+gmFmt(old.t);
+  if(nb)GM.best[k]={t,s:stars};GM.done=(GM.done||0)+1;
+  if(c.daily&&(!GM.daily||GM.daily.d!==c.daily)){
+    GM.daily={d:c.daily,t,s:stars};GM.streak=GM.lastDay===gmDay(Date.now()-864e5)?(GM.streak||0)+1:1;GM.lastDay=c.daily;GM.top=Math.max(GM.top||0,GM.streak);
+    note=`Daily streak: ${GM.streak} day${GM.streak===1?'':'s'}`}
+  gmSave();gmBadgeToast(b0);
+  gmResult(stars,c.daily?'Daily puzzle solved!':'Puzzle solved!',[['Time',gmFmt(t)],['Slip-ups',G.miss],['Hints',G.hint]],note,`${G.r.title} jigsaw${c.daily?' (daily)':''}: ${stars} of 3 stars in ${gmFmt(t)}`);
 }
+
 // ----- name the shape -----
 function gmQuiz(r,c){G=null;
   const ps=r.parts.filter(p=>p.n&&p.n!=='Unnamed area');
@@ -1613,34 +1639,58 @@ function gmQuiz(r,c){G=null;
   const geo=gmGeo(r.parts);
   Q={r,cfg:c,ps,geo,rounds:gmSh(ps).slice(0,10),i:0,ok:0,streak:0,top:0};
   gmT0=Date.now();clearInterval(gmIv);gmIv=setInterval(gmTick,1000);gmTick();
-  $('gmTi').textContent=r.title;$('gmSu').textContent='Name the '+GPL[c.lvl]+'s';gmRound();
+  $('gmTi').textContent=r.title;$('gmSu').textContent=(c.mode==='find'?'Find the ':'Name the ')+GPL[c.lvl]+'s';gmRound();
 }
 function gmRound(){
-  const q=Q,p=q.rounds[q.i],c=q.cfg,g=q.geo,pad=Math.max(g.pw,g.ph)*.06,
-    o=gmSh([p,...gmSh(q.ps.filter(x=>x!==p&&x.n!==p.n)).slice(0,3)]);
-  q.o=o;q.p=p;q.lock=false;
-  $('gmQ').innerHTML=`<div class="gmqs"><span>Round ${q.i+1} of ${q.rounds.length}</span><span>${q.ok} right${q.streak>1?` · streak ${q.streak}`:''}</span></div>`+
-    `<svg viewBox="${(g.x0-pad).toFixed(1)} ${(g.y0-pad).toFixed(1)} ${(g.pw+2*pad).toFixed(1)} ${(g.ph+2*pad).toFixed(1)}" class="gmqv" role="img" aria-label="Map with one area highlighted">${q.r.parts.map(x=>`<path class="${x===p?'tg':'ot'}" d="${x.dq??=gmD(x,0,0,1)}"/>`).join('')}</svg>`+
+  const q=Q,p=q.rounds[q.i],c=q.cfg,g=q.geo,pad=Math.max(g.pw,g.ph)*.06,find=c.mode==='find',
+    vb=`${(g.x0-pad).toFixed(1)} ${(g.y0-pad).toFixed(1)} ${(g.pw+2*pad).toFixed(1)} ${(g.ph+2*pad).toFixed(1)}`,
+    head=`<div class="gmqs"><span>Round ${q.i+1} of ${q.rounds.length}</span><span>${q.ok} right${q.streak>1?` · streak ${q.streak}`:''}</span></div>`;
+  q.p=p;q.lock=false;
+  if(find){
+    $('gmQ').innerHTML=head+`<p class="gmqq">Tap <b>${esc(gmName(p))}</b> on the map</p><svg viewBox="${vb}" class="gmqv find" role="img" aria-label="Map: tap the named area">${q.r.parts.map((x,j)=>`<path class="ot" data-pi="${j}" d="${x.dq??=gmD(x,0,0,1)}"/>`).join('')}</svg>`;
+    return}
+  const o=gmSh([p,...gmSh(q.ps.filter(x=>x!==p&&x.n!==p.n)).slice(0,3)]);q.o=o;
+  $('gmQ').innerHTML=head+
+    `<svg viewBox="${vb}" class="gmqv" role="img" aria-label="Map with one area highlighted">${q.r.parts.map(x=>`<path class="${x===p?'tg':'ot'}" d="${x.dq??=gmD(x,0,0,1)}"/>`).join('')}</svg>`+
     `<p class="gmqq">Which ${GPL[c.lvl]} is highlighted?</p><div class="gmo">${o.map((x,j)=>`<button data-qo="${j}">${esc(gmName(x))}</button>`).join('')}</div>`;
 }
-$('gmQ').addEventListener('click',e=>{const b=e.target.closest('[data-qo]');if(!b||!Q||Q.lock)return;Q.lock=true;
-  const ok=Q.o[+b.dataset.qo]===Q.p;b.classList.add(ok?'ok':'no');if(!ok)$('gmQ').querySelectorAll('[data-qo]').forEach((x,j)=>{if(Q.o[j]===Q.p)x.classList.add('ok')});
+$('gmQ').addEventListener('click',e=>{if(!Q||Q.lock)return;const b=e.target.closest('[data-qo]'),f=e.target.closest('[data-pi]');if(!b&&!f)return;Q.lock=true;let ok;
+  if(b){ok=Q.o[+b.dataset.qo]===Q.p;b.classList.add(ok?'ok':'no');if(!ok)$('gmQ').querySelectorAll('[data-qo]').forEach((x,j)=>{if(Q.o[j]===Q.p)x.classList.add('ok')})}
+  else{ok=Q.r.parts[+f.dataset.pi]===Q.p;f.classList.add(ok?'ok':'no');if(!ok){const w=$('gmQ').querySelector(`[data-pi="${Q.r.parts.indexOf(Q.p)}"]`);if(w)w.classList.add('ok')}}
+  gmBuzz(ok?12:[30,40,30]);
   if(ok){Q.ok++;Q.streak++;Q.top=Math.max(Q.top,Q.streak)}else Q.streak=0;
   setTimeout(()=>{if(!Q)return;Q.i++;if(Q.i<Q.rounds.length)gmRound();else gmQuizEnd()},ok?700:1500)});
 function gmQuizEnd(){
   clearInterval(gmIv);const t=Math.round((Date.now()-gmT0)/1000),n=Q.rounds.length,stars=Q.ok>=n*.9?3:Q.ok>=n*.6?2:1,
-    k=['quiz',Q.cfg.lvl,Q.r.key].join('|'),old=GM.best[k],nb=!old||Q.ok>old.s2||(Q.ok===old.s2&&t<old.t);
-  if(nb)GM.best[k]={t,s2:Q.ok};GM.done=(GM.done||0)+1;gmSave();
-  gmResult(stars,`${Q.ok} of ${n} right`,[['Score',Q.ok+'/'+n],['Best streak',Q.top],['Time',gmFmt(t)]],nb?(old?'New best score!':'First round done'):`Best: ${old.s2}/${n}`);
+    k=[Q.cfg.mode,Q.cfg.lvl,Q.r.key].join('|'),old=GM.best[k],nb=!old||Q.ok>old.s2||(Q.ok===old.s2&&t<old.t),b0=gmBadgeSet();
+  if(nb)GM.best[k]={t,s2:Q.ok};GM.done=(GM.done||0)+1;gmSave();gmBadgeToast(b0);
+  gmResult(stars,`${Q.ok} of ${n} right`,[['Score',Q.ok+'/'+n],['Best streak',Q.top],['Time',gmFmt(t)]],nb?(old?'New best score!':'First round done'):`Best: ${old.s2}/${n}`,`${Q.r.title}, ${Q.cfg.mode==='find'?'find the':'name the'} ${GPL[Q.cfg.lvl]}s: ${Q.ok} of ${n} right`);
 }
-// ----- result card -----
-function gmResult(stars,title,rows,note){
+
+// ----- result card, share, badges -----
+let gmLast='';
+const gmBuzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+const gmDay=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const gmDailyLvl=()=>[1,2,0,3,1,2,3][Math.floor(new Date().setHours(0,0,0,0)/864e5)%7];
+function gmStats(){const b=GM.best,k=Object.keys(b);return{done:GM.done||0,lv:new Set(k.filter(x=>x.startsWith('jig')).map(x=>x.split('|')[1])).size,perfect:k.some(x=>!x.startsWith('jig')&&b[x].s2>=10),streak:Math.max(GM.top||0,GM.streak||0)}}
+function pzBadges(){let s={done:0,lv:0,perfect:false,streak:0};try{s=gmStats()}catch(e){}
+  return[['pz1','Puzzle piece','Solve your first map puzzle',s.done,1,'PZ'],['pz10','Puzzle fan','Finish 10 map puzzles',s.done,10,'P10'],['pzc','Cartographer','Solve a jigsaw at all 4 levels',s.lv,4,'4L'],['pzs','Sharp eye','Score 10 out of 10 in a name or find round',s.perfect?1:0,1,'10'],['pzd','Daily habit','Finish the daily puzzle 3 days in a row',s.streak,3,'D3']]}
+const gmBadgeSet=()=>{try{return new Set(badges().filter(b=>b.ok).map(b=>b.id))}catch(e){return null}};
+function gmBadgeToast(b0){if(!b0)return;try{const n=badges().filter(b=>b.ok&&!b0.has(b.id));if(n.length)toast('Badge unlocked: '+n.map(b=>b.t).join(', '))}catch(e){}}
+function gmResult(stars,title,rows,note,share){
+  gmLast=`Explored Karnataka map puzzle\n${share} ${'★'.repeat(stars)}${'☆'.repeat(3-stars)}\nhttps://usaditya98.github.io/explored-karnataka/`;
+  const c=(G||Q).cfg,conf=stars>=2?Array.from({length:36},(_,i)=>`<i class="cf" style="left:${(i*2.8+Math.random()*2.5).toFixed(1)}%;background:hsl(${(i*53)%360} 80% 60%);animation-delay:${(Math.random()*.9).toFixed(2)}s"></i>`).join(''):'';
   $('gmR').hidden=false;
-  $('gmR').innerHTML=`<div class="gmcard"><div class="gmstars" aria-label="${stars} of 3 stars">${'★'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div><h2>${esc(title)}</h2><p class="muted">${esc((G||Q).r.title)}</p>
+  $('gmR').innerHTML=conf+`<div class="gmcard"><div class="gmstars" aria-label="${stars} of 3 stars">${'★'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div><h2>${esc(title)}</h2><p class="muted">${esc((G||Q).r.title)}</p>
     <div class="gmrows">${rows.map(([a,b])=>`<div><b>${esc(b)}</b><small>${a}</small></div>`).join('')}</div><p>${esc(note)}</p>
-    <div class="row"><button class="btn ghost" data-gr="menu">Close</button><button class="btn vi" data-gr="again">Play again</button></div></div>`;
+    <div class="row"><button class="btn ghost" data-gr="menu">Close</button><button class="btn ghost" data-gr="share">Share</button></div>
+    <div class="row" style="margin-top:8px">${c.lvl<3?'<button class="btn ghost" data-gr="next">Next level</button>':''}<button class="btn vi" data-gr="again">${c.daily?'Practise':'Play again'}</button></div></div>`;
+  gmBuzz(stars>=2?[20,40,20,40,60]:20);
 }
-$('gmR').addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(!b)return;const c=(G||Q).cfg;if(b.dataset.gr==='menu'){gmClose();gmMenu();return}gmGo({...c})});
+$('gmR').addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(!b)return;const c=(G||Q).cfg,a=b.dataset.gr,base={...c,daily:''};
+  if(a==='menu'){gmClose();gmMenu();return}
+  if(a==='share'){if(navigator.share)navigator.share({text:gmLast}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(gmLast).then(()=>toast('Copied. Paste it anywhere.'),()=>toast('Could not copy'));return}
+  gmGo(a==='next'?{...base,lvl:c.lvl+1,d:'',t:'',h:''}:c.daily?{...base,d:'',t:'',h:''}:{...c})});
 $('gmX').onclick=()=>{gmClose();gmMenu()};
 addEventListener('resize',()=>{if(G&&!$('gm').hidden&&!G.over)gmLay()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('gm').hidden){gmClose();gmMenu()}});
