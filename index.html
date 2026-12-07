@@ -866,6 +866,14 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .khl li{display:flex;align-items:center;gap:12px;padding:10px 6px;border-radius:12px;transition:background .2s}.khl li.on{background:rgba(255,255,255,.14)}.khl li.on .khla{fill:var(--gl)}
 .khla{flex:none;width:34px;height:34px;fill:#fff;transition:transform .28s linear,fill .2s}
 .khl b{display:block;font:700 15px Outfit,Inter,sans-serif}.khl small{display:block;opacity:.7;font-size:12.5px;font-weight:400;margin-top:1px}
+
+.kx .ppseg{display:flex;overflow-x:auto;scrollbar-width:none}.kx .ppseg::-webkit-scrollbar{display:none}.kx .ppseg button{flex:1 0 auto;padding:0 12px;font-size:13px}
+.trchip{position:fixed;left:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:37;border:0;border-radius:99px;padding:9px 14px;background:#b91c1c;color:#fff;font:700 12.5px Inter,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}.trchip[hidden]{display:none}
+.trbig{font-size:18px!important;opacity:1!important}.trbig b{color:var(--gl)}.trbig small{opacity:.75;font-size:13px}
+.kxlb{display:block;font-size:13px;opacity:.9;margin:6px 0}.kxlb select{margin-top:4px}.kxlb option{color:#0f1f1a}
+.trck{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:14px;border-top:1px solid rgba(255,255,255,.1)}.trck:first-of-type{border-top:0}.trck input{margin-top:3px;width:18px;height:18px;accent-color:var(--gl);flex:none}
+.trtip{border-top:1px solid rgba(255,255,255,.1);padding:2px 0}.trtip summary{padding:11px 0;font:700 15px Outfit,Inter,sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.trtip summary::after{content:'+';opacity:.7}.trtip[open] summary::after{content:'–'}.trtip summary::-webkit-details-marker{display:none}
+.trtip ul{margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.5;opacity:.92}.trtip li{margin:4px 0}
 </style>
 </head>
 <body data-tab="mapV">
@@ -1065,9 +1073,10 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 </div>
 <div class="pp kx" id="kx" hidden role="dialog" aria-label="Explorer tools">
   <div class="pph"><button class="gmb" id="kxX" aria-label="Close">✕</button><b id="kxT">Explorer type</b><span></span></div>
-  <div class="seg ppseg" id="kxTabs"><button data-k="ty">Type</button><button data-k="co">Compass</button><button data-k="hi">Hills</button><button data-k="ma">Match</button><button data-k="di">Speak</button><button data-k="he">Here</button></div>
+  <div class="seg ppseg" id="kxTabs"><button data-k="ty">Type</button><button data-k="co">Compass</button><button data-k="hi">Hills</button><button data-k="ma">Match</button><button data-k="di">Speak</button><button data-k="he">Here</button><button data-k="tr">Trail</button></div>
   <div class="kxb" id="kxB"></div>
 </div>
+<button class="trchip" id="trChip" hidden></button>
 <div class="toast" id="toast"></div>
 <div class="updbar" id="updBar" role="status" hidden><span>A new version of the app is ready.</span><button class="btn vi sm" id="updGo">Update</button><button class="btn ghost sm" id="updNo" aria-label="Not now">Later</button></div>
 
@@ -2518,7 +2527,7 @@ function homeDraw(){const el=$('homeV');if(!el||!D.length||!T.length)return;
     <button class="hstreak ${st?'on':''}" data-h="daily">${HFLAME}<span>${st?st+'-day streak':'Start a streak'}</span></button></div></div>
   <div class="hw"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>
   <div class="hw"><div class="hlab">Nearest place you have not been to</div>${near?`<div class="hrow"><div class="hm"><b>${esc(exName(near.p.it))}</b><small>${esc(placeWhere(near.p.it))} · ${near.km<10?near.km.toFixed(1):Math.round(near.km)} km from ${esc(near.from)}</small></div><button class="btn vi sm" data-h="place">See place</button></div><div class="hlinks"><button data-h="near">More near me</button></div>`:'<p class="muted">You have been to every place on the list. Wow.</p>'}</div>
-  <div class="htiles"><button class="hw tile wide" data-h="kxh"><b class="kxs">Where am I</b><span>Your spot in words, and a rescue message that works with no signal</span></button><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass &amp; hills</b><span>Next place, and hills near you</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
+  <div class="htiles"><button class="hw tile wide" data-h="kxr"><b class="kxs">Hiker's trail kit</b><span>Turn-back timer, a way back along your path, checklist and offline tips</span></button><button class="hw tile wide" data-h="kxh"><b class="kxs">Where am I</b><span>Your spot in words, and a rescue message that works with no signal</span></button><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass &amp; hills</b><span>Next place, and hills near you</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
   HOME_NEAR=near;
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('circle[data-t]').forEach(c=>c.style.strokeDashoffset=c.dataset.t)))}
 let HOME_NEAR=null;
@@ -2532,7 +2541,7 @@ $('homeV').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(
   else if(a==='week')gmGo({mode:'where',lvl:5,d:'',t:'',h:'',dif:1,week:gmWeekId()});
   else if(a==='fog'){tab('mapV');setFilter('FG')}
   else if(a==='food')tab('foodV');
-  else if(a==='kxh')kxOpen('he');else if(a==='kxt')kxOpen('ty');else if(a==='kxc')kxOpen('co');else if(a==='kxm')kxOpen('ma');else if(a==='kxd')kxOpen('di');
+  else if(a==='kxr')kxOpen('tr');else if(a==='kxh')kxOpen('he');else if(a==='kxt')kxOpen('ty');else if(a==='kxc')kxOpen('co');else if(a==='kxm')kxOpen('ma');else if(a==='kxd')kxOpen('di');
   else if(a==='map')tab('mapV')});
 $('appT').style.cursor='pointer';$('appT').setAttribute('role','button');$('appT').onclick=()=>tab('homeV');
 $('stStart').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;START=b.dataset.v;try{localStorage.setItem(HOMEK,START)}catch(err){}stStartDraw()});
@@ -2591,7 +2600,7 @@ fdLoad().then(()=>{try{if(D.length)paint()}catch(e){}}).catch(()=>{});
 
 // ---------- explorer tools: type card, live compass, map match and dialect atlas ----------
 const KXS={tab:'ty',inc:null,rg:'south'};
-const KXT={ty:'Explorer type',co:'Live compass',hi:'Hills near you',ma:'Map match',di:'Dialect atlas',he:'Where am I'};
+const KXT={ty:'Explorer type',co:'Live compass',hi:'Hills near you',ma:'Map match',di:'Dialect atlas',he:'Where am I',tr:'Trail kit'};
 const KXG=[   // [id, name, blurb, collections it counts]
   ['coast','Coast Hugger','Salt air, sand and sunsets. You follow the Arabian Sea.',['coast','islands']],
   ['ghat','Ghat Wanderer','Mist, waterfalls and winding hill roads are your idea of a good day.',['falls','hills','peaks','caves','adventure']],
@@ -2602,9 +2611,9 @@ const KXG=[   // [id, name, blurb, collections it counts]
   ['city','City Slicker','Gardens, museums and city lights.',['city','gardens']]];
 function kxOpen(t){if(!D.length){toast('The map is still loading');return}$('kx').hidden=false;kxTab(t||'ty')}
 const kxTop=()=>{try{const t=kxType().top;return t?esc(t.g[1]):'Not yet typed'}catch(e){return'Explorer type'}};
-function kxClose(){$('kx').hidden=true;kxCmpStop();khStop();try{speechSynthesis.cancel()}catch(e){}}
-function kxTab(t){if(t!=='co'&&t!=='hi')kxCmpStop();if(t!=='he')khStop();KXS.tab=t;$('kxT').textContent=KXT[t];$('kxTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===t));$('kxB').scrollTop=0;
-  try{({ty:kxDrawType,co:kxDrawCmp,hi:kxDrawHills,ma:kxDrawMatch,di:kxDrawDial,he:kxDrawHere})[t]()}catch(e){$('kxB').innerHTML='<div class="kxc"><b>Something went wrong</b><p>Close this and try again.</p></div>'}}
+function kxClose(){$('kx').hidden=true;kxCmpStop();khStop();trWatchStop();trChip();try{speechSynthesis.cancel()}catch(e){}}
+function kxTab(t){if(t!=='co'&&t!=='hi')kxCmpStop();if(t!=='he')khStop();if(t!=='tr')trWatchStop();KXS.tab=t;$('kxT').textContent=KXT[t];$('kxTabs').querySelectorAll('button').forEach(b=>{const on=b.dataset.k===t;b.classList.toggle('on',on);if(on)try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});$('kxB').scrollTop=0;
+  try{({ty:kxDrawType,co:kxDrawCmp,hi:kxDrawHills,ma:kxDrawMatch,di:kxDrawDial,he:kxDrawHere,tr:kxDrawTrail})[t]()}catch(e){$('kxB').innerHTML='<div class="kxc"><b>Something went wrong</b><p>Close this and try again.</p></div>'}}
 $('kxX').onclick=kxClose;$('kxTabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)kxTab(b.dataset.k)});
 const kxWrap=(s,n)=>{const o=[];let l='';for(const w of String(s).split(' ')){if(l&&(l+' '+w).length>n){o.push(l);l=w}else l=l?l+' '+w:w}if(l)o.push(l);return o};
 async function kxShareSvg(svg,fn,text){try{const img=new Image();
@@ -2658,7 +2667,7 @@ function kxOri(e){let h=null;
 function kxCmpTarget(){if(!KC.pos)return;if(KC.tgt&&!itemDone(KC.tgt.it)&&!KC.skip.has(pid(KC.tgt.it)))return;let best=null,bk=1e9;
   for(const p of allPlaces()){const it=p.it;if(!it.ll||itemDone(it)||KC.skip.has(pid(it)))continue;const k=dkm(KC.pos,it.ll);if(k<bk){bk=k;best=p}}KC.tgt=best}
 function kxSpin(cur,to){const d=((to-cur)%360+540)%360-180;return cur+d}
-function kxCmpPaint(){if(KXS.tab==='hi'){khlPaint();return}if(KXS.tab!=='co'||!$('kxA'))return;kxCmpTarget();const t=KC.tgt;
+function kxCmpPaint(){if(KXS.tab==='tr'){trPaint();return}if(KXS.tab==='hi'){khlPaint();return}if(KXS.tab!=='co'||!$('kxA'))return;kxCmpTarget();const t=KC.tgt;
   if(!KC.pos||!t){$('kxD').textContent=KC.pos?'Every place explored':'Finding you…';$('kxNm').textContent='';return}
   const k=dkm(KC.pos,t.it.ll),b=kxBear(KC.pos,t.it.ll),h=KC.head,rel=h==null?b:(b-h+360)%360;
   KC.rot=kxSpin(KC.rot,rel);KC.rotN=kxSpin(KC.rotN,h==null?0:-h);
@@ -2848,6 +2857,90 @@ async function kxDrawHills(){const B=$('kxB');
   <p class="kxfn">The app knows about 80 named hills and treks, not every hill. It has no heights and cannot tell whether a hill is hidden behind another, so use this for direction, not to name a view. Check trek permits and the weather before you go.</p><div class="kxrow"><button class="btn" id="khlStop">Stop</button></div>`;
   $('khlStop').onclick=()=>{kxCmpStop();kxDrawHills()};KHL.key='';
   await khlLoad();khlPaint()}
+
+
+// ----- 7. trail kit: turn-back timer, breadcrumbs with a way back, checklist, offline tips -----
+const CRK='explored-ka-crumbs',TCK='explored-ka-checklist';
+const TR={on:false,w:null,pts:[],pos:null,acc:0,bi:null,view:'main',wl:null,alarm:null,alarmAt:0,down:2};
+try{const a=JSON.parse(localStorage.getItem(CRK));if(Array.isArray(a))TR.pts=a.filter(p=>Array.isArray(p)&&isFinite(p[0])&&isFinite(p[1]))}catch(e){}
+const trSave=()=>{try{localStorage.setItem(CRK,JSON.stringify(TR.pts))}catch(e){}};
+function trLen(a){let k=0;for(let i=1;i<a.length;i++)k+=dkm(a[i-1],a[i]);return k}
+// sun times: the standard low-precision solar formulas, good to a minute or two
+function trSun(date,lat,lon){const R=Math.PI/180,D=864e5,J70=2440588,J00=2451545,E=R*23.4397,S=Math.sin,C=Math.cos;
+  const d=date.getTime()/D-.5+J70-J00,lw=R*-lon,ph=R*lat,n=Math.round(d-.0009-lw/(2*Math.PI)),ds=.0009+(0+lw)/(2*Math.PI)+n,M=R*(357.5291+.98560028*ds),
+    L=M+R*(1.9148*S(M)+.02*S(2*M)+.0003*S(3*M))+R*102.9372+Math.PI,dec=Math.asin(S(E)*S(L)),Jn=J00+ds+.0053*S(M)-.0069*S(2*L),
+    w=Math.acos((S(-.833*R)-S(ph)*S(dec))/(C(ph)*C(dec))),a=.0009+(w+lw)/(2*Math.PI)+n,Js=J00+a+.0053*S(M)-.0069*S(2*L);
+  const dt=j=>new Date((j+.5-J70)*D);return{rise:dt(Jn-(Js-Jn)),set:dt(Js)}}
+const trT=d=>d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const trHM=ms=>{const m=Math.max(0,Math.round(ms/6e4));return m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'};
+function trPlace(){if(TR.pos)return{ll:TR.pos,src:'your GPS position'};const f=khLoadFix();if(f)return{ll:[f.lo,f.la],src:'your last GPS fix'};const o=nearOrigin();return{ll:o.ll,src:o.name}}
+function trWatchStart(){if(TR.w!=null||!navigator.geolocation)return;try{TR.w=navigator.geolocation.watchPosition(trFix,()=>{},{enableHighAccuracy:true,maximumAge:3000,timeout:30000})}catch(e){}}
+function trWatchStop(){if(TR.on)return;if(TR.w!=null){try{navigator.geolocation.clearWatch(TR.w)}catch(e){}TR.w=null}}
+function trFix(p){const ll=[p.coords.longitude,p.coords.latitude];TR.pos=ll;TR.acc=p.coords.accuracy;
+  if(TR.on&&(p.coords.accuracy||0)<=60){const l=TR.pts[TR.pts.length-1];if(!l||dkm(l,ll)>=.015){TR.pts.push([+ll[0].toFixed(5),+ll[1].toFixed(5)]);if(TR.pts.length>4000)TR.pts.splice(1,1);if(TR.pts.length%6===0)trSave()}}
+  trChip();if(KXS.tab==='tr'&&!$('kx').hidden)trPaint()}
+function trChip(){const c=$('trChip');if(!c)return;c.hidden=!TR.on||!$('kx').hidden;if(TR.on)c.textContent='● Recording trail · '+TR.pts.length+(TR.pts.length===1?' point':' points')}
+async function trWake(on){try{if(on){if(navigator.wakeLock){TR.wl=await navigator.wakeLock.request('screen');TR.wl.addEventListener('release',()=>{TR.wl=null})}}else if(TR.wl){await TR.wl.release();TR.wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&TR.wantWake&&!TR.wl)trWake(true)});
+function trHeadOn(){(async()=>{KC.nosensor='';try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')KC.nosensor='denied'}}catch(e){KC.nosensor='denied'}
+  addEventListener('deviceorientationabsolute',kxOri,true);addEventListener('deviceorientation',kxOri,true)})()}
+function trTarget(){const c=TR.pts;if(!c.length||!TR.pos)return null;let i=TR.bi==null?c.length-1:TR.bi;
+  for(let j=Math.max(0,i-40);j<i;j++)if(dkm(TR.pos,c[j])<.025){i=j;break}
+  while(i>0&&dkm(TR.pos,c[i])<.025)i--;TR.bi=i;
+  const left=dkm(TR.pos,c[i])+trLen(c.slice(0,i+1));return{i,ll:c[i],left,done:i===0&&dkm(TR.pos,c[0])<.025}}
+function trPaint(){if(KXS.tab!=='tr'||$('kx').hidden)return;
+  if(TR.view==='back'&&$('trA')){const t=trTarget();if(!TR.pos){$('trD').textContent='Finding you…';return}
+    if(!t){$('trD').textContent='No trail saved';return}
+    const b=kxBear(TR.pos,t.ll),h=KC.head,rel=h==null?b:(b-h+360)%360;KC.rot=kxSpin(KC.rot,rel);KC.rotN=kxSpin(KC.rotN,h==null?0:-h);
+    $('trA').style.transform=`rotate(${KC.rot}deg)`;$('trN').style.transform=`rotate(${KC.rotN}deg)`;$('trRose').classList.toggle('on',t.done||(h!=null&&(rel<14||rel>346)));
+    $('trD').textContent=t.done?'You are back at the start':kxDist(dkm(TR.pos,t.ll));
+    $('trH').textContent=t.done?'':'About '+kxDist(t.left)+' of trail left, back to where you began. '+(h==null?'Compass is off, so the arrow points as if the top of the screen is north.':'Hold the phone flat.')+(TR.acc?' GPS about '+Math.round(TR.acc)+' m.':'')}
+  else if(TR.view==='main'&&$('trPts')){$('trPts').textContent=TR.pts.length+' points · '+kxDist(trLen(TR.pts))+' walked'}}
+function trTick(){const el=$('trAl');if(!el)return;if(TR.alarmAt&&TR.alarmAt>Date.now())el.textContent='Reminder set for '+trT(new Date(TR.alarmAt))+' ('+trHM(TR.alarmAt-Date.now())+' from now)';else el.textContent=''}
+setInterval(()=>{if(KXS.tab==='tr'&&!$('kx').hidden)trTick()},20000);
+function trSetAlarm(at){clearTimeout(TR.alarm);TR.alarmAt=at;if(at<=Date.now()){TR.alarmAt=0;return false}
+  TR.alarm=setTimeout(()=>{TR.alarmAt=0;try{navigator.vibrate&&navigator.vibrate([300,150,300,150,600])}catch(e){}toast('Time to turn back. Check the light and head down.');try{notify('Time to turn back','Check the light and head down now.','turnback')}catch(e){}},at-Date.now());return true}
+const TRTIPS=[
+ ['If you are lost',['Stop. Sit down, drink some water and calm down. Most people who stay put are found quickly.','Think, then Observe, then Plan (STOP). Look at your last known point and the time.','Retrace your steps only if you are sure of the way. The Trail tab can point you back along your recorded path.','If it is getting dark or you are hurt, stay where you are, put on warm layers and signal for help.']],
+ ['Signals for rescue',['Three of anything is the distress signal: three whistle blasts, three flashes of a torch or phone light, three shouts. Repeat after a minute.','A whistle carries much farther than a voice and costs no energy. Carry one.','Lay out bright clothes or a bag in an open spot. A signal from above is easier to see.','Send a text before data: the Here tab builds a rescue message and a text often goes through where data does not.']],
+ ['Find direction without a compass',['Shadow stick: push a stick upright into the ground. Mark the tip of its shadow, wait 15 minutes, mark again. The line from the first mark to the second runs west to east.','Analogue watch: point the hour hand at the sun. South lies halfway between the hour hand and 12.','At night in Karnataka the Pole Star sits low in the north, only about 12 to 18 degrees above the horizon, because it is as high as your latitude.','Do not trust moss or tree growth. It is not a reliable guide.']],
+ ['Make the phone last',['Open the app once at the start with signal so everything is saved, then use airplane mode with location on. GPS still works.','Lower the brightness, close other apps and turn off Bluetooth. Cold drains a battery faster, so keep it in an inner pocket.','Carry a power bank and a short cable. Write your emergency contact on paper in case the phone dies.']],
+ ['Water, weather and ground',['Treat or boil stream water. Do not drink untreated water, even if it looks clear.','Do not follow a stream down a hillside. In the Western Ghats it can end at a waterfall or a gorge.','In the monsoon rocks are slippery, leeches are out and streams rise fast. Cross only when you can see the bottom and the flow is gentle.','If thunder is close, leave ridges and open ground and stay away from tall trees.']],
+ ['Animals',['Elephants: keep a long distance, never get between a mother and a calf, and back away quietly. Do not use flash or shout.','Do not run from a leopard or a dog. Face it, make yourself look big and back away slowly.','Snakes want to leave you alone. Watch where you step and put your hands, not blindly, on ledges.','Bees: if attacked, cover your face and walk away fast. Do not swat.']]];
+const TRCHECK=['Told someone my route and when I will be back','Phone charged and the app opened once with signal','Power bank and cable','Water, at least 2 litres, and snacks','Torch or headlamp (not just the phone)','Whistle','Rain cover and a warm layer','First aid, including ORS and any medicine I need','Any permit or booking for the trek','Sunset time checked and a turn-back time set'];
+function trDrawMain(){const B=$('kxB');TR.view='main';let ck={};try{ck=JSON.parse(localStorage.getItem(TCK))||{}}catch(e){}
+  const pl=trPlace(),sun=trSun(new Date(),pl.ll[1],pl.ll[0]),now=Date.now(),left=sun.set-now,tb=sun.set-TR.down*36e5-30*6e4;
+  B.innerHTML=`<div class="kxc"><b>Turn-back time</b><p>Sunrise ${trT(sun.rise)} · Sunset ${trT(sun.set)}<br>${left>0?'Light left today: '+trHM(left):'The sun has set here.'} <small class="kxm">(for ${esc(pl.src)})</small></p>
+  <label class="kxlb">How long will the walk back down take?<select id="trDown" class="kxin">${[.5,1,1.5,2,3,4,5,6].map(h=>`<option value="${h}"${h===TR.down?' selected':''}>${h<1?'30 minutes':h+(h===1?' hour':' hours')}</option>`).join('')}</select></label>
+  <p id="trTb" class="trbig"></p><div class="kxrow"><button class="btn vi" id="trRem">Remind me</button></div><p class="kxfn" id="trAl"></p><p class="kxfn">Times are calculated and can be a few minutes out. It leaves 30 minutes spare before sunset. The reminder only works while the app stays open, so also set a phone alarm.</p></div>
+  <div class="kxc"><b>Trail and the way back</b><p>Record your path as you walk. If you lose the way, the arrow points you back along the same route. It saves a point about every 15 metres, with no internet needed.</p>
+  <p id="trPts" class="kxm">${TR.pts.length} points · ${kxDist(trLen(TR.pts))} walked</p>
+  <div class="kxrow"><button class="btn ${TR.on?'':'vi'}" id="trRec">${TR.on?'Stop recording':'Start recording'}</button><button class="btn" id="trBack"${TR.pts.length>1?'':' disabled'}>Take me back</button></div>
+  <div class="kxrow"><button class="btn" id="trWake">${TR.wl?'Screen stays on: turn off':'Keep the screen on'}</button><button class="btn" id="trClr"${TR.pts.length&&!TR.on?'':' disabled'}>Clear trail</button></div>
+  <p class="kxfn">Recording needs the app open. Lower the brightness to save battery. Leaving the app fully may pause it.</p></div>
+  <div class="kxc"><b>Before you go</b>${TRCHECK.map((t,i)=>`<label class="trck"><input type="checkbox" data-c="${i}"${ck[i]?' checked':''}><span>${esc(t)}</span></label>`).join('')}<div class="kxrow"><button class="btn" id="trCkClr">Reset the list</button></div></div>
+  <div class="kxc"><b>Tips and tricks</b><p>They work with no signal.</p>${TRTIPS.map(g=>`<details class="trtip"><summary>${esc(g[0])}</summary><ul>${g[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}</div>
+  <div class="kxrow"><button class="btn" id="trHere">Where am I and rescue text</button><button class="btn" id="trHills">Hills near me</button></div>`;
+  const upd=()=>{const v=tb;$('trTb').innerHTML=sun.set<=now?'Sunset has passed.':v>now?`Turn back by <b>${trT(new Date(v))}</b> <small>(${trHM(v-now)} from now)</small>`:`<b>Time to turn back now.</b> <small>Sunset is in ${trHM(left)}.</small>`};upd();trTick();
+  $('trDown').onchange=()=>{TR.down=+$('trDown').value;trDrawMain()};
+  $('trRem').onclick=()=>{if(!trSetAlarm(tb)){toast('That time has already passed');return}trTick();toast('Reminder set')};
+  $('trRec').onclick=()=>{if(TR.on){TR.on=false;trSave();trWatchStop();trChip();toast('Recording stopped. '+TR.pts.length+' points saved')}else{if(TR.pts.length&&!confirm('Start a new trail? The old one will be replaced.'))return;TR.pts=[];TR.bi=null;TR.on=true;trWatchStart();if(TR.pos)TR.pts.push([+TR.pos[0].toFixed(5),+TR.pos[1].toFixed(5)]);trSave();toast('Recording started. Keep the app open.')}trDrawMain()};
+  $('trBack').onclick=()=>{TR.bi=null;trDrawBack()};
+  $('trWake').onclick=async()=>{TR.wantWake=!TR.wl;await trWake(TR.wantWake);trDrawMain()};
+  $('trClr').onclick=()=>{if(confirm('Delete the saved trail?')){TR.pts=[];TR.bi=null;trSave();trDrawMain()}};
+  B.querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{ck[c.dataset.c]=c.checked?1:0;try{localStorage.setItem(TCK,JSON.stringify(ck))}catch(e){}});
+  $('trCkClr').onclick=()=>{try{localStorage.removeItem(TCK)}catch(e){}trDrawMain()};
+  $('trHere').onclick=()=>kxTab('he');$('trHills').onclick=()=>kxTab('hi');
+  trWatchStart();trPaint()}
+function trDrawBack(){const B=$('kxB');TR.view='back';trWatchStart();trHeadOn();
+  const tk=[];for(let a=0;a<360;a+=30)tk.push(`<line x1="0" y1="-100" x2="0" y2="${a%90?-92:-86}" transform="rotate(${a})"/>`);
+  B.innerHTML=`<div class="kxcmp"><svg viewBox="-115 -115 230 230" class="kxrose" id="trRose" role="img" aria-label="Arrow back along your trail"><g id="trN"><circle r="104" class="rg"/><g class="tk">${tk.join('')}</g><text y="-72" text-anchor="middle" class="nl">N</text></g><g id="trA"><path class="ar" d="M0-82 L30-14 L11-22 L11 62 L-11 62 L-11-22 L-30-14Z"/></g><circle r="6" class="hub"/></svg>
+  <div class="kxdist" id="trD">Finding you…</div><p class="kxhint" id="trH"></p></div>
+  <p class="kxfn">The arrow points at the next point of your own trail, going back toward the start. It moves on as you reach each point.</p>
+  <div class="kxrow"><button class="btn" id="trBk">Back</button></div>`;
+  $('trBk').onclick=()=>{kxCmpStop();trDrawMain()};trPaint()}
+function kxDrawTrail(){trDrawMain()}
+$('trChip').onclick=()=>kxOpen('tr');
 
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
