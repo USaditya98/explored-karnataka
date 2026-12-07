@@ -854,6 +854,12 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .kxph{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.09);border-radius:18px;padding:14px 16px;margin:0 0 10px}.kxpm{flex:1}.kxpm small{display:block;font-size:12.5px;opacity:.75}.kxpm b{display:block;font:700 24px 'Noto Sans Kannada','Nirmala UI',Inter,sans-serif;margin:3px 0}.kxpm em{font-style:normal;font-size:14px;color:var(--gl)}
 .kxsp{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.16);cursor:pointer;display:grid;place-items:center;transition:transform .15s var(--ease)}.kxsp:active{transform:scale(.9)}.kxsp svg{width:24px;height:24px;fill:#fff;stroke:#fff;stroke-width:1.6;stroke-linecap:round}
 .kxs{font-size:17px!important}
+
+.kx .ppseg button{font-size:12.5px}
+.htiles .hw.wide{grid-column:1/-1;background:linear-gradient(135deg,color-mix(in srgb,var(--g1) 14%,var(--card)),var(--card))}
+.khhero{text-align:left}.khhero small{display:block;opacity:.85;font-size:12.5px;letter-spacing:.04em}.khhero .khpl{display:block;font:800 22px Outfit,Inter,sans-serif!important;margin:4px 0 2px!important;color:#fff!important;line-height:1.2}.khhero span{display:block;font-size:14px;opacity:.95}.khhero code{display:block;margin:10px 0 2px;font:600 15px ui-monospace,Menlo,Consolas,monospace;color:var(--gl)}
+.khcall{display:grid;place-items:center;text-decoration:none;min-height:44px;border-radius:12px;font-weight:700}
+#khMsg{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
 </style>
 </head>
 <body data-tab="mapV">
@@ -1053,7 +1059,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 </div>
 <div class="pp kx" id="kx" hidden role="dialog" aria-label="Explorer tools">
   <div class="pph"><button class="gmb" id="kxX" aria-label="Close">✕</button><b id="kxT">Explorer type</b><span></span></div>
-  <div class="seg ppseg" id="kxTabs"><button data-k="ty">Type</button><button data-k="co">Compass</button><button data-k="ma">Match</button><button data-k="di">Speak</button></div>
+  <div class="seg ppseg" id="kxTabs"><button data-k="ty">Type</button><button data-k="co">Compass</button><button data-k="ma">Match</button><button data-k="di">Speak</button><button data-k="he">Here</button></div>
   <div class="kxb" id="kxB"></div>
 </div>
 <div class="toast" id="toast"></div>
@@ -2506,7 +2512,7 @@ function homeDraw(){const el=$('homeV');if(!el||!D.length||!T.length)return;
     <button class="hstreak ${st?'on':''}" data-h="daily">${HFLAME}<span>${st?st+'-day streak':'Start a streak'}</span></button></div></div>
   <div class="hw"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>
   <div class="hw"><div class="hlab">Nearest place you have not been to</div>${near?`<div class="hrow"><div class="hm"><b>${esc(exName(near.p.it))}</b><small>${esc(placeWhere(near.p.it))} · ${near.km<10?near.km.toFixed(1):Math.round(near.km)} km from ${esc(near.from)}</small></div><button class="btn vi sm" data-h="place">See place</button></div><div class="hlinks"><button data-h="near">More near me</button></div>`:'<p class="muted">You have been to every place on the list. Wow.</p>'}</div>
-  <div class="htiles"><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass</b><span>Point me to the next place</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
+  <div class="htiles"><button class="hw tile wide" data-h="kxh"><b class="kxs">Where am I</b><span>Your spot in words, and a rescue message that works with no signal</span></button><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass</b><span>Point me to the next place</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
   HOME_NEAR=near;
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('circle[data-t]').forEach(c=>c.style.strokeDashoffset=c.dataset.t)))}
 let HOME_NEAR=null;
@@ -2520,7 +2526,7 @@ $('homeV').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(
   else if(a==='week')gmGo({mode:'where',lvl:5,d:'',t:'',h:'',dif:1,week:gmWeekId()});
   else if(a==='fog'){tab('mapV');setFilter('FG')}
   else if(a==='food')tab('foodV');
-  else if(a==='kxt')kxOpen('ty');else if(a==='kxc')kxOpen('co');else if(a==='kxm')kxOpen('ma');else if(a==='kxd')kxOpen('di');
+  else if(a==='kxh')kxOpen('he');else if(a==='kxt')kxOpen('ty');else if(a==='kxc')kxOpen('co');else if(a==='kxm')kxOpen('ma');else if(a==='kxd')kxOpen('di');
   else if(a==='map')tab('mapV')});
 $('appT').style.cursor='pointer';$('appT').setAttribute('role','button');$('appT').onclick=()=>tab('homeV');
 $('stStart').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;START=b.dataset.v;try{localStorage.setItem(HOMEK,START)}catch(err){}stStartDraw()});
@@ -2579,7 +2585,7 @@ fdLoad().then(()=>{try{if(D.length)paint()}catch(e){}}).catch(()=>{});
 
 // ---------- explorer tools: type card, live compass, map match and dialect atlas ----------
 const KXS={tab:'ty',inc:null,rg:'south'};
-const KXT={ty:'Explorer type',co:'Live compass',ma:'Map match',di:'Dialect atlas'};
+const KXT={ty:'Explorer type',co:'Live compass',ma:'Map match',di:'Dialect atlas',he:'Where am I'};
 const KXG=[   // [id, name, blurb, collections it counts]
   ['coast','Coast Hugger','Salt air, sand and sunsets. You follow the Arabian Sea.',['coast','islands']],
   ['ghat','Ghat Wanderer','Mist, waterfalls and winding hill roads are your idea of a good day.',['falls','hills','peaks','caves','adventure']],
@@ -2590,9 +2596,9 @@ const KXG=[   // [id, name, blurb, collections it counts]
   ['city','City Slicker','Gardens, museums and city lights.',['city','gardens']]];
 function kxOpen(t){if(!D.length){toast('The map is still loading');return}$('kx').hidden=false;kxTab(t||'ty')}
 const kxTop=()=>{try{const t=kxType().top;return t?esc(t.g[1]):'Not yet typed'}catch(e){return'Explorer type'}};
-function kxClose(){$('kx').hidden=true;kxCmpStop();try{speechSynthesis.cancel()}catch(e){}}
-function kxTab(t){if(t!=='co')kxCmpStop();KXS.tab=t;$('kxT').textContent=KXT[t];$('kxTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===t));$('kxB').scrollTop=0;
-  try{({ty:kxDrawType,co:kxDrawCmp,ma:kxDrawMatch,di:kxDrawDial})[t]()}catch(e){$('kxB').innerHTML='<div class="kxc"><b>Something went wrong</b><p>Close this and try again.</p></div>'}}
+function kxClose(){$('kx').hidden=true;kxCmpStop();khStop();try{speechSynthesis.cancel()}catch(e){}}
+function kxTab(t){if(t!=='co')kxCmpStop();if(t!=='he')khStop();KXS.tab=t;$('kxT').textContent=KXT[t];$('kxTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===t));$('kxB').scrollTop=0;
+  try{({ty:kxDrawType,co:kxDrawCmp,ma:kxDrawMatch,di:kxDrawDial,he:kxDrawHere})[t]()}catch(e){$('kxB').innerHTML='<div class="kxc"><b>Something went wrong</b><p>Close this and try again.</p></div>'}}
 $('kxX').onclick=kxClose;$('kxTabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)kxTab(b.dataset.k)});
 const kxWrap=(s,n)=>{const o=[];let l='';for(const w of String(s).split(' ')){if(l&&(l+' '+w).length>n){o.push(l);l=w}else l=l?l+' '+w:w}if(l)o.push(l);return o};
 async function kxShareSvg(svg,fn,text){try{const img=new Image();
@@ -2738,6 +2744,77 @@ function kxDrawDial(){const B=$('kxB'),r=KXD.find(x=>x.id===KXS.rg)||KXD[0],dd=p
   <p class="kxfn">These phrases come from general knowledge and have not yet been checked by native speakers of each area. If you speak one of these and spot a mistake, or can add Kodava, Havyaka or Konkani, tell the developer. Tap the speaker to hear a phrase; it needs a Kannada voice on your phone.</p>`;
   B.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{KXS.rg=b.dataset.rg;kxDrawDial()});
   B.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>kxSpeak(r.ph[+b.dataset.sp][1]))}
+
+
+// ----- 5. where am I: your spot in words, and a rescue message that works with no internet -----
+const KH={w:null,fix:null,live:false,err:0,bat:null,viAsk:false};
+const KHK='explored-ka-lastfix',KHN='explored-ka-sosnum';
+const khStore=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+function khLoadFix(){try{const f=JSON.parse(localStorage.getItem(KHK));if(f&&isFinite(f.lo)&&isFinite(f.la)&&f.t)return f}catch(e){}return null}
+const khBox={};
+function khTaluk(lo,la){
+  for(const t of T){let b=khBox[t.id];if(!b){let a=1e9,c=1e9,d=-1e9,e=-1e9;for(const r of t.r)for(const p of r){if(p[0]<a)a=p[0];if(p[0]>d)d=p[0];if(p[1]<c)c=p[1];if(p[1]>e)e=p[1]}b=khBox[t.id]=[a,c,d,e]}
+    if(lo<b[0]||lo>b[2]||la<b[1]||la>b[3])continue;let n=0;for(const r of t.r)if(r.length>2&&pipRing(r,lo,la))n++;if(n%2)return t}
+  return null}
+function khNearV(lo,la,n){const out=[],kx=Math.cos(la*Math.PI/180);
+  for(const r of VI){const dx=(r[2]-lo)*kx,dy=r[3]-la,q=dx*dx+dy*dy;if(out.length<n||q<out[out.length-1].q){out.push({r,q});out.sort((a,b)=>a.q-b.q);if(out.length>n)out.pop()}}
+  return out.map(o=>({n:o.r[0],k:o.r[5],t:o.r[1],ll:[o.r[2],o.r[3]],km:dkm([lo,la],[o.r[2],o.r[3]])}))}
+function khNearTown(lo,la){let best=null,bk=1e9;for(const t of TWN){const k=dkm([lo,la],t.l);if(k<bk){bk=k;best=t}}return best?{n:best.n,k:best.k,ll:best.l,km:bk}:null}
+const khDir=(a,b)=>DIR8[Math.round(kxBear(a,b)/45)%8];
+function khWhere(f){const pt=[f.lo,f.la],t=khTaluk(f.lo,f.la),d=t?t.dt:elDistrict(f.lo,f.la),vs=VI?khNearV(f.lo,f.la,3):[],town=khNearTown(f.lo,f.la);
+  const dd=x=>x.km<.1?'right here':kxDist(x.km)+' '+khDir(pt,x.ll);
+  let place;if(vs[0])place=`Near ${vs[0].n} village (${dd(vs[0])})`;else if(town)place=`Nearest town: ${town.n} (${dd(town)})`;else place='Place name not available';
+  const area=t?`${t.n} taluk, ${d} district, Karnataka`:d?`${d} district, Karnataka`:'Outside the Karnataka boundary data';
+  return{pt,t,d,vs,town,place,area}}
+function khMsg(){const f=KH.fix;if(!f)return'';const w=khWhere(f),note=($('khNote')&&$('khNote').value.trim())||'',tm=new Date(f.t);
+  const L=['HELP: this is where I am.'];if(note)L.push(note);
+  L.push(w.place+'. '+w.area+'.');
+  L.push(`GPS: ${f.la.toFixed(5)}, ${f.lo.toFixed(5)}${f.acc?' (about '+Math.round(f.acc)+' m)':''}`);
+  L.push('Time: '+tm.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+(KH.live?'':' (last GPS fix)'));
+  L.push('Map: https://www.google.com/maps?q='+f.la.toFixed(5)+','+f.lo.toFixed(5));
+  if(KH.bat!=null)L.push('Phone battery: '+KH.bat+'%');
+  return L.join('\n')}
+const khAge=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
+function khPaint(){if(KXS.tab!=='he'||!$('khPl'))return;const f=KH.fix;
+  if(!f){$('khSt').textContent=KH.err===1?'Location is blocked':KH.err?'No GPS signal yet':'Finding you…';$('khPl').textContent=KH.err===1?'Allow location for this site':'Waiting for GPS';$('khAd').textContent=KH.err===1?'Open your browser or phone settings, allow location, and come back.':'Go to open sky if you can. It can take a minute.';$('khCo').textContent='';$('khAc').textContent='';$('khNv').innerHTML='';$('khMsg').value='';return}
+  const w=khWhere(f);
+  $('khSt').textContent=KH.live?'Live GPS':'Last known position, saved '+khAge(f.t);
+  $('khPl').textContent=w.place;$('khAd').textContent=w.area;
+  $('khCo').textContent=`${f.la.toFixed(5)}° N, ${f.lo.toFixed(5)}° E`;
+  $('khAc').textContent=(f.acc?'About '+Math.round(f.acc)+' m accuracy. ':'')+(KH.live?'':'This is where you were, not necessarily where you are.');
+  const nv=w.vs.length?w.vs:(w.town?[w.town]:[]);
+  $('khNv').innerHTML=nv.length?nv.map(v=>`<li>${esc(LANG==='kn'&&v.k?v.k:v.n)}<small>${kxDist(v.km)} ${khDir(w.pt,v.ll)}${v.t&&byId[v.t]?' · '+esc(byId[v.t].n):''}</small></li>`).join(''):'<li>Nothing nearby in the data<small></small></li>';
+  $('khMsg').value=khMsg()}
+function khFix(p){const f={lo:p.coords.longitude,la:p.coords.latitude,acc:p.coords.accuracy,t:p.timestamp||Date.now()};KH.fix=f;KH.live=true;KH.err=0;khStore(KHK,JSON.stringify(f));khPaint()}
+function khStart(){KH.fix=khLoadFix();KH.live=false;KH.err=0;
+  try{if(navigator.getBattery)navigator.getBattery().then(b=>{KH.bat=Math.round(b.level*100)}).catch(()=>{})}catch(e){}
+  if(navigator.geolocation){try{KH.w=navigator.geolocation.watchPosition(khFix,e=>{KH.err=(e&&e.code)||2;khPaint()},{enableHighAccuracy:true,maximumAge:5000,timeout:30000})}catch(e){KH.err=2}}else KH.err=2}
+function khStop(){if(KH.w!=null){try{navigator.geolocation.clearWatch(KH.w)}catch(e){}KH.w=null}}
+async function khLoadV(){if(VI)return true;try{await ensureVI();return!!VI}catch(e){return false}}
+async function khPrepDraw(){const el=$('khVi');if(!el)return;
+  if(VI){el.innerHTML='Village names are saved on this phone, so this works with no signal.';return}
+  let cached=false;try{cached=!!(await caches.match('vindex.json'))&&!!(await caches.match('gindex.json'))}catch(e){}
+  if(cached){el.textContent='Loading saved village names…';if(await khLoadV()){khPrepDraw();khPaint()}return}
+  el.innerHTML='<b>Village names are not saved yet.</b> Without them you get the nearest town, taluk and district. Save them once while you have signal (about 3 MB).<div class="kxrow"><button class="btn" id="khSave">Save village names</button></div>';
+  $('khSave').onclick=async()=>{$('khSave').disabled=true;$('khSave').textContent='Saving…';const ok=await khLoadV();if(ok){toast('Village names saved for offline use');khPrepDraw();khPaint()}else{$('khSave').disabled=false;$('khSave').textContent='Try again';toast('Could not download. Check your connection.')}}}
+function kxDrawHere(){const B=$('kxB');let num='';try{num=localStorage.getItem(KHN)||''}catch(e){}
+  B.innerHTML=`<div class="kxc kxhero khhero"><small id="khSt">Finding you…</small><b class="khpl" id="khPl">Waiting for GPS</b><span id="khAd"></span><code id="khCo"></code><small id="khAc"></small></div>
+  <div class="kxc"><b>Nearest villages</b><ul class="kxl" id="khNv"></ul><p class="kxfn" id="khVi" style="margin:8px 0 0"></p></div>
+  <div class="kxc"><b>Rescue message</b><p>Built from what your phone knows right now. Nothing is sent until you press a button. A text message often goes through where data does not.</p>
+  <input id="khNote" class="kxin" maxlength="140" placeholder="What is happening? (optional)">
+  <input id="khNum" class="kxin" inputmode="tel" maxlength="20" placeholder="Number to text (optional, stays on this phone)" value="${esc(num)}">
+  <textarea id="khMsg" class="kxin" rows="7" readonly aria-label="Rescue message"></textarea>
+  <div class="kxrow"><button class="btn vi" id="khSms">Text it</button><button class="btn" id="khShare">Share</button><button class="btn" id="khCopy">Copy</button></div>
+  <div class="kxrow"><a class="btn khcall" href="tel:112">Call 112 (emergency)</a></div></div>
+  <p class="kxfn">GPS works without internet, but it can be weak under thick tree cover or in a deep valley. If the position looks old, move to open ground and wait a minute. In an emergency call 112 first. A fix saved earlier is shown as the last known position.</p>`;
+  $('khNote').oninput=()=>{if(KH.fix)$('khMsg').value=khMsg()};
+  $('khNum').oninput=()=>khStore(KHN,$('khNum').value.trim()||null);
+  const need=()=>{if(!KH.fix||!$('khMsg').value){toast('No position yet');return false}return true};
+  $('khSms').onclick=()=>{if(!need())return;const n=$('khNum').value.trim().replace(/[^0-9+]/g,''),ios=/iPhone|iPad|iPod/.test(navigator.userAgent);location.href='sms:'+n+(ios?'&':'?')+'body='+encodeURIComponent($('khMsg').value)};
+  $('khShare').onclick=async()=>{if(!need())return;if(navigator.share){try{await navigator.share({text:$('khMsg').value})}catch(e){if(e.name!=='AbortError')toast('Sharing failed')}}else kxCopyText($('khMsg').value)};
+  $('khCopy').onclick=()=>{if(need())kxCopyText($('khMsg').value)};
+  khStop();khStart();khPaint();khPrepDraw()}
+async function kxCopyText(t){try{await navigator.clipboard.writeText(t);toast('Message copied')}catch(e){const m=$('khMsg');m.select();toast('Select and copy the message')}}
 
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
