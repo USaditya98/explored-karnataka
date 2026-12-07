@@ -1,0 +1,107 @@
+{
+"Belagavi":[
+ {"n":"Belagavi Kunda","k":"ಬೆಳಗಾವಿ ಕುಂದಾ","c":"sweet","t":"Soft, milky fudge slow-cooked in a pan, the sweet Belagavi is known for."},
+ {"n":"Gokak Karadantu","k":"ಗೋಕಾಕ ಕರದಂಟು","c":"sweet","t":"Chewy bar of dry fruits, gum and jaggery from Gokak."},
+ {"n":"Ennegayi","k":"ಎಣ್ಣೆಗಾಯಿ","c":"dish","t":"Small brinjals stuffed with a spicy peanut and coconut masala, eaten with jolada rotti."}],
+"Bagalkote":[
+ {"n":"Jolada Rotti Oota","k":"ಜೋಳದ ರೊಟ್ಟಿ ಊಟ","c":"dish","t":"The north Karnataka meal: jowar flatbread with chutney pudi, curds and spicy palya."},
+ {"n":"Shenga Holige","k":"ಶೇಂಗಾ ಹೋಳಿಗೆ","c":"sweet","t":"Sweet flatbread stuffed with groundnut and jaggery."},
+ {"n":"Kadak Rotti","k":"ಕಡಕ್ ರೊಟ್ಟಿ","c":"snack","t":"Crisp, thin jowar roti that keeps for weeks, broken into curds or chutney."}],
+"Vijayapura":[
+ {"n":"Bijapuri Biryani","k":"ಬಿಜಾಪುರಿ ಬಿರಿಯಾನಿ","c":"dish","t":"Spiced mutton biryani in the Deccani style of the old Adil Shahi city."},
+ {"n":"Vijayapura Grapes and Raisins","k":"ವಿಜಯಪುರ ದ್ರಾಕ್ಷಿ","c":"snack","t":"The district is a big grape-growing belt; try fresh grapes or sun-dried raisins."}],
+"Bidar":[
+ {"n":"Deccani Mutton Biryani","k":"ಡೆಕ್ಕನಿ ಮಟನ್ ಬಿರಿಯಾನಿ","c":"dish","t":"Slow-cooked rice and mutton from the Deccan kitchens of Bidar."},
+ {"n":"Double ka Meetha","k":"ಡಬಲ್ ಕಾ ಮೀಠಾ","c":"sweet","t":"Bread pudding soaked in saffron milk, a Deccani dessert."}],
+"Raichur":[
+ {"n":"Shenga Chutney Pudi","k":"ಶೇಂಗಾ ಚಟ್ನಿ ಪುಡಿ","c":"snack","t":"Dry peanut and chilli chutney powder eaten with rotti and a spoon of oil."},
+ {"n":"Sajje Rotti","k":"ಸಜ್ಜೆ ರೊಟ್ಟಿ","c":"dish","t":"Pearl-millet flatbread, an everyday staple of the Kalyana Karnataka region."}],
+"Koppal":[
+ {"n":"Gurellu Chutney Pudi","k":"ಗುರೆಳ್ಳು ಚಟ್ನಿ ಪುಡಿ","c":"snack","t":"Niger-seed chutney powder, sharp and nutty, served with jolada rotti."},
+ {"n":"Holige","k":"ಹೋಳಿಗೆ","c":"sweet","t":"Soft sweet flatbread stuffed with lentil and jaggery, served at festivals."}],
+"Gadag":[
+ {"n":"Mandakki Usli","k":"ಮಂಡಕ್ಕಿ ಉಸುಲಿ","c":"snack","t":"Puffed rice tossed with onions, spices and a squeeze of lime."},
+ {"n":"Mirchi Bajji","k":"ಮಿರ್ಚಿ ಬಜ್ಜಿ","c":"snack","t":"Big green chillies in gram-flour batter, fried hot. Often paired with mandakki."}],
+"Dharwad":[
+ {"n":"Dharwad Pedha","k":"ಧಾರವಾಡ ಪೇಡಾ","c":"sweet","t":"Brown, grainy milk sweet, caramelised slowly. Dharwad's best-known gift."},
+ {"n":"Girmit","k":"ಗಿರ್ಮಿಟ್","c":"snack","t":"Hubballi-Dharwad street snack of puffed rice in a spicy, tangy masala."},
+ {"n":"Mirchi Bhajji","k":"ಮಿರ್ಚಿ ಭಜ್ಜಿ","c":"snack","t":"Fat chilli fritters, eaten with the girmit."}],
+"Uttara Kannada":[
+ {"n":"Coastal Fish Curry Meal","k":"ಮೀನು ಸಾರು ಊಟ","c":"dish","t":"Fresh catch in a coconut and kokum curry, with rice."},
+ {"n":"Kokum Sherbet","k":"ಪುನರ್ಪುಳಿ ಶರಬತ್ತು","c":"drink","t":"Cooling dark-red drink made from kokum fruit."},
+ {"n":"Patholi","k":"ಪತ್ರೊಡೆ","c":"sweet","t":"Rice and coconut steamed inside turmeric leaves, a coastal monsoon special."}],
+"Haveri":[
+ {"n":"Byadgi Chilli Chutney","k":"ಬ್ಯಾಡಗಿ ಮೆಣಸಿನಕಾಯಿ ಚಟ್ನಿ","c":"dish","t":"Made with Byadgi chillies, the deep-red, mild variety grown around Byadgi."},
+ {"n":"Yalakki Banana","k":"ಏಲಕ್ಕಿ ಬಾಳೆ","c":"snack","t":"Small, sweet cardamom bananas, grown across Haveri district."}],
+"Ballari":[
+ {"n":"Mirchi Bajji","k":"ಮಿರ್ಚಿ ಬಜ್ಜಿ","c":"snack","t":"Chilli fritters, a favourite evening snack in the city."},
+ {"n":"Jolada Rotti Oota","k":"ಜೋಳದ ರೊಟ್ಟಿ ಊಟ","c":"dish","t":"Jowar rotti with ennegayi and chutney, the everyday meal."}],
+"Chitradurga":[
+ {"n":"Ragi Mudde with Saaru","k":"ರಾಗಿ ಮುದ್ದೆ ಸಾರು","c":"dish","t":"Finger-millet balls swallowed whole with a hot, thin curry."},
+ {"n":"Obbattu","k":"ಒಬ್ಬಟ್ಟು","c":"sweet","t":"Sweet flatbread filled with chana dal and jaggery."}],
+"Davanagere":[
+ {"n":"Davanagere Benne Dose","k":"ದಾವಣಗೆರೆ ಬೆಣ್ಣೆ ದೋಸೆ","c":"dish","t":"Thick, soft dosa cooked in white butter. The city's signature dish."},
+ {"n":"Mandakki Mirchi","k":"ಮಂಡಕ್ಕಿ ಮಿರ್ಚಿ","c":"snack","t":"Puffed rice with a hot chilli fritter, a common street pairing."}],
+"Shivamogga":[
+ {"n":"Malnad Kadubu","k":"ಕಡುಬು","c":"dish","t":"Steamed rice dumplings eaten with chutney or spicy curry in the Malnad."},
+ {"n":"Akki Rotti","k":"ಅಕ್ಕಿ ರೊಟ್ಟಿ","c":"dish","t":"Rice-flour flatbread cooked with onion, dill or coconut, served with chutney."}],
+"Udupi":[
+ {"n":"Udupi Masala Dosa","k":"ಉಡುಪಿ ಮಸಾಲೆ ದೋಸೆ","c":"dish","t":"Crisp dosa with potato palya, from the temple-town kitchens that spread across India."},
+ {"n":"Mattu Gulla Sambar","k":"ಮಟ್ಟು ಗುಳ್ಳ ಸಾಂಬಾರ್","c":"dish","t":"Sambar made with Mattu Gulla, the green brinjal grown only around Mattu village."},
+ {"n":"Chicken Ghee Roast","k":"ಚಿಕನ್ ಘೀ ರೋಸ್ಟ್","c":"dish","t":"Chicken in a dark red chilli masala and ghee, made famous in Kundapura."}],
+"Chikkamagaluru":[
+ {"n":"Chikkamagaluru Filter Coffee","k":"ಚಿಕ್ಕಮಗಳೂರು ಕಾಫಿ","c":"drink","t":"Coffee from the estates where Indian coffee first grew."},
+ {"n":"Akki Rotti with Chutney","k":"ಅಕ್ಕಿ ರೊಟ್ಟಿ","c":"dish","t":"Hot rice rotti with coconut chutney, a hill-station breakfast."}],
+"Tumakuru":[
+ {"n":"Tiptur Tender Coconut","k":"ತಿಪಟೂರು ಎಳನೀರು","c":"drink","t":"Tiptur is known for its coconuts; drink the water and eat the soft malai."},
+ {"n":"Ragi Mudde with Soppu Saaru","k":"ರಾಗಿ ಮುದ್ದೆ ಸೊಪ್ಪು ಸಾರು","c":"dish","t":"Finger-millet balls with a leafy-greens curry."}],
+"Bengaluru Urban":[
+ {"n":"Rava Idli","k":"ರವೆ ಇಡ್ಲಿ","c":"dish","t":"Soft semolina idli, said to have been created at MTR in Bengaluru."},
+ {"n":"Bisi Bele Bath","k":"ಬಿಸಿ ಬೇಳೆ ಬಾತ್","c":"dish","t":"Rice, lentils and vegetables in a spiced tamarind masala, with a spoon of ghee."},
+ {"n":"Filter Kaapi","k":"ಫಿಲ್ಟರ್ ಕಾಫಿ","c":"drink","t":"Strong decoction with hot milk, served in a steel tumbler and davara."}],
+"Mandya":[
+ {"n":"Maddur Vada","k":"ಮದ್ದೂರು ವಡೆ","c":"snack","t":"Crumbly onion and rava fritter from Maddur, sold at the roadside stalls."},
+ {"n":"Mandya Jaggery","k":"ಮಂಡ್ಯ ಬೆಲ್ಲ","c":"sweet","t":"Mandya is the sugarcane district; try fresh bella, the local jaggery."},
+ {"n":"Sugarcane Juice","k":"ಕಬ್ಬಿನ ಹಾಲು","c":"drink","t":"Freshly pressed with ginger and lime."}],
+"Hassan":[
+ {"n":"Sakleshpura Coffee","k":"ಸಕಲೇಶಪುರ ಕಾಫಿ","c":"drink","t":"Coffee grown on the slopes above Sakleshpura."},
+ {"n":"Naati Koli Saaru","k":"ನಾಟಿ ಕೋಳಿ ಸಾರು","c":"dish","t":"Country-chicken curry eaten with ragi mudde."}],
+"Dakshina Kannada":[
+ {"n":"Neer Dosa","k":"ನೀರ್ ದೋಸೆ","c":"dish","t":"Paper-thin, lacy rice dosa served with chicken or coconut curry."},
+ {"n":"Goli Baje","k":"ಗೋಳಿ ಬಜೆ","c":"snack","t":"Soft, fluffy fried dumplings of maida and curd, with coconut chutney."},
+ {"n":"Kori Rotti","k":"ಕೋರಿ ರೊಟ್ಟಿ","c":"dish","t":"Crisp rice wafers soaked in a hot chicken curry."},
+ {"n":"Mangalore Buns","k":"ಮಂಗಳೂರು ಬನ್ಸ್","c":"snack","t":"Sweet banana puris, soft inside and fried golden."}],
+"Kodagu":[
+ {"n":"Pandi Curry","k":"ಪಂದಿ ಕರಿ","c":"dish","t":"Kodava pork curry flavoured with kachampuli, the dark vinegar of Coorg."},
+ {"n":"Kadambuttu","k":"ಕಡಂಬುಟ್ಟು","c":"dish","t":"Steamed rice balls eaten with curry."},
+ {"n":"Akki Otti","k":"ಅಕ್ಕಿ ಒಟ್ಟಿ","c":"dish","t":"Thick rice flatbread, a Kodava staple."},
+ {"n":"Kodagu Coffee","k":"ಕೊಡಗು ಕಾಫಿ","c":"drink","t":"Hot, strong coffee grown under the shade trees of Coorg."}],
+"Mysuru":[
+ {"n":"Mysore Pak","k":"ಮೈಸೂರು ಪಾಕ್","c":"sweet","t":"Ghee, gram flour and sugar sweet, first made in the Mysore palace kitchens."},
+ {"n":"Mylari Dosa","k":"ಮೈಲಾರಿ ದೋಸೆ","c":"dish","t":"Small, soft dosa with butter, from the old Mylari hotel in Mysuru."},
+ {"n":"Mysore Masala Dosa","k":"ಮೈಸೂರು ಮಸಾಲೆ ದೋಸೆ","c":"dish","t":"Dosa with a red chutney spread inside and potato palya."}],
+"Chamarajanagara":[
+ {"n":"Soliga Honey","k":"ಸೋಲಿಗ ಜೇನು","c":"sweet","t":"Wild forest honey gathered by the Soligas around the Biligiri hills."},
+ {"n":"Ragi Mudde with Saaru","k":"ರಾಗಿ ಮುದ್ದೆ ಸಾರು","c":"dish","t":"Finger-millet balls with a thin hot curry, eaten daily here."}],
+"Kalaburagi":[
+ {"n":"Togari Bele Saaru","k":"ತೊಗರಿ ಬೇಳೆ ಸಾರು","c":"dish","t":"Toor dal curry, from the district known as Karnataka's toor dal bowl."},
+ {"n":"Khichdi with Khatta","k":"ಖಿಚಡಿ ಖಟ್ಟಾ","c":"dish","t":"Plain khichdi with a tangy vegetable curry, a north-east Karnataka favourite."}],
+"Yadgir":[
+ {"n":"Sajje Rotti","k":"ಸಜ್ಜೆ ರೊಟ್ಟಿ","c":"dish","t":"Pearl-millet flatbread with chutney pudi and curd."},
+ {"n":"Shenga Poli","k":"ಶೇಂಗಾ ಪೋಳಿ","c":"sweet","t":"Peanut-filled sweet flatbread."}],
+"Kolar":[
+ {"n":"Kolar Mango","k":"ಕೋಲಾರ ಮಾವು","c":"sweet","t":"Kolar is a big mango belt; try Totapuri, Mallika or Neelam when in season."},
+ {"n":"Ragi Rotti","k":"ರಾಗಿ ರೊಟ್ಟಿ","c":"dish","t":"Thick finger-millet rotti with onion and green chilli."}],
+"Chikkaballapura":[
+ {"n":"Chikkaballapura Grapes","k":"ಚಿಕ್ಕಬಳ್ಳಾಪುರ ದ್ರಾಕ್ಷಿ","c":"snack","t":"Grapes grow widely in the district around Nandi Hills."},
+ {"n":"Ragi Ambali","k":"ರಾಗಿ ಅಂಬಲಿ","c":"drink","t":"Cooling finger-millet drink with buttermilk, the farmer's morning drink."}],
+"Bengaluru Rural":[
+ {"n":"Ragi Mudde with Naati Saaru","k":"ರಾಗಿ ಮುದ್ದೆ ನಾಟಿ ಸಾರು","c":"dish","t":"The old Bengaluru village meal: ragi balls and a hot country-style curry."},
+ {"n":"Kodubale","k":"ಕೋಡುಬಳೆ","c":"snack","t":"Crunchy ring-shaped snack of rice flour and spices."}],
+"Bengaluru South":[
+ {"n":"Ragi Rotti","k":"ರಾಗಿ ರೊಟ್ಟಿ","c":"dish","t":"Hot finger-millet rotti with chutney or butter."},
+ {"n":"Channapatna Kodubale","k":"ಕೋಡುಬಳೆ","c":"snack","t":"A crunchy snack to pick up on the Bengaluru-Mysuru road near the toy town."}],
+"Vijayanagara":[
+ {"n":"Hampi Banana Pancake","k":"ಬಾಳೆಹಣ್ಣಿನ ಪ್ಯಾನ್‌ಕೇಕ್","c":"sweet","t":"A traveller-café favourite in the ruins of Hampi."},
+ {"n":"Jolada Rotti Oota","k":"ಜೋಳದ ರೊಟ್ಟಿ ಊಟ","c":"dish","t":"Jowar rotti with ennegayi, chutney pudi and curd, the everyday meal."}]
+}

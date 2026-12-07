@@ -28,7 +28,16 @@ window.KT=(function(){
     mvs:['#5a2e00','#ffd08a'],mv3:['#ffe5c2','#40260a'],cD:['#2b2118','#ffb877'],cT:['#5c4a3a','#d6c6b2'],bg:['#f9f5ef','#100c08'],line:['#ebe1d3','#30251b']},
   {id:'heritage',n:'Heritage',d:'Sandstone and temple maroon',g1:'#5b3a1e',g2:'#c98a2b',gl:'#ffc861',sh:'80,50,10',
     vi:['#b4761a','#e0a040'],vt:['#8a5a14','#e8b365'],vi2:['#b5303a','#e0525c'],vi3:['#f6ead6','#33250f'],act:['#8a5a14','#e8b365'],aci:['#f6ead6','#33250f'],
-    mvs:['#7d1822','#ffb3b8'],mv3:['#fbe0e2','#401418'],cD:['#7d1822','#ff9aa0'],cT:['#6b5a46','#d9cbb6'],bg:['#faf5ec','#120e08'],line:['#eadfcb','#322819']}
+    mvs:['#7d1822','#ffb3b8'],mv3:['#fbe0e2','#401418'],cD:['#7d1822','#ff9aa0'],cT:['#6b5a46','#d9cbb6'],bg:['#faf5ec','#120e08'],line:['#eadfcb','#322819']},
+  {id:'coffee',n:'Coffee',d:'Coorg roast brown, plantation green',g1:'#3b2417',g2:'#8a5a3c',gl:'#e0b08a',sh:'60,35,20',
+    vi:['#8a5a3c','#c58f66'],vt:['#7a4a2b','#e0b08a'],vi2:['#5aa83a','#6bbd4a'],vi3:['#f3e7dc','#2f2018'],act:['#7a4a2b','#e0b08a'],aci:['#f3e7dc','#2f2018'],
+    mvs:['#2f6b1c','#b6f08c'],mv3:['#e3f3d6','#1c3010'],cD:['#3b2417','#e0b08a'],cT:['#6b5a4c','#d6c8ba'],bg:['#faf6f1','#110c09'],line:['#eadfd3','#31251c']},
+  {id:'coast',n:'Coast',d:'Sea teal and sunset pink',g1:'#0b6e8a',g2:'#f0825a',gl:'#ffc09a',sh:'10,70,90',
+    vi:['#1593b3','#3fc0dd'],vt:['#0b6e8a','#5fd0ea'],vi2:['#f26a8d','#ff7fa0'],vi3:['#dff2f7','#0f2c36'],act:['#0b6e8a','#5fd0ea'],aci:['#dff2f7','#0f2c36'],
+    mvs:['#a3123f','#ffc0d0'],mv3:['#ffe0e8','#40101e'],cD:['#0b4f66','#ffb08a'],cT:['#3d5f6b','#bcd6de'],bg:['#f4f9fa','#091316'],line:['#dcebef','#1c2f35']},
+  {id:'temple',n:'Temple',d:'Deep purple with marigold',g1:'#4a1d6b',g2:'#d9822b',gl:'#ffd36b',sh:'60,20,80',
+    vi:['#7b3fb0','#a872e0'],vt:['#5b2a86','#c9a0f0'],vi2:['#ffb703','#ffc233'],vi3:['#efe4f8','#26163a'],act:['#5b2a86','#c9a0f0'],aci:['#efe4f8','#26163a'],
+    mvs:['#7a4a00','#ffe08a'],mv3:['#fff0c4','#3d2d0a'],cD:['#4a1d6b','#ffb347'],cT:['#5d4a6e','#d4c6e0'],bg:['#faf6fc','#0f0a14'],line:['#e9deef','#2b2036']}
   ];
   const ld=p=>'light-dark('+p[0]+','+p[1]+')';
   const css=T.filter(t=>t.id!=='forest').map(t=>':root[data-ptheme='+t.id+']{--g1:'+t.g1+';--g2:'+t.g2+';--gl:'+t.gl+';--vi:'+ld(t.vi)+';--vt:'+ld(t.vt)+';--vi2:'+ld(t.vi2)+';--vi3:'+ld(t.vi3)+';--act:'+ld(t.act)+';--aci:'+ld(t.aci)+';--mvs:'+ld(t.mvs)+';--mv3:'+ld(t.mv3)+';--cD:'+ld(t.cD)+';--cT:'+ld(t.cT)+';--bg:'+ld(t.bg)+';--line:'+ld(t.line)+';--shc:light-dark(rgba('+t.sh+',.13),rgba(0,0,0,.55))}').join('\n');
@@ -728,6 +737,94 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .isteps{margin:0;padding-left:22px;display:grid;gap:8px;font-size:14px;line-height:1.45}
 .isteps li::marker{font-weight:800;color:var(--act)}
 .isv{display:inline-block;vertical-align:-4px;width:18px;height:18px;fill:none;stroke:var(--act);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* game: new rounds */
+#gmMode{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.gmdesc{margin:12px 0 0}
+.gmqh{display:block;font:500 12px Inter,sans-serif;color:var(--mute);margin-top:2px}
+.gmfb{margin:6px 0 0;text-align:center;font-size:15px;color:var(--mute);min-height:24px}.gmfb.ok{color:var(--act)}.gmfb.no{color:var(--co)}
+.whv{cursor:crosshair;touch-action:manipulation}
+.whv .wl{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.whv .wg{fill:var(--co);stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.whv .wa{fill:var(--vi2);stroke:#fff;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.gmqv .rvh{fill:none;stroke:var(--co);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+
+/* passport */
+.ppcard{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:12px 14px;border:0;border-radius:18px;color:#fff;text-align:left;cursor:pointer;font:inherit;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 6px 18px color-mix(in srgb,var(--g1) 34%,transparent);transition:transform .18s var(--ease)}
+.ppcard:active{transform:scale(.98)}
+.ppc{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+.ppc svg{width:24px;height:24px;fill:none;stroke:var(--gl);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ppm{flex:1;display:block}.ppm b{display:block;font:800 16px Outfit,Inter,sans-serif}.ppm small{display:block;opacity:.85;font-size:12.5px;margin:1px 0 6px}
+.ppb{display:block;height:5px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}.ppb u{display:block;height:100%;width:0;background:var(--gl);border-radius:99px;transition:width .6s var(--ease);text-decoration:none}
+.ppgo{font-size:26px;opacity:.8}
+.pp{position:fixed;inset:0;z-index:38;display:flex;flex-direction:column;align-items:center;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--g2) 40%,#0a1210),#070d0b 70%);animation:fade .25s ease}
+.pp[hidden]{display:none}
+.pph{display:flex;align-items:center;gap:10px;width:100%;padding:calc(10px + env(safe-area-inset-top)) 14px 6px;color:#fff}
+.pph b{font:800 17px Outfit,Inter,sans-serif}.pph span{flex:1;font-size:13px;opacity:.7}
+.pph .btn{min-height:36px;padding:0 14px;font-size:13px;background:rgba(255,255,255,.16);color:#fff;border:0;box-shadow:none}
+.ppbook{position:relative;flex:none;margin:6px 0 0;width:min(calc(100vw - 28px),calc((100dvh - 170px) * .75));aspect-ratio:3/4;perspective:1800px}
+.ppsheet{position:absolute;inset:0;transform-origin:left center;border-radius:6px 14px 14px 6px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.5);backface-visibility:hidden;background:#f7f0dd}
+.ppsheet::after{content:'';position:absolute;inset:0 auto 0 0;width:22px;background:linear-gradient(90deg,rgba(0,0,0,.22),transparent);pointer-events:none}
+.ppsheet svg{display:block;width:100%;height:100%}
+.ppnav{display:flex;align-items:center;gap:14px;margin-top:auto;padding:10px 0 calc(14px + env(safe-area-inset-bottom))}
+.ppnav button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;cursor:pointer;transition:transform .18s var(--ease),opacity .2s}
+.ppnav button:active{transform:scale(.92)}.ppnav button:disabled{opacity:.3}
+#ppDots{display:flex;gap:7px}#ppDots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .3s var(--ease);cursor:pointer}#ppDots i.on{width:20px;border-radius:99px;background:var(--gl)}
+.ppop{position:fixed;inset:0;z-index:39;display:grid;place-content:center;justify-items:center;gap:6px;background:rgba(6,18,14,.62);color:#fff;text-align:center;cursor:pointer;animation:fade .25s ease}
+.ppop.out{opacity:0;transition:opacity .3s}
+.ppop svg{width:min(62vw,260px);height:auto;border-radius:50%;box-shadow:0 14px 40px rgba(0,0,0,.5);animation:ppslam .7s var(--spring) both}
+.ppop b{font:800 24px Outfit,Inter,sans-serif;color:var(--gl);animation:rise .5s .45s var(--ease) backwards}
+.ppop span{font-size:14px;opacity:.85;animation:rise .5s .6s var(--ease) backwards}
+@keyframes ppslam{0%{transform:scale(2.6) rotate(-14deg);opacity:0}55%{transform:scale(.92) rotate(2deg);opacity:1}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.ppop svg{animation:none}}
+
+.ppseg{width:min(300px,calc(100vw - 28px));margin:4px 0 0;background:rgba(255,255,255,.14)!important;box-shadow:none!important}
+.ppseg button{color:rgba(255,255,255,.75)!important;min-height:34px!important}.ppseg button.on{background:rgba(255,255,255,.95)!important;color:#0f1f1a!important}
+#ppJump{height:46px;max-width:210px;border-radius:23px;border:0;padding:0 14px;background:rgba(255,255,255,.16);color:#fff;font:600 14px Inter,sans-serif}#ppJump option{color:#0f1f1a}
+.ppbook{margin-top:8px!important;width:min(calc(100vw - 28px),calc((100dvh - 215px) * .75))!important}
+
+/* home */
+#homeV .pad{padding-bottom:24px}
+.hhi{margin:0;color:var(--mute);font-size:14px}.hh{margin:0 0 14px;font:800 26px Outfit,Inter,sans-serif}
+.hw{background:var(--card);border-radius:20px;padding:16px;margin:0 0 12px;box-shadow:0 2px 4px var(--shc),0 10px 28px var(--shc);border:0;text-align:left;font:inherit;color:var(--ink)}
+.hw.hhero{display:flex;align-items:center;gap:18px;color:#fff;background:radial-gradient(120% 140% at 0% 0%,rgba(255,255,255,.2),transparent 55%),linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 12px 30px color-mix(in srgb,var(--g1) 40%,transparent)}
+.hring{position:relative;flex:none;width:128px;height:128px}.hring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.hring circle{fill:none;stroke-linecap:round}.hring .tr{stroke:rgba(255,255,255,.2);stroke-width:11}.hring circle:nth-child(2){stroke-width:11}.hring .a1{stroke:var(--gl);stroke-width:11;transition:stroke-dashoffset 1.1s var(--ease)}.hring .a2{stroke:#fff;stroke-width:9;transition:stroke-dashoffset 1.3s var(--ease) .15s}
+.hring circle:nth-child(3),.hring .tr:nth-of-type(2){stroke-width:9}
+.hpc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.hpc b{font:800 22px Outfit,Inter,sans-serif;line-height:1}.hpc small{font-size:11px;opacity:.8}
+.hleg{flex:1;display:grid;gap:8px}.hleg>div{display:grid;grid-template-columns:10px auto;column-gap:8px;align-items:center}.hleg i{width:10px;height:10px;border-radius:50%;grid-row:span 2}.hleg b{font:800 18px Outfit,Inter,sans-serif;line-height:1.1}.hleg b small{font-size:12px;opacity:.7;font-weight:600}.hleg span{font-size:12px;opacity:.8}
+.hstreak{display:flex;align-items:center;gap:6px;width:fit-content;border:0;border-radius:99px;padding:7px 12px;background:rgba(255,255,255,.18);color:#fff;font:700 13px Inter,sans-serif;cursor:pointer}
+.hstreak svg{width:16px;height:16px;fill:rgba(255,255,255,.7);stroke:none}.hstreak.on{background:var(--gl);color:#1b1305}.hstreak.on svg{fill:#c2410c}
+.hrow{display:flex;align-items:center;gap:12px}.hm{flex:1}.hm b{display:block;font:700 16px Outfit,Inter,sans-serif}.hm small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.hic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--aci)}.hic svg{width:22px;height:22px;fill:var(--act)}
+.hlab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.hlinks{margin-top:10px}.hlinks button{border:0;background:none;color:var(--act);font:600 13px Inter,sans-serif;padding:4px 0;cursor:pointer}
+.htiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.htiles .hw{margin:0;cursor:pointer;transition:transform .18s var(--ease)}.htiles .hw:active{transform:scale(.97)}
+.tile b{display:block;font:800 24px Outfit,Inter,sans-serif;color:var(--act)}.tile b small{font-size:13px;color:var(--mute);font-weight:600}.tile span{font-size:13px;color:var(--mute)}
+@media(min-width:700px){#homeV .pad{max-width:640px}}
+
+/* taste of karnataka */
+.fdback{border:0;background:none;color:var(--act);font:600 14px Inter,sans-serif;padding:2px 0 8px;cursor:pointer}
+.fdh{margin:0 0 4px;font:800 26px Outfit,Inter,sans-serif}
+.fdhero{justify-content:space-between;gap:12px;padding:14px 16px}.fdhero b{display:block;font:800 26px Outfit,Inter,sans-serif;color:#fff}.fdhero b small{font-size:13px;opacity:.8;font-weight:600}.fdhero span{font-size:13px;opacity:.85}
+.fdf{margin:4px 0 8px}
+.fdd h3{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font:800 18px Outfit,Inter,sans-serif}.fdd h3 em{font:600 11px Inter,sans-serif;font-style:normal;color:var(--act);background:var(--aci);padding:3px 8px;border-radius:99px}.fdd h3 span{margin-left:auto;font:700 13px Inter,sans-serif;color:var(--mute)}
+.fdi{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 8px;background:var(--card);border-radius:16px;box-shadow:0 2px 4px var(--shc);cursor:pointer;transition:transform .15s var(--ease),box-shadow .2s}
+.fdi:active{transform:scale(.985)}.fdi input{position:absolute;opacity:0;pointer-events:none}
+.fdm{flex:1}.fdm b{display:block;font:700 15px Outfit,Inter,sans-serif}.fdm small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35;margin-top:2px}.fdm em{display:block;font:600 11.5px Inter,sans-serif;font-style:normal;color:var(--act);margin-top:4px}
+.fdc{flex:none;font:700 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.fdk{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;transition:all .25s var(--spring)}
+.fdi.on .fdk{background:linear-gradient(135deg,var(--g1),var(--g2));border-color:transparent}.fdi.on .fdk::after{content:'';width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.fdi.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--g2) 35%,transparent),0 2px 4px var(--shc)}
+.pptaste{margin-top:8px;background:rgba(255,255,255,.16);color:#fff;border:0;box-shadow:none}
+
+/* fog of war */
+#gFog rect:first-child{fill:light-dark(color-mix(in srgb,var(--g1) 45%,#0d1512),#04080a);fill-opacity:var(--fogo,.9)}
+#gFog .ft{fill:url(#fogTex);fill-opacity:calc(var(--fogo,.9) * .6)}
+.fogHud{position:absolute;left:12px;bottom:52px;display:none;align-items:center;gap:8px;background:var(--card);border-radius:99px;padding:6px 14px 6px 10px;box-shadow:0 2px 4px var(--shc),0 8px 20px var(--shc);font-size:12.5px;color:var(--mute);z-index:3;pointer-events:none}
+.f-FG ~ .fogHud,.map-fog .fogHud{display:flex}
+.fogHud i{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,var(--gl),var(--vi2));box-shadow:0 0 0 3px color-mix(in srgb,var(--vi2) 30%,transparent)}
+.fogHud b{font:800 15px Outfit,Inter,sans-serif;color:var(--act)}
 </style>
 </head>
 <body data-tab="mapV">
@@ -737,8 +834,10 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
   <p class="sub" id="sub">Loading boundaries…</p>
 </header>
 <main>
+  <section class="view" id="homeV"><div class="pad"></div></section>
+  <section class="view" id="foodV"><div class="pad"></div></section>
   <section class="view on" id="mapV">
-    <svg id="map" xmlns="http://www.w3.org/2000/svg"><defs><filter id="softB" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="softBv" stdDeviation="0"/></filter><filter id="fogBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="fogB" stdDeviation="3"/></filter><clipPath id="elClip"></clipPath><filter id="elBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4"/></filter><mask id="fogM" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><rect x="-3000" y="-3000" width="6000" height="6000" fill="#fff"/><g id="fogH" fill="#000" filter="url(#fogBlur)"></g></mask></defs><g id="gT"></g><g id="gSh"></g><g id="gEr"></g><g id="gEl"></g><g id="gMt"></g><g id="gV"></g><g id="gFo"></g><g id="gRd"></g><g id="gB"></g><g id="gG"></g><g id="gH"></g><g id="gW"></g><g id="gKW"></g><g id="gTO"></g><g id="gD"></g><g id="gRx" style="pointer-events:none"></g><g id="gSt"></g><g id="gMask"></g><g id="gFog"><rect x="-3000" y="-3000" width="6000" height="6000" mask="url(#fogM)"/></g><g id="gPk"></g><g id="gTw"></g><g id="gPl"></g><g id="gNr"></g><g id="gEm"></g><g id="gTn"></g><g id="gRm" style="pointer-events:none"></g><g id="gTr"></g><g id="gL"></g><g id="gM"></g></svg>
+    <svg id="map" xmlns="http://www.w3.org/2000/svg"><defs><filter id="softB" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="softBv" stdDeviation="0"/></filter><filter id="fogBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="fogB" stdDeviation="3"/></filter><clipPath id="elClip"></clipPath><filter id="elBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4"/></filter><pattern id="fogTex" width="256" height="256" patternUnits="userSpaceOnUse"><image id="fogTexI" width="256" height="256"/></pattern><mask id="fogM" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><rect x="-3000" y="-3000" width="6000" height="6000" fill="#fff"/><g id="fogH" fill="#000" filter="url(#fogBlur)"></g></mask></defs><g id="gT"></g><g id="gSh"></g><g id="gEr"></g><g id="gEl"></g><g id="gMt"></g><g id="gV"></g><g id="gFo"></g><g id="gRd"></g><g id="gB"></g><g id="gG"></g><g id="gH"></g><g id="gW"></g><g id="gKW"></g><g id="gTO"></g><g id="gD"></g><g id="gRx" style="pointer-events:none"></g><g id="gSt"></g><g id="gMask"></g><g id="gFog"><rect x="-3000" y="-3000" width="6000" height="6000" mask="url(#fogM)"/><rect class="ft" x="-3000" y="-3000" width="6000" height="6000" mask="url(#fogM)"/></g><g id="gPk"></g><g id="gTw"></g><g id="gPl"></g><g id="gNr"></g><g id="gEm"></g><g id="gTn"></g><g id="gRm" style="pointer-events:none"></g><g id="gTr"></g><g id="gL"></g><g id="gM"></g></svg>
     <div class="load" id="load">Loading Karnataka boundaries…</div>
     <div class="search"><input type="text" id="q" placeholder="Search a place or village" autocomplete="off"><div class="res" id="res"></div></div>
     <div class="ctl"><button id="lyrBtn" aria-label="Map layers and jump to a place" title="Layers"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg></button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
@@ -785,6 +884,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
       </details>
       </details>
     </div>
+    <div class="fogHud" id="fogHud" hidden><i></i><b id="fogPct">0%</b><span id="fogTxt">of the fog cleared</span></div>
     <div class="lvl" id="lvl"></div>
     <div class="trk nrbar" id="nrBar"><span id="nrBarT"></span><button id="nrBarX">Clear</button></div>
     <div class="erbar tnbar" id="tnBar"><div class="erchips" id="tnChips"></div><div id="tnTx"></div></div>
@@ -809,9 +909,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
     </div>
     <div id="xGame" hidden>
     <h2>Map puzzle</h2>
-    <p class="muted">Put Karnataka back together piece by piece, name the area that is lit up, or find a named area on the map. Pick how small the pieces get: districts, taluks, hoblis or villages.</p>
+    <p class="muted">Put Karnataka back together piece by piece, name the area that is lit up, or find a named area on the map. Pick how small the pieces get: districts, taluks, hoblis or villages. Or tap where a famous place is, or name a river.</p>
     <div id="gmDay"></div>
-    <div class="seg" id="gmMode"><button data-gm="jig">Jigsaw</button><button data-gm="quiz">Name it</button><button data-gm="find">Find it</button></div>
+    <div class="seg" id="gmMode"><button data-gm="jig">Jigsaw</button><button data-gm="quiz">Name it</button><button data-gm="find">Find it</button><button data-gm="where">Where is it?</button><button data-gm="river">Rivers</button></div>
     <div id="gmLv"></div><div id="gmSel"></div><div id="gmOpt"></div>
     <button class="btn vi" id="gmGo" style="width:100%;margin-top:12px">Start puzzle</button>
     <p class="muted" id="gmStat" style="margin-top:10px"></p>
@@ -844,6 +944,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
   </div></section>
   <section class="view" id="listV"><div class="pad">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>Your explored places</h2><button class="btn vi" data-share>Share my map</button></div>
+    <button class="ppcard" id="ppOpen"><span class="ppc"><svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><circle cx="12" cy="10" r="3.6"/><path d="M8 16.5h8"/></svg></span><span class="ppm"><b>My passport</b><small id="ppCnt">0 of 31 district stamps</small><i class="ppb"><u id="ppBar"></u></i></span><span class="ppgo">›</span></button>
     <div class="seg" id="vTab" style="margin-top:12px"><button data-v="pl">Places</button><button data-v="jr">Journal</button></div>
     <div id="vJournal" hidden></div>
     <div id="vPlaces">
@@ -859,6 +960,8 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
     <h3 class="sh">Theme</h3>
     <p class="thn">Changes the header, buttons, tab bar, map colours, game and celebrations everywhere.</p>
     <div class="thgrid" id="thGrid" role="radiogroup" aria-label="Theme"></div>
+    <h3 class="sh">Start screen</h3>
+    <div class="seg" id="stStart"><button data-v="home">Home</button><button data-v="map">Map</button></div>
     <h3 class="sh">Visits</h3>
     <div class="sset">
       <label class="row2"><span><b>Double-tap to mark</b><small>Double-tap a village or ward on the map to mark it visited. A single tap still opens the place.</small></span><input type="checkbox" class="sw2" id="stDbl"></label>
@@ -868,6 +971,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
     <div class="sset">
       <label class="row2"><span><b>Show my GPS trips</b><small>Draw recorded trips as lines on the map.</small></span><input type="checkbox" class="sw2" id="stTrips"></label>
       <div class="row2 stack"><b>Fog darkness</b><div class="seg" id="stFog"><button data-v="0.7">Light</button><button data-v="0.9">Medium</button><button data-v="0.97">Dark</button></div></div>
+      <div class="row2 stack"><b>Fog clears</b><div class="seg" id="stFogR"><button data-v="0.7">A little</button><button data-v="1">Normal</button><button data-v="1.8">A lot</button></div></div>
       <div class="row2 stack"><b>Pin size</b><div class="seg" id="stPin"><button data-v="0.8">Small</button><button data-v="1">Medium</button><button data-v="1.4">Large</button></div></div>
     </div>
     <h3 class="sh">My trips</h3>
@@ -911,6 +1015,13 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
   <div class="gmq" id="gmQ" hidden></div>
   <div class="gmr" id="gmR" hidden></div>
 </div>
+<div class="pp" id="pp" hidden role="dialog" aria-label="Passport">
+  <div class="pph"><button class="gmb" id="ppX" aria-label="Close passport">✕</button><b>My passport</b><span id="ppPg"></span><button class="btn sm" id="ppShare">Share page</button></div>
+  <div class="seg ppseg" id="ppMode"><button data-m="d" class="on">Districts</button><button data-m="t">Taluks</button><button data-m="f">Food</button></div>
+  <div class="ppbook" id="ppBook"></div>
+  <button class="btn sm pptaste" id="ppTaste" hidden>Tick dishes</button>
+  <div class="ppnav"><button id="ppPrev" aria-label="Previous page">‹</button><div id="ppDots"></div><select id="ppJump" aria-label="Jump to a district" hidden></select><button id="ppNext" aria-label="Next page">›</button></div>
+</div>
 <div class="toast" id="toast"></div>
 <div class="updbar" id="updBar" role="status" hidden><span>A new version of the app is ready.</span><button class="btn vi sm" id="updGo">Update</button><button class="btn ghost sm" id="updNo" aria-label="Not now">Later</button></div>
 
@@ -947,7 +1058,7 @@ let LBL={};try{LBL=JSON.parse(localStorage.getItem('explored-ka-labels'))||{}}ca
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}};
 // Settings (the gear in the header). Everything below reads these, so changing one takes effect straight away.
 const SK='explored-ka-settings';
-let ST={proof:false,dbl:true,trips:true,fog:.9,pin:1,bkAuto:true,bkRemind:true,bkEvery:10,bkAt:0,bkDate:0,bkAsk:0};
+let ST={proof:false,dbl:true,trips:true,fog:.9,fogR:1,pin:1,bkAuto:true,bkRemind:true,bkEvery:10,bkAt:0,bkDate:0,bkAsk:0};
 try{ST={...ST,...JSON.parse(localStorage.getItem(SK))}}catch(e){}
 const stSave=()=>{try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}};
 const svg=$('map');let view={x:-300,y:-400,w:600,h:800};
@@ -987,6 +1098,7 @@ async function load(){
   $('gSt').innerHTML=`<path d="${dpath(STATE)}"></path>`;
   $('gTO').innerHTML=tp.map(d=>`<path d="${d}"></path>`).join('');
   $('load').remove();fitAll();setTimeout(()=>{vbReady=true},700);
+  try{if(START==='home'&&!new URLSearchParams(location.search).get('tab'))tab('homeV')}catch(e){}
   // bring back where you left the map: position, zoom and the chosen quick filter
   try{const sv=JSON.parse(localStorage.getItem('explored-ka-view'));
     if(Array.isArray(sv)&&sv.length===3&&sv.every(Number.isFinite)&&sv[2]>=.6&&sv[2]<=900&&Math.abs(sv[0])<3000&&Math.abs(sv[1])<3000){view={x:sv[0],y:sv[1],w:sv[2],h:sv[2]*(svg.clientHeight||600)/(svg.clientWidth||360)};setVB()}}catch(e){}
@@ -1035,7 +1147,7 @@ function paint(){
   $('pct').textContent=pcs+'%';$('barI').style.width=Math.max(pc,s.ids.length?1:0)+'%';
   const ak=s.a<100?s.a.toFixed(2):Math.round(s.a).toLocaleString();
   $('sub').textContent=`${ak} of ${Math.round(TOTAL).toLocaleString()} km² explored`;$('pct').title=$('sub').textContent;
-  $('sA').textContent=ak;$('sD').textContent=s.dists.size+'/31';$('sT').textContent=s.vt.size+'/234';$('sW').textContent=s.vw.length+'/243';$('sV').textContent=s.vv.length+'/30,416';$('sPop').textContent=s.pop.toLocaleString();
+  $('sA').textContent=ak;$('sD').textContent=s.dists.size+'/31';$('sT').textContent=s.vt.size+'/234';$('sW').textContent=s.vw.length+'/243';$('sV').textContent=s.vv.length+'/30,416';$('sPop').textContent=s.pop.toLocaleString();try{ppCardDraw()}catch(e){}
   const rows=s.ids.map(i=>i[0]==='v'?{id:i,n:V[i].n,a:V[i].a,vil:1}:i[0]==='k'?{id:i,n:V[i].n,a:V[i].a,kw:1,town:V[i].town}:byId[i]).sort((x,y)=>V[y.id].t-V[x.id].t);
   let lastD='';
   const listHtml=rows.length?rows.map(u=>{const dd=new Date(V[u.id].t).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'long',year:'numeric'}),hd=dd!==lastD?`<h4 class="day">${esc(dd)}</h4>`:'';lastD=dd;return hd+`<button class="item" data-id="${u.id}">${V[u.id].ph?`<img class="sw" data-ph="${u.id}" alt="">`:'<span class="sw"></span>'}<span class="m"><b>${esc(u.vil?(LANG==='kn'&&V[u.id].k?V[u.id].k:u.n):nm(u))}${V[u.id].src==='gps'?'<span class="gps">GPS</span>':''}</b><small>${u.kw?'Ward '+esc(V[u.id].no||'')+' · '+esc(u.town||'')+' town':u.vil?'Village · '+esc(nm(byId[V[u.id].tk]))+' taluk':isW(u)?'Bengaluru ward':'Taluk · '+esc(u.dt)}${V[u.id].note?' · '+esc(V[u.id].note.slice(0,40)):''}</small></span><span class="a">${fa(u.a)}</span></button>`}).join(''):'<p class="muted">Nothing yet. Search a taluk like “Mysuru”, an area like “HSR”, or tap “I was here”.</p>';
@@ -1152,7 +1264,7 @@ svg.addEventListener('wheel',e=>{e.preventDefault();wheelM=toMap(e.clientX,e.cli
 function entry(u,t){return isV(u)?{t,a:u.a,tk:u.tk,n:u.n,k:u.k,pop:u.pop,b:u.b,h:u.h}:u.id[0]==='k'?{t,a:u.a,n:u.n,no:u.no,town:u.town,tk:u.tkk,b:u.b}:{t}}
 // PROOF: set to true to require a photo for every manual visit (photo storage, location check and proof tags are all built)
 let PROOF=ST.proof;   // now a setting (Settings → Visits)
-function mark(u,p){if(!V[u.id]&&(p||!PROOF)){const before=earned();V[u.id]={...entry(u,p?.t||Date.now()),...(p?{ph:1,pf:p.pf}:{})};save();const nb=badges().filter(b=>b.ok&&!before.has(b.id));if(nb.length){toast(`Explored ${u.n}!`);setTimeout(()=>badgeParty(nb),700)}else toast(`Explored ${u.n}! +${fa(u.a)}`)}}
+function mark(u,p){if(!V[u.id]&&(p||!PROOF)){FOGNEW=u.id;setTimeout(()=>{FOGNEW=null},1600);const before=earned();V[u.id]={...entry(u,p?.t||Date.now()),...(p?{ph:1,pf:p.pf}:{})};save();const nb=badges().filter(b=>b.ok&&!before.has(b.id));if(nb.length){toast(`Explored ${u.n}!`);setTimeout(()=>badgeParty(nb),700)}else toast(`Explored ${u.n}! +${fa(u.a)}`);try{setTimeout(()=>ppNewStamp(u.id),nb.length?5400:1300)}catch(e){}}}
 async function findAt(lo,la){let u=hit(Wd,lo,la);
   if(!u){const t=hit(T,lo,la);if(t){try{u=hit(await loadTile(t.id),lo,la)}catch(e){}u??=t}}return u}
 async function visitAt(lo,la){
@@ -1314,7 +1426,8 @@ async function goVisit(id){tab('mapV');
   if(id[0]==='v'){fitB(V[id].b,2.2);try{await loadTile(V[id].tk);open(byId[id])}catch(err){toast('Could not load that village')}return}
   const u=byId[id];fitB(u.b,isW(u)?2.2:1.6);open(u)}
 
-function tab(id){let nb=id;document.body.dataset.tab=id;try{if(id==='exV'&&XT==='game')nb='game'}catch(e){}   // the Game button is the Explore page's puzzle panel
+let PREVTAB='mapV';
+function tab(id){if(id!=='setV')PREVTAB=id;if(id==='homeV'){try{homeDraw()}catch(e){}}if(id==='foodV'){try{fdDraw()}catch(e){}}let nb=id;document.body.dataset.tab=id;try{if(id==='exV'&&XT==='game')nb='game'}catch(e){}   // the Game button is the Explore page's puzzle panel
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===nb));document.body.dataset.tab=nb}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){if(b.dataset.tab==='game'){exShow('game');tab('exV');$('exV').scrollTop=0;return}
     if(b.dataset.tab==='exV'&&XT==='game')exShow('for');tab(b.dataset.tab);if(b.dataset.tab==='exV')exShow();if(b.dataset.tab==='listV')vShow()}});
@@ -1365,7 +1478,7 @@ function trailBadges(){
     ['erhoy','Hoysala trail','Visit Somanathapura, Shravanabelagola and Doddagaddavalli',tr('hoysala'),3,'H'],
     ['ervij','Vijayanagara trail','Visit all 4 Vijayanagara places',tr('vijayanagara'),4,'VJ'],
     ['erbr','Mysore and Raj trail','Visit all 4 British-era places',tr('british'),4,'MY'],
-    ['ertt','Time traveller','Visit places from 6 different history eras',eraN,6,'TT'],...pzBadges()]}
+    ['ertt','Time traveller','Visit places from 6 different history eras',eraN,6,'TT'],...pzBadges(),...fdBadges()]}
 function badges(){
   const s=stats(),D=s.dists,has=l=>l.filter(d=>D.has(d)).length;
   const B=[
@@ -1389,7 +1502,8 @@ function badges(){
   return B.map(([id,t,d,have,need,g])=>({id,t,d,have:Math.min(have,need),need,g,ok:have>=need}));
 }
 const earned=()=>new Set(badges().filter(b=>b.ok).map(b=>b.id));
-const medal=(g,i)=>{const hue=[262,12,200,140,35,320][i%6];return`<svg viewBox="0 0 52 52"><path d="M16 30 10 50l9-4 5 6 5-16zM36 30l6 20-9-4-5 6-5-16z" fill="hsl(${hue} 55% 45%)"/><circle cx="26" cy="22" r="19" fill="hsl(${hue} 70% 58%)"/><circle cx="26" cy="22" r="14.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><text x="26" y="27.5" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="${g.length>2?12:15}" fill="#fff">${esc(g)}</text></svg>`};
+const MEDAL_TONE=['var(--g1)','var(--g2)','color-mix(in srgb,var(--g1),var(--gl) 38%)','color-mix(in srgb,var(--g2),var(--gl) 38%)','color-mix(in srgb,var(--g1),var(--g2))','color-mix(in srgb,var(--g1),#000 28%)'];
+const medal=(g,i)=>{const tone=MEDAL_TONE[i%6];return`<svg viewBox="0 0 52 52"><path d="M16 30 10 50l9-4 5 6 5-16zM36 30l6 20-9-4-5 6-5-16z" style="fill:color-mix(in srgb,${tone},#000 30%)"/><circle cx="26" cy="22" r="19" style="fill:${tone}"/><circle cx="26" cy="22" r="14.5" fill="none" style="stroke:var(--gl)" stroke-width="2"/><text x="26" y="27.5" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="${g.length>2?12:15}" fill="#fff">${esc(g)}</text></svg>`};
 // a full-screen celebration for each badge you earn (several in a row are shown one after another)
 const bpQ=[];let bpOn=false;
 function badgeParty(nb){if(!nb||!nb.length)return;const all=badges();nb.forEach(b=>bpQ.push({b,i:Math.max(0,all.findIndex(x=>x.id===b.id))}));if(!bpOn)bpNext()}
@@ -1695,7 +1809,7 @@ const cp=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}ca
 async function bkBuild(withPhotos=true){
   const visits={},photos={};
   for(const k in V){visits[k]={...V[k]};if(withPhotos)for(const key of photoKeys(k)){try{const p=await PH.get(key);if(p)photos[key]=p}catch(e){}}}
-  return{app:'explored-ka',v:4,when:new Date().toISOString(),visits,photos,tracks:TRK,wish:[...WISH],custom:CUST};
+  return{app:'explored-ka',v:4,when:new Date().toISOString(),visits,photos,tracks:TRK,wish:[...WISH],custom:CUST,food:FD};
 }
 function bkStat(){
   const n=Object.keys(V).length,s=$('bkStat');if(!s)return;
@@ -1728,6 +1842,7 @@ async function bkRestore(j){
     if(p.length>1){TRK.push({n:bkStr(t.n)||'Trip',d:bkNum(t.d)||Date.now(),p});tn++}}
   if(Array.isArray(j.wish))for(const w of j.wish.slice(0,500))if(typeof w==='string'&&w.length<120)WISH.add(w);
   if(Array.isArray(j.custom)){CUST.push(...cleanCust(j.custom));custSave()}
+  if(j.food&&typeof j.food==='object'){for(const k of Object.keys(j.food).slice(0,400)){const e=j.food[k];if(typeof k==='string'&&k.length<120&&k.includes('|')&&e&&typeof e.t==='number'&&['sweet','snack','dish','drink'].includes(e.c)&&!FD[k])FD[k]={t:e.t,c:e.c}}fdSave()}
   migRefs();wishSave();TRK.sort((a,b)=>a.d-b.d);saveTrk();save();
   ST.bkAt=ST.bkAsk=Object.keys(V).length;stSave();   // what you just restored counts as backed up
   paint();drawTracks();tripsDraw();bkStat();return{n,ph,tn};
@@ -1849,7 +1964,8 @@ function gmMenu(){
   const td=gmDay(Date.now()),dd=GM.daily&&GM.daily.d===td?GM.daily:null,lv=gmDailyLvl(),st=GM.lastDay===td||GM.lastDay===gmDay(Date.now()-864e5)?GM.streak||0:0;
   $('gmDay').innerHTML=`<div class="gmd"><div><b>Today's challenge</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}${st?` · ${st}-day streak`:''}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi" id="gmDayGo">Play</button>'}</div>`;
   if(GM.save&&GM.save.mode==='jig')$('gmDay').insertAdjacentHTML('afterbegin',`<div class="gmd"><div><b>Continue your puzzle</b><small>${esc(GM.save.title)} · ${GDIF[GM.save.dif][0]} · ${GM.save.placed.length} of ${GM.save.n} placed</small></div><button class="btn vi" id="gmCont">Continue</button></div>`);
-  const verb={jig:'Put together',quiz:'Name',find:'Find'}[c.mode];
+  $('gmDay').insertAdjacentHTML('beforeend',gmWeekCard());
+  const verb={jig:'Put together',quiz:'Name',find:'Find',where:'',river:''}[c.mode];
   $('gmLv').innerHTML=GLV.map(([a,b],i)=>`<button class="gmL${i===c.lvl?' on':''}" data-gl="${i}"><b>${a}</b><small>${verb} ${b}</small></button>`).join('');
   if(c.lvl===3&&c.t&&!GMHT)gmHob().then(gmMenu).catch(()=>{});
   let h='';
@@ -1859,6 +1975,9 @@ function gmMenu(){
   $('gmSel').innerHTML=h;
   $('gmOpt').innerHTML=c.mode==='jig'?`<div class="seg" style="margin-top:12px">${GDIF.map(([n],i)=>`<button data-gd="${i}" class="${(c.dif??1)===i?'on':''}">${n}</button>`).join('')}</div><p class="muted" style="margin:-4px 0 0">${GDIF[c.dif??1][1]} Score ×${GDIF[c.dif??1][2]}.</p>`:'';
   if(c.lvl>=4)$('gmOpt').innerHTML+=(c.mode==='jig'?`<p class="muted" style="margin:10px 0 4px">Pieces to place. The smaller villages come already in place.</p><div class="seg">${[20,40,60].map(n=>`<button data-gc="${n}" class="${(c.cap||40)===n?'on':''}">${n}</button>`).join('')}</div>`:'')+(c.lvl===5?'<p class="muted">Loads every village of the district: a few MB the first time.</p>':'');
+  const geo=GEOM.includes(c.mode);$('gmGo').textContent=geo?'Start round':'Start puzzle';
+  if(geo){$('gmLv').innerHTML='';$('gmOpt').innerHTML='';const gb=GM.geo&&GM.geo[c.mode];
+    $('gmSel').innerHTML=`<p class="muted gmdesc">${c.mode==='where'?'Ten famous places, one by one. Tap where each is on the map: within 10 km scores 100, and the points fall the farther you are.':'A river lights up on the map. Pick its name from four choices. Ten rounds.'}${gb&&gb.plays?` <b>Your best: ${c.mode==='where'?gb.best+' / 1000':gb.best/100+' / 10'}</b>`:''}</p>`}
   $('gmStat').textContent=GM.done?`Puzzles solved: ${GM.done}${st?` · Daily streak: ${st}`:''}`:'Drag each piece to where it belongs, or name or find the area.';
 }
 $('xGame').addEventListener('click',e=>{const c=GC;let b;
@@ -1868,6 +1987,7 @@ $('xGame').addEventListener('click',e=>{const c=GC;let b;
   else if(b=e.target.closest('[data-gc]'))c.cap=+b.dataset.gc;
   else if(e.target.closest('#gmCont')){gmGo(gmResumeCfg());return}
   else if(e.target.closest('#gmDayGo')){gmGo({mode:'jig',lvl:gmDailyLvl(),d:'',t:'',h:'',dif:1,daily:gmDay(Date.now())});return}
+  else if(e.target.closest('#gmWkGo')){gmGo({mode:'where',lvl:5,d:'',t:'',h:'',dif:1,week:gmWeekId()});return}
   else if(e.target.closest('#gmGo')){gmGo({...c});return}
   else return;
   GM.cfg={...c};gmSave();gmMenu()});
@@ -1918,6 +2038,7 @@ function gmShow(m){$('gmB').hidden=m!=='jig';$('gmQ').hidden=m==='jig';$('gmR').
 function gmClose(){clearInterval(gmIv);if(G&&!G.over&&!$('gm').hidden){gmSaveProg();if(G.total-G.left>0)toast('Progress saved. Continue it from Explore > Puzzle.')}G=null;Q=null;$('gm').hidden=true}
 async function gmGo(c){
   if(!D.length||!T.length){toast('The map is still loading. Try again in a moment.');return}
+  if(GEOM.includes(c.mode))return gmGeoStart(c);
   clearInterval(gmIv);$('gm').hidden=false;gmShow(c.mode);$('gmTi').textContent='Loading…';$('gmSu').textContent='';$('gmTm').textContent='';
   if(c.daily)gmRnd=gmSeed(c.daily+'|'+c.lvl);
   let r=null;try{r=await gmParts(c)}catch(e){}
@@ -2127,6 +2248,7 @@ function gmQuiz(r,c){G=null;
   $('gmTi').textContent=r.title;$('gmSu').textContent=(c.mode==='find'?'Find the ':'Name the ')+GPL[c.lvl]+'s';gmRound();
 }
 function gmRound(){
+  if(Q.kind==='where')return gmWhereRound();if(Q.kind==='river')return gmRiverRound();
   const q=Q,p=q.rounds[q.i],c=q.cfg,g=q.geo,pad=Math.max(g.pw,g.ph)*.06,find=c.mode==='find',
     vb=`${(g.x0-pad).toFixed(1)} ${(g.y0-pad).toFixed(1)} ${(g.pw+2*pad).toFixed(1)} ${(g.ph+2*pad).toFixed(1)}`,
     head=`<div class="gmqs"><span>Round ${q.i+1} of ${q.rounds.length}</span><span>${q.ok} right${q.streak>1?` · streak ${q.streak}`:''}</span></div>`;
@@ -2144,12 +2266,58 @@ $('gmQ').addEventListener('click',e=>{if(!Q||Q.lock)return;const b=e.target.clos
   else{ok=Q.r.parts[+f.dataset.pi]===Q.p;f.classList.add(ok?'ok':'no');if(!ok){const w=$('gmQ').querySelector(`[data-pi="${Q.r.parts.indexOf(Q.p)}"]`);if(w)w.classList.add('ok')}}
   gmBuzz(ok?12:[30,40,30]);
   if(ok){Q.ok++;Q.streak++;Q.top=Math.max(Q.top,Q.streak)}else Q.streak=0;
-  setTimeout(()=>{if(!Q)return;Q.i++;if(Q.i<Q.rounds.length)gmRound();else gmQuizEnd()},ok?700:1500)});
+  setTimeout(()=>{if(!Q)return;Q.i++;if(Q.i<Q.rounds.length)gmRound();else(Q.kind?gmGeoEnd:gmQuizEnd)()},ok?700:1500)});
 function gmQuizEnd(){
   clearInterval(gmIv);const t=Math.round((Date.now()-gmT0)/1000),n=Q.rounds.length,stars=Q.ok>=n*.9?3:Q.ok>=n*.6?2:1,
     k=[Q.cfg.mode,Q.cfg.lvl,Q.r.key].join('|'),old=GM.best[k],nb=!old||Q.ok>old.s2||(Q.ok===old.s2&&t<old.t),b0=gmBadgeSet();
   if(nb)GM.best[k]={t,s2:Q.ok};GM.done=(GM.done||0)+1;gmSave();gmBadgeToast(b0);
   gmResult(stars,`${Q.ok} of ${n} right`,[['Score',Q.ok+'/'+n],['Best streak',Q.top],['Time',gmFmt(t)]],nb?(old?'New best score!':'First round done'):`Best: ${old.s2}/${n}`,`${Q.r.title}, ${Q.cfg.mode==='find'?'find the':'name the'} ${GPL[Q.cfg.lvl]}s: ${Q.ok} of ${n} right`);
+}
+
+// ----- new rounds: Where is it? (tap the map) and Rivers (name the lit river), plus the weekly challenge -----
+const GEOM=['where','river'];
+const gmWeekId=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+3-(d.getDay()+6)%7);const w1=new Date(d.getFullYear(),0,4);return d.getFullYear()+'-W'+String(1+Math.round(((d-w1)/864e5-3+(w1.getDay()+6)%7)/7)).padStart(2,'0')};
+const gmWk=()=>{const id=gmWeekId();GM.geo??={};if(!GM.geo.wk||GM.geo.wk.id!==id)GM.geo.wk={id,best:0,plays:0};return GM.geo.wk};
+function gmWeekCard(){const id=gmWeekId(),w=GM.geo&&GM.geo.wk&&GM.geo.wk.id===id?GM.geo.wk:null;
+  return `<div class="gmd"><div><b>Weekly challenge</b><small>${id}: find 10 places on the map. Everyone gets the same ten this week, so share your score and compare${w&&w.plays?` · your best ${w.best}/1000`:''}</small></div><button class="btn vi" id="gmWkGo">${w&&w.plays?'Again':'Play'}</button></div>`}
+const RIVER_NAMES=['Krishna','Cauvery','Tungabhadra','Bhima','Hagari Or Vedavati','Malprabha','Vardha','Ghatprabha','Hemavathi','Shimsha','Bhadra','Don','Tunga','Manjra','Kalinadi','Sharavati','Arkavati','Kumadvati','Kabini','Lakshmantirtha','Gangavalli Or Bedti R','Netravati','Aghnashini Or Tadri','Sita','Markandeya','Karanja'];
+const gmRName=n=>n.replace(/ R$/,'').replace(' Or ',' / ');
+let WHP=null,RVP=null;
+const whPool=()=>{if(WHP)return WHP;const seen=new Set();WHP=UNIQ.filter(u=>u.it.ll&&u.it.ll.length===2&&u.it.n&&!seen.has(u.it.n)&&seen.add(u.it.n)).map(u=>({n:u.it.n,k:u.it.k,col:u.col,xy:P(u.it.ll[0],u.it.ll[1])})).sort((a,b)=>a.n<b.n?-1:1);return WHP};
+async function rvPool(){if(RVP)return RVP;const rv=await getJSON('rivers.json'),by={};rv.forEach(r=>{if(RIVER_NAMES.includes(r.n))(by[r.n]??=[]).push(r)});
+  RVP=RIVER_NAMES.filter(n=>by[n]).map(n=>({n:gmRName(n),d:by[n].map(r=>(r.l||[]).map(l=>'M'+l.filter((_,i)=>i%2===0||i===l.length-1).map(([lo,la])=>P(lo,la).map(v=>v.toFixed(1)).join(' ')).join('L')).join('')).join('')}));return RVP}
+async function gmGeoStart(c0){
+  const c={...c0,lvl:5};clearInterval(gmIv);$('gm').hidden=false;gmShow('quiz');$('gmTi').textContent='Loading…';$('gmSu').textContent='';$('gmTm').textContent='';
+  let r=null,pool=null;try{r=await gmParts({lvl:0,d:'',t:'',h:''});if(c.mode==='river')pool=await rvPool()}catch(e){}
+  if(!r||(c.mode==='river'&&(!pool||pool.length<6))){gmClose();toast('Could not load the map. Check your connection and try again.');return}
+  r.parts.forEach(p=>{p.dq=undefined});const geo=gmGeo(r.parts);
+  const rnd=gmRnd;gmRnd=c.week?gmSeed('wk|'+c.week):Math.random;
+  const src=c.mode==='where'?whPool():pool,rounds=gmSh(src).slice(0,10);gmRnd=rnd;
+  Q={kind:c.mode,r:{title:c.week?'Weekly challenge '+c.week:c.mode==='where'?'Where is it?':'Rivers',key:'ka',parts:r.parts},cfg:c,ps:src,pool:pool,geo,rounds,i:0,ok:0,streak:0,top:0,sum:0,near:1e9};
+  G=null;gmT0=Date.now();gmIv=setInterval(gmTick,1000);gmTick();
+  $('gmTi').textContent=Q.r.title;$('gmSu').textContent=c.mode==='where'?'Tap where each place is':'Name the lit-up river';gmRound();
+}
+function gmGeoHead(q,pad){const g=q.geo;return{vb:`${(g.x0-pad).toFixed(1)} ${(g.y0-pad).toFixed(1)} ${(g.pw+2*pad).toFixed(1)} ${(g.ph+2*pad).toFixed(1)}`,
+  head:`<div class="gmqs"><span>Round ${q.i+1} of ${q.rounds.length}</span><span>${q.kind==='where'?q.sum+' points':q.ok+' right'+(q.streak>1?' · streak '+q.streak:'')}</span></div>`}}
+function gmWhereRound(){const q=Q,p=q.rounds[q.i],g=q.geo,{vb,head}=gmGeoHead(q,Math.max(g.pw,g.ph)*.04);q.p=p;q.lock=false;
+  $('gmQ').innerHTML=head+`<p class="gmqq">Where is <b>${esc(LANG==='kn'&&p.k?p.k:p.n)}</b>?<small class="gmqh">${esc(p.col)}</small></p><svg viewBox="${vb}" class="gmqv whv" role="img" aria-label="Map of Karnataka: tap where the place is">${q.r.parts.map(x=>`<path class="ot" d="${x.dq??=gmD(x,0,0,1)}"/>`).join('')}</svg><p class="gmfb" id="gmFb">Tap the map</p>`}
+function gmRiverRound(){const q=Q,p=q.rounds[q.i],g=q.geo,{vb,head}=gmGeoHead(q,Math.max(g.pw,g.ph)*.04);q.p=p;q.lock=false;
+  const o=gmSh([p,...gmSh(q.pool.filter(x=>x!==p)).slice(0,3)]);q.o=o;
+  $('gmQ').innerHTML=head+`<svg viewBox="${vb}" class="gmqv" role="img" aria-label="Map with one river highlighted"><path class="ot" d="${q.r.parts.map(x=>x.dq??=gmD(x,0,0,1)).join('')}"/><path class="rvh" d="${p.d}"/></svg><p class="gmqq">Which river is this?</p><div class="gmo">${o.map((x,j)=>`<button data-qo="${j}">${esc(x.n)}</button>`).join('')}</div>`}
+$('gmQ').addEventListener('click',e=>{const sv=e.target.closest('svg.whv');if(!sv||!Q||Q.kind!=='where'||Q.lock)return;
+  const m=sv.getScreenCTM();if(!m)return;Q.lock=true;const pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const s=pt.matrixTransform(m.inverse()),a=Q.p.xy,d=Math.hypot(s.x-a[0],s.y-a[1]),
+    pts=d<=10?100:Math.max(0,Math.round(100*(1-(d-10)/190))),ok=d<=40,r=Math.max(Q.geo.pw,Q.geo.ph)/90;
+  sv.insertAdjacentHTML('beforeend',`<line class="wl" x1="${s.x.toFixed(1)}" y1="${s.y.toFixed(1)}" x2="${a[0].toFixed(1)}" y2="${a[1].toFixed(1)}"/><circle class="wg" cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${r.toFixed(1)}"/><circle class="wa" cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="${(r*1.25).toFixed(1)}"/>`);
+  Q.sum+=pts;Q.near=Math.min(Q.near,d);if(ok){Q.ok++;Q.streak++;Q.top=Math.max(Q.top,Q.streak)}else Q.streak=0;gmBuzz(ok?12:[30,40,30]);
+  $('gmFb').innerHTML=`<b>${d<1?'Spot on':Math.round(d)+' km away'}</b> · +${pts}`;$('gmFb').classList.add(ok?'ok':'no');
+  setTimeout(()=>{if(!Q||Q.kind!=='where')return;Q.i++;if(Q.i<Q.rounds.length)gmRound();else gmGeoEnd()},1900)});
+function gmGeoEnd(){
+  clearInterval(gmIv);const q=Q,c=q.cfg,t=Math.round((Date.now()-gmT0)/1000),n=q.rounds.length,where=q.kind==='where',score=where?q.sum:q.ok*100,max=n*100,
+    stars=score>=max*.75?3:score>=max*.45?2:1,b0=gmBadgeSet();
+  GM.geo??={};const o=c.week?gmWk():(GM.geo[q.kind]??={best:0,plays:0}),old=o.best,nb=score>old;if(nb)o.best=score;o.plays++;GM.done=(GM.done||0)+1;gmSave();gmBadgeToast(b0);
+  const rows=where?[['Points',score+'/'+max],['Closest',q.near<1?'spot on':Math.round(q.near)+' km'],['Time',gmFmt(t)]]:[['Right',q.ok+'/'+n],['Best streak',q.top],['Time',gmFmt(t)]];
+  const tag=c.week?'Weekly challenge '+c.week:where?'Where is it?':'Rivers';
+  gmResult(stars,where?score+' points':`${q.ok} of ${n} right`,rows,nb?(old?'New best!':'First round done'):`Best: ${old}/${max}`,`${tag}: ${score}/${max}`);
 }
 
 // ----- result card, share, badges -----
@@ -2159,7 +2327,7 @@ const gmDay=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth
 const gmDailyLvl=()=>[1,2,0,3,1,2,3][Math.floor(new Date().setHours(0,0,0,0)/864e5)%7];
 function gmStats(){const b=GM.best,k=Object.keys(b);return{done:GM.done||0,lv:new Set(k.filter(x=>x.startsWith('jig')).map(x=>x.split('|')[1]).filter(l=>l<4)).size,perfect:k.some(x=>!x.startsWith('jig')&&b[x].s2>=10),expert:k.some(x=>x.startsWith('jig')&&x.endsWith('|3')),streak:Math.max(GM.top||0,GM.streak||0)}}
 function pzBadges(){let s={done:0,lv:0,perfect:false,expert:false,streak:0};try{s=gmStats()}catch(e){}
-  return[['pz1','Puzzle piece','Solve your first map puzzle',s.done,1,'PZ'],['pz10','Puzzle fan','Finish 10 map puzzles',s.done,10,'P10'],['pzc','Cartographer','Solve a jigsaw at all 4 levels',s.lv,4,'4L'],['pzs','Sharp eye','Score 10 out of 10 in a name or find round',s.perfect?1:0,1,'10'],['pzd','Daily habit','Finish the daily puzzle 3 days in a row',s.streak,3,'D3'],['pzx','Expert mapper','Finish an Expert jigsaw',s.expert?1:0,1,'EX']]}
+  return[['pz1','Puzzle piece','Solve your first map puzzle',s.done,1,'PZ'],['pz10','Puzzle fan','Finish 10 map puzzles',s.done,10,'P10'],['pzc','Cartographer','Solve a jigsaw at all 4 levels',s.lv,4,'4L'],['pzs','Sharp eye','Score 10 out of 10 in a name or find round',s.perfect?1:0,1,'10'],['pzd','Daily habit','Finish the daily puzzle 3 days in a row',s.streak,3,'D3'],['pzx','Expert mapper','Finish an Expert jigsaw',s.expert?1:0,1,'EX'],['pzg','Pin pointer','Score 800 or more in Where is it?',Math.min(800,(GM.geo&&GM.geo.where&&GM.geo.where.best)||0),800,'800']]}
 const gmBadgeSet=()=>{try{return new Set(badges().filter(b=>b.ok).map(b=>b.id))}catch(e){return null}};
 function gmBadgeToast(b0){if(!b0)return;try{const n=badges().filter(b=>b.ok&&!b0.has(b.id));if(n.length)setTimeout(()=>badgeParty(n),1500)}catch(e){}}
 function gmResult(stars,title,rows,note,share){
@@ -2179,6 +2347,199 @@ $('gmR').addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(!
 $('gmX').onclick=()=>{gmClose();gmMenu()};
 addEventListener('resize',()=>{if(G&&!$('gm').hidden&&!G.over)gmLay()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('gm').hidden){if(!$('gmKeys').hidden){$('gmKeys').hidden=true;return}gmClose();gmMenu()}});
+
+// ---------- passport: one stamp per district, in a book you can flip through ----------
+const PPN=6;   // districts per page
+const ppDist=id=>{const e=V[id];if(!e)return'';if(id[0]==='t')return byId[id]?.dt||'';if(id[0]==='w')return byId[byId[id]?.pt]?.dt||'';return byId[e.tk]?.dt||''};
+function ppData(){const m={};for(const id in V){const d=ppDist(id);if(!d)continue;const e=V[id],r=m[d]??={n:0,t:e.t,first:id,ph:null};r.n++;if(e.t<r.t){r.t=e.t;r.first=id}if(e.ph&&(!r.ph||e.t<V[r.ph].t))r.ph=id}return m}
+const ppDs=()=>D.slice().sort((a,b)=>a.n<b.n?-1:1);
+const ppPages=()=>PP.mode==='t'?1+D.length:1+Math.ceil(D.length/PPN);
+const ppDate=t=>new Date(t).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
+const ppSeed=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+const PPF="Outfit,Inter,'Segoe UI',system-ui,sans-serif";
+const ppShapeC={};
+function ppShape(rings,w,h){const k=rings.length+'|'+w+'|'+h+'|'+(rings[0]?.[0]?.[0]||0);if(ppShapeC[k])return ppShapeC[k];
+  let a=1e9,b=1e9,c=-1e9,d=-1e9;const rs=rings.map(r=>{const st=Math.max(1,Math.ceil(r.length/90));const o=[];for(let i=0;i<r.length;i+=st){const p=P(r[i][0],r[i][1]);o.push(p);a=Math.min(a,p[0]);c=Math.max(c,p[0]);b=Math.min(b,p[1]);d=Math.max(d,p[1])}return o});
+  const s=Math.min(w/(c-a||1),h/(d-b||1)),ox=(a+c)/2,oy=(b+d)/2;
+  return ppShapeC[k]=rs.map(r=>'M'+r.map(([x,y])=>((x-ox)*s).toFixed(1)+' '+((y-oy)*s).toFixed(1)).join('L')+'Z').join('')}
+function ppInks(){const t=KT.cur();return[t.g1,t.act[0],t.mvs[0],t.cD[0],t.g2]}
+function ppStamp(name,rings,info,cx,cy,rot,ink,id,sc=1){const nm2=name.toUpperCase(),L=nm2.length,fs=L<=9?15:L<=13?12.5:L<=16?10.5:8.8,paper='#f7f0dd';
+  return`<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${sc})" filter="url(#ppr)" opacity=".93"><defs><path id="pt${id}" d="M-58 0A58 58 0 0 1 58 0"/><path id="pb${id}" d="M-63 0A63 63 0 0 0 63 0"/></defs>
+    <circle r="78" fill="none" stroke="${ink}" stroke-width="4.5"/><circle r="70" fill="none" stroke="${ink}" stroke-width="1.6"/>
+    <text font-family="${PPF}" font-size="11" font-weight="700" letter-spacing="2.4" fill="${ink}" text-anchor="middle"><textPath href="#pt${id}" startOffset="50%">EXPLORED KARNATAKA</textPath></text>
+    <text font-family="${PPF}" font-size="11" font-weight="700" letter-spacing="2" fill="${ink}" text-anchor="middle" dy="8"><textPath href="#pb${id}" startOffset="50%">${ppDate(info.t)}</textPath></text>
+    <path d="${rings?ppShape(rings,46,30):''}" transform="translate(0 -25)" fill="${ink}" fill-opacity=".85" stroke="${ink}" stroke-width=".8"/>
+    <rect x="-71" y="-7" width="142" height="25" fill="${ink}"/><text y="10.5" font-family="${PPF}" font-size="${fs}" font-weight="800" letter-spacing=".6" fill="${paper}" text-anchor="middle">${esc(nm2)}</text>
+    <text y="36" font-family="${PPF}" font-size="11" font-weight="700" letter-spacing="1.5" fill="${ink}" text-anchor="middle">${info.n} PLACE${info.n===1?'':'S'}</text></g>`}
+function ppBg(TH,idx){let w='';const a=8+(idx%3)*2;for(let y=40;y<780;y+=26)w+='<path d="M0 '+y+' q37.5 '+(-a)+' 75 0'+' t75 0'.repeat(7)+'" fill="none" stroke="'+TH.g2+'" stroke-opacity=".13" stroke-width="1"/>';return w}
+function ppTData(){const m={};for(const id in V){let t='';if(id[0]==='t')t=byId[id]?id:'';else if(id[0]==='w')t=byId[id]?.pt||'';else t=V[id].tk||'';if(!t||!byId[t])continue;const e=V[id],r=m[t]??={n:0,t:e.t,first:id};r.n++;if(e.t<r.t){r.t=e.t;r.first=id}}return m}
+const ppTs=dn=>T.filter(t=>t.dt===dn).sort((a,b)=>a.n<b.n?-1:1);
+function ppSvg(idx,imgs){
+  const TH=KT.cur(),paper='#f7f0dd',inks=ppInks(),tmode=PP.mode==='t',fmode=PP.mode==='f',data=tmode?ppTData():ppData(),ds=ppDs(),tot=Object.keys(data).length,W=600,H=800;
+  const head=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="${PPF}"><defs><filter id="ppr" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/></filter>
+    <linearGradient id="ppg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${TH.g1}"/><stop offset="1" stop-color="${TH.g2}"/></linearGradient></defs>`;
+  if(idx===0){   // cover
+    const ring=STATE[0],k=ppShape([ring],250,330);
+    return head+`<rect width="${W}" height="${H}" fill="url(#ppg)"/><rect x="26" y="26" width="548" height="748" rx="18" fill="none" stroke="${TH.gl}" stroke-width="3" stroke-opacity=".85"/><rect x="38" y="38" width="524" height="724" rx="12" fill="none" stroke="${TH.gl}" stroke-width="1" stroke-opacity=".6"/>
+      <text x="300" y="118" text-anchor="middle" font-size="22" font-weight="700" letter-spacing="9" fill="${TH.gl}">REPUBLIC OF EXPLORERS</text>
+      <path d="${k}" transform="translate(300 360)" fill="${TH.gl}" fill-opacity=".16" stroke="${TH.gl}" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="300" cy="418" r="9" fill="${TH.gl}"/>
+      <text x="300" y="610" text-anchor="middle" font-size="58" font-weight="800" letter-spacing="10" fill="${TH.gl}">PASSPORT</text>
+      <text x="300" y="652" text-anchor="middle" font-size="24" font-weight="700" letter-spacing="7" fill="#fff" fill-opacity=".92">EXPLORED KARNATAKA</text>
+      <text x="300" y="716" text-anchor="middle" font-size="17" font-weight="600" letter-spacing="3" fill="${TH.gl}" fill-opacity=".9">${fmode?fdStats().ate+' OF '+fdStats().tot:tot+' OF '+(tmode?T.length:D.length)} ${fmode?'DISHES TASTED':tmode?'TALUK STAMPS':'DISTRICT STAMPS'}</text></svg>`}
+  const frame=(l,r,sub)=>`<rect width="${W}" height="${H}" fill="${paper}"/>${ppBg(TH,idx)}<rect x="12" y="12" width="576" height="776" rx="10" fill="none" stroke="${TH.g1}" stroke-width="2" stroke-opacity=".55"/>
+    <text x="30" y="52" font-size="13" font-weight="800" letter-spacing="5" fill="${TH.g1}">${l}</text><text x="570" y="52" text-anchor="end" font-size="13" font-weight="700" letter-spacing="3" fill="${TH.g1}" fill-opacity=".7">${r}</text>
+    <path d="M30 66H570" stroke="${TH.g1}" stroke-width="1.5" stroke-opacity=".55"/><path d="M30 71H570" stroke="${TH.g1}" stroke-width=".7" stroke-opacity=".55"/>
+    <text x="300" y="94" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="3.5" fill="#8a7e5c">${esc(sub)}</text>`;
+  const emptyCell=(x,y,w,h,name,rings,sc)=>`<g transform="translate(${x} ${y})"><rect x="4" y="4" width="${w-8}" height="${h-8}" rx="${14*sc}" fill="none" stroke="#cdbf9c" stroke-width="2" stroke-dasharray="7 6"/><path d="${ppShape(rings,92*sc,92*sc)}" transform="translate(${w/2} ${h/2-12*sc})" fill="none" stroke="#d6cba9" stroke-width="1.6" stroke-linejoin="round"/><text x="${w/2}" y="${h-34*sc}" text-anchor="middle" font-size="${Math.max(9,14*sc)}" font-weight="700" letter-spacing="1.4" fill="#a99d7c">${esc(name.toUpperCase())}</text><text x="${w/2}" y="${h-18*sc}" text-anchor="middle" font-size="${Math.max(6.5,10*sc)}" font-weight="600" letter-spacing="1.8" fill="#bfb393">NOT YET STAMPED</text></g>`;
+  if(tmode){   // one page per district, showing all of its taluks
+    const d=ds[idx-1],ts=ppTs(d.n),n=ts.length,cols=n<=6?2:n<=12?3:4,rows=Math.ceil(n/cols),cw=560/cols,ch=Math.min(662/rows,cw*1.05),got=ts.filter(t=>data[t.id]).length,sc=Math.min(cw,ch)/222*1.0;
+    let body='';const top=112+(662-ch*rows)/2;
+    ts.forEach((t,i)=>{const col=i%cols,row=Math.floor(i/cols),x=20+col*cw,y=top+row*ch,info=data[t.id],seed=ppSeed(t.id),rot=(seed%15)-7,ink=inks[seed%inks.length];
+      if(!info){body+=emptyCell(x,y,cw,ch,t.n,t.r,Math.min(1,sc*1.15));return}
+      body+=ppStamp(t.n,t.r,info,x+cw/2,y+ch/2,rot,ink,idx+'_'+i,Math.min(1.05,Math.min(cw,ch)/172))});
+    return head+frame('KARNATAKA',idx+' / '+D.length,`${d.n.toUpperCase()} DISTRICT · ${got} OF ${n} TALUKS STAMPED`)+body+'</svg>'}
+  const pg=idx-1,sl=ds.slice(pg*PPN,pg*PPN+PPN);let body='';
+  sl.forEach((d,i)=>{const col=i%2,row=Math.floor(i/2),x=20+col*280,y=108+row*222,info=data[d.n],seed=ppSeed(d.n),rot=(seed%17)-8,ink=inks[seed%inks.length];
+    if(fmode){body+=fdSlot(d,x,y,seed,ink,idx+'_'+i);return}
+    if(!info){body+=emptyCell(x,y,270,215,d.n,d.r,1);return}
+    const img=imgs&&imgs[info.ph];
+    body+=`<g transform="translate(${x} ${y})">`+(img?`<g transform="translate(212 86) rotate(${rot>0?7:-6})"><rect x="-48" y="-62" width="96" height="124" fill="#fff" stroke="#e4dcc3"/><clipPath id="pc${idx}${i}"><rect x="-42" y="-56" width="84" height="84"/></clipPath><image href="${img}" x="-42" y="-56" width="84" height="84" preserveAspectRatio="xMidYMid slice" clip-path="url(#pc${idx}${i})"/><text y="48" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1" fill="#8a7e5c">${esc((V[info.first]?.n||byId[info.first]?.n||'').slice(0,16).toUpperCase())}</text><rect x="-20" y="-72" width="40" height="14" fill="${ink}" fill-opacity=".28"/></g>`:'')+
+      ppStamp(d.n,d.r,info,img?102:135,106,rot,ink,idx+'_'+i)+fdPill(d.n,ink)+`</g>`});
+  if(fmode&&pg===ppPages()-2){const i=sl.length;body+=fdSummary(20+(i%2)*280,108+Math.floor(i/2)*222,TH)}
+  else if(pg===ppPages()-2){   // summary card in the first free slot of the last page
+    const i=sl.length,col=i%2,row=Math.floor(i/2),x=20+col*280,y=108+row*222,ts=Object.values(data).map(v=>v.t),pc=TOTAL?Math.round(totals().a/TOTAL*1000)/10:0;
+    body+=`<g transform="translate(${x} ${y})"><rect x="4" y="4" width="262" height="208" rx="16" fill="${TH.g1}"/><text x="135" y="46" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="3" fill="${TH.gl}">YOUR JOURNEY</text>
+      <text x="135" y="100" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">${tot}<tspan font-size="22" fill-opacity=".7"> / ${D.length}</tspan></text><text x="135" y="124" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="2" fill="${TH.gl}">DISTRICT STAMPS</text>
+      <text x="135" y="160" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" fill-opacity=".9">${ts.length?'First: '+ppDate(Math.min(...ts)):'No stamps yet'}</text><text x="135" y="180" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" fill-opacity=".9">${ts.length?'Latest: '+ppDate(Math.max(...ts)):'Visit a place to get one'}</text><text x="135" y="200" text-anchor="middle" font-size="11" fill="#fff" fill-opacity=".7">${pc}% of Karnataka explored</text></g>`}
+  return head+frame(fmode?'TASTE OF KARNATAKA':'KARNATAKA',idx+' / '+(ppPages()-1),(sl[0]?sl[0].n.toUpperCase():'')+' TO '+(sl.length?sl[sl.length-1].n.toUpperCase():''))+body+'</svg>'}
+const PPI={};
+async function ppImgs(idx){const o={};if(idx<1||PP.mode!=='d')return o;const data=ppData(),sl=ppDs().slice((idx-1)*PPN,(idx-1)*PPN+PPN);
+  await Promise.all(sl.map(async d=>{const i=data[d.n];if(!i||!i.ph)return;try{PPI[i.ph]??=await PH.get(i.ph)}catch(e){}if(PPI[i.ph])o[i.ph]=PPI[i.ph]}));return o}
+let PP={i:0,busy:false,mode:'d'};
+function ppSheet(svg){const d=document.createElement('div');d.className='ppsheet';d.innerHTML=svg;return d}
+async function ppShow(i,dir){if(PP.busy)return;i=Math.max(0,Math.min(ppPages()-1,i));const bk=$('ppBook'),old=bk.querySelector('.ppsheet:not(.gone)');
+  if(old&&i===PP.i&&dir!==0)return;
+  PP.busy=true;const nw=ppSheet(ppSvg(i,await ppImgs(i)));const same=!old||dir===0;
+  if(same){bk.innerHTML='';bk.appendChild(nw)}
+  else if(dir>0){nw.style.zIndex=1;bk.appendChild(nw);old.style.zIndex=2;old.classList.add('gone');const a=old.animate([{transform:'rotateY(0)',filter:'brightness(1)'},{transform:'rotateY(-115deg)',filter:'brightness(.6)',opacity:.2}],{duration:620,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});a.onfinish=()=>old.remove()}
+  else{nw.style.zIndex=3;bk.appendChild(nw);old.classList.add('gone');const a=nw.animate([{transform:'rotateY(-115deg)',filter:'brightness(.6)',opacity:.2},{transform:'rotateY(0)',filter:'brightness(1)',opacity:1}],{duration:620,easing:'cubic-bezier(.5,0,.3,1)'});a.onfinish=()=>{old.remove();nw.style.zIndex=''}}
+  PP.i=i;$('ppPg').textContent=i===0?'Cover':PP.mode==='t'?ppDs()[i-1].n:'Page '+i+' of '+(ppPages()-1);$('ppJump').value=String(i);$('ppPrev').disabled=i===0;$('ppNext').disabled=i===ppPages()-1;
+  $('ppDots').innerHTML=PP.mode==='t'?'':Array.from({length:ppPages()},(_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');$('ppDots').hidden=PP.mode==='t';$('ppJump').hidden=PP.mode!=='t';setTimeout(()=>{PP.busy=false},dir&&!same?640:0)}
+function ppModeSet(m){PP.mode=m;$('ppTaste').hidden=m!=='f';document.querySelectorAll('#ppMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  const data=m==='t'?ppTData():null;$('ppJump').innerHTML='<option value="0">Cover</option>'+(m==='t'?ppDs().map((d,k)=>{const ts=ppTs(d.n),g=ts.filter(t=>data[t.id]).length;return'<option value="'+(k+1)+'">'+esc(d.n)+' ('+g+'/'+ts.length+')</option>'}).join(''):'')}
+function ppOpen(i,m){if(!D.length){toast('The map is still loading');return}$('pp').hidden=false;document.body.classList.add('ppopen');ppModeSet(m||PP.mode);PP.i=-1;ppShow(i??0,0)}
+$('ppTaste').onclick=()=>{ppClose();tab('foodV')};
+$('ppMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||b.dataset.m===PP.mode)return;ppModeSet(b.dataset.m);PP.i=-1;ppShow(0,0)});
+$('ppJump').addEventListener('change',e=>{const k=+e.target.value;ppShow(k,k>PP.i?1:-1)});
+function ppClose(){$('pp').hidden=true;document.body.classList.remove('ppopen')}
+async function ppShare(){try{const svg=ppSvg(PP.i,await ppImgs(PP.i)),img=new Image();
+  await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+  const c=document.createElement('canvas');c.width=1200;c.height=1600;c.getContext('2d').drawImage(img,0,0,1200,1600);
+  const file=await new Promise(r=>c.toBlob(b=>r(b&&new File([b],'karnataka-passport-'+(PP.i||'cover')+'.png',{type:'image/png'})),'image/png'));
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:'My Explored Karnataka passport'})}catch(e){if(e.name!=='AbortError')toast('Sharing failed')}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Page saved as an image')}
+ }catch(e){toast('Could not make the image')}}
+$('ppOpen').onclick=()=>ppOpen(0);$('ppX').onclick=ppClose;$('ppPrev').onclick=()=>ppShow(PP.i-1,-1);$('ppNext').onclick=()=>ppShow(PP.i+1,1);$('ppShare').onclick=ppShare;
+$('ppDots').addEventListener('click',e=>{const k=[...$('ppDots').children].indexOf(e.target.closest('i'));if(k>=0)ppShow(k,k>PP.i?1:-1)});
+{let sx=0,sy=0;const bk=$('ppBook');bk.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});bk.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)ppShow(PP.i+(dx<0?1:-1),dx<0?1:-1)},{passive:true});
+  bk.addEventListener('click',e=>{if(e.target.closest('.ppsheet')&&!PP.busy){const r=bk.getBoundingClientRect(),x=e.clientX-r.left;if(x>r.width*.7)ppShow(PP.i+1,1);else if(x<r.width*.3)ppShow(PP.i-1,-1)}})}
+addEventListener('keydown',e=>{if($('pp').hidden)return;if(e.key==='ArrowRight')ppShow(PP.i+1,1);else if(e.key==='ArrowLeft')ppShow(PP.i-1,-1);else if(e.key==='Escape')ppClose()});
+function ppCardDraw(){const el=$('ppOpen');if(!el||!D.length)return;const n=Object.keys(ppData()).length,nt=Object.keys(ppTData()).length;$('ppCnt').textContent=n+' of '+D.length+' districts · '+nt+' of '+T.length+' taluks · '+fdStats().ate+' dishes';$('ppBar').style.width=(n/D.length*100)+'%'}
+// a new district stamp lands with a thud when you visit a district for the first time
+function ppNewStamp(id){if(!D.length)return;const dn=ppDist(id);if(!dn)return;
+  const newD=Object.keys(V).filter(i=>ppDist(i)===dn).length===1;let tid=id[0]==='t'?id:id[0]==='w'?byId[id]?.pt:V[id]?.tk;
+  const newT=!!tid&&byId[tid]&&Object.keys(V).filter(i=>(i[0]==='t'?i:i[0]==='w'?byId[i]?.pt:V[i]?.tk)===tid).length===1;
+  if(!newD&&!newT)return;
+  const seed=ppSeed(newD?dn:tid),ink=ppInks()[seed%5],nameT=newD?dn:byId[tid].n,rings=newD?D.find(d=>d.n===dn).r:byId[tid].r,info=newD?ppData()[dn]:ppTData()[tid],
+    pg=newD?1+Math.floor(ppDs().findIndex(d=>d.n===dn)/PPN):1+ppDs().findIndex(d=>d.n===dn),mode=newD?'d':'t';
+  const el=document.createElement('div');el.className='ppop';el.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" aria-hidden="true"><defs><filter id="ppr" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/></filter></defs><circle r="96" fill="#f7f0dd"/>${ppStamp(nameT,rings,info,0,0,(seed%17)-8,ink,'pop')}</svg><b>New ${newD?'district':'taluk'} stamp!</b><span>${esc(nameT)}${newD?' district':' taluk, '+esc(dn)} · tap to see your passport</span>`;
+  document.body.appendChild(el);const done=()=>{el.classList.add('out');setTimeout(()=>el.remove(),350)};el.onclick=()=>{done();ppOpen(pg,mode)};setTimeout(done,3600);try{gmBuzz([30,60,20])}catch(e){}}
+// ---------- home: progress ring, streak, today's challenge and the nearest place you have not been to ----------
+const HOMEK='explored-ka-start';let START='home';try{START=localStorage.getItem(HOMEK)||'home'}catch(e){}
+const HFLAME='<svg viewBox="0 0 24 24"><path d="M12 2c1 3.5 4.5 5.5 4.5 10a4.5 4.5 0 0 1-9 0c0-1.7.7-3 1.6-4C9.4 9.5 10 10.5 11 11c-.5-3 .2-6 1-9z"/></svg>';
+function homeNearest(){const o=nearOrigin();let best=null,bk=1e9;for(const p of allPlaces()){const it=p.it;if(!it.ll||itemDone(it))continue;const k=dkm(o.ll,it.ll);if(k<bk){bk=k;best=p}}return best?{p:best,km:bk,from:o.name}:null}
+function homeDraw(){const el=$('homeV');if(!el||!D.length||!T.length)return;
+  const s=stats(),pc=TOTAL?s.a/TOTAL*100:0,pcs=pc>0&&pc<.1?pc.toFixed(3):pc<1?pc.toFixed(2):pc.toFixed(1),nd=s.dists.size,nt=s.tt.size,
+    hr=new Date().getHours(),hi=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening',
+    td=gmDay(Date.now()),dd=GM.daily&&GM.daily.d===td?GM.daily:null,lv=gmDailyLvl(),
+    st=GM.lastDay===td||GM.lastDay===gmDay(Date.now()-864e5)?GM.streak||0:0,wk=gmWk(),near=homeNearest(),B=badges(),bo=B.filter(b=>b.ok).length;
+  const C1=2*Math.PI*60,C2=2*Math.PI*44,f1=Math.min(1,nd/31),f2=Math.min(1,nt/Math.max(1,T.length));
+  el.querySelector('.pad').innerHTML=`<p class="hhi">${hi}</p><h2 class="hh">Where to next?</h2>
+  <div class="hw hhero"><div class="hring"><svg viewBox="0 0 140 140" role="img" aria-label="${nd} of 31 districts and ${nt} of ${T.length} taluks explored"><circle cx="70" cy="70" r="60" class="tr"/><circle cx="70" cy="70" r="60" class="a1" style="stroke-dasharray:${C1};stroke-dashoffset:${C1}" data-t="${C1*(1-f1)}"/><circle cx="70" cy="70" r="44" class="tr"/><circle cx="70" cy="70" r="44" class="a2" style="stroke-dasharray:${C2};stroke-dashoffset:${C2}" data-t="${C2*(1-f2)}"/></svg><div class="hpc"><b>${pcs}%</b><small>explored</small></div></div>
+    <div class="hleg"><div><i style="background:var(--gl)"></i><b>${nd}<small> / 31</small></b><span>districts</span></div><div><i style="background:#fff"></i><b>${nt}<small> / ${T.length}</small></b><span>taluks</span></div>
+    <button class="hstreak ${st?'on':''}" data-h="daily">${HFLAME}<span>${st?st+'-day streak':'Start a streak'}</span></button></div></div>
+  <div class="hw"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>
+  <div class="hw"><div class="hlab">Nearest place you have not been to</div>${near?`<div class="hrow"><div class="hm"><b>${esc(exName(near.p.it))}</b><small>${esc(placeWhere(near.p.it))} · ${near.km<10?near.km.toFixed(1):Math.round(near.km)} km from ${esc(near.from)}</small></div><button class="btn vi sm" data-h="place">See place</button></div><div class="hlinks"><button data-h="near">More near me</button></div>`:'<p class="muted">You have been to every place on the list. Wow.</p>'}</div>
+  <div class="htiles"><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
+  HOME_NEAR=near;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('circle[data-t]').forEach(c=>c.style.strokeDashoffset=c.dataset.t)))}
+let HOME_NEAR=null;
+const ICONS_G='<svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>';
+$('homeV').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const a=b.dataset.h;
+  if(a==='daily'){const td=gmDay(Date.now()),dd=GM.daily&&GM.daily.d===td;if(dd){toast('Today\'s challenge is done. Come back tomorrow to keep your streak.');return}gmGo({mode:'jig',lvl:gmDailyLvl(),d:'',t:'',h:'',dif:1,daily:td})}
+  else if(a==='place'&&HOME_NEAR)goPlace(HOME_NEAR.p.it);
+  else if(a==='near'){tab('exV');exShow('near')}
+  else if(a==='pp')ppOpen(0);
+  else if(a==='badges')tab('badgeV');
+  else if(a==='week')gmGo({mode:'where',lvl:5,d:'',t:'',h:'',dif:1,week:gmWeekId()});
+  else if(a==='fog'){tab('mapV');setFilter('FG')}
+  else if(a==='food')tab('foodV');
+  else if(a==='map')tab('mapV')});
+$('appT').style.cursor='pointer';$('appT').setAttribute('role','button');$('appT').onclick=()=>tab('homeV');
+$('stStart').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;START=b.dataset.v;try{localStorage.setItem(HOMEK,START)}catch(err){}stStartDraw()});
+function stStartDraw(){document.querySelectorAll('#stStart button').forEach(b=>b.classList.toggle('on',b.dataset.v===START))}
+
+// ---------- Taste of Karnataka: signature dishes by district (food.json), ticked off one by one ----------
+const FDK='explored-ka-food';let FD={};try{FD=JSON.parse(localStorage.getItem(FDK))||{}}catch(e){}
+const fdSave=()=>{try{localStorage.setItem(FDK,JSON.stringify(FD))}catch(e){}};
+let FOODD=null;const fdLoad=()=>FOODD?Promise.resolve(FOODD):getJSON('food.json').then(x=>{FOODD=x;return x});
+const fdId=(d,i)=>d+'|'+i.n,FDC={sweet:'Sweet',snack:'Snack',dish:'Dish',drink:'Drink'};let FDF='';
+const fdName=i=>LANG==='kn'&&i.k?i.k:i.n;
+function fdStats(){let tot=0,ate=0,full=0;if(FOODD)for(const d in FOODD){let a=0;FOODD[d].forEach(i=>{tot++;if(FD[fdId(d,i)]){ate++;a++}});if(a===FOODD[d].length)full++}return{tot,ate:FOODD?ate:Object.keys(FD).length,full}}
+const fdGot=dn=>{const it=(FOODD&&FOODD[dn])||[];return{n:it.length,got:it.filter(i=>FD[fdId(dn,i)]).length,it}};
+function fdBadges(){const a=Object.values(FD);let full=0;if(FOODD)for(const d in FOODD)if(FOODD[d].every(i=>FD[d+'|'+i.n]))full++;
+  const sw=a.filter(x=>x.c==='sweet').length,dr=a.filter(x=>x.c==='drink').length;
+  return[['fd1','First bite','Tick off your first dish in Taste of Karnataka',a.length,1,'TK'],['fd10','Foodie','Taste 10 local dishes',a.length,10,'F10'],['fd30','Gourmand','Taste 30 local dishes',a.length,30,'F30'],['fdf','Full plate','Taste every dish of one district',full,1,'FP'],['fds','Sweet tooth','Taste 5 sweets',sw,5,'SW'],['fdd','Thirst quencher','Taste 3 drinks',dr,3,'DR']]}
+function fdDraw(){const el=$('foodV');if(!el)return;
+  if(!FOODD){el.querySelector('.pad').innerHTML='<p class="muted">Loading dishes…</p>';fdLoad().then(fdDraw).catch(()=>{el.querySelector('.pad').innerHTML='<p class="muted">Could not load the dishes. Check your connection.</p>'});return}
+  const s=fdStats(),vis=new Set(Object.keys(ppData())),ds=Object.keys(FOODD).sort((a,b)=>(vis.has(b)-vis.has(a))||(a<b?-1:1));
+  const chips=[['','All'],['sweet','Sweets'],['snack','Snacks'],['dish','Dishes'],['drink','Drinks']].map(([k,n])=>`<button data-fc="${k}" class="${FDF===k?'on':''}">${n}</button>`).join('');
+  const blocks=ds.map(d=>{const it=FOODD[d].filter(i=>!FDF||i.c===FDF);if(!it.length)return'';const g=fdGot(d);
+    return`<div class="fdd"><h3>${esc(nm(D.find(x=>x.n===d))||d)}${vis.has(d)?'<em>visited</em>':''}<span>${g.got} / ${g.n}</span></h3>`+it.map(i=>{const e=FD[fdId(d,i)];return`<label class="fdi${e?' on':''}"><input type="checkbox" data-fd="${esc(fdId(d,i))}" ${e?'checked':''}><span class="fdm"><b>${esc(fdName(i))}</b><small>${esc(i.t)}</small>${e?`<em>Tasted ${new Date(e.t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</em>`:''}</span><span class="fdc">${FDC[i.c]}</span><i class="fdk"></i></label>`}).join('')+'</div>'}).join('');
+  el.querySelector('.pad').innerHTML=`<button class="fdback" data-f="back">‹ Home</button><h2 class="fdh">Taste of Karnataka</h2><p class="muted" style="margin:0 0 10px">The signature dishes and drinks of every district. Tick each one when you have tried it, and collect stamps in your passport.</p>
+    <div class="hw hhero fdhero"><div class="hm"><b>${s.ate}<small> / ${s.tot} tasted</small></b><span>${s.full} of 31 districts completed</span></div><button class="hstreak on" data-f="pp">${HFLAME}<span>Food passport</span></button></div>
+    <div class="filt fdf">${chips}</div>${blocks}`}
+$('foodV').addEventListener('click',e=>{const f=e.target.closest('[data-f]'),c=e.target.closest('[data-fc]');
+  if(c){FDF=c.dataset.fc;fdDraw();return}
+  if(f){if(f.dataset.f==='back')tab('homeV');else if(f.dataset.f==='pp'){ppOpen(0,'f')}}});
+$('foodV').addEventListener('change',e=>{const cb=e.target.closest('[data-fd]');if(!cb)return;const id=cb.dataset.fd,[d,n]=id.split('|'),it=(FOODD[d]||[]).find(i=>i.n===n);if(!it)return;
+  const before=earned(),wasFull=fdGot(d).got===fdGot(d).n&&fdGot(d).n>0;
+  if(cb.checked){FD[id]={t:Date.now(),c:it.c};toast('Tasted '+it.n+'!');try{gmBuzz(14)}catch(x){}}else delete FD[id];
+  fdSave();const g=fdGot(d),nb=badges().filter(b=>b.ok&&!before.has(b.id));
+  fdDraw();if(cb.checked&&g.got===g.n&&!wasFull)setTimeout(()=>fdFullPop(d,g.n),500);
+  if(nb.length)setTimeout(()=>badgeParty(nb),cb.checked&&g.got===g.n?3900:700)});
+function fdFullPop(dn,n){const el=document.createElement('div');el.className='ppop';
+  el.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" fill="#f7f0dd"/><circle r="84" fill="${KT.cur().g1}"/><circle r="76" fill="none" stroke="${KT.cur().gl}" stroke-width="2.5"/><path d="M-22 -34v22a10 10 0 0 0 20 0v-22M-12 -34v60M22 -34c-9 6-12 20-6 32l6 8v50M-45 -2h0" fill="none" stroke="${KT.cur().gl}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(6 -4)"/><text y="62" text-anchor="middle" font-size="14" font-weight="800" letter-spacing="2" fill="#fff" font-family="${PPF}">${esc(dn.toUpperCase().slice(0,16))}</text></svg><b>Taste stamp earned!</b><span>All ${n} dishes of ${esc(dn)} tried · tap to see your food passport</span>`;
+  document.body.appendChild(el);const done=()=>{el.classList.add('out');setTimeout(()=>el.remove(),350)};el.onclick=()=>{done();ppOpen(1+Math.floor(ppDs().findIndex(d=>d.n===dn)/PPN),'f')};setTimeout(done,3800)}
+// passport pages
+const fdWrap=n=>{const w=n.split(/\s+/),L=[];let c='';for(const x of w){if((c+' '+x).trim().length>9&&c){L.push(c);c=x}else c=(c+' '+x).trim()}if(c)L.push(c);return L.slice(0,3)};
+function fdSlot(d,x,y,seed,ink,id){const g=fdGot(d.n),n=g.n,r=n>=4?27:32,gap=n>=4?8:12,full=n>0&&g.got===n,PPI_=ppInks();
+  let s=`<g transform="translate(${x} ${y})"><rect x="4" y="4" width="262" height="208" rx="16" fill="none" stroke="${g.got?ink:'#cdbf9c'}" stroke-width="2"${full?'':' stroke-dasharray="7 6"'}/>
+    <text x="135" y="36" text-anchor="middle" font-size="14" font-weight="800" letter-spacing="1.6" fill="${g.got?ink:'#a99d7c'}">${esc(d.n.toUpperCase())}</text>`;
+  g.it.forEach((i,j)=>{const cx=135+(j-(n-1)/2)*(2*r+gap),cy=104,got=FD[fdId(d.n,i)],k=PPI_[(seed+j)%PPI_.length],rot=((seed+j*7)%13)-6;
+    if(got){const L=fdWrap(i.n),fs=L.some(l=>l.length>8)?8:9;
+      s+=`<g transform="translate(${cx} ${cy}) rotate(${rot})" filter="url(#ppr)" opacity=".93"><circle r="${r}" fill="none" stroke="${k}" stroke-width="3"/><circle r="${r-5}" fill="none" stroke="${k}" stroke-width="1"/>${L.map((l,m)=>`<text y="${(m-(L.length-1)/2)*(fs+2)+fs/3}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${k}">${esc(l.toUpperCase())}</text>`).join('')}</g>
+        <text x="${cx}" y="${cy+r+14}" text-anchor="middle" font-size="7.5" font-weight="700" letter-spacing=".8" fill="#8a7e5c">${new Date(got.t).toLocaleDateString('en-GB',{day:'2-digit',month:'short'}).toUpperCase()}</text>`}
+    else s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#cdbf9c" stroke-width="2" stroke-dasharray="5 4"/><text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="20" font-weight="700" fill="#cdbf9c">?</text>`});
+  s+=`<text x="135" y="194" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="2" fill="${full?ink:'#a99d7c'}">${full?'ALL '+n+' TASTED':g.got+' OF '+n+' TASTED'}</text>`;
+  if(full)s+=`<circle cx="244" cy="30" r="14" fill="${KT.cur().gl}" stroke="${ink}" stroke-width="2"/><path d="M237 30l5 5 9-10" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return s+'</g>'}
+function fdPill(dn,ink){const g=fdGot(dn);if(!g.got)return'';return`<g transform="translate(168 188)"><rect width="92" height="20" rx="10" fill="${ink}" fill-opacity=".14" stroke="${ink}" stroke-opacity=".5"/><text x="46" y="14" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="1.4" fill="${ink}">TASTE ${g.got}/${g.n}</text></g>`}
+function fdSummary(x,y,TH){const s=fdStats();return`<g transform="translate(${x} ${y})"><rect x="4" y="4" width="262" height="208" rx="16" fill="${TH.g1}"/><text x="135" y="46" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="3" fill="${TH.gl}">YOUR TASTE</text>
+  <text x="135" y="100" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">${s.ate}<tspan font-size="22" fill-opacity=".7"> / ${s.tot}</tspan></text><text x="135" y="124" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="2" fill="${TH.gl}">DISHES TASTED</text>
+  <text x="135" y="168" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" fill-opacity=".9">${s.full} of 31 districts completed</text><text x="135" y="190" text-anchor="middle" font-size="11" fill="#fff" fill-opacity=".7">Tick dishes in Taste of Karnataka</text></g>`}
+fdLoad().then(()=>{try{if(D.length)paint()}catch(e){}}).catch(()=>{});
 
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
@@ -2213,7 +2574,7 @@ const FL=[['','None','ಯಾವುದೂ ಇಲ್ಲ'],['D','Districts','ಜಿ
 const LB=[['D','District names','ಜಿಲ್ಲೆ ಹೆಸರುಗಳು'],['T','Taluk names','ತಾಲ್ಲೂಕು ಹೆಸರುಗಳು'],['H','Hobli names','ಹೋಬಳಿ ಹೆಸರುಗಳು'],['V','Village names','ಗ್ರಾಮ ಹೆಸರುಗಳು'],['W','Ward names','ವಾರ್ಡ್ ಹೆಸರುಗಳು']];
 function drawLbl(){$('lbl').innerHTML=LB.map(([k,e,kn])=>`<button data-lb="${k}" class="${LBL[k]?'on':''}">${LANG==='kn'?kn:e}</button>`).join('')}
 $('lbl').addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b)return;LBL[b.dataset.lb]=!LBL[b.dataset.lb];try{localStorage.setItem('explored-ka-labels',JSON.stringify(LBL))}catch(err){}drawLbl();lazyLayers();labels();const kz=b.dataset.lb;if(LBL[kz]&&((kz==='V'&&view.w>=120)||(kz==='W'&&view.w>=90)))toast('Zoom in to see '+(kz==='V'?'village':'ward')+' names')});
-const FMAIN=['','D','T','V','PL','HM'];
+const FMAIN=['','D','T','V','PL','HM','FG'];
 function drawFilt(){const chip=([k,e,kn])=>`<button data-f="${k}" class="${FILTER===k?'on':''}">${LANG==='kn'?kn:e}</button>`;
   $('filt').innerHTML=FL.filter(x=>FMAIN.includes(x[0])).map(chip).join('');$('filt2').innerHTML=FL.filter(x=>!FMAIN.includes(x[0])).map(chip).join('');
   if(FILTER&&!FMAIN.includes(FILTER))$('moreV').open=true}
@@ -2418,7 +2779,7 @@ $('rxBar').addEventListener('click',e=>{const c=e.target.closest('[data-rxn],[da
 function setFilter(k,quiet){   // quiet: restoring the saved choice on start-up, so no zooming and no tip
   FILTER=k;for(const [f] of FL)if(f)svg.classList.toggle('f-'+f,f===k);svg.classList.toggle('f-on',!!k);
   try{localStorage.setItem('explored-ka-filter',k)}catch(e){}
-  drawFilt();applyLY();if(k==='HM')paint();if(k==='FG')drawFog();drawShade();drawEra();drawTn();drawRx();if(!quiet&&(k==='PD'||k==='PT'))toast('Darker means more of its places are visited. Grey: none listed.');
+  drawFilt();applyLY();if(k==='HM')paint();if(k==='FG'){fogTexInit();drawFog()}drawShade();drawEra();drawTn();drawRx();if(!quiet&&(k==='PD'||k==='PT'))toast('Darker means more of its places are visited. Grey: none listed.');
   if(quiet){labels();return}
   if(k==='ER'){try{if(NEARMAP)$('nrBarX').click()}catch(err){}ERSEL=null;drawEra();eraFit()}
   if(k==='RX'){try{if(NEARMAP)$('nrBarX').click()}catch(err){}RXMIN=true;loadRx().then(()=>{drawRx();rxFit()})}
@@ -2426,7 +2787,7 @@ function setFilter(k,quiet){   // quiet: restoring the saved choice on start-up,
   if(k==='V'&&view.w>=120)zoom(90/view.w);
   if(k==='W'&&view.w>=90)fitBLR();
   labels();
-  const msg={FG:'The map is under fog. Visit places to clear it.',PL:'Tap a pin for details · a white dot means you have been there',HM:'Darker taluks are more explored',H:'Tap a hobli to see its details',FO:'Tap a forest or park for details',V:'Zoom in to see village boundaries · switch on “Village names” to label them',W:'Wards of Bengaluru and 273 towns · zoom into a town',ER:'Pick a period at the bottom. Shaded areas are approximate.',TR:'Terrain: pick Elevation, Contours or Slope at the bottom',MT:'Western Ghats and Eastern Ghats (approximate) with main peaks',RV:'Major rivers and streams'}[k];if(msg)toast(msg);
+  const msg={FG:'Dark fog covers everything you have not explored. Each place you visit lifts it.',PL:'Tap a pin for details · a white dot means you have been there',HM:'Darker taluks are more explored',H:'Tap a hobli to see its details',FO:'Tap a forest or park for details',V:'Zoom in to see village boundaries · switch on “Village names” to label them',W:'Wards of Bengaluru and 273 towns · zoom into a town',ER:'Pick a period at the bottom. Shaded areas are approximate.',TR:'Terrain: pick Elevation, Contours or Slope at the bottom',MT:'Western Ghats and Eastern Ghats (approximate) with main peaks',RV:'Major rivers and streams'}[k];if(msg)toast(msg);
 }
 $('lyr').addEventListener('click',e=>{if(!e.target.closest('#filt,#filt2'))return;const b=e.target.closest('[data-f]');if(b)setFilter(b.dataset.f===FILTER?'':b.dataset.f)});
 // focus on a district / taluk
@@ -2492,17 +2853,33 @@ function drawPins(){
     if(nameZ)h+=`<text class="pn" x="${x}" y="${y-r*1.7}" style="font-size:${11*s}px;stroke-width:${3*s}px">${esc(exName(it))}</text>`});
   $('gPl').innerHTML=h;
 }
-// fog of war: everything is dimmed except soft patches around the places you have visited
-const fogPaths={};
+// fog of war: dark fog over everything you have not explored. Each place you visit lifts it in a soft circle
+// (taluks and wards lift their whole shape plus a halo). A new place's circle grows open.
+const fogPaths={};let FOGNEW=null,FOGPCT=0,FOGPREV=null,FOGTEX=false;
+const FOGMS=[1,2,5,10,25,50,75];
+function fogTexInit(){if(FOGTEX)return;FOGTEX=true;const n=256,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),im=x.createImageData(n,n),G=[3,6,12],A=[1,.6,.35],gr=G.map(g=>Array.from({length:g*g},Math.random)),sm=t=>t*t*(3-2*t);
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){let v=0,tot=0;G.forEach((g,o)=>{const fx=i/n*g,fy=j/n*g,x0=Math.floor(fx),y0=Math.floor(fy),tx=sm(fx-x0),ty=sm(fy-y0),r=(p,q)=>gr[o][(q%g)*g+(p%g)];
+    v+=((r(x0,y0)*(1-tx)+r(x0+1,y0)*tx)*(1-ty)+(r(x0,y0+1)*(1-tx)+r(x0+1,y0+1)*tx)*ty)*A[o];tot+=A[o]});v/=tot;
+    const k=(j*n+i)*4;im.data[k]=205;im.data[k+1]=225;im.data[k+2]=220;im.data[k+3]=Math.max(0,Math.min(110,(v-.38)*1.4*255))}
+  x.putImageData(im,0,0);$('fogTexI').setAttribute('href',c.toDataURL())}
 function drawFog(){
-  if(!T.length||!svg.classList.contains('f-FG'))return;
-  const s=svg.clientWidth?view.w/svg.clientWidth:1,minR=10*s;let h='';
+  if(!T.length)return;
+  const on=svg.classList.contains('f-FG'),s=svg.clientWidth?view.w/svg.clientWidth:1,m=ST.fogR||1,minR=10*s;let h='',area=0;
   for(const k in V){
-    const u=byId[k];
-    if(u&&u.r&&k[0]!=='v'){h+=`<path d="${fogPaths[k]??=dpath(u.r)}"/>`;continue}   // taluks and wards: their whole shape
-    const b=V[k].b||u?.b;if(!b)continue;                                               // villages and town wards: a soft circle
-    const a=P(b[0],b[3]),c=P(b[2],b[1]),r=Math.max(Math.hypot(c[0]-a[0],c[1]-a[1])*.75,minR);
-    h+=`<circle cx="${((a[0]+c[0])/2).toFixed(1)}" cy="${((a[1]+c[1])/2).toFixed(1)}" r="${r.toFixed(1)}"/>`}
+    const u=byId[k],isShape=u&&u.r&&k[0]!=='v',nw=k===FOGNEW;
+    if(isShape){area+=u.a||0;
+      h+=`<path d="${fogPaths[k]??=dpath(u.r)}">${nw?'<animate attributeName="opacity" from="0" to="1" dur="1.1s" fill="freeze"/>':''}</path>`;
+      const b=u.b;if(b){const a=P(b[0],b[3]),c=P(b[2],b[1]),R=Math.max(6*m,minR*.6);   // a halo around the shape
+        h+=`<circle cx="${((a[0]+c[0])/2).toFixed(1)}" cy="${((a[1]+c[1])/2).toFixed(1)}" r="${R.toFixed(1)}">${nw?`<animate attributeName="r" from="0" to="${R.toFixed(1)}" dur="1.1s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".22 1 .36 1"/>`:''}</circle>`}
+      continue}
+    const b=V[k].b||u?.b;if(!b)continue;
+    const a=P(b[0],b[3]),c=P(b[2],b[1]),km=Math.max(Math.hypot(c[0]-a[0],c[1]-a[1])*.75,5*m),r=Math.max(km,minR);area+=Math.PI*km*km;
+    h+=`<circle cx="${((a[0]+c[0])/2).toFixed(1)}" cy="${((a[1]+c[1])/2).toFixed(1)}" r="${r.toFixed(1)}">${nw?`<animate attributeName="r" from="0" to="${r.toFixed(1)}" dur="1.1s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".22 1 .36 1"/>`:''}</circle>`}
+  FOGPCT=TOTAL?Math.min(100,area/TOTAL*100):0;
+  if(FOGPREV!==null){const hit=FOGMS.filter(x=>FOGPREV<x&&FOGPCT>=x).pop();if(hit)toast(`The fog over Karnataka is ${hit}% cleared`)}
+  FOGPREV=FOGPCT;
+  const hud=$('fogHud');if(hud){hud.style.display=on?'flex':'none';$('fogPct').textContent=(FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT))+'%'}
+  if(!on)return;
   $('fogH').innerHTML=h;$('fogB').setAttribute('stdDeviation',(4*s).toFixed(2));
 }
 function lazyLayers(){if(!T.length)return;drawPins();drawFog();const E=effLY(),z=view.w;if((E.H||LBL.H)&&!HOB)loadHob();if((E.FO||E.PA)&&!FOR&&(FILTER==='FO'||z<300))loadFor();if(E.MT&&!MTN)loadMtn();if(E.RD&&!ROADS)loadRoads()}
@@ -2840,18 +3217,19 @@ $('tripList').addEventListener('click',e=>{const b=e.target.closest('[data-trip]
   if(b.dataset.trip==='del'){TRK.splice(i,1);saveTrk();drawTracks();tripsDraw()}});
 function thDraw(){const cur=KT.id();$('thGrid').innerHTML=KT.T.map(t=>`<button role="radio" aria-checked="${t.id===cur}" data-th="${t.id}" class="${t.id===cur?'on':''}"><i class="thp" style="background:linear-gradient(135deg,${t.g1},${t.g2})"><u style="background:${t.vi2[0]}"></u></i><b>${t.n}</b><small>${t.d}</small></button>`).join('')}
 $('thGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;KT.set(b.dataset.th);thDraw();toast(KT.cur().n+' theme')});
-function stDraw(){thDraw();instDraw();
+function stDraw(){thDraw();instDraw();stStartDraw();
   $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkAuto').checked=ST.bkAuto;$('stBkN').value=String(ST.bkEvery);bkPersist(false);
-  for(const[id,key]of[['stFog','fog'],['stPin','pin']])document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-ST[key])<.01));
+  for(const[id,key]of[['stFog','fog'],['stFogR','fogR'],['stPin','pin']])document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-ST[key])<.01));
   svg.style.setProperty('--fogo',ST.fog);bkStat();tripsDraw();
 }
-$('setBtn').onclick=()=>{tab('setV');stDraw()};
+$('setBtn').onclick=()=>{if($('setV').classList.contains('on')){tab(PREVTAB);return}tab('setV');stDraw()};
 $('stProof').onchange=e=>{ST.proof=PROOF=e.target.checked;stSave();toast(PROOF?'A photo is now needed to mark a place visited':'Marking a place visited is one tap again')};
 $('stDbl').onchange=e=>{ST.dbl=e.target.checked;stSave();toast(ST.dbl?'Double-tap a village or ward to mark it':'Double-tap marking is off')};
 $('stTrips').onchange=e=>{ST.trips=e.target.checked;stSave();drawTracks()};
 $('stBk').onchange=e=>{ST.bkRemind=e.target.checked;stSave()};
 $('stBkAuto').onchange=e=>{ST.bkAuto=e.target.checked;stSave();toast(ST.bkAuto?'Backups will save to Downloads by themselves':'Automatic backup is off')};
 $('stBkN').onchange=e=>{ST.bkEvery=+e.target.value;stSave()};
+$('stFogR').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;ST.fogR=+b.dataset.v;stSave();stDraw();drawFog()});
 $('stFog').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;ST.fog=+b.dataset.v;stSave();stDraw()});
 $('stPin').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;ST.pin=+b.dataset.v;stSave();stDraw();drawPins()});
 // ---------- bucket list ("My list") ----------
