@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Explored Karnataka</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#c2512f">
+<meta name="theme-color" content="#075e54">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -28,10 +28,10 @@
    COLOUR and TYPE: paper white, charcoal ink, jacaranda violet fill, coral for selection; Outfit + Inter
    LAYOUT: progress header, map fills the screen, search on top, sheets slide up, bottom tabs */
 :root{color-scheme:light dark;
---bg:light-dark(#fbf6ef,#14100e);--card:light-dark(#fffdfa,#201a17);--ink:light-dark(#2a1f1a,#f6eee5);
---mute:light-dark(#76675d,#b3a69a);--line:light-dark(#eadfd2,#352b25);
---ward:light-dark(#f3ece2,#1b1512);--wline:light-dark(#dccdbb,#47392f);--dline:light-dark(#9a8a7a,#85766a);
---cD:light-dark(#c62f3f,#ff6b7a);--cT:light-dark(#3a332d,#e2d8cc);--cG:light-dark(#178a64,#4fd1a5);--cH:light-dark(#8a5a00,#d9a54a);--nh:light-dark(#f2a20c,#e0a030);--nhc:light-dark(#b86e00,#7a4a00);--sh:light-dark(#9a6a2f,#c79a5b);--mr:light-dark(#9a8e82,#85796d);--rv:light-dark(#3f97d6,#4a8fc4);--lk:light-dark(#b5dcf7,#1d3b55);--rl:light-dark(#4a4a4a,#d3c9bc);--cV:light-dark(#bdb1a4,#54473c);--fo:light-dark(rgba(46,139,63,.28),rgba(70,170,90,.25));--foS:light-dark(#2e7d3a,#6fcf7f);--paS:light-dark(#1b5e20,#9be7a6);--mt:light-dark(rgba(141,94,40,.12),rgba(200,150,90,.12));--mtS:light-dark(#8d5e28,#d6a46a);--vi:#c2512f;--vt:light-dark(#b2431f,#f2946a);--vi2:light-dark(#e58e6d,#dd7150);--vi3:light-dark(#fbe0d2,#4b281c);--co:#ff5a4e}
+--bg:light-dark(#f4f8f6,#0a1210);--card:light-dark(#ffffff,#121c19);--ink:light-dark(#0f1f1a,#eef6f3);
+--mute:light-dark(#5b6d66,#93a9a1);--line:light-dark(#e0e9e5,#21302b);
+--ward:light-dark(#e9f0ed,#0e1714);--wline:light-dark(#c9d8d1,#2f423b);--dline:light-dark(#86a095,#6c857a);
+--cD:light-dark(#d4440f,#ff8a5c);--cT:light-dark(#3c5951,#bcd3ca);--cG:light-dark(#178a64,#4fd1a5);--cH:light-dark(#8a5a00,#d9a54a);--nh:light-dark(#f2a20c,#e0a030);--nhc:light-dark(#b86e00,#7a4a00);--sh:light-dark(#9a6a2f,#c79a5b);--mr:light-dark(#9a8e82,#85796d);--rv:light-dark(#3f97d6,#4a8fc4);--lk:light-dark(#b5dcf7,#1d3b55);--rl:light-dark(#4a4a4a,#d3c9bc);--cV:light-dark(#b4c7be,#3f554d);--fo:light-dark(rgba(46,139,63,.28),rgba(70,170,90,.25));--foS:light-dark(#2e7d3a,#6fcf7f);--paS:light-dark(#1b5e20,#9be7a6);--mt:light-dark(rgba(141,94,40,.12),rgba(200,150,90,.12));--mtS:light-dark(#8d5e28,#d6a46a);--vi:light-dark(#0b8a6a,#2bbf94);--vt:light-dark(#0b6b5d,#5fd8b4);--vi2:light-dark(#f5b301,#eeab12);--vi3:light-dark(#dff3ec,#12332b);--co:#ff6b57}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -329,7 +329,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
   /* wide screens: calmer sidebar, one rounded toolbar for the map buttons, a roomier layers panel and keyboard hints */
   header{padding:20px 22px 16px;box-shadow:0 1px 0 rgba(255,255,255,.08) inset}
   nav{padding:12px 12px 16px}nav button{min-height:46px;font-weight:600}
-  nav::after{content:'Keyboard: / search · + − zoom · arrow keys move · Esc closes · 1–4 switch tabs';display:block;margin-top:auto;padding:14px 8px 4px;font-size:12px;line-height:1.5;color:var(--mute);border-top:1px solid var(--line)}
+  nav::after{content:'Keyboard: / search · + − zoom · arrow keys move · Esc closes · 1–5 switch tabs';display:block;margin-top:auto;padding:14px 8px 4px;font-size:12px;line-height:1.5;color:var(--mute);border-top:1px solid var(--line)}
   .search{width:min(520px,calc(100% - 150px))}.search input{padding:13px 16px;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.18)}.search input:focus{outline:2px solid var(--vi2);outline-offset:1px}
   .ctl{background:var(--card);padding:6px;border-radius:18px;gap:2px;box-shadow:0 4px 18px rgba(0,0,0,.2)}.ctl button{background:transparent;box-shadow:none;border-radius:12px}.ctl button:hover{background:var(--line);filter:none}
   .lyr{right:84px;top:20px;width:370px;max-height:calc(100% - 40px);padding:16px 20px 20px;border-radius:20px;box-shadow:0 10px 36px rgba(0,0,0,.3)}
@@ -450,9 +450,147 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
 .gmkeys kbd{display:inline-block;min-width:24px;text-align:center;padding:1px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--bg);font:600 12px Inter,sans-serif;margin-right:3px}
 
 #gmSvg .gdn{fill:hsl(30 22% 58%);stroke:var(--card);stroke-width:.5;vector-effect:non-scaling-stroke}
+
+/* ===== polish: depth, motion, modern look ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.45,.64,1);--shc:light-dark(rgba(80,45,20,.11),rgba(0,0,0,.5));--sh1:0 1px 2px var(--shc),0 4px 14px var(--shc);--sh2:0 2px 4px var(--shc),0 12px 32px var(--shc);--r:18px}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
+h1,h2,.sheet h3{letter-spacing:-.015em}.pct,.stats b,.item .a,.dist .n,.gmrows b{font-variant-numeric:tabular-nums}
+*{scrollbar-width:thin;scrollbar-color:var(--wline) transparent}
+.view,.sheet,.lyr,.res,.erbody{overscroll-behavior:contain;scroll-behavior:smooth}
+button,.btn,.chipb,a.btn{touch-action:manipulation;transition:transform .18s var(--ease),background-color .2s,border-color .2s,box-shadow .25s,color .2s,filter .2s,opacity .2s}
+button:not(:disabled):active,.btn:active{transform:scale(.96)}
+.item,.dist,.ci,.col,.bd,.stats div,.sset,.dsec,.place,.plan{transition:transform .2s var(--ease),box-shadow .25s,border-color .2s,background-color .2s}
+.item:active,.dist:active,.ci:active{transform:scale(.985)}
+
+/* header: deeper colour, soft glow, rounded foot on phones */
+header{position:relative;z-index:7;background:radial-gradient(120% 160% at 0% 0%,rgba(255,200,150,.35),transparent 55%),linear-gradient(115deg,#a93a18,#cf673a 70%,#dc7c4a)}
+.bar{background:rgba(255,255,255,.22);box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
+.bar i{background:linear-gradient(90deg,#fff,#ffe3d0);box-shadow:0 0 10px rgba(255,255,255,.7);transition:width .9s var(--ease)}
+.lang{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38)!important;border-radius:12px!important}
+.lang:hover{background:rgba(255,255,255,.26)}
+@media(max-width:959px){header{border-radius:0 0 20px 20px;box-shadow:0 6px 22px rgba(150,50,20,.28)}}
+@media(min-width:960px){header{border-radius:0 0 24px 0}}
+
+/* bottom bar: a pill slides in behind the active icon */
+nav{background:var(--card);border-top:0;box-shadow:0 -1px 0 var(--line),0 -10px 28px var(--shc);position:relative;z-index:8}
+nav button{position:relative;transition:color .25s,transform .18s var(--ease)}
+nav button::before{content:'';position:absolute;top:5px;left:50%;width:60px;height:32px;margin-left:-30px;border-radius:16px;background:var(--vi3);opacity:0;transform:scale(.4);transition:opacity .25s,transform .4s var(--spring);pointer-events:none}
+nav button.on::before{opacity:1;transform:scale(1)}
+nav button.on{box-shadow:none;font-weight:700}
+nav button svg,nav button span{position:relative}
+nav button svg{transition:transform .35s var(--spring)}
+nav button.on svg{transform:translateY(-1px) scale(1.1)}
+@media(min-width:960px){nav button::before{display:none}nav button.on{box-shadow:inset 3px 0 0 var(--vi)}nav button.on svg{transform:none}}
+
+/* pages and panels animate in */
+.view.on{animation:viewIn .34s var(--ease) backwards}
+#mapV.on{animation:fade .25s ease backwards}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(-6px)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lyr.open{animation:pop .24s var(--ease) backwards;transform-origin:top right}
+.hint.show,.tip:not([hidden]),.erbar.on,.trk.on,.updbar:not([hidden]){animation:rise .34s var(--ease) backwards}
+.res{animation:pop .2s var(--ease) backwards;transform-origin:top}
+.gmr:not([hidden]) .gmcard{animation:pop .45s var(--spring) backwards}
+.gmr:not([hidden]){animation:fade .25s ease backwards}
+
+/* bottom sheet (side drawer on desktop) */
+.ov{background:rgba(12,6,3,.46)}
+.ov.open{animation:fade .28s ease backwards}
+.ov.open .sheet{animation:shUp .45s var(--ease) backwards}
+@keyframes shUp{from{transform:translateY(100%)}}
+@keyframes shIn{from{transform:translateX(70px);opacity:0}}
+.ov.closing{opacity:0;transition:opacity .24s ease;animation:none}
+.ov.closing .sheet{animation:none;transform:translateY(105%);transition:transform .24s cubic-bezier(.5,0,.9,.4)}
+.sheet{border-radius:28px 28px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.28);will-change:transform}
+.grab{display:block;position:relative;height:30px;margin:-20px -18px -10px;touch-action:none;cursor:grab}
+.grab::after{content:'';position:absolute;left:50%;top:9px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--wline)}
+@media(min-width:960px){.grab{display:none}.sheet{border-radius:26px 0 0 26px;box-shadow:-10px 0 44px rgba(0,0,0,.25)}
+  .ov.open .sheet{animation-name:shIn}.ov.closing .sheet{transform:translateX(105%)}}
+
+/* cards */
+.stats div,.item,.dist,.col,.bd,.sset,.dsec{border-color:transparent;box-shadow:var(--sh1);border-radius:var(--r)}
+.stats div{padding:12px 14px}
+.stats b{font-size:24px}
+.item,.dist{padding:13px 14px}
+.place,.plan{border-radius:var(--r)}
+.kv div,.hl div{border-radius:14px}
+.sw{border-radius:12px}
+.badge,.tags i{letter-spacing:.01em}
+.bd{padding:14px 8px}
+.bd:not(.lock){background:linear-gradient(180deg,var(--card),var(--vi3))}
+.pb{height:6px;border-radius:99px}.pb i{background:linear-gradient(90deg,var(--vi2),var(--vi));border-radius:99px;transition:width .7s var(--ease)}
+@media(hover:hover){.item:hover,.dist:hover,.col:hover,.bd:hover{transform:translateY(-2px);box-shadow:var(--sh2)}}
+
+/* buttons, chips, segmented controls */
+.btn{border-radius:14px;min-height:46px}
+.btn.vi,.tip button:not(.x),.offb,.mbtn.pri{background:linear-gradient(135deg,#d65f38,#bf4a28);box-shadow:0 4px 14px rgba(194,81,47,.35)}
+.btn.ghost{background:var(--line)}
+.filt button,.chipb,.erchips button{box-shadow:none;border-color:transparent;background:var(--line)}
+.filt button.on,.chipb.on,.erchips button.on{box-shadow:0 3px 10px var(--shc)}
+.seg{border-radius:14px;background:var(--line);box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
+.seg button{border-radius:11px;transition:background-color .25s,color .2s,box-shadow .25s,transform .18s var(--ease)}
+.seg button.on{box-shadow:0 2px 8px var(--shc)}
+input.f,textarea.f,.exrow select,.focus select{transition:border-color .2s,box-shadow .2s}
+input.f:focus,textarea.f:focus,.exrow select:focus,.focus select:focus{outline:0;border-color:var(--vi2);box-shadow:0 0 0 4px light-dark(rgba(207,103,58,.18),rgba(221,113,80,.25))}
+.sw2{transition:background .25s}
+
+/* map overlays */
+#map{background:radial-gradient(90% 70% at 50% 42%,light-dark(#fffaf3,#1c1612),transparent 100%)}
+.ctl button,.mbtn{border-radius:14px;background:var(--card);box-shadow:0 2px 4px var(--shc),0 8px 20px var(--shc)}
+.acts .mbtn{box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.search input{border-radius:16px;border-color:transparent;box-shadow:0 2px 4px var(--shc),0 8px 22px var(--shc);transition:box-shadow .25s,border-color .2s}
+.search input:focus{outline:0;border-color:var(--vi2);box-shadow:0 0 0 4px light-dark(rgba(207,103,58,.18),rgba(221,113,80,.25)),0 8px 22px var(--shc)}
+.res,.tip,.erbar,.lyr,.lvl,.hint{border-radius:18px}
+.tip,.erbar,.lyr,.res{box-shadow:0 2px 6px var(--shc),0 14px 36px var(--shc);border:0}
+.lyr{border:1px solid var(--line)}
+.toast{border-radius:99px;padding:11px 20px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.toast.show{animation:toastIn .42s var(--spring) backwards}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,-18px) scale(.94)}}
+.load{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.load::before{content:'';width:36px;height:36px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--vi);animation:spin .8s linear infinite}
+
+/* game */
+.gmh{border-radius:0 0 18px 18px;box-shadow:0 6px 20px rgba(150,50,20,.25)}
+.gmb{background:rgba(255,255,255,.2);border-radius:12px}
+.gmo button{border-radius:16px;border-color:transparent;box-shadow:var(--sh1)}
+.gmcard{border-radius:26px}
+.gmd{border-radius:18px;box-shadow:var(--sh1)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.load::before{animation:none}}
+
+/* free rotation handle */
+#gmRh{cursor:grab}#gmRh line{stroke:var(--vi);stroke-width:2;stroke-dasharray:3 3;opacity:.75;pointer-events:none}
+#gmRh circle{fill:var(--vi);stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}#gmRh circle.hit{fill:transparent;stroke:none;filter:none}
+#gmRh text{fill:#fff;font:700 18px Inter,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none;stroke:none}
+
+/* ===== colour: one palette, Western Ghats green with gold for what you have explored ===== */
+:root{--g1:#075e54;--g2:#0f9b78;--act:light-dark(#0b6b5d,#5fd8b4);--aci:light-dark(#dff3ec,#12332b);--mvs:light-dark(#b97f00,#ffd25a);--mv3:light-dark(#fdf0c4,#3d3110);--shc:light-dark(rgba(10,50,40,.12),rgba(0,0,0,.55))}
+header{background:radial-gradient(120% 170% at 0% 0%,rgba(255,255,255,.22),transparent 55%),linear-gradient(115deg,var(--g1),var(--g2))}
+@media(max-width:959px){header{box-shadow:0 8px 24px color-mix(in srgb,var(--g1) 40%,transparent)}}
+.gmh{background:linear-gradient(115deg,var(--g1),var(--g2));box-shadow:0 8px 24px color-mix(in srgb,var(--g1) 40%,transparent)}
+.btn.vi,.tip button:not(.x),.offb{background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 6px 16px color-mix(in srgb,var(--g1) 34%,transparent)}
+.mbtn.pri{background:linear-gradient(135deg,#ff8268,#f0493f);box-shadow:0 6px 20px rgba(240,73,63,.42)}
+.filt button.on,.chipb.on{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-color:transparent}
+.seg button.on{color:var(--act)}
+.pb i{background:linear-gradient(90deg,var(--g1),var(--g2))}
+input.f:focus,textarea.f:focus,.exrow select:focus,.focus select:focus{border-color:var(--g2);box-shadow:0 0 0 4px color-mix(in srgb,var(--g2) 24%,transparent)}
+.search input:focus{border-color:var(--g2);box-shadow:0 0 0 4px color-mix(in srgb,var(--g2) 24%,transparent),0 8px 22px var(--shc)}
+#map{background:radial-gradient(90% 70% at 50% 42%,light-dark(#ffffff,#16231f),transparent 100%)}
+#gT path.pv,.f-H #gH path.hv{fill:var(--mv3,light-dark(#fdf0c4,#3d3110))}
+.item .a,.dist .n,.col h3 span,.stats b{color:var(--act)}
+.adv summary,.sh2,.altn{color:var(--vt)}
+.bd:not(.lock){background:linear-gradient(180deg,var(--card),var(--vi3))}
+.place,.plan{background:var(--vi3)}
+nav button{--nc:var(--act);--nb:var(--aci)}nav button.on{color:var(--nc)}nav button::before{background:var(--nb)}
+nav button:not(.on) svg{opacity:.7}
+@media(min-width:960px){nav button.on{background:var(--nb);box-shadow:inset 3px 0 0 var(--g2)}}
 </style>
 </head>
-<body>
+<body data-tab="mapV">
 <header>
   <div class="top"><h1 id="appT">Explored Karnataka</h1><span class="pct" id="pct">0%</span><button class="lang" id="instBtn" hidden>Install</button><button class="lang" id="langBtn" aria-label="Switch place names between English and Kannada">ಕ</button><button class="lang" id="setBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"/><circle cx="16" cy="6" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="17.5" cy="18" r="2.2"/></svg></button></div>
   <div class="bar"><i id="barI" style="width:0"></i></div>
@@ -511,7 +649,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
     <div class="acts"><button class="mbtn pri" id="tapBtn" aria-label="I was here: tap a spot on the map to mark it" title="I was here"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button><button class="mbtn" id="gpsBtn" aria-label="GPS trip: track where you travel" title="GPS trip"><svg viewBox="0 0 24 24"><path d="m12 3 7 18-7-4-7 4z"/></svg></button></div>
   </section>
   <section class="view" id="exV"><div class="pad">
-    <div class="seg xtab" id="exTab"><button data-x="for">For you</button><button data-x="near">Near me</button><button data-x="col">Collections</button><button data-x="wish">My list</button><button data-x="game">Puzzle</button></div>
+    <div class="seg xtab" id="exTab"><button data-x="for">For you</button><button data-x="near">Near me</button><button data-x="col">Collections</button><button data-x="wish">My list</button></div>
     <div id="xFor">
     <h2>What to visit now</h2>
     <p class="muted" id="exSub">Places you haven't explored yet, ranked by season, distance and how much new ground they add.</p>
@@ -609,7 +747,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
     <div class="tools"><button class="btn vi" id="goCol">Browse collections</button></div>
   </div></section>
 </main>
-<nav><button class="on" data-tab="mapV" aria-label="Map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></button><button data-tab="exV" aria-label="Explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Explore</span></button><button data-tab="listV" aria-label="Visited"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Visited</span></button><button data-tab="badgeV" aria-label="Badges"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg><span>Badges</span></button></nav>
+<nav><button class="on" data-tab="mapV" aria-label="Map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></button><button data-tab="exV" aria-label="Explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Explore</span></button><button data-tab="game" aria-label="Game"><svg viewBox="0 0 24 24"><path d="M5 5h4.5a2.5 2.5 0 1 1 5 0H19v4.5a2.5 2.5 0 1 1 0 5V19H5v-4.5a2.5 2.5 0 1 1 0-5z"/></svg><span>Game</span></button><button data-tab="listV" aria-label="Visited"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Visited</span></button><button data-tab="badgeV" aria-label="Badges"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg><span>Badges</span></button></nav>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 <div class="gm" id="gm" hidden role="dialog" aria-label="Map puzzle">
   <div class="gmh"><button class="gmb" id="gmX" aria-label="Close puzzle">✕</button><div class="gmt"><b id="gmTi"></b><small id="gmSu"></small></div><span id="gmTm"></span><button class="gmb gmk" id="gmKb" title="Keyboard shortcuts (press ?)">Keys</button><button class="gmb" id="gmHi">Hint</button></div>
@@ -617,9 +755,9 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
   <div class="gmtl" id="gmTl" hidden><button data-gt="l" aria-label="Turn the piece left">&#8630; Left<kbd>Q</kbd></button><button data-gt="r" aria-label="Turn the piece right">&#8631; Right<kbd>E</kbd></button><button data-gt="h" aria-label="Flip the piece left to right">&#8646; Flip<kbd>F</kbd></button><button data-gt="v" aria-label="Flip the piece top to bottom">&#8645; Flip<kbd>V</kbd></button></div>
   <div class="gmbox" id="gmB"><svg id="gmSvg" xmlns="http://www.w3.org/2000/svg"></svg></div>
   <div class="gmkeys" id="gmKeys" hidden><div><h3>Keyboard shortcuts</h3>
-    <p><kbd>Q</kbd> <kbd>←</kbd> turn left</p><p><kbd>E</kbd> <kbd>R</kbd> <kbd>→</kbd> turn right</p><p><kbd>F</kbd> flip left-right</p><p><kbd>V</kbd> flip top-bottom</p>
+    <p><kbd>Q</kbd> <kbd>←</kbd> turn left</p><p><kbd>E</kbd> <kbd>R</kbd> <kbd>→</kbd> turn right</p><p><kbd>Shift</kbd> + turn: a small turn (15°)</p><p><kbd>F</kbd> flip left-right</p><p><kbd>V</kbd> flip top-bottom</p>
     <p><kbd>N</kbd> <kbd>Tab</kbd> next piece</p><p><kbd>P</kbd> <kbd>Shift</kbd>+<kbd>Tab</kbd> previous piece</p><p><kbd>H</kbd> hint</p><p><kbd>?</kbd> this list</p><p><kbd>Esc</kbd> close the puzzle</p>
-    <p class="muted">Keys act on the piece you last picked up. The mouse wheel turns it too.</p></div></div>
+    <p class="muted">Keys act on the piece you last picked up. The mouse wheel turns it too (with Shift for small turns). Drag the round handle above a piece to turn it to any angle.</p></div></div>
   <div class="gmq" id="gmQ" hidden></div>
   <div class="gmr" id="gmR" hidden></div>
 </div>
@@ -698,7 +836,7 @@ async function load(){
   $('gD').innerHTML=D.map(x=>`<path d="${dpath(x.r)}"></path>`).join('');
   $('gSt').innerHTML=`<path d="${dpath(STATE)}"></path>`;
   $('gTO').innerHTML=tp.map(d=>`<path d="${d}"></path>`).join('');
-  $('load').remove();fitAll();
+  $('load').remove();fitAll();setTimeout(()=>{vbReady=true},700);
   // bring back where you left the map: position, zoom and the chosen quick filter
   try{const sv=JSON.parse(localStorage.getItem('explored-ka-view'));
     if(Array.isArray(sv)&&sv.length===3&&sv.every(Number.isFinite)&&sv[2]>=.6&&sv[2]<=900&&Math.abs(sv[0])<3000&&Math.abs(sv[1])<3000){view={x:sv[0],y:sv[1],w:sv[2],h:sv[2]*(svg.clientHeight||600)/(svg.clientWidth||360)};setVB()}}catch(e){}
@@ -789,21 +927,34 @@ function labels(){
   $('gL').innerHTML=h;
   $('gM').innerHTML=me?`<circle class="me" cx="${me[0]}" cy="${me[1]}" r="${6*s}"/>`:'';
 }
-let vwT=0,softK=0;
+let vwT=0,softK=0,vbRaf=0,vbReady=false;
 const softUpd=()=>{if(softK){const e=$('softBv');if(e)e.setAttribute('stdDeviation',(softK*view.w/(svg.clientWidth||360)).toFixed(3))}};
-const setVB=()=>{svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);softUpd();
+const setVB=()=>{if(vbRaf){cancelAnimationFrame(vbRaf);vbRaf=0;svg.classList.remove('mv')}svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);softUpd();
   clearTimeout(vwT);vwT=setTimeout(()=>{try{localStorage.setItem('explored-ka-view',JSON.stringify([view.x,view.y,view.w]))}catch(e){}},500)};   // remembered for next time
+// glide: ease the picture to the new view (view already holds the target, so everything else can carry on at once)
+function glideVB(){
+  const b=svg.viewBox.baseVal,fr={x:b.x,y:b.y,w:b.width,h:b.height},to={x:view.x,y:view.y,w:view.w,h:view.h};
+  const far=Math.abs(fr.x-to.x)+Math.abs(fr.y-to.y)+Math.abs(fr.w-to.w);
+  if(vbRaf){cancelAnimationFrame(vbRaf);vbRaf=0}
+  if(!vbReady||!svg.clientWidth||!(fr.w>0)||far<1||matchMedia('(prefers-reduced-motion:reduce)').matches){setVB();return}
+  const t0=performance.now(),Dur=Math.min(560,300+far*.35),cx0=fr.x+fr.w/2,cy0=fr.y+fr.h/2,cx1=to.x+to.w/2,cy1=to.y+to.h/2,a0=fr.h/fr.w,a1=to.h/to.w;
+  svg.classList.add('mv');
+  const st=n=>{const p=Math.min(1,(n-t0)/Dur),e=1-Math.pow(1-p,3);
+    if(p>=1){vbRaf=0;svg.classList.remove('mv');setVB();return}
+    const w=fr.w*Math.pow(to.w/fr.w,e),h=w*(a0+(a1-a0)*e),cx=cx0+(cx1-cx0)*e,cy=cy0+(cy1-cy0)*e;
+    svg.setAttribute('viewBox',(cx-w/2)+' '+(cy-h/2)+' '+w+' '+h);vbRaf=requestAnimationFrame(st)};
+  vbRaf=requestAnimationFrame(st)}
 function fitB(b,pad){
   const[a,c]=[P(b[0],b[3]),P(b[2],b[1])],cw=svg.clientWidth||360,ch=svg.clientHeight||600;
   let w=Math.max(c[0]-a[0],.5)*pad,h=Math.max(c[1]-a[1],.5)*pad;if(w/h<cw/ch)w=h*cw/ch;else h=w*ch/cw;
-  view={x:(a[0]+c[0])/2-w/2,y:(a[1]+c[1])/2-h/2,w,h};setVB();labels();
+  view={x:(a[0]+c[0])/2-w/2,y:(a[1]+c[1])/2-h/2,w,h};glideVB();labels();
 }
 const fitAll=()=>fitB([74.0,11.55,78.6,18.5],innerWidth>=960?1.1:1.04);
 const fitBLR=()=>fitB([77.46,12.83,77.78,13.14],1.05);
 // labels() is the heavy redraw. Wheel, pinch, tile loads and resizes can fire many times per frame, so they ask for it
 // "soon" and it runs once per frame instead.
 let lbRaf=0;const labelsSoon=()=>{if(lbRaf)return;lbRaf=requestAnimationFrame(()=>{lbRaf=0;labels()})};
-function zoom(f,cx,cy){const nw=Math.min(900,Math.max(.6,view.w*f)),k=nw/view.w;cx??=view.x+view.w/2;cy??=view.y+view.h/2;view={x:cx-(cx-view.x)*k,y:cy-(cy-view.y)*k,w:nw,h:view.h*k};setVB();labelsSoon()}
+function zoom(f,cx,cy,g){const nw=Math.min(900,Math.max(.6,view.w*f)),k=nw/view.w;cx??=view.x+view.w/2;cy??=view.y+view.h/2;view={x:cx-(cx-view.x)*k,y:cy-(cy-view.y)*k,w:nw,h:view.h*k};g?glideVB():setVB();labelsSoon()}
 function toMap(cx,cy){const pt=svg.createSVGPoint();pt.x=cx;pt.y=cy;return pt.matrixTransform(svg.getScreenCTM().inverse())}
 new ResizeObserver(()=>{if(!svg.clientWidth)return;const cx=view.x+view.w/2,cy=view.y+view.h/2,a=svg.clientWidth/svg.clientHeight;
   // when the window changes shape, keep everything that was in view still in view (zoom out if needed) instead of cutting the top or bottom off
@@ -905,8 +1056,17 @@ const proofTag=v=>v&&PROOF?(v.pf==='exif'?'<span class="badge pf">✓ Photo, loc
 function setMode(m){mode=m;$('hint').classList.toggle('show',m)}
 
 new MutationObserver(()=>document.body.classList.toggle('shopen',$('ov').classList.contains('open'))).observe($('ov'),{attributes:true,attributeFilter:['class']});   // on a wide screen the map makes room for the side panel instead of hiding behind it
-const openS=h=>{$('sheet').innerHTML=h;$('ov').classList.add('open')};
-const closeS=()=>$('ov').classList.remove('open');
+let ovT=0;
+const openS=h=>{clearTimeout(ovT);$('ov').classList.remove('closing');$('sheet').innerHTML='<i class="grab"></i>'+h;$('ov').classList.add('open')};
+const closeS=()=>{const o=$('ov');if(!o.classList.contains('open')||o.classList.contains('closing'))return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){o.classList.remove('open');return}
+  o.classList.add('closing');ovT=setTimeout(()=>o.classList.remove('open','closing'),240)};
+// phones: pull the sheet down by its handle to close it
+{const sh=$('sheet');let y0=0,dy=0,on=false,pid=0;
+ sh.addEventListener('pointerdown',e=>{if(!e.target.closest('.grab'))return;on=true;y0=e.clientY;dy=0;pid=e.pointerId;sh.style.transition='none'});
+ addEventListener('pointermove',e=>{if(!on||e.pointerId!==pid)return;dy=Math.max(0,e.clientY-y0);sh.style.transform='translateY('+dy+'px)'});
+ const end=e=>{if(!on||e.pointerId!==pid)return;on=false;sh.style.transition='';sh.style.transform='';if(dy>80)closeS();dy=0};
+ addEventListener('pointerup',end);addEventListener('pointercancel',end)}
 $('ov').addEventListener('click',e=>{if(e.target.id==='ov'||e.target.closest('[data-close]'))closeS()});
 // tourist places (from the collections) that are in this village or ward
 let PBU=null;
@@ -1004,16 +1164,18 @@ async function goVisit(id){tab('mapV');
   if(id[0]==='v'){fitB(V[id].b,2.2);try{await loadTile(V[id].tk);open(byId[id])}catch(err){toast('Could not load that village')}return}
   const u=byId[id];fitB(u.b,isW(u)?2.2:1.6);open(u)}
 
-function tab(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id))}
-document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab(b.dataset.tab);if(b.dataset.tab==='exV')exShow();if(b.dataset.tab==='listV')vShow()}});
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove('show'),3000)}
-$('zin').onclick=()=>zoom(1/1.5);$('zout').onclick=()=>zoom(1.5);$('zall').onclick=fitAll;$('zblr').onclick=fitBLR;
+function tab(id){let nb=id;document.body.dataset.tab=id;try{if(id==='exV'&&XT==='game')nb='game'}catch(e){}   // the Game button is the Explore page's puzzle panel
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===nb));document.body.dataset.tab=nb}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){if(b.dataset.tab==='game'){exShow('game');tab('exV');$('exV').scrollTop=0;return}
+    if(b.dataset.tab==='exV'&&XT==='game')exShow('for');tab(b.dataset.tab);if(b.dataset.tab==='exV')exShow();if(b.dataset.tab==='listV')vShow()}});
+function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('show');void t.offsetWidth;t.classList.add('show');clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove('show'),3000)}
+$('zin').onclick=()=>zoom(1/1.5,undefined,undefined,1);$('zout').onclick=()=>zoom(1.5,undefined,undefined,1);$('zall').onclick=fitAll;$('zblr').onclick=fitBLR;
 $('tapBtn').onclick=()=>setMode(true);$('hintX').onclick=()=>setMode(false);$('coordBtn').onclick=()=>{setMode(false);coordSheet()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeS();setMode(false)}
   // keyboard on wide screens: / search, + and - zoom, arrows move the map, 1-4 switch tabs
   if(e.ctrlKey||e.metaKey||e.altKey||innerWidth<960||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')||$('ov').classList.contains('open')||!$('gm').hidden)return;
   const k=e.key,mapOn=$('mapV')&&$('mapV').classList.contains('on');
-  if(k>='1'&&k<='4'){const b=document.querySelectorAll('nav button')[+k-1];if(b){b.click();e.preventDefault()}return}
+  if(k>='1'&&k<='5'){const b=document.querySelectorAll('nav button')[+k-1];if(b){b.click();e.preventDefault()}return}
   if(k==='/'){e.preventDefault();tab('mapV');$('q').focus();return}
   if(!mapOn)return;
   if(k==='+'||k==='='){document.querySelector('[aria-label="Zoom in"]')?.click();e.preventDefault()}
@@ -1191,10 +1353,10 @@ async function shareCard(){
   try{await Promise.all([...new Set(s.vv.map(i=>V[i].tk))].map(t=>loadTile(t)));}catch(e){}
   try{await document.fonts.ready}catch(e){}
   const W=1080,H=story?1920:1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  const VI='#c2512f',VI2='#e58e6d',VI3='#fbe0d2',INK='#2a1f1a',MUTE='#76675d';
+  const VI='#b97f00',VI2='#f5b301',VI3='#fdf0c4',INK='#0f1f1a',MUTE='#5b6d66';
   const box=(X,Y,w,h,r,fill)=>{x.fillStyle=fill;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);x.fill()};
-  x.fillStyle='#fbfaf7';x.fillRect(0,0,W,H);
-  x.fillStyle=VI;x.fillRect(0,0,W,300);
+  x.fillStyle='#f4f8f6';x.fillRect(0,0,W,H);
+  {const hg=x.createLinearGradient(0,0,W,300);hg.addColorStop(0,'#075e54');hg.addColorStop(1,'#0f9b78');x.fillStyle=hg;x.fillRect(0,0,W,300)}
   const pc=TOTAL?s.a/TOTAL*100:0,pcs=pc>0&&pc<.1?pc.toFixed(3):pc<1?pc.toFixed(2):pc.toFixed(1);
   x.fillStyle='#fff';x.font='600 40px Inter, sans-serif';x.fillText("I've explored",64,96);
   x.font='800 130px Outfit, sans-serif';x.fillText(pcs+'%',58,222);
@@ -1254,9 +1416,9 @@ async function distCard(dn){
   const nv=tk.reduce((a,t)=>a+(t.nv||0),0),tv=tk.filter(t=>V[t.id]||s.pv.has(t.id)).length,area=tk.reduce((a,t)=>a+t.a,0);
   const its=allPlaces().filter(p=>byId[p.it.t]?.dt===dn),pd=its.filter(p=>itemDone(p.it)).length;
   const W=1080,H=story?1920:1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  const VI='#c2512f',VI2='#e58e6d',VI3='#fbe0d2',INK='#2a1f1a',MUTE='#76675d';
+  const VI='#b97f00',VI2='#f5b301',VI3='#fdf0c4',INK='#0f1f1a',MUTE='#5b6d66';
   const box=(X,Y,w,h,r,fill)=>{x.fillStyle=fill;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);x.fill()};
-  x.fillStyle='#fbfaf7';x.fillRect(0,0,W,H);x.fillStyle=VI;x.fillRect(0,0,W,300);
+  x.fillStyle='#f4f8f6';x.fillRect(0,0,W,H);{const hg=x.createLinearGradient(0,0,W,300);hg.addColorStop(0,'#075e54');hg.addColorStop(1,'#0f9b78');x.fillStyle=hg;x.fillRect(0,0,W,300)}
   x.fillStyle='#fff';x.font='600 36px Inter, sans-serif';x.fillText("I've been exploring",64,84);
   x.font='800 112px Outfit, sans-serif';x.fillText(d.n,58,196,W-120);
   x.font="600 44px Inter, 'Noto Sans Kannada', sans-serif";x.fillText((d.k?d.k+'  ·  ':'')+'Karnataka',64,262,W-128);
@@ -1603,9 +1765,10 @@ async function gmGo(c){
 function gmTick(){$('gmTm').textContent=gmFmt(Math.round((Date.now()-gmT0)/1000))}
 // ----- jigsaw -----
 // name, what changes, score multiplier
-const GDIF=[['Easy','Outlines of every piece are shown and pieces start upright.',1],['Medium','Only the outer shape is shown.',1.5],['Hard','Only the outer shape is shown and the pieces start turned and flipped. Use the buttons below the title, or tap a piece to turn it.',2],['Expert','No shape at all, turned and flipped pieces and no names while you drag. The biggest piece is placed to start you off.',3]];
+const GDIF=[['Easy','Outlines of every piece are shown and pieces start upright.',1],['Medium','Only the outer shape is shown.',1.5],['Hard','Only the outer shape is shown and the pieces start turned and flipped. Use the buttons below the title, tap a piece to turn it, or drag the round handle above it to turn it any amount.',2],['Expert','No shape at all, turned and flipped pieces and no names while you drag. The biggest piece is placed to start you off.',3]];
 // a piece fits only when it is turned the right way round and not mirrored (flipping both ways equals a half turn)
-const gmUp=p=>p.fx*p.fy===1&&(((p.rot+(p.fx<0?180:0))%360)+360)%360===0;
+// a piece fits when it is not mirrored and within a few degrees of upright (a bit more forgiving on Easy)
+const gmUp=p=>{if(p.fx*p.fy!==1)return false;const a=(((p.rot+(p.fx<0?180:0))%360)+360)%360,t=G&&G.dif===0?12:8;return a<=t||a>=360-t};
 function gmJig(r,c){Q=null;
   const dif=c.dif??1,ps=r.parts,g=gmGeo(ps);
   gmSh(ps).forEach((p,i)=>p.rnd=i);ps.forEach((p,i)=>{p.i=i});
@@ -1654,35 +1817,50 @@ function gmLay(){
   sv.innerHTML=`<rect class="gmT" x="${tR[0]}" y="${tR[1]}" width="${tR[2]}" height="${tR[3]}" rx="14"/>`+
     `<g transform="translate(${G.ox.toFixed(1)} ${G.oy.toFixed(1)})" id="gmS">${slots}</g>`+
     `<g id="gmDn">${gv.length?`<path class="gdn" transform="translate(${G.ox.toFixed(1)} ${G.oy.toFixed(1)})" d="${gv.map(p=>gmD(p,G.x0,G.y0,sb)).join('')}"/>`:''}${real.filter(p=>p.placed).map(pc).join('')}</g><g id="gmLs">${real.filter(p=>!p.placed).map(pc).join('')}</g>`;
-  real.forEach(p=>{p.g=sv.querySelector(`[data-i="${p.i}"]`)});
+  real.forEach(p=>{p.g=sv.querySelector(`[data-i="${p.i}"]`)});gmKnob();
 }
 const gmTf=p=>`transform:translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) rotate(${p.rot||0}deg) scale(${p.sc*p.fx},${p.sc*p.fy})`;
-const gmPos=p=>{p.g.style.transform=gmTf(p).slice(10)};
+const gmPos=p=>{p.g.style.transform=gmTf(p).slice(10);if(G&&p===G.sel)gmKnob()};
 function gmStatus(){$('gmSt').innerHTML=`<span>${G.total-G.left} of ${G.total} placed</span><span>${G.miss} slip-up${G.miss===1?'':'s'}${G.hint?` · ${G.hint} hint${G.hint===1?'':'s'}`:''}</span>`}
 function gmShowName(p,force){$('gmNm').innerHTML=G.dif>=3&&!force&&!p.placed?'<span class="muted">Expert: names are hidden until a piece is placed</span>':`<b>${esc(p.n)}</b>${p.k&&p.k!==p.n?` <span class="muted">${esc(p.k)}</span>`:''}`}
-{const sv=$('gmSvg');let d=null;
+{const sv=$('gmSvg');let d=null,rd=null;
   const pt=e=>{const r=sv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-  sv.addEventListener('pointerdown',e=>{if(!G||G.over)return;const g=e.target.closest('.gp');if(!g)return;const p=G.parts[+g.dataset.i];if(p.placed)return;
+  sv.addEventListener('pointerdown',e=>{if(!G||G.over)return;
+    if(e.target.closest('#gmRh')){const p=G.sel;if(!p||p.placed)return;e.preventDefault();sv.setPointerCapture(e.pointerId);rd={p,moved:false};p.g.style.transition='none';return}   // the round handle: turn by any amount
+    const g=e.target.closest('.gp');if(!g)return;const p=G.parts[+g.dataset.i];if(p.placed)return;
     e.preventDefault();sv.setPointerCapture(e.pointerId);const[x,y]=pt(e);d={p,sx:x,sy:y,lift:e.pointerType==='touch'?42:0,moved:false};
     $('gmLs').appendChild(g);gmMark(p);gmShowName(p)});
-  sv.addEventListener('pointermove',e=>{if(!d)return;const[x,y]=pt(e),p=d.p;
+  sv.addEventListener('pointermove',e=>{if(rd){const[x,y]=pt(e),p=rd.p;let a=Math.atan2(x-p.x,-(y-p.y))*180/Math.PI;
+      if(e.shiftKey)a=Math.round(a/15)*15;else{const m=Math.round(a/90)*90;if(Math.abs(a-m)<4)a=m}   // gentle magnet at the quarter turns; Shift gives 15 degree steps
+      p.rot=a;rd.moved=true;gmPos(p);return}
+    if(!d)return;const[x,y]=pt(e),p=d.p;
     if(!d.moved){if(Math.hypot(x-d.sx,y-d.sy)<7)return;d.moved=true;p.sc=1;p.g.classList.add('drag');p.g.style.transition='none'}   // a small wiggle still counts as a tap
     p.x=Math.max(0,Math.min(G.W,x));p.y=Math.max(0,Math.min(G.H,y-d.lift));gmPos(p)});
-  const up=()=>{if(!d)return;const p=d.p,m=d.moved;d=null;p.g.classList.remove('drag');p.g.style.transition='';
+  const up=()=>{if(rd){const p=rd.p,m=rd.moved;rd=null;p.g.style.transition='';if(m){G.turns++;if(p.sc===1)gmTrySnap(p);gmSaveProg()}return}
+    if(!d)return;const p=d.p,m=d.moved;d=null;p.g.classList.remove('drag');p.g.style.transition='';
     if(m)gmDrop(p);else if(G.dif>=2)gmTurn('r',p)};
   sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
   // mouse wheel turns the piece you are holding or last touched
-  let wT=0;sv.addEventListener('wheel',e=>{if(!G||G.over||!G.sel||G.sel.placed)return;e.preventDefault();const n=Date.now();if(n-wT<120)return;wT=n;gmTurn(e.deltaY>0?'r':'l')},{passive:false})}
+  let wT=0;sv.addEventListener('wheel',e=>{if(!G||G.over||!G.sel||G.sel.placed)return;e.preventDefault();const n=Date.now(),fine=e.shiftKey;if(n-wT<(fine?40:120))return;wT=n;gmTurn((e.deltaY||e.deltaX)>0?'r':'l',null,fine?15:90)},{passive:false})}
 // what: r turn right, l turn left, h flip left-right, v flip top-bottom
-function gmTurn(what,p){p=p||G&&G.sel;if(!G||G.over)return;if(!p||p.placed){toast('Pick up a piece first');return}
+// the round handle above the picked piece
+function gmKnob(){const sv=$('gmSvg');let k=$('gmRh');const p=G&&!G.over&&G.sel&&!G.sel.placed&&G.sel.g?G.sel:null;
+  if(!p){if(k)k.style.display='none';return}
+  if(!k){k=document.createElementNS('http://www.w3.org/2000/svg','g');k.id='gmRh';k.innerHTML='<line x1="0" y1="0" x2="0" y2="0"/><circle r="24" class="hit"/><circle r="14"/><text>&#8635;</text>';sv.appendChild(k)}
+  else if(k!==sv.lastChild)sv.appendChild(k);
+  const sc=G.sb*(p.sc||1),R=Math.hypot(p.bw,p.bh)*sc/2+26,r=(p.rot||0)*Math.PI/180;
+  const kx=Math.max(22,Math.min(G.W-22,p.x+R*Math.sin(r))),ky=Math.max(22,Math.min(G.H-22,p.y-R*Math.cos(r)));
+  k.style.display='';k.setAttribute('transform','translate('+kx.toFixed(1)+' '+ky.toFixed(1)+')');
+  const l=k.firstChild;l.setAttribute('x2',(p.x-kx).toFixed(1));l.setAttribute('y2',(p.y-ky).toFixed(1))}
+function gmTurn(what,p,deg){deg=deg||90;p=p||G&&G.sel;if(!G||G.over)return;if(!p||p.placed){toast('Pick up a piece first');return}
   G.sel=p;G.turns++;
-  if(what==='r')p.rot+=90;else if(what==='l')p.rot-=90;else if(what==='h')p.fx*=-1;else if(what==='v')p.fy*=-1;
+  if(what==='r')p.rot+=deg;else if(what==='l')p.rot-=deg;else if(what==='h')p.fx*=-1;else if(what==='v')p.fy*=-1;
   gmPos(p);if(p.sc===1)gmTrySnap(p);gmSaveProg()}
 function gmTrySnap(p){
   if(Math.hypot(p.x-p.tx,p.y-p.ty)>p.tol||!gmUp(p))return false;
   gmBuzz(12);p.placed=true;p.rot=0;p.fx=1;p.fy=1;p.x=p.tx;p.y=p.ty;p.sc=1;G.left--;gmPos(p);p.g.classList.add('done');$('gmDn').appendChild(p.g);
   if(p.bw*G.sb>=38){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.textContent=gmName(p);p.g.appendChild(t)}
-  gmShowName(p,1);gmStatus();gmSaveProg();if(!G.left)gmWin();return true}
+  gmShowName(p,1);gmStatus();gmSaveProg();gmKnob();if(!G.left)gmWin();return true}
 function gmDrop(p){
   const[a,b,w,h]=G.tR;
   if(gmTrySnap(p))return;
@@ -1694,9 +1872,10 @@ $('gmTl').addEventListener('click',e=>{const b=e.target.closest('[data-gt]');if(
 $('gmHi').onclick=()=>{if(!G||G.over)return;const p=G.sel&&!G.sel.placed?G.sel:G.parts.find(x=>!x.placed);if(!p)return;G.hint++;gmStatus();gmShowName(p,1);
   const s=$('gmS'),el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d',gmD(p,G.x0,G.y0,G.sb));el.setAttribute('class','hint');s.appendChild(el);setTimeout(()=>el.remove(),1800);gmSaveProg()};
 function gmSelect(step){if(!G||G.over)return;const l=G.parts.filter(p=>!p.placed);if(!l.length)return;const i=l.indexOf(G.sel),p=l[i<0?(step>0?0:l.length-1):(i+step+l.length)%l.length];$('gmLs').appendChild(p.g);gmMark(p);gmShowName(p)}
-function gmMark(p){G.sel=p;G.parts.forEach(x=>x.g&&x.g.classList.toggle('sel',x===p&&!x.placed))}
+function gmMark(p){G.sel=p;G.parts.forEach(x=>x.g&&x.g.classList.toggle('sel',x===p&&!x.placed));gmKnob()}
 addEventListener('keydown',e=>{if($('gm').hidden||!G||G.over||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,l=k.toLowerCase();
-  if(l==='r'||l==='e'||k==='ArrowRight')gmTurn('r');else if(l==='q'||k==='ArrowLeft')gmTurn('l');else if(l==='f')gmTurn('h');else if(l==='v')gmTurn('v');
+  const dg=e.shiftKey?15:90;
+  if(l==='r'||l==='e'||k==='ArrowRight')gmTurn('r',null,dg);else if(l==='q'||k==='ArrowLeft')gmTurn('l',null,dg);else if(l==='f')gmTurn('h');else if(l==='v')gmTurn('v');
   else if(l==='h')$('gmHi').click();else if(l==='n'||k==='Tab')gmSelect(e.shiftKey?-1:1);else if(l==='p')gmSelect(-1);else if(k==='?'||k==='/')$('gmKeys').hidden=!$('gmKeys').hidden;else return;
   e.preventDefault()});
 $('gmKb').onclick=()=>{$('gmKeys').hidden=!$('gmKeys').hidden};$('gmKeys').onclick=()=>{$('gmKeys').hidden=true};
@@ -2846,7 +3025,9 @@ function exShow(x){
   if(XT!=='col')selReset();
   $('exTab').querySelectorAll('[data-x]').forEach(b=>b.classList.toggle('on',b.dataset.x===XT));
   for(const k in XBOX)$(XBOX[k]).hidden=k!==XT;
+  $('exTab').hidden=XT==='game';   // the puzzle has its own tab, so the Explore sub-tabs step aside
   if(XT==='for')exRender();if(XT==='near')drawNr();if(XT==='col')drawCols();if(XT==='wish')drawWish();if(XT==='game')gmMenu();
+  if($('exV').classList.contains('on'))tab('exV');
 }
 $('exTab').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b){exShow(b.dataset.x);$('exV').scrollTop=0}});
 $('goCol').onclick=()=>{tab('exV');COLSEL=null;exShow('col');$('exV').scrollTop=0};
