@@ -901,6 +901,10 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .tlmap{display:block;width:100%;height:auto;margin-bottom:6px}.tlbg{fill:var(--bg);stroke:var(--line)}.tlp{fill:none;stroke:var(--act);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.tls{fill:#2bbf94;stroke:#fff;stroke-width:2}.tle{fill:#d4440f;stroke:#fff;stroke-width:2}.tln{font:700 12px Arial,sans-serif;fill:var(--mute)}
 .tldot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px}.tls2{background:#2bbf94}.tle2{background:#d4440f}
 .tlist li{display:flex;align-items:center;gap:10px;cursor:pointer}.tlist li>div{flex:1;min-width:0}.tlist b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.wlf{display:flex;flex-direction:column;gap:8px}.wlc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wlf textarea{resize:vertical;font:inherit}
+.wll li{display:flex;align-items:center;gap:8px;cursor:pointer}.wll li>div{flex:1;min-width:0}.wll b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wll a.btn{text-decoration:none}
+.wlimg{display:block;max-width:100%;border-radius:10px;border:1px solid var(--line);margin:8px 0;cursor:zoom-in}#wlCall a.btn{text-decoration:none;display:grid;place-items:center}
 </style>
 </head>
 <body data-tab="mapV">
@@ -1112,7 +1116,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 </div>
 <div class="pp kx" id="kx" hidden role="dialog" aria-label="Explorer tools">
   <div class="pph"><button class="gmb" id="kxX" aria-label="Close">✕</button><b id="kxT">Explorer type</b><span></span></div>
-  <div class="seg ppseg" id="kxTabs"><button data-k="ty">Type</button><button data-k="co">Compass</button><button data-k="hi">Hills</button><button data-k="ma">Match</button><button data-k="di">Speak</button><button data-k="he">Here</button><button data-k="tr">Trail</button><button data-k="pk">Pack</button><button data-k="tp">Plan</button><button data-k="of">Offline</button><button data-k="pm">Print</button></div>
+  <div class="seg ppseg" id="kxTabs"><button data-k="ty">Type</button><button data-k="co">Compass</button><button data-k="hi">Hills</button><button data-k="ma">Match</button><button data-k="di">Speak</button><button data-k="he">Here</button><button data-k="tr">Trail</button><button data-k="pk">Pack</button><button data-k="tp">Plan</button><button data-k="of">Offline</button><button data-k="pm">Print</button><button data-k="wl">Wallet</button></div>
   <div class="kxb" id="kxB"></div>
 </div>
 <button class="trchip" id="trChip" hidden></button>
@@ -1904,7 +1908,7 @@ const cp=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}ca
 async function bkBuild(withPhotos=true){
   const visits={},photos={};
   for(const k in V){visits[k]={...V[k]};if(withPhotos)for(const key of photoKeys(k)){try{const p=await PH.get(key);if(p)photos[key]=p}catch(e){}}}
-  return{app:'explored-ka',v:5,when:new Date().toISOString(),visits,photos,tracks:TRK,wish:[...WISH],custom:CUST,food:FD,prefs:bkPrefs(),trails:TRL};
+  return{app:'explored-ka',v:5,when:new Date().toISOString(),visits,photos,tracks:TRK,wish:[...WISH],custom:CUST,food:FD,prefs:bkPrefs(),trails:TRL,wallet:await wlBackup(withPhotos)};
 }
 function bkStat(){
   const n=Object.keys(V).length,s=$('bkStat');if(!s)return;
@@ -1939,6 +1943,7 @@ async function bkRestore(j,opt){
   if(Array.isArray(j.custom)){CUST.push(...cleanCust(j.custom));custSave()}
   if(j.food&&typeof j.food==='object'){for(const k of Object.keys(j.food).slice(0,400)){const e=j.food[k];if(typeof k==='string'&&k.length<120&&k.includes('|')&&e&&typeof e.t==='number'&&['sweet','snack','dish','drink'].includes(e.c)&&!FD[k])FD[k]={t:e.t,c:e.c}}fdSave()}
   if(Array.isArray(j.trails))tlMerge(j.trails);
+  if(j.wallet)await wlMerge(j.wallet);
   const pr=j.prefs&&typeof j.prefs==='object'?bkApplyPrefs(j.prefs,!!(opt&&opt.prefs)):0;
   migRefs();wishSave();TRK.sort((a,b)=>a.d-b.d);saveTrk();save();
   ST.bkAt=ST.bkAsk=Object.keys(V).length;stSave();   // what you just restored counts as backed up
@@ -2584,7 +2589,7 @@ function homeDraw(){const el=$('homeV');if(!el||!D.length||!T.length)return;
     <button class="hstreak ${st?'on':''}" data-h="daily">${HFLAME}<span>${st?st+'-day streak':'Start a streak'}</span></button></div></div>
   <div class="hw"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>
   <div class="hw"><div class="hlab">Nearest place you have not been to</div>${near?`<div class="hrow"><div class="hm"><b>${esc(exName(near.p.it))}</b><small>${esc(placeWhere(near.p.it))} · ${near.km<10?near.km.toFixed(1):Math.round(near.km)} km from ${esc(near.from)}</small></div><button class="btn vi sm" data-h="place">See place</button></div><div class="hlinks"><button data-h="near">More near me</button></div>`:'<p class="muted">You have been to every place on the list. Wow.</p>'}</div>
-  <div class="htiles"><button class="hw tile wide" data-h="kxp"><b class="kxs">Trip planner</b><span>Pick places, get a route split into days with honest estimates</span></button><button class="hw tile wide" data-h="kxo"><b class="kxs">No signal or weak GPS</b><span>Check what is saved offline, and set your position by hand</span></button><button class="hw tile wide" data-h="kxr"><b class="kxs">Hiker's trail kit</b><span>Turn-back timer, a way back along your path, checklist and offline tips</span></button><button class="hw tile wide" data-h="kxh"><b class="kxs">Where am I</b><span>Your spot in words, and a rescue message that works with no signal</span></button><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass &amp; hills</b><span>Next place, and hills near you</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
+  <div class="htiles"><button class="hw tile wide" data-h="kxp"><b class="kxs">Trip planner</b><span>Pick places, get a route split into days with honest estimates</span></button><button class="hw tile wide" data-h="kxo"><b class="kxs">No signal or weak GPS</b><span>Check what is saved offline, and set your position by hand</span></button><button class="hw tile wide" data-h="kxw"><b class="kxs">Trip wallet</b><span>Bookings, permits, host numbers and an emergency card, all usable with no signal</span></button><button class="hw tile wide" data-h="kxr"><b class="kxs">Hiker's trail kit</b><span>Turn-back timer, a way back along your path, checklist and offline tips</span></button><button class="hw tile wide" data-h="kxh"><b class="kxs">Where am I</b><span>Your spot in words, and a rescue message that works with no signal</span></button><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass &amp; hills</b><span>Next place, and hills near you</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
   HOME_NEAR=near;
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('circle[data-t]').forEach(c=>c.style.strokeDashoffset=c.dataset.t)))}
 let HOME_NEAR=null;
@@ -2598,7 +2603,7 @@ $('homeV').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(
   else if(a==='week')gmGo({mode:'where',lvl:5,d:'',t:'',h:'',dif:1,week:gmWeekId()});
   else if(a==='fog'){tab('mapV');setFilter('FG')}
   else if(a==='food')tab('foodV');
-  else if(a==='kxo')kxOpen('of');else if(a==='kxp')kxOpen('tp');else if(a==='kxr')kxOpen('tr');else if(a==='kxh')kxOpen('he');else if(a==='kxt')kxOpen('ty');else if(a==='kxc')kxOpen('co');else if(a==='kxm')kxOpen('ma');else if(a==='kxd')kxOpen('di');
+  else if(a==='kxw')kxOpen('wl');else if(a==='kxo')kxOpen('of');else if(a==='kxp')kxOpen('tp');else if(a==='kxr')kxOpen('tr');else if(a==='kxh')kxOpen('he');else if(a==='kxt')kxOpen('ty');else if(a==='kxc')kxOpen('co');else if(a==='kxm')kxOpen('ma');else if(a==='kxd')kxOpen('di');
   else if(a==='map')tab('mapV')});
 $('appT').style.cursor='pointer';$('appT').setAttribute('role','button');$('appT').onclick=()=>tab('homeV');
 $('stStart').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;START=b.dataset.v;try{localStorage.setItem(HOMEK,START)}catch(err){}stStartDraw()});
@@ -2659,7 +2664,7 @@ fdLoad().then(()=>{try{if(D.length)paint()}catch(e){}}).catch(()=>{});
 
 // ---------- explorer tools: type card, live compass, map match and dialect atlas ----------
 const KXS={tab:'ty',inc:null,rg:'south'};
-const KXT={ty:'Explorer type',co:'Live compass',hi:'Hills near you',ma:'Map match',di:'Dialect atlas',he:'Where am I',tr:'Trail kit',pk:'Packing list',tp:'Trip planner',of:'Offline check',pm:'Printable route map'};
+const KXT={ty:'Explorer type',co:'Live compass',hi:'Hills near you',ma:'Map match',di:'Dialect atlas',he:'Where am I',tr:'Trail kit',pk:'Packing list',tp:'Trip planner',of:'Offline check',pm:'Printable route map',wl:'Trip wallet'};
 const KXG=[   // [id, name, blurb, collections it counts]
   ['coast','Coast Hugger','Salt air, sand and sunsets. You follow the Arabian Sea.',['coast','islands']],
   ['ghat','Ghat Wanderer','Mist, waterfalls and winding hill roads are your idea of a good day.',['falls','hills','peaks','caves','adventure']],
@@ -2672,7 +2677,7 @@ function kxOpen(t){if(!D.length){toast('The map is still loading');return}$('kx'
 const kxTop=()=>{try{const t=kxType().top;return t?esc(t.g[1]):'Not yet typed'}catch(e){return'Explorer type'}};
 function kxClose(){$('kx').hidden=true;kxCmpStop();khStop();trWatchStop();trChip();try{speechSynthesis.cancel()}catch(e){}}
 function kxTab(t){if(t!=='co'&&t!=='hi')kxCmpStop();if(t!=='he')khStop();if(t!=='tr')trWatchStop();KXS.tab=t;$('kxT').textContent=KXT[t];$('kxTabs').querySelectorAll('button').forEach(b=>{const on=b.dataset.k===t;b.classList.toggle('on',on);if(on)try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});$('kxB').scrollTop=0;
-  try{({ty:kxDrawType,co:kxDrawCmp,hi:kxDrawHills,ma:kxDrawMatch,di:kxDrawDial,he:kxDrawHere,tr:kxDrawTrail,pk:kxDrawPack,tp:kxDrawPlan,of:kxDrawOff,pm:kxDrawPm})[t]()}catch(e){$('kxB').innerHTML='<div class="kxc"><b>Something went wrong</b><p>Close this and try again.</p></div>'}}
+  try{({ty:kxDrawType,co:kxDrawCmp,hi:kxDrawHills,ma:kxDrawMatch,di:kxDrawDial,he:kxDrawHere,tr:kxDrawTrail,pk:kxDrawPack,tp:kxDrawPlan,of:kxDrawOff,pm:kxDrawPm,wl:kxDrawWallet})[t]()}catch(e){$('kxB').innerHTML='<div class="kxc"><b>Something went wrong</b><p>Close this and try again.</p></div>'}}
 $('kxX').onclick=kxClose;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('kx').hidden)kxClose()});$('kxTabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)kxTab(b.dataset.k)});
 const kxWrap=(s,n)=>{const o=[];let l='';for(const w of String(s).split(' ')){if(l&&(l+' '+w).length>n){o.push(l);l=w}else l=l?l+' '+w:w}if(l)o.push(l);return o};
@@ -2850,6 +2855,7 @@ function khMsg(){const f=khCur();if(!f)return'';const w=khWhere(f),note=($('khNo
   L.push('Time: '+tm.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+(f.man?' (position set by hand)':KH.live?'':' (last GPS fix)'));
   L.push('Map: https://www.google.com/maps?q='+f.la.toFixed(5)+','+f.lo.toFixed(5));
   if(KH.bat!=null)L.push('Phone battery: '+KH.bat+'%');
+  {const wr=wlRescue();if(wr)L.push('About me: '+wr)}
   return L.join('\n')}
 const khAge=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
 function khPaint(){if(KXS.tab!=='he'||!$('khPl'))return;const f=khCur();
@@ -3185,7 +3191,7 @@ const kiHero=()=>{const c=kiCol(KT.cur(),kiDark());c.g1=kiDeep(c.g1,.5);return c
 const kiSvg=(id,c,cls)=>`<svg class="${cls||'kisc'}" viewBox="0 0 240 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${(KI[id]||KI.forest)(c)}</svg>`;
 
 // ---- printable route map (A4, drawn as one SVG so the same picture prints, saves as PDF or saves as an image) ----
-const PMK='explored-ka-printmap';let PMS={scope:'route',ink:'full'};try{const x=JSON.parse(localStorage.getItem(PMK));if(x&&typeof x==='object')PMS={...PMS,...x}}catch(e){}
+const PMK='explored-ka-printmap';let PMS={scope:'route',ink:'full',emerg:'off'};try{const x=JSON.parse(localStorage.getItem(PMK));if(x&&typeof x==='object')PMS={...PMS,...x}}catch(e){}
 const pmSave=()=>{try{localStorage.setItem(PMK,JSON.stringify(PMS))}catch(e){}};
 const PMDAY=['#d4440f','#0b6b5d','#5b2a86','#0a62a8','#b4761a','#a3123f','#2f6b1c','#38406e'];
 const pmFmt=(v,d)=>(+v.toFixed(d))+'';
@@ -3200,7 +3206,8 @@ function pmBuild(plan){
   let colA=blocks,colB=[];
   if(cols===2){let acc=0,cut=blocks.length;for(let i=0;i<blocks.length;i++){acc+=bh(blocks[i]);if(acc>=tot/2){cut=blocks[i].h==='day'?i:i+1;break}}colA=blocks.slice(0,cut);colB=blocks.slice(cut)}
   const sumH=a=>a.reduce((x,b)=>x+bh(b),0),tabH=Math.max(sumH(colA),sumH(colB))+38,colW=cols===2?440:FW;
-  const hdrH=130,mapY=M+hdrH+16,tabY=H-M-58-tabH,mapH=Math.max(420,tabY-14-mapY),mx=M,my=mapY,fw=FW,fh=mapH;
+  const emL=PMS.emerg==='on'&&wlHas()?wlPrint():[],ex=emL.length?emL.length*16+16:0;
+  const hdrH=130,mapY=M+hdrH+16,tabY=H-M-58-ex-tabH,mapH=Math.max(420,tabY-14-mapY),mx=M,my=mapY,fw=FW,fh=mapH;
   // projection
   const kk=p=>[(p[0]-LON0)*KX,-(p[1]-LAT0)*KY];
   const pts=[];plan.days.forEach(d=>d.legs.forEach(l=>pts.push(l.from.ll,l.to.ll)));
@@ -3285,7 +3292,8 @@ function pmBuild(plan){
     y+=bh(bk)})};
   drawCol(colA,M);if(colB.length)drawCol(colB,M+480);
   // footer
-  const ft=`<rect x="${M}" y="${H-M-52}" width="${FW}" height="1.2" fill="#bbb"/><g font-size="11" fill="#555"><text x="${M}" y="${H-M-34}">Straight lines show the order of the stops, not the road. Distances are estimates (straight line times 1.35) and times assume a typical speed.</text><text x="${M}" y="${H-M-19}">Check the road, permits, opening hours and weather before you go. Orange lines are highways, dashed grey lines are railways, blue are rivers.</text><text x="${M}" y="${H-M-4}" font-weight="700" fill="${th.g1}">Explored Karnataka</text><text x="${M+FW}" y="${H-M-4}" text-anchor="end">Printed ${esc(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))}</text></g>`;
+  const eb=ex?`<rect x="${M}" y="${H-M-58-ex+4}" width="${FW}" height="${ex-8}" rx="6" fill="#fff4f2" stroke="#d4440f"/>`+emL.map((l,i)=>`<text x="${M+10}" y="${H-M-58-ex+4+19+i*16}" font-size="12.5" font-weight="700" fill="#7a1d12">${esc(l)}</text>`).join(''):'';
+  const ft=eb+`<rect x="${M}" y="${H-M-52}" width="${FW}" height="1.2" fill="#bbb"/><g font-size="11" fill="#555"><text x="${M}" y="${H-M-34}">Straight lines show the order of the stops, not the road. Distances are estimates (straight line times 1.35) and times assume a typical speed.</text><text x="${M}" y="${H-M-19}">Check the road, permits, opening hours and weather before you go. Orange lines are highways, dashed grey lines are railways, blue are rivers.</text><text x="${M}" y="${H-M-4}" font-weight="700" fill="${th.g1}">Explored Karnataka</text><text x="${M+FW}" y="${H-M-4}" text-anchor="end">Printed ${esc(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))}</text></g>`;
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${hd}<g clip-path="url(#pmc)">${g.join('')}</g><rect x="${mx}" y="${my}" width="${fw}" height="${fh}" fill="none" stroke="#2a2a2a" stroke-width="2"/>${tb.join('')}${ft}</svg>`}
 function pmPrint(svg){let d=$('pmPrint');if(!d){d=document.createElement('div');d.id='pmPrint';document.body.appendChild(d)}d.innerHTML=svg;
   const done=()=>{d.remove();removeEventListener('afterprint',done)};addEventListener('afterprint',done);setTimeout(()=>window.print(),60)}
@@ -3304,7 +3312,7 @@ async function kxDrawPm(){const B=$('kxB'),plan=tpPlan();
   let svg='';try{svg=pmBuild(plan)}catch(e){B.innerHTML='<div class="kxc"><b>Could not draw the map</b><p>Try again, or reload the app.</p></div>';return}
   PM_SVG=svg;
   const chip=(k,v,l)=>`<button data-pm="${k}:${v}" class="${PMS[k]===v?'on':''}">${l}</button>`;
-  B.innerHTML=`<div class="kxchips">${chip('scope','route','Zoom to route')}${chip('scope','state','Whole of Karnataka')}${chip('ink','full','Full colour')}${chip('ink','light','Light ink')}</div>
+  B.innerHTML=`<div class="kxchips">${chip('scope','route','Zoom to route')}${chip('scope','state','Whole of Karnataka')}${chip('ink','full','Full colour')}${chip('ink','light','Light ink')}${wlHas()?chip('emerg','off','No emergency card')+chip('emerg','on','Emergency card'):''}</div>
   <div class="pmv" role="img" aria-label="Route map of ${esc(TP.name)}">${svg}</div>
   <div class="kxrow"><button class="btn vi" id="pmPrintB">Print or save as PDF</button><button class="btn" id="pmImgB">Save as picture</button></div>
   <p class="kxfn">A4 portrait. In the print window choose Save as PDF to keep a copy on your phone. The picture works with no signal and can be shared or printed later. Stops, lines and distances come from your trip in the Plan tab.</p>`;
@@ -3430,6 +3438,74 @@ function tlView(id){const t=TRL.find(x=>x.id===id);if(!t){trDrawMain();return}TR
   const share=async(file,text,name)=>{try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:t.n})}else if(file){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Saved '+file.name)}else if(navigator.share){await navigator.share({title:t.n,text})}else{await navigator.clipboard.writeText(text);toast('Summary copied')}}catch(e){if(e&&e.name!=='AbortError')toast('Could not share')}};
   $('tlGpx').onclick=()=>share(new File([tlGpx(t)],(t.n.replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'trail')+'.gpx',{type:'application/gpx+xml'}));
   $('tlTx').onclick=()=>share(null,['Trail: '+t.n,'Date: '+tlName(t.t0)+' to '+tlName(t.t1),'Distance: '+kxDist(s.km)+', time '+trHM(s.ms),'Start: '+t.p[0][1].toFixed(5)+', '+t.p[0][0].toFixed(5),'End: '+t.p[t.p.length-1][1].toFixed(5)+', '+t.p[t.p.length-1][0].toFixed(5),...(t.note?['Note: '+t.note]:[])].join('\n'))}
+
+
+// ----- 14. trip wallet: bookings, permits, host numbers and an emergency card, all on the phone, no signal needed -----
+const WLK='explored-ka-wallet',WLTY=[['booking','Booking'],['ticket','Ticket'],['stay','Stay'],['permit','Permit'],['id','ID or insurance'],['other','Other']];
+const wlPh=p=>String(p||'').replace(/[^\d+]/g,'').slice(0,16);
+const wlStr=(x,n)=>typeof x==='string'?x.slice(0,n):'';
+function wlMe(o){return{name:wlStr(o.name,40),blood:['A+','A-','B+','B-','AB+','AB-','O+','O-'].includes(o.blood)?o.blood:'',allergy:wlStr(o.allergy,120),meds:wlStr(o.meds,120),c1n:wlStr(o.c1n,30),c1p:wlPh(o.c1p),c2n:wlStr(o.c2n,30),c2p:wlPh(o.c2p),rescue:o.rescue!==false}}
+function wlItem(i){if(!i||typeof i!=='object'||typeof i.id!=='string'||!/^[\w.-]{1,40}$/.test(i.id))return null;const k=WLTY.some(t=>t[0]===i.k)?i.k:'other';
+  return{id:i.id,k,t:wlStr(i.t,60),d:/^\d{4}-\d{2}-\d{2}$/.test(i.d||'')?i.d:'',note:wlStr(i.note,600),ph:wlPh(i.ph),img:i.img?1:0}}
+let WAL={me:wlMe({}),items:[]};
+try{const x=JSON.parse(localStorage.getItem(WLK));if(x&&typeof x==='object'){WAL.me=wlMe(x.me&&typeof x.me==='object'?x.me:{});WAL.items=Array.isArray(x.items)?x.items.map(wlItem).filter(Boolean).slice(0,200):[]}}catch(e){}
+const wlSave=()=>{try{localStorage.setItem(WLK,JSON.stringify({me:WAL.me,items:WAL.items}))}catch(e){toast('Could not save: the phone is out of space')}};
+const WLDB={db:null,open(){return this.db??=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('no idb'));const r=indexedDB.open('explored-ka-wallet',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+  async tx(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('p',mode),q=fn(t.objectStore('p'));t.oncomplete=()=>res(q&&q.result);t.onerror=t.onabort=()=>rej(t.error)})},
+  put(k,v){return this.tx('readwrite',s=>s.put(v,k))},get(k){return this.tx('readonly',s=>s.get(k))},del(k){return this.tx('readwrite',s=>s.delete(k))}};
+const wlHas=()=>{const m=WAL.me;return!!(m.name||m.blood||m.allergy||m.meds||m.c1p||m.c2p)};
+function wlLines(){const m=WAL.me,L=[],a=[];if(m.name)a.push(m.name);if(m.blood)a.push('blood group '+m.blood);if(a.length)L.push(a.join(', '));
+  if(m.allergy)L.push('Allergies: '+m.allergy);if(m.meds)L.push('Medicines: '+m.meds);const c=[];if(m.c1p)c.push((m.c1n||'Contact')+' '+m.c1p);if(m.c2p)c.push((m.c2n||'Contact')+' '+m.c2p);if(c.length)L.push('Emergency contact: '+c.join('; '));return L}
+const wlRescue=()=>WAL.me.rescue&&wlHas()?wlLines().join('. '):'';
+function wlPrint(){const m=WAL.me,a=[];if(m.name)a.push(m.name);if(m.blood)a.push('Blood group '+m.blood);if(m.allergy)a.push('Allergies: '+m.allergy);if(m.meds)a.push('Medicines: '+m.meds);
+  const c=[];if(m.c1p)c.push((m.c1n||'Contact')+' '+m.c1p);if(m.c2p)c.push((m.c2n||'Contact')+' '+m.c2p);const L=[];if(a.length)L.push('IN AN EMERGENCY: '+a.join(' · '));if(c.length)L.push((a.length?'':'IN AN EMERGENCY: ')+'Call '+c.join(' · '));return L.map(s=>s.length>150?s.slice(0,149)+'…':s)}
+async function wlBackup(withImg){const imgs={};if(withImg)for(const t of WAL.items)if(t.img){try{const v=await WLDB.get(t.id);if(typeof v==='string')imgs[t.id]=v}catch(e){}}return{me:WAL.me,items:WAL.items,imgs}}
+async function wlMerge(w){if(!w||typeof w!=='object')return 0;let n=0;
+  if(w.me&&typeof w.me==='object'&&!wlHas()){WAL.me=wlMe(w.me);if(wlHas())n++}
+  if(Array.isArray(w.items))for(const x of w.items.slice(0,200)){const it=wlItem(x);if(!it||WAL.items.some(y=>y.id===it.id)||WAL.items.length>=200)continue;const im=w.imgs&&w.imgs[it.id];
+    if(it.img){if(typeof im==='string'&&/^data:image\/jpeg;base64,/.test(im)&&im.length<3e6){try{await WLDB.put(it.id,im)}catch(e){it.img=0}}else it.img=0}
+    WAL.items.push(it);n++}
+  if(n)wlSave();return n}
+const wlTy=k=>(WLTY.find(t=>t[0]===k)||WLTY[5])[1];
+const wlDate=d=>d?new Date(d+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
+function kxDrawWallet(){const B=$('kxB'),m=WAL.me,bl=['','A+','A-','B+','B-','AB+','AB-','O+','O-'],items=[...WAL.items].sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999')||a.t.localeCompare(b.t));
+  B.innerHTML=`<div class="kxc"><b>Emergency card</b><p>Fill this in before you go. It is added to your rescue text, and can be printed on your route map.</p>
+  <div class="wlf"><input id="wlN" class="kxin" maxlength="40" placeholder="Your name" value="${esc(m.name)}" autocomplete="off" aria-label="Your name">
+  <label class="kxlb">Blood group<select id="wlB" class="kxin">${bl.map(b=>`<option value="${b}"${b===m.blood?' selected':''}>${b||'Not set'}</option>`).join('')}</select></label>
+  <input id="wlA" class="kxin" maxlength="120" placeholder="Allergies" value="${esc(m.allergy)}" aria-label="Allergies"><input id="wlM" class="kxin" maxlength="120" placeholder="Regular medicines" value="${esc(m.meds)}" aria-label="Regular medicines">
+  <div class="wlc"><input id="wlC1N" class="kxin" maxlength="30" placeholder="Contact 1 name" value="${esc(m.c1n)}" aria-label="Contact 1 name"><input id="wlC1P" class="kxin" type="tel" inputmode="tel" maxlength="16" placeholder="Phone" value="${esc(m.c1p)}" aria-label="Contact 1 phone"></div>
+  <div class="wlc"><input id="wlC2N" class="kxin" maxlength="30" placeholder="Contact 2 name" value="${esc(m.c2n)}" aria-label="Contact 2 name"><input id="wlC2P" class="kxin" type="tel" inputmode="tel" maxlength="16" placeholder="Phone" value="${esc(m.c2p)}" aria-label="Contact 2 phone"></div></div>
+  <label class="trck"><input type="checkbox" id="wlR"${m.rescue?' checked':''}><span>Add this to my rescue text</span></label><div class="kxrow" id="wlCall"></div></div>
+  <div class="kxc"><b>Documents and bookings</b>${items.length?`<ul class="kxl wll">${items.map(t=>`<li data-wl="${esc(t.id)}"><div><b>${esc(t.t||wlTy(t.k))}</b><small>${esc(wlTy(t.k))}${t.d?' · '+esc(wlDate(t.d)):''}${t.img?' · photo':''}</small></div>${t.ph?`<a class="btn sm" href="tel:${esc(t.ph)}" aria-label="Call ${esc(t.t||'')}">Call</a>`:''}<button class="btn sm">Open</button></li>`).join('')}</ul>`:'<p>Add bookings, tickets, permits and the number of your host, with a photo if you have one. All of it opens with no signal.</p>'}<div class="kxrow"><button class="btn vi" id="wlAdd">Add</button></div></div>
+  <p class="kxfn">Kept on this phone only. It is also in your backup file and in cloud sync if you use them, so keep those private. Photos of IDs are not locked inside the app, so use your phone's screen lock.</p>`;
+  const call=()=>{const c=[[WAL.me.c1n,WAL.me.c1p],[WAL.me.c2n,WAL.me.c2p]].filter(x=>x[1]);$('wlCall').innerHTML=c.map(x=>`<a class="btn" href="tel:${esc(x[1])}">Call ${esc(x[0]||x[1])}</a>`).join('')};call();
+  const f=(id,k,fn)=>{$(id).onchange=$(id).oninput=()=>{WAL.me[k]=fn?fn($(id).value):$(id).value;wlSave();if(k==='c1p'||k==='c2p'||k==='c1n'||k==='c2n')call()}};
+  f('wlN','name');f('wlB','blood');f('wlA','allergy');f('wlM','meds');f('wlC1N','c1n');f('wlC1P','c1p',wlPh);f('wlC2N','c2n');f('wlC2P','c2p',wlPh);
+  $('wlR').onchange=()=>{WAL.me.rescue=$('wlR').checked;wlSave()};
+  $('wlAdd').onclick=()=>wlEdit(null);
+  B.querySelectorAll('[data-wl]').forEach(li=>li.onclick=e=>{if(e.target.closest('a'))return;wlEdit(li.dataset.wl)})}
+async function wlEdit(id){const ex=WAL.items.find(x=>x.id===id);if(!ex&&WAL.items.length>=200){toast('That is the most the wallet can hold');return}
+  const it=ex?{...ex}:{id:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),k:'booking',t:'',d:'',note:'',ph:'',img:0};
+  let cur=null;if(it.img){try{cur=await WLDB.get(it.id)}catch(e){}}if(KXS.tab!=='wl')return;
+  let pend;   // undefined: photo unchanged, null: removed, text: a new photo
+  const B=$('kxB'),show=()=>{const src=pend===undefined?cur:pend;$('wlPh').innerHTML=src?`<img class="wlimg" src="${src}" alt="Photo of ${esc(it.t||'the document')}" id="wlImg"><div class="kxrow"><button class="btn" id="wlRm">Remove photo</button></div>`:'<p class="kxfn">No photo yet.</p>';
+    if($('wlImg'))$('wlImg').onclick=()=>openS(`<img src="${src}" alt="" style="width:100%;border-radius:10px"><div class="row"><button class="btn ghost" data-close>Close</button></div>`);
+    if($('wlRm'))$('wlRm').onclick=()=>{pend=null;show()}};
+  B.innerHTML=`<div class="kxc"><b>${ex?'Edit':'New'} item</b><div class="wlf">
+  <label class="kxlb">Kind<select id="wlK" class="kxin">${WLTY.map(t=>`<option value="${t[0]}"${t[0]===it.k?' selected':''}>${t[1]}</option>`).join('')}</select></label>
+  <input id="wlT" class="kxin" maxlength="60" placeholder="Title, for example Homestay in Sakleshpur" value="${esc(it.t)}" aria-label="Title">
+  <label class="kxlb">Date<input id="wlD" class="kxin" type="date" value="${esc(it.d)}"></label>
+  <input id="wlP" class="kxin" type="tel" inputmode="tel" maxlength="16" placeholder="Phone number (host, driver, office)" value="${esc(it.ph)}" aria-label="Phone number">
+  <textarea id="wlNt" class="kxin" rows="4" maxlength="600" placeholder="Booking number, address, check-in time…" aria-label="Notes">${esc(it.note)}</textarea></div>
+  <div id="wlPh"></div><label class="btn" style="display:grid;place-items:center">Take or choose a photo<input type="file" id="wlF" accept="image/*" hidden></label>
+  <div class="kxrow"><button class="btn vi" id="wlOk">Save</button><button class="btn" id="wlBk">Cancel</button></div>${ex?'<div class="kxrow"><button class="btn" id="wlDel">Delete</button></div>':''}</div>`;
+  show();
+  $('wlF').onchange=async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;try{pend=await shrink(fl,1800);show()}catch(x){toast('That photo could not be read')}};
+  $('wlBk').onclick=kxDrawWallet;
+  if($('wlDel'))$('wlDel').onclick=async()=>{if(!confirm('Delete this item'+(it.img?' and its photo':'')+'?'))return;try{await WLDB.del(it.id)}catch(e){}WAL.items=WAL.items.filter(x=>x.id!==it.id);wlSave();kxDrawWallet()};
+  $('wlOk').onclick=async()=>{it.k=$('wlK').value;it.t=$('wlT').value.trim().slice(0,60);it.d=$('wlD').value;it.ph=wlPh($('wlP').value);it.note=$('wlNt').value.slice(0,600);
+    try{if(typeof pend==='string'){await WLDB.put(it.id,pend);it.img=1}else if(pend===null){await WLDB.del(it.id);it.img=0}}catch(e){toast('The photo could not be saved');}
+    const i=WAL.items.findIndex(x=>x.id===it.id);if(i>=0)WAL.items[i]=it;else WAL.items.push(it);wlSave();toast('Saved');kxDrawWallet()}}
 
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
