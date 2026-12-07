@@ -1064,7 +1064,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
       <label class="row2"><span><b>Automatic backup</b><small>Saves a backup file to your Downloads folder by itself after every <select id="stBkN" aria-label="Places between backups"><option>10</option><option>25</option><option>50</option></select> new places.</small></span><input type="checkbox" class="sw2" id="stBkAuto"></label>
       <label class="row2"><span><b>Backup reminder</b><small>If automatic backup is off, remind me instead.</small></span><input type="checkbox" class="sw2" id="stBk"></label>
     </div>
-    <div class="tools"><button class="btn vi" id="bkFile">Download backup file</button><label class="btn ghost" style="display:grid;place-items:center">Restore from backup file<input type="file" id="bkIn" accept=".json,application/json" hidden></label><button class="btn ghost" id="bkCopy">Copy backup as text</button><button class="btn ghost" id="bkRest">Restore from pasted text</button><button class="btn ghost" id="gjCopy">Copy visited areas as GeoJSON</button></div>
+    <div class="tools"><button class="btn vi" id="bkFile">Download backup file</button><button class="btn" id="bkDrive">Send backup to Google Drive</button><label class="btn ghost" style="display:grid;place-items:center">Restore from backup file<input type="file" id="bkIn" accept=".json,application/json" hidden></label><button class="btn ghost" id="bkCopy">Copy backup as text</button><button class="btn ghost" id="bkRest">Restore from pasted text</button><button class="btn ghost" id="gjCopy">Copy visited areas as GeoJSON</button></div>
     <h3 class="sh">Cloud sync</h3>
     <div class="sset"><div class="row2 stack"><span><b>Google Drive</b><small id="sgSt"></small></span></div></div>
     <div class="tools"><button class="btn vi" id="sgGo">Set up Google Drive</button><button class="btn ghost" id="sgOff" hidden>Disconnect</button><button class="btn ghost" id="sgDel" hidden>Delete cloud copy</button></div>
@@ -1941,6 +1941,11 @@ async function bkRestore(j,opt){
 }
 const bkDone=r=>{closeS();toast(`Restored ${r.n} place${r.n===1?'':'s'}${r.ph?`, ${r.ph} photo${r.ph===1?'':'s'}`:''}${r.tn?` and ${r.tn} trip${r.tn===1?'':'s'}`:''}`)};
 $('bkFile').onclick=bkDownload;
+// manual "sync" with no setup: share the backup file and pick Google Drive in the share sheet; restore by choosing the file from Drive
+$('bkDrive').onclick=async()=>{const n=Object.keys(V).length;if(!n){toast('Nothing to back up yet');return}
+  const b=$('bkDrive');b.disabled=true;try{const blob=new Blob([JSON.stringify(await bkBuild())],{type:'application/json'}),fn='explored-karnataka-backup-'+new Date().toISOString().slice(0,10)+'.json',file=new File([blob],fn,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Explored Karnataka backup'});ST.bkAt=ST.bkAsk=n;ST.bkDate=Date.now();stSave();bkStat();toast('Choose Drive in the list to save it there')}catch(e){if(e.name!=='AbortError')toast('Sharing failed')}}
+    else{await bkDownload();toast('Saved to Downloads. Open drive.google.com and upload the file there')}}catch(e){toast('Could not make the backup')}finally{b.disabled=false}};
 $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{bkDone(await bkRestore(JSON.parse(await f.text())))}catch(err){toast('That doesn’t look like a backup from this app')}});
 $('bkCopy').onclick=async()=>{const b=await bkBuild(false);cp(JSON.stringify(b),`Backup of ${Object.keys(b.visits).length} places copied (no photos)`)};
