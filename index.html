@@ -448,6 +448,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
 .gmkeys{position:absolute;inset:0;z-index:3;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}.gmkeys[hidden]{display:none}
 .gmkeys>div{background:var(--card);border-radius:18px;padding:18px 22px;max-width:380px;width:100%}.gmkeys h3{margin:0 0 8px;font:800 18px Outfit,sans-serif}.gmkeys p{margin:5px 0;font-size:14px}
 .gmkeys kbd{display:inline-block;min-width:24px;text-align:center;padding:1px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--bg);font:600 12px Inter,sans-serif;margin-right:3px}
+
+#gmSvg .gdn{fill:hsl(30 22% 58%);stroke:var(--card);stroke-width:.5;vector-effect:non-scaling-stroke}
 </style>
 </head>
 <body>
@@ -1506,7 +1508,7 @@ applyStyle();
 const GMK='explored-ka-game';let GM={best:{},done:0,cfg:{}};try{GM={...GM,...JSON.parse(localStorage.getItem(GMK))}}catch(e){}
 const gmSave=()=>{try{localStorage.setItem(GMK,JSON.stringify(GM))}catch(e){}};
 const GC={mode:'jig',lvl:0,d:'',t:'',h:'',dif:1,...GM.cfg};if('easy' in GC){GC.dif=GC.easy?0:1;delete GC.easy}
-const GLV=[['Karnataka','31 districts'],['A district','its taluks'],['A taluk','its hoblis'],['A hobli','its villages']],GPL=['district','taluk','hobli','village'];
+const GLV=[['Karnataka','31 districts'],['A district','its taluks'],['A taluk','its hoblis'],['A hobli','its villages'],['Villages of a taluk','every village in a taluk'],['Villages of a district','every village in a district']],GPL=['district','taluk','hobli','village','village','village'];
 let GMH=null,GMHT=null,G=null,Q=null,gmIv=0,gmT0=0;
 const gmHob=()=>GMH?Promise.resolve(GMH):getJSON('hobli.json').then(x=>{GMH=x;GMHT={};x.forEach(h=>(GMHT[h.t]??=[]).push(h));return x});
 let gmRnd=Math.random;   // the daily puzzle swaps in a generator seeded by the date, so everyone gets the same one
@@ -1525,19 +1527,21 @@ function gmMenu(){
   if(GM.save&&GM.save.mode==='jig')$('gmDay').insertAdjacentHTML('afterbegin',`<div class="gmd"><div><b>Continue your puzzle</b><small>${esc(GM.save.title)} · ${GDIF[GM.save.dif][0]} · ${GM.save.placed.length} of ${GM.save.n} placed</small></div><button class="btn vi" id="gmCont">Continue</button></div>`);
   const verb={jig:'Put together',quiz:'Name',find:'Find'}[c.mode];
   $('gmLv').innerHTML=GLV.map(([a,b],i)=>`<button class="gmL${i===c.lvl?' on':''}" data-gl="${i}"><b>${a}</b><small>${verb} ${b}</small></button>`).join('');
-  if(c.lvl>=3&&c.t&&!GMHT)gmHob().then(gmMenu).catch(()=>{});
+  if(c.lvl===3&&c.t&&!GMHT)gmHob().then(gmMenu).catch(()=>{});
   let h='';
   if(c.lvl>=1)h+=`<label>District<select class="f" id="gmD">${opt(D.map(d=>[d.n,d.n]),c.d,'Random district')}</select></label>`;
-  if(c.lvl>=2)h+=`<label>Taluk<select class="f" id="gmT"${c.d?'':' disabled'}>${opt(c.d?T.filter(t=>t.dt===c.d).map(t=>[t.id,t.n]):[],c.t,c.d?'Random taluk':'Pick a district first')}</select></label>`;
-  if(c.lvl>=3)h+=`<label>Hobli<select class="f" id="gmH"${c.t&&GMHT?'':' disabled'}>${opt(c.t&&GMHT?(GMHT[c.t]||[]).map(x=>[x.id,x.n]):[],c.h,c.t?(GMHT?'Random hobli':'Loading…'):'Pick a taluk first')}</select></label>`;
+  if(c.lvl>=2&&c.lvl<5)h+=`<label>Taluk<select class="f" id="gmT"${c.d?'':' disabled'}>${opt(c.d?T.filter(t=>t.dt===c.d).map(t=>[t.id,t.n]):[],c.t,c.d?'Random taluk':'Pick a district first')}</select></label>`;
+  if(c.lvl===3)h+=`<label>Hobli<select class="f" id="gmH"${c.t&&GMHT?'':' disabled'}>${opt(c.t&&GMHT?(GMHT[c.t]||[]).map(x=>[x.id,x.n]):[],c.h,c.t?(GMHT?'Random hobli':'Loading…'):'Pick a taluk first')}</select></label>`;
   $('gmSel').innerHTML=h;
   $('gmOpt').innerHTML=c.mode==='jig'?`<div class="seg" style="margin-top:12px">${GDIF.map(([n],i)=>`<button data-gd="${i}" class="${(c.dif??1)===i?'on':''}">${n}</button>`).join('')}</div><p class="muted" style="margin:-4px 0 0">${GDIF[c.dif??1][1]} Score ×${GDIF[c.dif??1][2]}.</p>`:'';
+  if(c.lvl>=4)$('gmOpt').innerHTML+=(c.mode==='jig'?`<p class="muted" style="margin:10px 0 4px">Pieces to place. The smaller villages come already in place.</p><div class="seg">${[20,40,60].map(n=>`<button data-gc="${n}" class="${(c.cap||40)===n?'on':''}">${n}</button>`).join('')}</div>`:'')+(c.lvl===5?'<p class="muted">Loads every village of the district: a few MB the first time.</p>':'');
   $('gmStat').textContent=GM.done?`Puzzles solved: ${GM.done}${st?` · Daily streak: ${st}`:''}`:'Drag each piece to where it belongs, or name or find the area.';
 }
 $('xGame').addEventListener('click',e=>{const c=GC;let b;
   if(b=e.target.closest('[data-gm]'))c.mode=b.dataset.gm;
   else if(b=e.target.closest('[data-gl]'))c.lvl=+b.dataset.gl;
   else if(b=e.target.closest('[data-gd]'))c.dif=+b.dataset.gd;
+  else if(b=e.target.closest('[data-gc]'))c.cap=+b.dataset.gc;
   else if(e.target.closest('#gmCont')){gmGo(gmResumeCfg());return}
   else if(e.target.closest('#gmDayGo')){gmGo({mode:'jig',lvl:gmDailyLvl(),d:'',t:'',h:'',dif:1,daily:gmDay(Date.now())});return}
   else if(e.target.closest('#gmGo')){gmGo({...c});return}
@@ -1547,10 +1551,17 @@ $('xGame').addEventListener('change',e=>{const c=GC,t=e.target;
   if(t.id==='gmD'){c.d=t.value;c.t='';c.h=''}else if(t.id==='gmT'){c.t=t.value;c.h='';if(c.t&&!GMHT)gmHob().then(gmMenu).catch(()=>{})}else if(t.id==='gmH')c.h=t.value;else return;
   GM.cfg={...c};gmSave();gmMenu()});
 // ----- picking the pieces -----
+const gmVil=tid=>getJSON('v/'+tid+'.json').then(f=>(Array.isArray(f)?f:f.v).filter(v=>v.r&&v.r.length).map(v=>({id:v.id,n:/^no data$/i.test(v.n)?'Unnamed area':v.n,k:v.k,r:v.r})));
 async function gmParts(c){
   if(c.lvl===0)return{title:'Karnataka',key:'ka',parts:D.map((d,i)=>({id:'d'+i,n:d.n,k:d.k,r:d.r}))};
   const dn=c.d||(c.t&&byId[c.t]?byId[c.t].dt:gmPick(D).n);
   if(c.lvl===1)return{title:dn+' district',key:'d:'+dn,parts:T.filter(t=>t.dt===dn).map(t=>({id:t.id,n:t.n,k:t.k,r:t.r}))};
+  if(c.lvl===4){   // every village of one taluk
+    let tid=c.t&&byId[c.t]?c.t:null;
+    if(!tid){const ts=T.filter(t=>t.dt===dn),ok=ts.filter(t=>t.nv>=40);tid=gmPick(ok.length?ok:ts).id}
+    const vs=await gmVil(tid);return vs.length>=3?{title:byId[tid].n+' taluk',key:'v:'+tid,parts:vs}:null}
+  if(c.lvl===5){   // every village of one district: all its taluk files
+    const vs=(await Promise.all(T.filter(t=>t.dt===dn).map(t=>gmVil(t.id)))).flat();return vs.length>=3?{title:dn+' district',key:'D:'+dn,parts:vs}:null}
   await gmHob();
   if(c.lvl===2){
     let tid=c.t&&byId[c.t]?c.t:null;
@@ -1572,7 +1583,7 @@ async function gmParts(c){
 function gmGeo(ps){
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   ps.forEach(p=>{
-    p.pr=(p.r||[]).filter(r=>r&&r.length>2).map(r=>{const st=Math.ceil(r.length/260),o=[];for(let i=0;i<r.length;i+=st)o.push(P(r[i][0],r[i][1]));return o});
+    p.pr=(p.r||[]).filter(r=>r&&r.length>2).map(r=>{const st=Math.ceil(r.length/(ps.length>300?30:ps.length>60?100:260)),o=[];for(let i=0;i<r.length;i+=st)o.push(P(r[i][0],r[i][1]));return o});
     let a=1e9,b=1e9,c=-1e9,d=-1e9;p.pr.forEach(r=>r.forEach(([x,y])=>{if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;if(y>d)d=y}));
     p.cx=(a+c)/2;p.cy=(b+d)/2;p.bw=c-a;p.bh=d-b;p.area=p.bw*p.bh;
     x0=Math.min(x0,a);y0=Math.min(y0,b);x1=Math.max(x1,c);y1=Math.max(y1,d)});
@@ -1599,7 +1610,7 @@ function gmJig(r,c){Q=null;
   const dif=c.dif??1,ps=r.parts,g=gmGeo(ps);
   gmSh(ps).forEach((p,i)=>p.rnd=i);ps.forEach((p,i)=>{p.i=i});
   const bySize=ps.slice().sort((a,b)=>b.area-a.area);
-  bySize.slice(60).forEach(p=>p.given=true);   // with more than 60 pieces the smallest come already in place
+  bySize.slice(c.lvl>=4?(c.cap||40):60).forEach(p=>p.given=true);   // with many villages only the biggest are loose pieces; the smaller ones come already in place
   ps.forEach(p=>{p.placed=!!p.given;p.anchor=false;p.col=`hsl(${(p.i*47)%360} 55% 64%)`;p.rot=dif>=2&&gmRnd()<.8?gmPick([90,180,270]):0;p.fx=1;p.fy=1;
     if(dif>=2&&gmRnd()<.5){if(gmRnd()<.5)p.fx=-1;else p.fy=-1}});
   if(dif>=3){const a=bySize[0];a.placed=true;a.anchor=true;a.rot=0;a.fx=1;a.fy=1}
@@ -1616,13 +1627,13 @@ function gmJig(r,c){Q=null;
 }
 function gmSaveProg(){
   if(!G||G.over)return;
-  GM.save={mode:'jig',lvl:G.cfg.lvl,key:G.key,dif:G.dif,daily:G.cfg.daily||'',title:G.r.title,n:G.total,
+  GM.save={mode:'jig',lvl:G.cfg.lvl,key:G.key,dif:G.dif,cap:G.cfg.cap||0,daily:G.cfg.daily||'',title:G.r.title,n:G.total,
     placed:G.parts.filter(p=>p.placed&&!p.given&&!p.anchor).map(p=>p.id),rot:Object.fromEntries(G.parts.filter(p=>!p.placed).map(p=>[p.id,[((p.rot%360)+360)%360,p.fx,p.fy]])),
     miss:G.miss,hint:G.hint,turns:G.turns,t:Math.round((Date.now()-gmT0)/1000)};
   gmSave()}
 function gmResumeCfg(){
-  const s=GM.save,c={mode:'jig',lvl:s.lvl,dif:s.dif,d:'',t:'',h:'',daily:s.daily||'',resume:1},v=s.key.slice(2);
-  if(s.key[0]==='d')c.d=v;else if(s.key[0]==='t'){c.t=v;c.d=byId[v]?.dt||''}else if(s.key[0]==='h')c.h=v;
+  const s=GM.save,c={mode:'jig',lvl:s.lvl,dif:s.dif,cap:s.cap||0,d:'',t:'',h:'',daily:s.daily||'',resume:1},v=s.key.slice(2);
+  if(s.lvl===1||s.lvl===5)c.d=v;else if(s.lvl===2||s.lvl===4){c.t=v;c.d=byId[v]?.dt||''}else if(s.lvl===3)c.h=v;
   return c}
 function gmLay(){
   const box=$('gmB'),W=box.clientWidth,H=box.clientHeight,sv=$('gmSvg');if(!G||!W||!H)return;
@@ -1633,16 +1644,17 @@ function gmLay(){
   const loose=G.parts.filter(p=>!p.placed).sort((a,b)=>a.rnd-b.rnd),n=Math.max(1,loose.length),
     cols=Math.max(1,Math.round(Math.sqrt(n*tR[2]/tR[3]))),rows=Math.ceil(n/cols),cw=tR[2]/cols,chh=tR[3]/rows,cell=Math.min(cw,chh);
   loose.forEach((p,j)=>{p.sx=tR[0]+((j%cols)+.5)*cw;p.sy=tR[1]+(Math.floor(j/cols)+.5)*chh;p.kT=Math.min(5,cell*.78/Math.max(p.bw*sb,p.bh*sb,1))});
-  G.parts.forEach(p=>{p.tx=G.ox+(p.cx-G.x0)*sb;p.ty=G.oy+(p.cy-G.y0)*sb;p.tol=Math.max(18,Math.min(46,.4*Math.max(p.bw,p.bh)*sb));p.d=gmD(p,p.cx,p.cy,sb);
+  G.parts.forEach(p=>{p.tx=G.ox+(p.cx-G.x0)*sb;p.ty=G.oy+(p.cy-G.y0)*sb;p.tol=Math.max(18,Math.min(46,.4*Math.max(p.bw,p.bh)*sb));if(!p.given)p.d=gmD(p,p.cx,p.cy,sb);
     if(p.placed){p.x=p.tx;p.y=p.ty;p.sc=1}else{p.x=p.sx;p.y=p.sy;p.sc=p.kT}});
+  const real=G.parts.filter(p=>!p.given),gv=G.parts.filter(p=>p.given);   // pre-placed pieces are one flat shape, not hundreds of draggable ones
   const pc=p=>`<g class="gp${p.placed?' done':''}" data-i="${p.i}" style="${gmTf(p)}"><path d="${p.d}" style="fill:${p.col}"/>${p.placed&&p.bw*sb>=38&&!p.given?`<text>${esc(gmName(p))}</text>`:''}</g>`,
-    slots=G.dif===0?G.parts.map(p=>`<path class="slot" d="${gmD(p,G.x0,G.y0,sb)}"/>`).join(''):G.dif<3?G.parts.map(p=>`<path class="sil" d="${gmD(p,G.x0,G.y0,sb)}"/>`).join(''):
+    slots=G.dif===0?real.map(p=>`<path class="slot" d="${gmD(p,G.x0,G.y0,sb)}"/>`).join(''):G.dif<3?`<path class="sil" d="${real.map(p=>gmD(p,G.x0,G.y0,sb)).join('')}"/>`:
       `<rect class="frame" x="0" y="0" width="${(G.pw*sb).toFixed(1)}" height="${(G.ph*sb).toFixed(1)}" rx="6"/>`;
   sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
   sv.innerHTML=`<rect class="gmT" x="${tR[0]}" y="${tR[1]}" width="${tR[2]}" height="${tR[3]}" rx="14"/>`+
     `<g transform="translate(${G.ox.toFixed(1)} ${G.oy.toFixed(1)})" id="gmS">${slots}</g>`+
-    `<g id="gmDn">${G.parts.filter(p=>p.placed).map(pc).join('')}</g><g id="gmLs">${G.parts.filter(p=>!p.placed).map(pc).join('')}</g>`;
-  G.parts.forEach(p=>{p.g=sv.querySelector(`[data-i="${p.i}"]`)});
+    `<g id="gmDn">${gv.length?`<path class="gdn" transform="translate(${G.ox.toFixed(1)} ${G.oy.toFixed(1)})" d="${gv.map(p=>gmD(p,G.x0,G.y0,sb)).join('')}"/>`:''}${real.filter(p=>p.placed).map(pc).join('')}</g><g id="gmLs">${real.filter(p=>!p.placed).map(pc).join('')}</g>`;
+  real.forEach(p=>{p.g=sv.querySelector(`[data-i="${p.i}"]`)});
 }
 const gmTf=p=>`transform:translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) rotate(${p.rot||0}deg) scale(${p.sc*p.fx},${p.sc*p.fy})`;
 const gmPos=p=>{p.g.style.transform=gmTf(p).slice(10)};
@@ -1707,7 +1719,7 @@ function gmQuiz(r,c){G=null;
   const ps=r.parts.filter(p=>p.n&&p.n!=='Unnamed area');
   if(ps.length<4){gmClose();toast('That area has too few named pieces for a quiz.');return}
   const geo=gmGeo(r.parts);
-  Q={r,cfg:c,ps,geo,rounds:gmSh(ps).slice(0,10),i:0,ok:0,streak:0,top:0};
+  Q={r,cfg:c,ps,geo,rounds:gmSh(c.lvl>=4?ps.slice().sort((a,b)=>b.area-a.area).slice(0,Math.max(10,Math.ceil(ps.length*(c.lvl===5?.25:.5)))):ps).slice(0,10),i:0,ok:0,streak:0,top:0};
   gmT0=Date.now();clearInterval(gmIv);gmIv=setInterval(gmTick,1000);gmTick();
   $('gmTi').textContent=r.title;$('gmSu').textContent=(c.mode==='find'?'Find the ':'Name the ')+GPL[c.lvl]+'s';gmRound();
 }
@@ -1721,7 +1733,7 @@ function gmRound(){
     return}
   const o=gmSh([p,...gmSh(q.ps.filter(x=>x!==p&&x.n!==p.n)).slice(0,3)]);q.o=o;
   $('gmQ').innerHTML=head+
-    `<svg viewBox="${vb}" class="gmqv" role="img" aria-label="Map with one area highlighted">${q.r.parts.map(x=>`<path class="${x===p?'tg':'ot'}" d="${x.dq??=gmD(x,0,0,1)}"/>`).join('')}</svg>`+
+    `<svg viewBox="${vb}" class="gmqv" role="img" aria-label="Map with one area highlighted"><path class="ot" d="${q.r.parts.filter(x=>x!==p).map(x=>x.dq??=gmD(x,0,0,1)).join('')}"/><path class="tg" d="${p.dq??=gmD(p,0,0,1)}"/></svg>`+
     `<p class="gmqq">Which ${GPL[c.lvl]} is highlighted?</p><div class="gmo">${o.map((x,j)=>`<button data-qo="${j}">${esc(gmName(x))}</button>`).join('')}</div>`;
 }
 $('gmQ').addEventListener('click',e=>{if(!Q||Q.lock)return;const b=e.target.closest('[data-qo]'),f=e.target.closest('[data-pi]');if(!b&&!f)return;Q.lock=true;let ok;
@@ -1742,7 +1754,7 @@ let gmLast='';
 const gmBuzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
 const gmDay=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const gmDailyLvl=()=>[1,2,0,3,1,2,3][Math.floor(new Date().setHours(0,0,0,0)/864e5)%7];
-function gmStats(){const b=GM.best,k=Object.keys(b);return{done:GM.done||0,lv:new Set(k.filter(x=>x.startsWith('jig')).map(x=>x.split('|')[1])).size,perfect:k.some(x=>!x.startsWith('jig')&&b[x].s2>=10),expert:k.some(x=>x.startsWith('jig')&&x.endsWith('|3')),streak:Math.max(GM.top||0,GM.streak||0)}}
+function gmStats(){const b=GM.best,k=Object.keys(b);return{done:GM.done||0,lv:new Set(k.filter(x=>x.startsWith('jig')).map(x=>x.split('|')[1]).filter(l=>l<4)).size,perfect:k.some(x=>!x.startsWith('jig')&&b[x].s2>=10),expert:k.some(x=>x.startsWith('jig')&&x.endsWith('|3')),streak:Math.max(GM.top||0,GM.streak||0)}}
 function pzBadges(){let s={done:0,lv:0,perfect:false,expert:false,streak:0};try{s=gmStats()}catch(e){}
   return[['pz1','Puzzle piece','Solve your first map puzzle',s.done,1,'PZ'],['pz10','Puzzle fan','Finish 10 map puzzles',s.done,10,'P10'],['pzc','Cartographer','Solve a jigsaw at all 4 levels',s.lv,4,'4L'],['pzs','Sharp eye','Score 10 out of 10 in a name or find round',s.perfect?1:0,1,'10'],['pzd','Daily habit','Finish the daily puzzle 3 days in a row',s.streak,3,'D3'],['pzx','Expert mapper','Finish an Expert jigsaw',s.expert?1:0,1,'EX']]}
 const gmBadgeSet=()=>{try{return new Set(badges().filter(b=>b.ok).map(b=>b.id))}catch(e){return null}};
@@ -1754,7 +1766,7 @@ function gmResult(stars,title,rows,note,share){
   $('gmR').innerHTML=conf+`<div class="gmcard"><div class="gmstars" aria-label="${stars} of 3 stars">${'★'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div><h2>${esc(title)}</h2><p class="muted">${esc((G||Q).r.title)}</p>
     <div class="gmrows">${rows.map(([a,b])=>`<div><b>${esc(b)}</b><small>${a}</small></div>`).join('')}</div><p>${esc(note)}</p>
     <div class="row"><button class="btn ghost" data-gr="menu">Close</button><button class="btn ghost" data-gr="share">Share</button></div>
-    <div class="row" style="margin-top:8px">${c.lvl<3?'<button class="btn ghost" data-gr="next">Next level</button>':''}<button class="btn vi" data-gr="again">${c.daily?'Practise':'Play again'}</button></div></div>`;
+    <div class="row" style="margin-top:8px">${c.lvl<5?'<button class="btn ghost" data-gr="next">Next level</button>':''}<button class="btn vi" data-gr="again">${c.daily?'Practise':'Play again'}</button></div></div>`;
   gmBuzz(stars>=2?[20,40,20,40,60]:20);
 }
 $('gmR').addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(!b)return;const c=(G||Q).cfg,a=b.dataset.gr,base={...c,daily:''};
