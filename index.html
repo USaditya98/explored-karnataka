@@ -717,6 +717,17 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .thgrid small{font-size:12px;color:var(--mute);line-height:1.3}
 .thgrid button.on b::after{content:' \2713';color:var(--act)}
 @media(min-width:600px){.thgrid{grid-template-columns:repeat(3,1fr)}}
+
+/* how to install */
+.inst{background:linear-gradient(135deg,var(--aci),var(--card));border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 14px;box-shadow:0 2px 4px var(--shc),0 8px 22px var(--shc)}
+.inst[hidden]{display:none}
+.inst .ih b{display:block;font:800 17px Outfit,Inter,sans-serif;color:var(--act)}
+.inst .ih small{display:block;color:var(--mute);font-size:13px;margin:2px 0 10px}
+.inst .inow{width:100%;margin-bottom:10px}
+.inst .seg{margin-bottom:8px}
+.isteps{margin:0;padding-left:22px;display:grid;gap:8px;font-size:14px;line-height:1.45}
+.isteps li::marker{font-weight:800;color:var(--act)}
+.isv{display:inline-block;vertical-align:-4px;width:18px;height:18px;fill:none;stroke:var(--act);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body data-tab="mapV">
@@ -844,6 +855,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
   </div></section>
   <section class="view" id="setV"><div class="pad">
     <h2>Settings</h2>
+    <div class="inst" id="instCard" hidden></div>
     <h3 class="sh">Theme</h3>
     <p class="thn">Changes the header, buttons, tab bar, map colours, game and celebrations everywhere.</p>
     <div class="thgrid" id="thGrid" role="radiogroup" aria-label="Theme"></div>
@@ -2682,9 +2694,31 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){chkUpd();
 $('updGo').onclick=()=>{$('updGo').disabled=true;$('updGo').textContent='Updating…';location.reload()};
 $('updNo').onclick=()=>{updHide=true;$('updBar').hidden=true};
 let DEFER=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;$('instBtn').hidden=false});
-$('instBtn').onclick=async()=>{if(!DEFER)return;DEFER.prompt();try{await DEFER.userChoice}catch(e){}DEFER=null;$('instBtn').hidden=true};
-window.addEventListener('appinstalled',()=>{$('instBtn').hidden=true;toast('Installed! Open Explored Karnataka from your home screen')});
+const UA=navigator.userAgent,IS_IOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),IS_AND=/Android/.test(UA);
+const IOS_OTHER=IS_IOS&&/CriOS|FxiOS|EdgiOS|OPiOS|GSA/.test(UA);
+const isInstalled=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+let INPLAT=IS_IOS?'ios':IS_AND?'and':'pc';
+const SHARE_SVG='<svg class="isv" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M6 11v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8"/></svg>';
+const instSteps=p=>{
+  if(p==='ios')return(IOS_OTHER?'<li><b>Open this page in Safari.</b> Adding to the home screen only works from Safari on iPhone. Copy the address and paste it into Safari.</li>':'')+
+    '<li>Tap the <b>Share</b> button '+SHARE_SVG+' at the bottom of Safari.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The Explored Karnataka icon appears on your home screen.</li><li>Open it from there: it runs full screen, like an app.</li>';
+  if(p==='and')return(DEFER?'':'')+'<li>Tap the <b>⋮</b> menu at the top right of Chrome.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</li><li>Tap <b>Install</b>. The icon appears on your home screen and in your app list.</li><li>Open it from there: it runs full screen, like an app.</li>';
+  return'<li>In Chrome or Edge, look for the <b>install</b> icon at the right end of the address bar, or open the <b>⋮</b> menu and choose <b>Install Explored Karnataka</b>.</li><li>Confirm. It opens in its own window and can be pinned to the taskbar or dock.</li><li>Safari on Mac: <b>File &gt; Add to Dock</b>.</li>'};
+function instHTML(){const P=[['ios','iPhone'],['and','Android'],['pc','Computer']];
+  return'<div class="ih"><b>Install the app</b><small>Full screen, its own icon, and it works without internet.</small></div>'+
+  (DEFER?'<button class="btn vi inow">Install now</button>':'')+
+  '<div class="seg instseg">'+P.map(([k,n])=>'<button data-p="'+k+'" class="'+(k===INPLAT?'on':'')+'">'+n+'</button>').join('')+'</div>'+
+  '<ol class="isteps">'+instSteps(INPLAT)+'</ol>'}
+async function instNow(){if(!DEFER)return false;DEFER.prompt();try{await DEFER.userChoice}catch(e){}DEFER=null;$('instBtn').hidden=true;instDraw();return true}
+function instDraw(){const c=$('instCard');if(isInstalled()){c.hidden=true;return}c.hidden=false;c.innerHTML=instHTML()}
+document.addEventListener('click',e=>{
+  const sg=e.target.closest('.instseg [data-p]');if(sg){INPLAT=sg.dataset.p;instDraw();const so=document.querySelector('#sheet .inst');if(so)so.innerHTML=instHTML();return}
+  if(e.target.closest('.inow')){instNow();return}
+  if(e.target.closest('.instclose'))closeS()});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;if(!isInstalled())$('instBtn').hidden=false;instDraw()});
+$('instBtn').onclick=async()=>{if(DEFER){await instNow();return}openS('<div class="inst">'+instHTML()+'</div><button class="btn ghost instclose" style="width:100%;margin-top:12px">Close</button>')};
+if(IS_IOS&&!isInstalled())$('instBtn').hidden=false;
+window.addEventListener('appinstalled',()=>{$('instBtn').hidden=true;instDraw();toast('Installed! Open Explored Karnataka from your home screen')});
 window.addEventListener('offline',()=>toast('You are offline · saved maps still work'));
 window.addEventListener('online',()=>toast('Back online'));
 // offline districts
@@ -2806,7 +2840,7 @@ $('tripList').addEventListener('click',e=>{const b=e.target.closest('[data-trip]
   if(b.dataset.trip==='del'){TRK.splice(i,1);saveTrk();drawTracks();tripsDraw()}});
 function thDraw(){const cur=KT.id();$('thGrid').innerHTML=KT.T.map(t=>`<button role="radio" aria-checked="${t.id===cur}" data-th="${t.id}" class="${t.id===cur?'on':''}"><i class="thp" style="background:linear-gradient(135deg,${t.g1},${t.g2})"><u style="background:${t.vi2[0]}"></u></i><b>${t.n}</b><small>${t.d}</small></button>`).join('')}
 $('thGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;KT.set(b.dataset.th);thDraw();toast(KT.cur().n+' theme')});
-function stDraw(){thDraw();
+function stDraw(){thDraw();instDraw();
   $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkAuto').checked=ST.bkAuto;$('stBkN').value=String(ST.bkEvery);bkPersist(false);
   for(const[id,key]of[['stFog','fog'],['stPin','pin']])document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-ST[key])<.01));
   svg.style.setProperty('--fogo',ST.fog);bkStat();tripsDraw();
