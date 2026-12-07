@@ -2,10 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Explored Karnataka</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#075e54">
+<script>
+/* Themes: one table drives the CSS variables, the status-bar colour, the share card and the settings picker.
+   Pairs are [light, dark]. */
+window.KT=(function(){
+  const T=[
+  {id:'forest',n:'Forest',d:'Western Ghats green with gold',g1:'#075e54',g2:'#0f9b78',gl:'#ffd25a',sh:'10,50,40',
+    vi:['#0b8a6a','#2bbf94'],vt:['#0b6b5d','#5fd8b4'],vi2:['#f5b301','#eeab12'],vi3:['#dff3ec','#12332b'],act:['#0b6b5d','#5fd8b4'],aci:['#dff3ec','#12332b'],
+    mvs:['#b97f00','#ffd25a'],mv3:['#fdf0c4','#3d3110'],cD:['#d4440f','#ff8a5c'],cT:['#3c5951','#bcd3ca'],bg:['#f4f8f6','#0a1210'],line:['#e0e9e5','#21302b']},
+  {id:'karnataka',n:'Karnataka',d:'Red and yellow of the state flag',g1:'#a50f1e',g2:'#e8321f',gl:'#ffd84d',sh:'90,20,10',
+    vi:['#d42a1e','#ff6a55'],vt:['#b4141f','#ff8a7a'],vi2:['#ffc800','#ffc800'],vi3:['#fde6e3','#3a1412'],act:['#b4141f','#ff8a7a'],aci:['#fde6e3','#3a1412'],
+    mvs:['#9c1018','#ffd84d'],mv3:['#fff0b3','#40300a'],cD:['#8a1018','#ffb347'],cT:['#5a4a3a','#d8cbb8'],bg:['#fbf6ee','#140d0b'],line:['#ecdfd2','#33231f']},
+  {id:'water',n:'Water',d:'Rivers, lakes and the coast',g1:'#0a4f8f',g2:'#19a7c9',gl:'#8fe3ff',sh:'10,50,90',
+    vi:['#1583c4','#3fa9e0'],vt:['#0a62a8','#6cc7f5'],vi2:['#22c3e6','#2dc5e8'],vi3:['#dff0fa','#0f2a3d'],act:['#0a62a8','#6cc7f5'],aci:['#dff0fa','#0f2a3d'],
+    mvs:['#0a5a8a','#9be9ff'],mv3:['#d6f3fb','#0e3040'],cD:['#0b3d75','#7cc4f0'],cT:['#37566b','#b6d0df'],bg:['#f2f8fb','#08121a'],line:['#dbe8ef','#1d2e3a']},
+  {id:'hills',n:'Hills',d:'Misty blue ridges, sunrise orange',g1:'#38406e',g2:'#6b7fc2',gl:'#ffc58a',sh:'30,35,90',
+    vi:['#5566b8','#8b9cf0'],vt:['#3d4a94','#a5b4f5'],vi2:['#ff9a3c','#ff9f45'],vi3:['#e6e9f8','#1a1e3a'],act:['#3d4a94','#a5b4f5'],aci:['#e6e9f8','#1a1e3a'],
+    mvs:['#a84f00','#ffc58a'],mv3:['#ffe9d2','#40260f'],cD:['#5a3d8a','#c4a8ff'],cT:['#4a5068','#c3c8da'],bg:['#f4f5fa','#0c0e18'],line:['#e1e4f0','#252a40']},
+  {id:'wildlife',n:'Wildlife',d:'Tiger orange and bark brown',g1:'#2b2118',g2:'#c2581a',gl:'#ffb347',sh:'60,30,10',
+    vi:['#d9631a','#ff8a45'],vt:['#b3480f','#ff9a5c'],vi2:['#ff8a00','#ff9a1a'],vi3:['#fbe8d8','#33200f'],act:['#b3480f','#ff9a5c'],aci:['#fbe8d8','#33200f'],
+    mvs:['#5a2e00','#ffd08a'],mv3:['#ffe5c2','#40260a'],cD:['#2b2118','#ffb877'],cT:['#5c4a3a','#d6c6b2'],bg:['#f9f5ef','#100c08'],line:['#ebe1d3','#30251b']},
+  {id:'heritage',n:'Heritage',d:'Sandstone and temple maroon',g1:'#5b3a1e',g2:'#c98a2b',gl:'#ffc861',sh:'80,50,10',
+    vi:['#b4761a','#e0a040'],vt:['#8a5a14','#e8b365'],vi2:['#b5303a','#e0525c'],vi3:['#f6ead6','#33250f'],act:['#8a5a14','#e8b365'],aci:['#f6ead6','#33250f'],
+    mvs:['#7d1822','#ffb3b8'],mv3:['#fbe0e2','#401418'],cD:['#7d1822','#ff9aa0'],cT:['#6b5a46','#d9cbb6'],bg:['#faf5ec','#120e08'],line:['#eadfcb','#322819']}
+  ];
+  const ld=p=>'light-dark('+p[0]+','+p[1]+')';
+  const css=T.filter(t=>t.id!=='forest').map(t=>':root[data-ptheme='+t.id+']{--g1:'+t.g1+';--g2:'+t.g2+';--gl:'+t.gl+';--vi:'+ld(t.vi)+';--vt:'+ld(t.vt)+';--vi2:'+ld(t.vi2)+';--vi3:'+ld(t.vi3)+';--act:'+ld(t.act)+';--aci:'+ld(t.aci)+';--mvs:'+ld(t.mvs)+';--mv3:'+ld(t.mv3)+';--cD:'+ld(t.cD)+';--cT:'+ld(t.cT)+';--bg:'+ld(t.bg)+';--line:'+ld(t.line)+';--shc:light-dark(rgba('+t.sh+',.13),rgba(0,0,0,.55))}').join('\n');
+  const st=document.createElement('style');st.id='thm';st.textContent=css;document.head.appendChild(st);
+  let id='forest';try{id=localStorage.getItem('ka-theme')||'forest'}catch(e){}
+  if(!T.some(t=>t.id===id))id='forest';
+  const cur=()=>T.find(t=>t.id===id)||T[0];
+  function apply(){document.documentElement.dataset.ptheme=id;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=cur().g1}
+  function set(n){if(!T.some(t=>t.id===n))return;id=n;try{localStorage.setItem('ka-theme',n)}catch(e){}apply()}
+  apply();
+  return{T,cur,set,id:()=>id}
+})();
+</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -564,7 +600,7 @@ input.f:focus,textarea.f:focus,.exrow select:focus,.focus select:focus{outline:0
 
 
 /* ===== colour: one palette, Western Ghats green with gold for what you have explored ===== */
-:root{--g1:#075e54;--g2:#0f9b78;--act:light-dark(#0b6b5d,#5fd8b4);--aci:light-dark(#dff3ec,#12332b);--mvs:light-dark(#b97f00,#ffd25a);--mv3:light-dark(#fdf0c4,#3d3110);--shc:light-dark(rgba(10,50,40,.12),rgba(0,0,0,.55))}
+:root{--gl:#ffd25a;--g1:#075e54;--g2:#0f9b78;--act:light-dark(#0b6b5d,#5fd8b4);--aci:light-dark(#dff3ec,#12332b);--mvs:light-dark(#b97f00,#ffd25a);--mv3:light-dark(#fdf0c4,#3d3110);--shc:light-dark(rgba(10,50,40,.12),rgba(0,0,0,.55))}
 header{background:radial-gradient(120% 170% at 0% 0%,rgba(255,255,255,.22),transparent 55%),linear-gradient(115deg,var(--g1),var(--g2))}
 @media(max-width:959px){header{box-shadow:0 8px 24px color-mix(in srgb,var(--g1) 40%,transparent)}}
 .gmh{background:linear-gradient(115deg,var(--g1),var(--g2));box-shadow:0 8px 24px color-mix(in srgb,var(--g1) 40%,transparent)}
@@ -600,7 +636,7 @@ nav button:not(.on) svg{opacity:.7}
 @keyframes gmshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .burst{pointer-events:none}
 .burst .ring{fill:none;stroke:var(--g2);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:gmring .6s ease-out forwards}
-.burst .spk{fill:#f5b301;animation:gmspk .6s ease-out forwards}
+.burst .spk{fill:var(--gl);animation:gmspk .6s ease-out forwards}
 @keyframes gmring{from{transform:scale(.3);opacity:.95}to{transform:scale(4.5);opacity:0}}
 @keyframes gmspk{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 .gp.wave path{animation:gmwave .75s ease var(--wd,0ms) both}
@@ -625,25 +661,25 @@ nav button:not(.on) svg{opacity:.7}
 /* two areas joined, and a badge earned */
 .seam{pointer-events:none}
 .seam .sg,.seam .sc{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:gmseam 1.5s ease-out forwards}
-.seam .sg{stroke:#ffd25a;stroke-width:10;stroke-opacity:.55}.seam .sc{stroke:#fff;stroke-width:3.5}
+.seam .sg{stroke:var(--gl);stroke-width:10;stroke-opacity:.55}.seam .sc{stroke:#fff;stroke-width:3.5}
 @keyframes gmseam{0%{stroke-dashoffset:1;opacity:1}45%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 .seam .spk{fill:#fff;animation:gmspk .8s ease-out both}
 .seam text{font:800 13px Outfit,Inter,sans-serif;text-anchor:middle;fill:#fff;stroke:rgba(8,40,30,.9);stroke-width:4px;paint-order:stroke;transform-box:fill-box;transform-origin:center;animation:gmjt 1.7s ease-out forwards}
 @keyframes gmjt{0%{opacity:0;transform:translateY(8px) scale(.8)}18%{opacity:1;transform:translateY(0) scale(1.06)}80%{opacity:1;transform:translateY(-4px)}100%{opacity:0;transform:translateY(-16px)}}
 .gp.join path{animation:gmjoin .85s ease}
-@keyframes gmjoin{35%{filter:brightness(1.55) drop-shadow(0 0 8px #ffd25a)}}
+@keyframes gmjoin{35%{filter:brightness(1.55) drop-shadow(0 0 8px var(--gl))}}
 .bpop{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(6,18,14,.7);overflow:hidden;cursor:pointer;animation:fade .3s ease}
 .bpop.out{opacity:0;transition:opacity .3s ease}
-.bpop .rays{position:absolute;width:150vmax;height:150vmax;left:50%;top:50%;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(rgba(245,179,1,.3) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 42%);mask:radial-gradient(circle,#000 0,transparent 42%);animation:bspin 16s linear infinite}
+.bpop .rays{position:absolute;width:150vmax;height:150vmax;left:50%;top:50%;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(color-mix(in srgb,var(--gl) 30%,transparent) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 42%);mask:radial-gradient(circle,#000 0,transparent 42%);animation:bspin 16s linear infinite}
 @keyframes bspin{to{transform:rotate(360deg)}}
 .bpop .bc{position:relative;text-align:center;color:#fff;padding:0 24px;max-width:340px}
-.bpop .med{position:relative;width:160px;height:160px;margin:0 auto 14px;animation:bmed 1s var(--spring) backwards,bglow 2s 1s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(245,179,1,.75))}
+.bpop .med{position:relative;width:160px;height:160px;margin:0 auto 14px;animation:bmed 1s var(--spring) backwards,bglow 2s 1s ease-in-out infinite;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--gl) 75%,transparent))}
 .bpop .med svg{width:100%;height:100%}
 @keyframes bmed{from{transform:scale(0) rotate(-200deg);opacity:0}}
-@keyframes bglow{50%{filter:drop-shadow(0 0 38px rgba(255,210,90,.95))}}
-.bpop .sp{position:absolute;left:50%;top:50%;margin:-10px 0 0 -8px;font-style:normal;font-size:20px;line-height:1;color:#ffd25a;opacity:0;animation:bsp 1.4s ease-out infinite}
+@keyframes bglow{50%{filter:drop-shadow(0 0 38px color-mix(in srgb,var(--gl) 95%,transparent))}}
+.bpop .sp{position:absolute;left:50%;top:50%;margin:-10px 0 0 -8px;font-style:normal;font-size:20px;line-height:1;color:var(--gl);opacity:0;animation:bsp 1.4s ease-out infinite}
 @keyframes bsp{0%{opacity:0;transform:rotate(var(--a)) translateY(-70px) scale(.2)}40%{opacity:1;transform:rotate(var(--a)) translateY(-104px) scale(1.2)}100%{opacity:0;transform:rotate(var(--a)) translateY(-124px) scale(.4)}}
-.bpop .k{display:block;letter-spacing:.22em;text-transform:uppercase;font:700 12px Inter,sans-serif;color:#ffd25a;animation:rise .5s .5s var(--ease) backwards}
+.bpop .k{display:block;letter-spacing:.22em;text-transform:uppercase;font:700 12px Inter,sans-serif;color:var(--gl);animation:rise .5s .5s var(--ease) backwards}
 .bpop h3{font:800 30px/1.1 Outfit,sans-serif;margin:6px 0 4px;animation:rise .5s .62s var(--ease) backwards}
 .bpop p{margin:0;opacity:.92;animation:rise .5s .74s var(--ease) backwards}
 .bpop .tap{display:block;margin-top:22px;font:500 12px Inter,sans-serif;opacity:.6;animation:fade .6s 1.6s backwards}
@@ -660,6 +696,27 @@ nav button:not(.on) svg{opacity:.7}
 .adv .adv{margin-top:6px;border-top:0;padding-top:0}
 .adv>.filt{margin-bottom:6px}
 .lyr .adv{margin-top:8px}
+
+/* feels like an installed app: no rubber-band or pull-to-refresh, no text selection on controls, room for the notch and the home bar */
+html,body{overscroll-behavior:none;background:var(--bg)}
+header{padding-top:calc(12px + env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header,nav,button,.btn,.chipb,.tabs,.grab,.lyr h4,.card h3{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,svg{-webkit-user-drag:none}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+@media (display-mode:standalone){body{-webkit-tap-highlight-color:transparent}}
+
+/* theme picker */
+.thn{margin:-4px 0 10px;color:var(--mute);font-size:13px}
+.thgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:6px}
+.thgrid button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit;box-shadow:0 2px 4px var(--shc);transition:transform .18s var(--ease),border-color .2s,box-shadow .25s}
+.thgrid button:active{transform:scale(.97)}
+.thgrid button.on{border-color:var(--g2);box-shadow:0 0 0 3px color-mix(in srgb,var(--g2) 25%,transparent),0 6px 16px var(--shc)}
+.thgrid .thp{position:relative;display:block;width:100%;height:46px;border-radius:10px;margin-bottom:6px;overflow:hidden}
+.thgrid .thp u{position:absolute;right:10px;bottom:-14px;width:34px;height:34px;border-radius:50%;border:3px solid var(--card);text-decoration:none}
+.thgrid b{font:700 15px Outfit,Inter,sans-serif}
+.thgrid small{font-size:12px;color:var(--mute);line-height:1.3}
+.thgrid button.on b::after{content:' \2713';color:var(--act)}
+@media(min-width:600px){.thgrid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body data-tab="mapV">
@@ -787,6 +844,9 @@ nav button:not(.on) svg{opacity:.7}
   </div></section>
   <section class="view" id="setV"><div class="pad">
     <h2>Settings</h2>
+    <h3 class="sh">Theme</h3>
+    <p class="thn">Changes the header, buttons, tab bar, map colours, game and celebrations everywhere.</p>
+    <div class="thgrid" id="thGrid" role="radiogroup" aria-label="Theme"></div>
     <h3 class="sh">Visits</h3>
     <div class="sset">
       <label class="row2"><span><b>Double-tap to mark</b><small>Double-tap a village or ward on the map to mark it visited. A single tap still opens the place.</small></span><input type="checkbox" class="sw2" id="stDbl"></label>
@@ -1246,6 +1306,8 @@ function tab(id){let nb=id;document.body.dataset.tab=id;try{if(id==='exV'&&XT===
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===nb));document.body.dataset.tab=nb}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){if(b.dataset.tab==='game'){exShow('game');tab('exV');$('exV').scrollTop=0;return}
     if(b.dataset.tab==='exV'&&XT==='game')exShow('for');tab(b.dataset.tab);if(b.dataset.tab==='exV')exShow();if(b.dataset.tab==='listV')vShow()}});
+// home-screen shortcuts (?tab=game / ?tab=listV) open that tab once the app has loaded
+const QTAB=new URLSearchParams(location.search).get('tab');if(QTAB)addEventListener('load',()=>setTimeout(()=>{const b=document.querySelector('nav [data-tab="'+QTAB+'"]');if(b)b.click()},900));
 function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('show');void t.offsetWidth;t.classList.add('show');clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove('show'),3000)}
 $('zin').onclick=()=>zoom(1/1.5,undefined,undefined,1);$('zout').onclick=()=>zoom(1.5,undefined,undefined,1);$('zall').onclick=fitAll;$('zblr').onclick=fitBLR;
 $('tapBtn').onclick=()=>setMode(true);$('hintX').onclick=()=>setMode(false);$('coordBtn').onclick=()=>{setMode(false);coordSheet()};
@@ -1441,10 +1503,10 @@ async function shareCard(){
   try{await Promise.all([...new Set(s.vv.map(i=>V[i].tk))].map(t=>loadTile(t)));}catch(e){}
   try{await document.fonts.ready}catch(e){}
   const W=1080,H=story?1920:1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  const VI='#b97f00',VI2='#f5b301',VI3='#fdf0c4',INK='#0f1f1a',MUTE='#5b6d66';
+  const TH=KT.cur(),VI=TH.mvs[0],VI2=TH.vi2[0],VI3=TH.mv3[0],INK='#0f1f1a',MUTE='#5b6d66';
   const box=(X,Y,w,h,r,fill)=>{x.fillStyle=fill;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);x.fill()};
   x.fillStyle='#f4f8f6';x.fillRect(0,0,W,H);
-  {const hg=x.createLinearGradient(0,0,W,300);hg.addColorStop(0,'#075e54');hg.addColorStop(1,'#0f9b78');x.fillStyle=hg;x.fillRect(0,0,W,300)}
+  {const hg=x.createLinearGradient(0,0,W,300);hg.addColorStop(0,TH.g1);hg.addColorStop(1,TH.g2);x.fillStyle=hg;x.fillRect(0,0,W,300)}
   const pc=TOTAL?s.a/TOTAL*100:0,pcs=pc>0&&pc<.1?pc.toFixed(3):pc<1?pc.toFixed(2):pc.toFixed(1);
   x.fillStyle='#fff';x.font='600 40px Inter, sans-serif';x.fillText("I've explored",64,96);
   x.font='800 130px Outfit, sans-serif';x.fillText(pcs+'%',58,222);
@@ -1504,9 +1566,9 @@ async function distCard(dn){
   const nv=tk.reduce((a,t)=>a+(t.nv||0),0),tv=tk.filter(t=>V[t.id]||s.pv.has(t.id)).length,area=tk.reduce((a,t)=>a+t.a,0);
   const its=allPlaces().filter(p=>byId[p.it.t]?.dt===dn),pd=its.filter(p=>itemDone(p.it)).length;
   const W=1080,H=story?1920:1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  const VI='#b97f00',VI2='#f5b301',VI3='#fdf0c4',INK='#0f1f1a',MUTE='#5b6d66';
+  const TH=KT.cur(),VI=TH.mvs[0],VI2=TH.vi2[0],VI3=TH.mv3[0],INK='#0f1f1a',MUTE='#5b6d66';
   const box=(X,Y,w,h,r,fill)=>{x.fillStyle=fill;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);x.fill()};
-  x.fillStyle='#f4f8f6';x.fillRect(0,0,W,H);{const hg=x.createLinearGradient(0,0,W,300);hg.addColorStop(0,'#075e54');hg.addColorStop(1,'#0f9b78');x.fillStyle=hg;x.fillRect(0,0,W,300)}
+  x.fillStyle='#f4f8f6';x.fillRect(0,0,W,H);{const hg=x.createLinearGradient(0,0,W,300);hg.addColorStop(0,TH.g1);hg.addColorStop(1,TH.g2);x.fillStyle=hg;x.fillRect(0,0,W,300)}
   x.fillStyle='#fff';x.font='600 36px Inter, sans-serif';x.fillText("I've been exploring",64,84);
   x.font='800 112px Outfit, sans-serif';x.fillText(d.n,58,196,W-120);
   x.font="600 44px Inter, 'Noto Sans Kannada', sans-serif";x.fillText((d.k?d.k+'  ·  ':'')+'Karnataka',64,262,W-128);
@@ -2742,7 +2804,9 @@ $('tripList').addEventListener('click',e=>{const b=e.target.closest('[data-trip]
   if(b.dataset.trip==='show'){tab('mapV');fitB(tripBounds(t.p),1.3);if(!ST.trips)toast('Trip lines are hidden. Turn them on in Settings.')}
   if(b.dataset.trip==='play')tripReplay(i);
   if(b.dataset.trip==='del'){TRK.splice(i,1);saveTrk();drawTracks();tripsDraw()}});
-function stDraw(){
+function thDraw(){const cur=KT.id();$('thGrid').innerHTML=KT.T.map(t=>`<button role="radio" aria-checked="${t.id===cur}" data-th="${t.id}" class="${t.id===cur?'on':''}"><i class="thp" style="background:linear-gradient(135deg,${t.g1},${t.g2})"><u style="background:${t.vi2[0]}"></u></i><b>${t.n}</b><small>${t.d}</small></button>`).join('')}
+$('thGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;KT.set(b.dataset.th);thDraw();toast(KT.cur().n+' theme')});
+function stDraw(){thDraw();
   $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkAuto').checked=ST.bkAuto;$('stBkN').value=String(ST.bkEvery);bkPersist(false);
   for(const[id,key]of[['stFog','fog'],['stPin','pin']])document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-ST[key])<.01));
   svg.style.setProperty('--fogo',ST.fog);bkStat();tripsDraw();
