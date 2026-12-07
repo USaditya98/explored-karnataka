@@ -875,6 +875,11 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .trck{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:14px;border-top:1px solid var(--line)}.trck:first-of-type{border-top:0}.trck input{margin-top:3px;width:18px;height:18px;accent-color:var(--g2);flex:none}
 .trtip{border-top:1px solid var(--line);padding:2px 0}.trtip summary{padding:11px 0;font:700 15px Outfit,Inter,sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.trtip summary::after{content:'+';color:var(--mute)}.trtip[open] summary::after{content:'–'}.trtip summary::-webkit-details-marker{display:none}
 .trtip ul{margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.5;color:var(--mute)}.trtip li{margin:4px 0}
+
+.pkst{display:flex;align-items:center;gap:10px;margin:8px 0}.pkst span{flex:1;color:var(--mute);font-size:13px}.pkst b{min-width:64px;text-align:center;font:700 15px Outfit,Inter,sans-serif}.pkst .btn.sm{width:44px;padding:0;font-size:20px;background:var(--aci);color:var(--act);box-shadow:none}.pkst .btn:disabled{opacity:.4}
+.pkbar{display:flex;align-items:center;gap:10px;margin-top:6px}.pkbar i{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.pkbar u{display:block;height:100%;background:linear-gradient(90deg,var(--g1),var(--g2));text-decoration:none;transition:width .3s}.pkbar span{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.trck span{flex:1}.pkx{margin-left:auto;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:0 6px}
+.pkadd{display:flex;gap:8px;margin-top:6px}.pkadd .kxin{margin:0;flex:1}.pkadd .btn{flex:none}
 </style>
 </head>
 <body data-tab="mapV">
@@ -1077,7 +1082,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 </div>
 <div class="pp kx" id="kx" hidden role="dialog" aria-label="Explorer tools">
   <div class="pph"><button class="gmb" id="kxX" aria-label="Close">✕</button><b id="kxT">Explorer type</b><span></span></div>
-  <div class="seg ppseg" id="kxTabs"><button data-k="ty">Type</button><button data-k="co">Compass</button><button data-k="hi">Hills</button><button data-k="ma">Match</button><button data-k="di">Speak</button><button data-k="he">Here</button><button data-k="tr">Trail</button></div>
+  <div class="seg ppseg" id="kxTabs"><button data-k="ty">Type</button><button data-k="co">Compass</button><button data-k="hi">Hills</button><button data-k="ma">Match</button><button data-k="di">Speak</button><button data-k="he">Here</button><button data-k="tr">Trail</button><button data-k="pk">Pack</button></div>
   <div class="kxb" id="kxB"></div>
 </div>
 <button class="trchip" id="trChip" hidden></button>
@@ -2606,7 +2611,7 @@ fdLoad().then(()=>{try{if(D.length)paint()}catch(e){}}).catch(()=>{});
 
 // ---------- explorer tools: type card, live compass, map match and dialect atlas ----------
 const KXS={tab:'ty',inc:null,rg:'south'};
-const KXT={ty:'Explorer type',co:'Live compass',hi:'Hills near you',ma:'Map match',di:'Dialect atlas',he:'Where am I',tr:'Trail kit'};
+const KXT={ty:'Explorer type',co:'Live compass',hi:'Hills near you',ma:'Map match',di:'Dialect atlas',he:'Where am I',tr:'Trail kit',pk:'Packing list'};
 const KXG=[   // [id, name, blurb, collections it counts]
   ['coast','Coast Hugger','Salt air, sand and sunsets. You follow the Arabian Sea.',['coast','islands']],
   ['ghat','Ghat Wanderer','Mist, waterfalls and winding hill roads are your idea of a good day.',['falls','hills','peaks','caves','adventure']],
@@ -2619,7 +2624,7 @@ function kxOpen(t){if(!D.length){toast('The map is still loading');return}$('kx'
 const kxTop=()=>{try{const t=kxType().top;return t?esc(t.g[1]):'Not yet typed'}catch(e){return'Explorer type'}};
 function kxClose(){$('kx').hidden=true;kxCmpStop();khStop();trWatchStop();trChip();try{speechSynthesis.cancel()}catch(e){}}
 function kxTab(t){if(t!=='co'&&t!=='hi')kxCmpStop();if(t!=='he')khStop();if(t!=='tr')trWatchStop();KXS.tab=t;$('kxT').textContent=KXT[t];$('kxTabs').querySelectorAll('button').forEach(b=>{const on=b.dataset.k===t;b.classList.toggle('on',on);if(on)try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});$('kxB').scrollTop=0;
-  try{({ty:kxDrawType,co:kxDrawCmp,hi:kxDrawHills,ma:kxDrawMatch,di:kxDrawDial,he:kxDrawHere,tr:kxDrawTrail})[t]()}catch(e){$('kxB').innerHTML='<div class="kxc"><b>Something went wrong</b><p>Close this and try again.</p></div>'}}
+  try{({ty:kxDrawType,co:kxDrawCmp,hi:kxDrawHills,ma:kxDrawMatch,di:kxDrawDial,he:kxDrawHere,tr:kxDrawTrail,pk:kxDrawPack})[t]()}catch(e){$('kxB').innerHTML='<div class="kxc"><b>Something went wrong</b><p>Close this and try again.</p></div>'}}
 $('kxX').onclick=kxClose;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('kx').hidden)kxClose()});$('kxTabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)kxTab(b.dataset.k)});
 const kxWrap=(s,n)=>{const o=[];let l='';for(const w of String(s).split(' ')){if(l&&(l+' '+w).length>n){o.push(l);l=w}else l=l?l+' '+w:w}if(l)o.push(l);return o};
@@ -2927,7 +2932,7 @@ function trDrawMain(){const B=$('kxB');TR.view='main';let ck={};try{ck=JSON.pars
   <p class="kxfn">Recording needs the app open. Lower the brightness to save battery. Leaving the app fully may pause it.</p></div>
   <div class="kxc"><b>Before you go</b>${TRCHECK.map((t,i)=>`<label class="trck"><input type="checkbox" data-c="${i}"${ck[i]?' checked':''}><span>${esc(t)}</span></label>`).join('')}<div class="kxrow"><button class="btn" id="trCkClr">Reset the list</button></div></div>
   <div class="kxc"><b>Tips and tricks</b><p>They work with no signal.</p>${TRTIPS.map(g=>`<details class="trtip"><summary>${esc(g[0])}</summary><ul>${g[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}</div>
-  <div class="kxrow"><button class="btn" id="trHere">Where am I and rescue text</button><button class="btn" id="trHills">Hills near me</button></div>`;
+  <div class="kxrow"><button class="btn" id="trHere">Where am I and rescue text</button><button class="btn" id="trHills">Hills near me</button><button class="btn" id="trPack">Packing list</button></div>`;
   const upd=()=>{const v=tb;$('trTb').innerHTML=sun.set<=now?'Sunset has passed.':v>now?`Turn back by <b>${trT(new Date(v))}</b> <small>(${trHM(v-now)} from now)</small>`:`<b>Time to turn back now.</b> <small>Sunset is in ${trHM(left)}.</small>`};upd();trTick();
   $('trDown').onchange=()=>{TR.down=+$('trDown').value;trDrawMain()};
   $('trRem').onclick=()=>{if(!trSetAlarm(tb)){toast('That time has already passed');return}trTick();toast('Reminder set')};
@@ -2937,7 +2942,7 @@ function trDrawMain(){const B=$('kxB');TR.view='main';let ck={};try{ck=JSON.pars
   $('trClr').onclick=()=>{if(confirm('Delete the saved trail?')){TR.pts=[];TR.bi=null;trSave();trDrawMain()}};
   B.querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{ck[c.dataset.c]=c.checked?1:0;try{localStorage.setItem(TCK,JSON.stringify(ck))}catch(e){}});
   $('trCkClr').onclick=()=>{try{localStorage.removeItem(TCK)}catch(e){}trDrawMain()};
-  $('trHere').onclick=()=>kxTab('he');$('trHills').onclick=()=>kxTab('hi');
+  $('trHere').onclick=()=>kxTab('he');$('trHills').onclick=()=>kxTab('hi');$('trPack').onclick=()=>kxTab('pk');
   trWatchStart();trPaint()}
 function trDrawBack(){const B=$('kxB');TR.view='back';trWatchStart();trHeadOn();
   const tk=[];for(let a=0;a<360;a+=30)tk.push(`<line x1="0" y1="-100" x2="0" y2="${a%90?-92:-86}" transform="rotate(${a})"/>`);
@@ -2948,6 +2953,61 @@ function trDrawBack(){const B=$('kxB');TR.view='back';trWatchStart();trHeadOn();
   $('trBk').onclick=()=>{kxCmpStop();trDrawMain()};trPaint()}
 function kxDrawTrail(){trDrawMain()}
 $('trChip').onclick=()=>kxOpen('tr');
+
+
+// ----- 8. packing list: pick the kind of trip, get a list to tick off -----
+const PKK='explored-ka-pack';
+const PKE=[['Every trip',['ID and printed copies of bookings and permits','Phone, charger and a power bank','Cash in small notes (UPI can fail with no signal)','Water bottle','Your own medicines','Emergency contact written on paper','A bag for your own rubbish']]];
+const PKT=[
+ {id:'monsoon',n:'Monsoon trek',tip:'The Western Ghats are slippery and full of leeches from June to September. Streams rise fast after rain, so cross only when you can see the bottom, and check the trek is open before you go.',
+  sec:[['Wear',['Quick-dry clothes, no jeans or heavy cotton','Trekking shoes with a good grip','Socks: {d1} pairs, plus a dry pair kept for the end','Leech socks, or repellent on your socks and shoes','Poncho (keeps your hands free, unlike an umbrella)','Cap or head cover']],
+   ['Carry',['Rain cover for your bag','Dry bags or zip bags for phone, papers and spare clothes','Torch or headlamp, with spare batteries','Whistle','Trekking pole','Towel','Snacks: nuts, dates, glucose biscuits','2 to 3 litres of water, plus purification tablets']],
+   ['Health',['First aid: antiseptic, bandages, blister plasters','ORS and electrolytes','Salt or leech repellent, and a tick-and-leech check at the end']]]},
+ {id:'dry',n:'Dry-season trek',tip:'From November to February the days are clear but the early mornings are cold on the hills, and from March the heat builds fast. Start early and be off the open ground before noon.',
+  sec:[['Wear',['Light full-sleeve top and long trousers for sun and scratches','Sturdy trekking shoes','Socks: {d} pairs','Cap or hat and sunglasses','A warm layer for the early morning and the summit']],
+   ['Carry',['3 litres of water, plus purification tablets','Torch or headlamp','Whistle','Sunscreen','Snacks and energy food','Trekking pole','Power bank']],
+   ['Health',['First aid and blister plasters','ORS and electrolytes','Lip balm']]]},
+ {id:'beach',n:'Beach weekend',tip:'The coast is rough from June to September and swimming is often not safe. At any time, swim only where there are lifeguards or flags, and keep valuables in a waterproof pouch.',
+  sec:[['Wear',['Swimwear: {d} sets','Light cotton clothes: {d} sets','Slippers or flip-flops','Hat and sunglasses','A light shirt to cover up']],
+   ['Carry',['Quick-dry towel','Waterproof pouch for phone and cash','Sunscreen (SPF 30 or more)','Mosquito repellent','Bag that sand will not ruin','Charger and power bank']],
+   ['Health',['Aloe or after-sun lotion','Motion-sickness tablets if you take a boat','ORS']]]},
+ {id:'temple',n:'Temple tour',tip:'Many temples have a dress code, and a few ask men to remove a shirt or wear a dhoti. Photography is usually not allowed inside the sanctum. Granite floors get very hot by midday.',
+  sec:[['Wear',['Modest clothes covering shoulders and knees: {d} sets','Slip-off footwear, easy to leave outside','Socks for hot stone floors','A scarf or dupatta for covering your head or shoulders']],
+   ['Carry',['A small bag: big bags are often not allowed','Small change for offerings and for shoe keeping','Water bottle','Hand sanitiser and wipes','Phone locker key or a pouch for your phone','A light shawl for cool halls and early mornings']],
+   ['Plan',['Check opening hours and any closed hours at midday','Check if there is a dress code or an entry fee','Start early to avoid the heat and the crowds']]]},
+ {id:'wildlife',n:'Wildlife safari',tip:'Wear dull greens, browns and khaki, not white or bright colours, and no strong perfume. Plastic is banned in many forests. Never leave the vehicle, feed animals or make noise.',
+  sec:[['Wear',['Full-sleeve cotton clothes in dull green, brown or khaki: {d} sets','Hat or cap','Comfortable closed shoes','A windcheater or light jacket for the cold open-jeep mornings']],
+   ['Carry',['Binoculars','Camera with a zoom lens, spare card and battery','Insect repellent and sunscreen','Water in a reusable bottle, no plastic wrappers','Power bank','Torch for the lodge at night']],
+   ['Plan',['Book safari slots in advance, they fill up','Carry the ID used for the booking','Follow your guide and the forest rules']]]},
+ {id:'hill',n:'Hill-station stay',tip:'Hill places such as Coorg and Chikkamagaluru are cool and misty most of the year, and wet from June to September. Roads can be slippery, so allow extra time.',
+  sec:[['Wear',['Light jacket or sweater','Comfortable walking shoes','Clothes for changing weather: {d} sets','Socks: {d} pairs']],
+   ['Carry',['Umbrella or raincoat','Torch for power cuts','Insect repellent (leeches and mosquitoes in the wet months)','Camera or phone with space for photos','Power bank']],
+   ['Health',['Cough and cold medicine','Motion-sickness tablets for the ghat roads','ORS']]]}];
+const pkLoad=()=>{try{const x=JSON.parse(localStorage.getItem(PKK));if(x&&typeof x==='object')return{type:'monsoon',days:2,ticks:{},extra:{},...x}}catch(e){}return{type:'monsoon',days:2,ticks:{},extra:{}}};
+let PKS=pkLoad();const pkSave=()=>{try{localStorage.setItem(PKK,JSON.stringify(PKS))}catch(e){}};
+const pkTxt=t=>t.replace('{d1}',PKS.days+1).replace('{d}',PKS.days);
+function pkItems(){const t=PKT.find(x=>x.id===PKS.type)||PKT[0],secs=[...t.sec,...PKE].map(([h,l])=>({h,items:l.map(x=>({k:t.id+'|'+x,t:pkTxt(x)}))}));
+  const ex=(PKS.extra[t.id]||[]);if(ex.length)secs.push({h:'Your own',items:ex.map((x,i)=>({k:t.id+'|+'+x,t:x,ex:i}))});return{t,secs}}
+function kxDrawPack(){const B=$('kxB'),{t,secs}=pkItems(),all=secs.flatMap(s=>s.items),done=all.filter(i=>PKS.ticks[i.k]).length;
+  B.innerHTML=`<div class="kxchips">${PKT.map(x=>`<button data-pt="${x.id}" class="${x.id===t.id?'on':''}">${esc(x.n)}</button>`).join('')}</div>
+  <div class="kxc"><b>${esc(t.n)}</b><p>${esc(t.tip)}</p>
+  <div class="pkst"><span>Trip length</span><button class="btn sm" data-pd="-1" aria-label="One day fewer"${PKS.days<=1?' disabled':''}>−</button><b>${PKS.days} ${PKS.days===1?'day':'days'}</b><button class="btn sm" data-pd="1" aria-label="One day more"${PKS.days>=10?' disabled':''}>+</button></div>
+  <div class="pkbar"><i><u style="width:${all.length?Math.round(done/all.length*100):0}%"></u></i><span>${done} of ${all.length} packed</span></div></div>
+  ${secs.map(s=>`<div class="kxc"><b>${esc(s.h)}</b>${s.items.map(i=>`<label class="trck"><input type="checkbox" data-pk="${esc(i.k)}"${PKS.ticks[i.k]?' checked':''}><span>${esc(i.t)}</span>${i.ex!=null?`<button class="pkx" data-px="${i.ex}" aria-label="Remove ${esc(i.t)}">×</button>`:''}</label>`).join('')}</div>`).join('')}
+  <div class="kxc"><b>Add your own</b><div class="pkadd"><input id="pkNew" class="kxin" maxlength="60" placeholder="For example: camera tripod"><button class="btn vi" id="pkAdd">Add</button></div></div>
+  <div class="kxrow"><button class="btn" id="pkShare">Share list</button><button class="btn" id="pkReset">Untick all</button></div>
+  <div class="kxrow"><button class="btn" id="pkTrail">Trail safety checklist</button></div>
+  <p class="kxfn">The list is a starting point. Add what you need, and check the weather, permits and booking before you go. Your ticks and additions are saved on this phone.</p>`;
+  B.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{PKS.type=b.dataset.pt;pkSave();kxDrawPack()});
+  B.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{PKS.days=Math.max(1,Math.min(10,PKS.days+ +b.dataset.pd));pkSave();kxDrawPack()});
+  B.querySelectorAll('[data-pk]').forEach(c=>c.onchange=()=>{if(c.checked)PKS.ticks[c.dataset.pk]=1;else delete PKS.ticks[c.dataset.pk];pkSave();const a=pkItems().secs.flatMap(s=>s.items),n=a.filter(i=>PKS.ticks[i.k]).length;B.querySelector('.pkbar u').style.width=Math.round(n/a.length*100)+'%';B.querySelector('.pkbar span').textContent=n+' of '+a.length+' packed'});
+  B.querySelectorAll('[data-px]').forEach(b=>b.onclick=e=>{e.preventDefault();const l=PKS.extra[t.id]||[],x=l[+b.dataset.px];delete PKS.ticks[t.id+'|+'+x];l.splice(+b.dataset.px,1);pkSave();kxDrawPack()});
+  const add=()=>{const v=$('pkNew').value.trim();if(!v)return;const l=PKS.extra[t.id]??=[];if(!l.includes(v)&&l.length<40)l.push(v);pkSave();kxDrawPack()};
+  $('pkAdd').onclick=add;$('pkNew').onkeydown=e=>{if(e.key==='Enter')add()};
+  $('pkReset').onclick=()=>{for(const i of all)delete PKS.ticks[i.k];pkSave();kxDrawPack()};
+  $('pkTrail').onclick=()=>kxTab('tr');
+  $('pkShare').onclick=async()=>{const txt=['Packing list: '+t.n+', '+PKS.days+(PKS.days===1?' day':' days'),...secs.flatMap(s=>['',s.h.toUpperCase(),...s.items.map(i=>(PKS.ticks[i.k]?'[x] ':'[ ] ')+i.t)])].join('\n');
+    if(navigator.share){try{await navigator.share({text:txt})}catch(e){if(e.name!=='AbortError')toast('Sharing failed')}}else{try{await navigator.clipboard.writeText(txt);toast('List copied')}catch(e){toast('Could not copy')}}}}
 
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
