@@ -1942,10 +1942,21 @@ async function bkRestore(j,opt){
 const bkDone=r=>{closeS();toast(`Restored ${r.n} place${r.n===1?'':'s'}${r.ph?`, ${r.ph} photo${r.ph===1?'':'s'}`:''}${r.tn?` and ${r.tn} trip${r.tn===1?'':'s'}`:''}`)};
 $('bkFile').onclick=bkDownload;
 // manual "sync" with no setup: share the backup file and pick Google Drive in the share sheet; restore by choosing the file from Drive
+let BKD=null;   // a backup file that is ready to share
+const bkDLabel='Send backup to Google Drive';
+async function bkDriveShare(auto){const b=$('bkDrive'),n=Object.keys(V).length;
+  try{await navigator.share({files:[BKD.file],title:'Explored Karnataka backup'});ST.bkAt=ST.bkAsk=n;ST.bkDate=Date.now();stSave();bkStat();BKD=null;b.textContent=bkDLabel;toast('Choose Drive in the list to save it there')}
+  catch(e){if(e&&e.name==='AbortError'){BKD=null;b.textContent=bkDLabel;return}
+    if(auto&&e&&e.name==='NotAllowedError'){b.textContent='Tap again to choose Drive';toast('Backup ready. Tap the button again to share it');return}   // phones only open the share list straight after a tap
+    BKD=null;b.textContent=bkDLabel;toast('Sharing failed'+(e&&e.name?' ('+e.name+')':'')+'. Saving the file to Downloads instead');try{await bkDownload()}catch(x){}}}
 $('bkDrive').onclick=async()=>{const n=Object.keys(V).length;if(!n){toast('Nothing to back up yet');return}
-  const b=$('bkDrive');b.disabled=true;try{const blob=new Blob([JSON.stringify(await bkBuild())],{type:'application/json'}),fn='explored-karnataka-backup-'+new Date().toISOString().slice(0,10)+'.json',file=new File([blob],fn,{type:'application/json'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Explored Karnataka backup'});ST.bkAt=ST.bkAsk=n;ST.bkDate=Date.now();stSave();bkStat();toast('Choose Drive in the list to save it there')}catch(e){if(e.name!=='AbortError')toast('Sharing failed')}}
-    else{await bkDownload();toast('Saved to Downloads. Open drive.google.com and upload the file there')}}catch(e){toast('Could not make the backup')}finally{b.disabled=false}};
+  if(BKD&&Date.now()-BKD.t<12e4)return bkDriveShare(false);BKD=null;
+  const b=$('bkDrive');b.disabled=true;b.textContent='Preparing…';
+  try{const text=JSON.stringify(await bkBuild()),fn='explored-karnataka-backup-'+new Date().toISOString().slice(0,10)+'.json';let file=null;
+    for(const t of['application/json','text/plain'])try{const x=new File([text],fn,{type:t});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[x]})){file=x;break}}catch(e){}
+    if(!file){b.textContent=bkDLabel;await bkDownload();toast('This browser cannot share files. Saved to Downloads: upload it at drive.google.com');return}
+    BKD={file,t:Date.now()};b.disabled=false;await bkDriveShare(true)}
+  catch(e){BKD=null;b.textContent=bkDLabel;toast('Could not make the backup')}finally{b.disabled=false}};
 $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{bkDone(await bkRestore(JSON.parse(await f.text())))}catch(err){toast('That doesn’t look like a backup from this app')}});
 $('bkCopy').onclick=async()=>{const b=await bkBuild(false);cp(JSON.stringify(b),`Backup of ${Object.keys(b.visits).length} places copied (no photos)`)};
@@ -3359,7 +3370,7 @@ async function sgSync(){if(SGBUSY)return;if(!navigator.onLine){toast('No interne
   }catch(e){if(e&&e.code===401)GTOK=null;sgDraw();toast((e&&e.message)||'Sync failed')}
   finally{SGBUSY=false;const g=$('sgGo');if(g)g.disabled=false}}
 function sgDraw(){const s=$('sgSt');if(!s)return;const cid=gdCid(),go=$('sgGo');
-  s.textContent=SG.on?`Connected. Last synced ${new Date(SG.at).toLocaleString(undefined,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}, about ${(SG.sz/1048576).toFixed(1)} MB.`:cid?'Not connected yet.':'Needs a Google client ID once. See How this works.';
+  s.textContent=SG.on?`Connected. Last synced ${new Date(SG.at).toLocaleString(undefined,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}, about ${(SG.sz/1048576).toFixed(1)} MB.`:cid?'Not connected yet.':'Automatic sync needs a Google client ID once (see How this works). For no setup, use Send backup to Google Drive above.';
   go.textContent=SG.on?'Sync now':cid?'Connect Google Drive':'Set up Google Drive';
   $('sgOff').hidden=!SG.on;$('sgDel').hidden=!SG.on;$('sgCid').value=cid}
 function sgInit(){
