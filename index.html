@@ -432,6 +432,22 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
 .cf{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;animation:cf 2.6s ease-in forwards;pointer-events:none}
 @keyframes cf{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
 @media(prefers-reduced-motion:reduce){.cf{display:none}}
+
+#gmSvg .frame{fill:none;stroke:var(--dline);stroke-width:1.5;stroke-dasharray:6 4}
+.gp.done path{animation:gmpop .4s ease-out}@keyframes gmpop{from{filter:brightness(1.7)}to{filter:none}}
+.gmrows b{font-size:18px}
+
+.gmtl{display:flex;gap:6px;padding:4px 12px 0}.gmtl[hidden]{display:none}
+.gmtl button{flex:1;min-height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}
+.gmtl button:active{background:var(--vi3)}
+
+.gmk{display:none}@media(min-width:960px){.gmk{display:inline-block}}
+.gmtl kbd{display:none}
+@media(min-width:960px){.gmtl kbd{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid var(--line);border-radius:5px;font:600 11px Inter,sans-serif;color:var(--mute)}}
+.gp.sel path{stroke:var(--co);stroke-width:2.2}
+.gmkeys{position:absolute;inset:0;z-index:3;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}.gmkeys[hidden]{display:none}
+.gmkeys>div{background:var(--card);border-radius:18px;padding:18px 22px;max-width:380px;width:100%}.gmkeys h3{margin:0 0 8px;font:800 18px Outfit,sans-serif}.gmkeys p{margin:5px 0;font-size:14px}
+.gmkeys kbd{display:inline-block;min-width:24px;text-align:center;padding:1px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--bg);font:600 12px Inter,sans-serif;margin-right:3px}
 </style>
 </head>
 <body>
@@ -594,9 +610,14 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
 <nav><button class="on" data-tab="mapV" aria-label="Map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></button><button data-tab="exV" aria-label="Explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Explore</span></button><button data-tab="listV" aria-label="Visited"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Visited</span></button><button data-tab="badgeV" aria-label="Badges"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg><span>Badges</span></button></nav>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 <div class="gm" id="gm" hidden role="dialog" aria-label="Map puzzle">
-  <div class="gmh"><button class="gmb" id="gmX" aria-label="Close puzzle">✕</button><div class="gmt"><b id="gmTi"></b><small id="gmSu"></small></div><span id="gmTm"></span><button class="gmb" id="gmHi">Hint</button></div>
+  <div class="gmh"><button class="gmb" id="gmX" aria-label="Close puzzle">✕</button><div class="gmt"><b id="gmTi"></b><small id="gmSu"></small></div><span id="gmTm"></span><button class="gmb gmk" id="gmKb" title="Keyboard shortcuts (press ?)">Keys</button><button class="gmb" id="gmHi">Hint</button></div>
   <div class="gms" id="gmSt"></div><div class="gmnm" id="gmNm"></div>
+  <div class="gmtl" id="gmTl" hidden><button data-gt="l" aria-label="Turn the piece left">&#8630; Left<kbd>Q</kbd></button><button data-gt="r" aria-label="Turn the piece right">&#8631; Right<kbd>E</kbd></button><button data-gt="h" aria-label="Flip the piece left to right">&#8646; Flip<kbd>F</kbd></button><button data-gt="v" aria-label="Flip the piece top to bottom">&#8645; Flip<kbd>V</kbd></button></div>
   <div class="gmbox" id="gmB"><svg id="gmSvg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <div class="gmkeys" id="gmKeys" hidden><div><h3>Keyboard shortcuts</h3>
+    <p><kbd>Q</kbd> <kbd>←</kbd> turn left</p><p><kbd>E</kbd> <kbd>R</kbd> <kbd>→</kbd> turn right</p><p><kbd>F</kbd> flip left-right</p><p><kbd>V</kbd> flip top-bottom</p>
+    <p><kbd>N</kbd> <kbd>Tab</kbd> next piece</p><p><kbd>P</kbd> <kbd>Shift</kbd>+<kbd>Tab</kbd> previous piece</p><p><kbd>H</kbd> hint</p><p><kbd>?</kbd> this list</p><p><kbd>Esc</kbd> close the puzzle</p>
+    <p class="muted">Keys act on the piece you last picked up. The mouse wheel turns it too.</p></div></div>
   <div class="gmq" id="gmQ" hidden></div>
   <div class="gmr" id="gmR" hidden></div>
 </div>
@@ -1484,7 +1505,7 @@ applyStyle();
 // ---------- map puzzle: jigsaw and name-the-shape (Karnataka > district > taluk > hobli > village) ----------
 const GMK='explored-ka-game';let GM={best:{},done:0,cfg:{}};try{GM={...GM,...JSON.parse(localStorage.getItem(GMK))}}catch(e){}
 const gmSave=()=>{try{localStorage.setItem(GMK,JSON.stringify(GM))}catch(e){}};
-const GC={mode:'jig',lvl:0,d:'',t:'',h:'',easy:true,...GM.cfg};
+const GC={mode:'jig',lvl:0,d:'',t:'',h:'',dif:1,...GM.cfg};if('easy' in GC){GC.dif=GC.easy?0:1;delete GC.easy}
 const GLV=[['Karnataka','31 districts'],['A district','its taluks'],['A taluk','its hoblis'],['A hobli','its villages']],GPL=['district','taluk','hobli','village'];
 let GMH=null,GMHT=null,G=null,Q=null,gmIv=0,gmT0=0;
 const gmHob=()=>GMH?Promise.resolve(GMH):getJSON('hobli.json').then(x=>{GMH=x;GMHT={};x.forEach(h=>(GMHT[h.t]??=[]).push(h));return x});
@@ -1501,6 +1522,7 @@ function gmMenu(){
   $('gmMode').querySelectorAll('[data-gm]').forEach(b=>b.classList.toggle('on',b.dataset.gm===c.mode));
   const td=gmDay(Date.now()),dd=GM.daily&&GM.daily.d===td?GM.daily:null,lv=gmDailyLvl(),st=GM.lastDay===td||GM.lastDay===gmDay(Date.now()-864e5)?GM.streak||0:0;
   $('gmDay').innerHTML=`<div class="gmd"><div><b>Today's challenge</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}${st?` · ${st}-day streak`:''}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi" id="gmDayGo">Play</button>'}</div>`;
+  if(GM.save&&GM.save.mode==='jig')$('gmDay').insertAdjacentHTML('afterbegin',`<div class="gmd"><div><b>Continue your puzzle</b><small>${esc(GM.save.title)} · ${GDIF[GM.save.dif][0]} · ${GM.save.placed.length} of ${GM.save.n} placed</small></div><button class="btn vi" id="gmCont">Continue</button></div>`);
   const verb={jig:'Put together',quiz:'Name',find:'Find'}[c.mode];
   $('gmLv').innerHTML=GLV.map(([a,b],i)=>`<button class="gmL${i===c.lvl?' on':''}" data-gl="${i}"><b>${a}</b><small>${verb} ${b}</small></button>`).join('');
   if(c.lvl>=3&&c.t&&!GMHT)gmHob().then(gmMenu).catch(()=>{});
@@ -1509,14 +1531,15 @@ function gmMenu(){
   if(c.lvl>=2)h+=`<label>Taluk<select class="f" id="gmT"${c.d?'':' disabled'}>${opt(c.d?T.filter(t=>t.dt===c.d).map(t=>[t.id,t.n]):[],c.t,c.d?'Random taluk':'Pick a district first')}</select></label>`;
   if(c.lvl>=3)h+=`<label>Hobli<select class="f" id="gmH"${c.t&&GMHT?'':' disabled'}>${opt(c.t&&GMHT?(GMHT[c.t]||[]).map(x=>[x.id,x.n]):[],c.h,c.t?(GMHT?'Random hobli':'Loading…'):'Pick a taluk first')}</select></label>`;
   $('gmSel').innerHTML=h;
-  $('gmOpt').innerHTML=c.mode==='jig'?`<div class="seg" style="margin-top:12px"><button data-gd="1" class="${c.easy?'on':''}">Easy: outlines shown</button><button data-gd="0" class="${c.easy?'':'on'}">Hard: outline only</button></div>`:'';
+  $('gmOpt').innerHTML=c.mode==='jig'?`<div class="seg" style="margin-top:12px">${GDIF.map(([n],i)=>`<button data-gd="${i}" class="${(c.dif??1)===i?'on':''}">${n}</button>`).join('')}</div><p class="muted" style="margin:-4px 0 0">${GDIF[c.dif??1][1]} Score ×${GDIF[c.dif??1][2]}.</p>`:'';
   $('gmStat').textContent=GM.done?`Puzzles solved: ${GM.done}${st?` · Daily streak: ${st}`:''}`:'Drag each piece to where it belongs, or name or find the area.';
 }
 $('xGame').addEventListener('click',e=>{const c=GC;let b;
   if(b=e.target.closest('[data-gm]'))c.mode=b.dataset.gm;
   else if(b=e.target.closest('[data-gl]'))c.lvl=+b.dataset.gl;
-  else if(b=e.target.closest('[data-gd]'))c.easy=b.dataset.gd==='1';
-  else if(e.target.closest('#gmDayGo')){gmGo({mode:'jig',lvl:gmDailyLvl(),d:'',t:'',h:'',easy:true,daily:gmDay(Date.now())});return}
+  else if(b=e.target.closest('[data-gd]'))c.dif=+b.dataset.gd;
+  else if(e.target.closest('#gmCont')){gmGo(gmResumeCfg());return}
+  else if(e.target.closest('#gmDayGo')){gmGo({mode:'jig',lvl:gmDailyLvl(),d:'',t:'',h:'',dif:1,daily:gmDay(Date.now())});return}
   else if(e.target.closest('#gmGo')){gmGo({...c});return}
   else return;
   GM.cfg={...c};gmSave();gmMenu()});
@@ -1556,8 +1579,8 @@ function gmGeo(ps){
   return{x0,y0,x1,y1,pw:x1-x0,ph:y1-y0};
 }
 const gmD=(p,ox,oy,s)=>p.pr.map(r=>'M'+r.map(([x,y])=>((x-ox)*s).toFixed(1)+' '+((y-oy)*s).toFixed(1)).join('L')+'Z').join('');
-function gmShow(m){$('gmB').hidden=m!=='jig';$('gmQ').hidden=m==='jig';$('gmR').hidden=true;$('gmHi').hidden=m!=='jig';$('gmSt').hidden=m!=='jig';$('gmNm').hidden=m!=='jig'}
-function gmClose(){clearInterval(gmIv);G=null;Q=null;$('gm').hidden=true}
+function gmShow(m){$('gmB').hidden=m!=='jig';$('gmQ').hidden=m==='jig';$('gmR').hidden=true;$('gmHi').hidden=m!=='jig';$('gmTl').hidden=true;$('gmKb').hidden=m!=='jig';$('gmKeys').hidden=true;$('gmSt').hidden=m!=='jig';$('gmNm').hidden=m!=='jig'}
+function gmClose(){clearInterval(gmIv);if(G&&!G.over&&!$('gm').hidden){gmSaveProg();if(G.total-G.left>0)toast('Progress saved. Continue it from Explore > Puzzle.')}G=null;Q=null;$('gm').hidden=true}
 async function gmGo(c){
   if(!D.length||!T.length){toast('The map is still loading. Try again in a moment.');return}
   clearInterval(gmIv);$('gm').hidden=false;gmShow(c.mode);$('gmTi').textContent='Loading…';$('gmSu').textContent='';$('gmTm').textContent='';
@@ -1568,16 +1591,39 @@ async function gmGo(c){
 }
 function gmTick(){$('gmTm').textContent=gmFmt(Math.round((Date.now()-gmT0)/1000))}
 // ----- jigsaw -----
+// name, what changes, score multiplier
+const GDIF=[['Easy','Outlines of every piece are shown and pieces start upright.',1],['Medium','Only the outer shape is shown.',1.5],['Hard','Only the outer shape is shown and the pieces start turned and flipped. Use the buttons below the title, or tap a piece to turn it.',2],['Expert','No shape at all, turned and flipped pieces and no names while you drag. The biggest piece is placed to start you off.',3]];
+// a piece fits only when it is turned the right way round and not mirrored (flipping both ways equals a half turn)
+const gmUp=p=>p.fx*p.fy===1&&(((p.rot+(p.fx<0?180:0))%360)+360)%360===0;
 function gmJig(r,c){Q=null;
-  const ps=r.parts,g=gmGeo(ps);
+  const dif=c.dif??1,ps=r.parts,g=gmGeo(ps);
   gmSh(ps).forEach((p,i)=>p.rnd=i);ps.forEach((p,i)=>{p.i=i});
-  ps.slice().sort((a,b)=>b.area-a.area).slice(60).forEach(p=>p.given=true);   // with more than 60 pieces the smallest come already in place
-  ps.forEach(p=>{p.placed=!!p.given;p.col=`hsl(${(p.i*47)%360} 55% 64%)`});
-  G={r,cfg:c,parts:ps,...g,easy:c.easy,key:r.key,miss:0,hint:0,over:false,sel:null,left:ps.filter(p=>!p.placed).length,total:ps.filter(p=>!p.given).length};
-  gmT0=Date.now();clearInterval(gmIv);gmIv=setInterval(gmTick,1000);gmTick();
-  $('gmTi').textContent=r.title;$('gmSu').textContent='Put the '+GPL[c.lvl]+'s together';$('gmNm').innerHTML='<span class="muted">Pick up a piece to see its name</span>';
-  gmLay();gmStatus();
+  const bySize=ps.slice().sort((a,b)=>b.area-a.area);
+  bySize.slice(60).forEach(p=>p.given=true);   // with more than 60 pieces the smallest come already in place
+  ps.forEach(p=>{p.placed=!!p.given;p.anchor=false;p.col=`hsl(${(p.i*47)%360} 55% 64%)`;p.rot=dif>=2&&gmRnd()<.8?gmPick([90,180,270]):0;p.fx=1;p.fy=1;
+    if(dif>=2&&gmRnd()<.5){if(gmRnd()<.5)p.fx=-1;else p.fy=-1}});
+  if(dif>=3){const a=bySize[0];a.placed=true;a.anchor=true;a.rot=0;a.fx=1;a.fy=1}
+  G={r,cfg:c,parts:ps,...g,dif,key:r.key,miss:0,hint:0,turns:0,over:false,sel:null,total:ps.filter(p=>!p.given&&!p.anchor).length};
+  let el=0;const s=GM.save;
+  if(c.resume&&s&&s.key===r.key&&s.lvl===c.lvl&&s.dif===dif){
+    ps.forEach(p=>{if(s.placed.includes(p.id)){p.placed=true;p.rot=0;p.fx=1;p.fy=1}else if(s.rot&&s.rot[p.id]!=null&&!p.placed){const v=[].concat(s.rot[p.id]);p.rot=v[0];p.fx=v[1]||1;p.fy=v[2]||1}});
+    G.miss=s.miss||0;G.hint=s.hint||0;G.turns=s.turns||0;el=s.t||0}
+  G.left=ps.filter(p=>!p.placed).length;
+  gmT0=Date.now()-el*1000;clearInterval(gmIv);gmIv=setInterval(gmTick,1000);gmTick();
+  $('gmTl').hidden=false;
+  $('gmTi').textContent=r.title;$('gmSu').textContent=`${GDIF[dif][0]} · put the ${GPL[c.lvl]}s together`;$('gmNm').innerHTML='<span class="muted">Pick up a piece to see its name</span>';
+  gmLay();gmStatus();gmSaveProg();
 }
+function gmSaveProg(){
+  if(!G||G.over)return;
+  GM.save={mode:'jig',lvl:G.cfg.lvl,key:G.key,dif:G.dif,daily:G.cfg.daily||'',title:G.r.title,n:G.total,
+    placed:G.parts.filter(p=>p.placed&&!p.given&&!p.anchor).map(p=>p.id),rot:Object.fromEntries(G.parts.filter(p=>!p.placed).map(p=>[p.id,[((p.rot%360)+360)%360,p.fx,p.fy]])),
+    miss:G.miss,hint:G.hint,turns:G.turns,t:Math.round((Date.now()-gmT0)/1000)};
+  gmSave()}
+function gmResumeCfg(){
+  const s=GM.save,c={mode:'jig',lvl:s.lvl,dif:s.dif,d:'',t:'',h:'',daily:s.daily||'',resume:1},v=s.key.slice(2);
+  if(s.key[0]==='d')c.d=v;else if(s.key[0]==='t'){c.t=v;c.d=byId[v]?.dt||''}else if(s.key[0]==='h')c.h=v;
+  return c}
 function gmLay(){
   const box=$('gmB'),W=box.clientWidth,H=box.clientHeight,sv=$('gmSvg');if(!G||!W||!H)return;
   const land=W>H*1.2,bw=land?W*.6:W,bh=land?H:H*.58,bR=[6,6,bw-12,bh-12],tR=land?[bw+6,6,W-bw-12,H-12]:[6,bh+6,W-12,H-bh-12];
@@ -1589,47 +1635,71 @@ function gmLay(){
   loose.forEach((p,j)=>{p.sx=tR[0]+((j%cols)+.5)*cw;p.sy=tR[1]+(Math.floor(j/cols)+.5)*chh;p.kT=Math.min(5,cell*.78/Math.max(p.bw*sb,p.bh*sb,1))});
   G.parts.forEach(p=>{p.tx=G.ox+(p.cx-G.x0)*sb;p.ty=G.oy+(p.cy-G.y0)*sb;p.tol=Math.max(18,Math.min(46,.4*Math.max(p.bw,p.bh)*sb));p.d=gmD(p,p.cx,p.cy,sb);
     if(p.placed){p.x=p.tx;p.y=p.ty;p.sc=1}else{p.x=p.sx;p.y=p.sy;p.sc=p.kT}});
-  const tf=p=>`transform:translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) scale(${p.sc})`,
-    pc=p=>`<g class="gp${p.placed?' done':''}" data-i="${p.i}" style="${tf(p)}"><path d="${p.d}" style="fill:${p.col}"/>${p.placed&&p.bw*sb>=38&&!p.given?`<text>${esc(gmName(p))}</text>`:''}</g>`;
+  const pc=p=>`<g class="gp${p.placed?' done':''}" data-i="${p.i}" style="${gmTf(p)}"><path d="${p.d}" style="fill:${p.col}"/>${p.placed&&p.bw*sb>=38&&!p.given?`<text>${esc(gmName(p))}</text>`:''}</g>`,
+    slots=G.dif===0?G.parts.map(p=>`<path class="slot" d="${gmD(p,G.x0,G.y0,sb)}"/>`).join(''):G.dif<3?G.parts.map(p=>`<path class="sil" d="${gmD(p,G.x0,G.y0,sb)}"/>`).join(''):
+      `<rect class="frame" x="0" y="0" width="${(G.pw*sb).toFixed(1)}" height="${(G.ph*sb).toFixed(1)}" rx="6"/>`;
   sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
   sv.innerHTML=`<rect class="gmT" x="${tR[0]}" y="${tR[1]}" width="${tR[2]}" height="${tR[3]}" rx="14"/>`+
-    `<g transform="translate(${G.ox.toFixed(1)} ${G.oy.toFixed(1)})" id="gmS">${G.parts.map(p=>`<path class="${G.easy?'slot':'sil'}" d="${gmD(p,G.x0,G.y0,sb)}"/>`).join('')}</g>`+
+    `<g transform="translate(${G.ox.toFixed(1)} ${G.oy.toFixed(1)})" id="gmS">${slots}</g>`+
     `<g id="gmDn">${G.parts.filter(p=>p.placed).map(pc).join('')}</g><g id="gmLs">${G.parts.filter(p=>!p.placed).map(pc).join('')}</g>`;
   G.parts.forEach(p=>{p.g=sv.querySelector(`[data-i="${p.i}"]`)});
 }
-const gmPos=p=>{p.g.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) scale(${p.sc})`};
+const gmTf=p=>`transform:translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) rotate(${p.rot||0}deg) scale(${p.sc*p.fx},${p.sc*p.fy})`;
+const gmPos=p=>{p.g.style.transform=gmTf(p).slice(10)};
 function gmStatus(){$('gmSt').innerHTML=`<span>${G.total-G.left} of ${G.total} placed</span><span>${G.miss} slip-up${G.miss===1?'':'s'}${G.hint?` · ${G.hint} hint${G.hint===1?'':'s'}`:''}</span>`}
-function gmShowName(p){$('gmNm').innerHTML=`<b>${esc(p.n)}</b>${p.k&&p.k!==p.n?` <span class="muted">${esc(p.k)}</span>`:''}`}
+function gmShowName(p,force){$('gmNm').innerHTML=G.dif>=3&&!force&&!p.placed?'<span class="muted">Expert: names are hidden until a piece is placed</span>':`<b>${esc(p.n)}</b>${p.k&&p.k!==p.n?` <span class="muted">${esc(p.k)}</span>`:''}`}
 {const sv=$('gmSvg');let d=null;
   const pt=e=>{const r=sv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
   sv.addEventListener('pointerdown',e=>{if(!G||G.over)return;const g=e.target.closest('.gp');if(!g)return;const p=G.parts[+g.dataset.i];if(p.placed)return;
-    e.preventDefault();sv.setPointerCapture(e.pointerId);const[x,y]=pt(e);d={p,lift:e.pointerType==='touch'?42:0};
-    p.sc=1;p.x=x;p.y=y-d.lift;g.classList.add('drag');g.style.transition='none';$('gmLs').appendChild(g);gmPos(p);G.sel=p;gmShowName(p)});
-  sv.addEventListener('pointermove',e=>{if(!d)return;const[x,y]=pt(e);d.p.x=Math.max(0,Math.min(G.W,x));d.p.y=Math.max(0,Math.min(G.H,y-d.lift));gmPos(d.p)});
-  const up=()=>{if(!d)return;const p=d.p;d=null;p.g.classList.remove('drag');p.g.style.transition='';gmDrop(p)};
-  sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up)}
+    e.preventDefault();sv.setPointerCapture(e.pointerId);const[x,y]=pt(e);d={p,sx:x,sy:y,lift:e.pointerType==='touch'?42:0,moved:false};
+    $('gmLs').appendChild(g);gmMark(p);gmShowName(p)});
+  sv.addEventListener('pointermove',e=>{if(!d)return;const[x,y]=pt(e),p=d.p;
+    if(!d.moved){if(Math.hypot(x-d.sx,y-d.sy)<7)return;d.moved=true;p.sc=1;p.g.classList.add('drag');p.g.style.transition='none'}   // a small wiggle still counts as a tap
+    p.x=Math.max(0,Math.min(G.W,x));p.y=Math.max(0,Math.min(G.H,y-d.lift));gmPos(p)});
+  const up=()=>{if(!d)return;const p=d.p,m=d.moved;d=null;p.g.classList.remove('drag');p.g.style.transition='';
+    if(m)gmDrop(p);else if(G.dif>=2)gmTurn('r',p)};
+  sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+  // mouse wheel turns the piece you are holding or last touched
+  let wT=0;sv.addEventListener('wheel',e=>{if(!G||G.over||!G.sel||G.sel.placed)return;e.preventDefault();const n=Date.now();if(n-wT<120)return;wT=n;gmTurn(e.deltaY>0?'r':'l')},{passive:false})}
+// what: r turn right, l turn left, h flip left-right, v flip top-bottom
+function gmTurn(what,p){p=p||G&&G.sel;if(!G||G.over)return;if(!p||p.placed){toast('Pick up a piece first');return}
+  G.sel=p;G.turns++;
+  if(what==='r')p.rot+=90;else if(what==='l')p.rot-=90;else if(what==='h')p.fx*=-1;else if(what==='v')p.fy*=-1;
+  gmPos(p);if(p.sc===1)gmTrySnap(p);gmSaveProg()}
+function gmTrySnap(p){
+  if(Math.hypot(p.x-p.tx,p.y-p.ty)>p.tol||!gmUp(p))return false;
+  gmBuzz(12);p.placed=true;p.rot=0;p.fx=1;p.fy=1;p.x=p.tx;p.y=p.ty;p.sc=1;G.left--;gmPos(p);p.g.classList.add('done');$('gmDn').appendChild(p.g);
+  if(p.bw*G.sb>=38){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.textContent=gmName(p);p.g.appendChild(t)}
+  gmShowName(p,1);gmStatus();gmSaveProg();if(!G.left)gmWin();return true}
 function gmDrop(p){
-  const dist=Math.hypot(p.x-p.tx,p.y-p.ty),[a,b,w,h]=G.tR;
-  if(dist<=p.tol){
-    gmBuzz(12);p.placed=true;p.x=p.tx;p.y=p.ty;p.sc=1;G.left--;gmPos(p);p.g.classList.add('done');$('gmDn').appendChild(p.g);
-    if(p.bw*G.sb>=38){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.textContent=gmName(p);p.g.appendChild(t)}
-    gmStatus();if(!G.left)gmWin();return}
-  if(p.x>=a&&p.x<=a+w&&p.y>=b&&p.y<=b+h){p.sc=p.kT;p.x=p.sx;p.y=p.sy}   // dropped back in the tray
+  const[a,b,w,h]=G.tR;
+  if(gmTrySnap(p))return;
+  if(Math.hypot(p.x-p.tx,p.y-p.ty)<=p.tol){$('gmNm').innerHTML='<span class="muted">Right spot, but it needs turning or flipping. Use the buttons above the map.</span>'}
+  else if(p.x>=a&&p.x<=a+w&&p.y>=b&&p.y<=b+h){p.sc=p.kT;p.x=p.sx;p.y=p.sy}   // dropped back in the tray
   else{G.miss++;gmBuzz([30,40,30]);gmStatus();p.g.classList.add('bad');setTimeout(()=>p.g&&p.g.classList.remove('bad'),400)}
-  gmPos(p)}
-$('gmHi').onclick=()=>{if(!G||G.over)return;const p=G.sel&&!G.sel.placed?G.sel:G.parts.find(x=>!x.placed);if(!p)return;G.hint++;gmStatus();gmShowName(p);
-  const s=$('gmS'),el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d',gmD(p,G.x0,G.y0,G.sb));el.setAttribute('class','hint');s.appendChild(el);setTimeout(()=>el.remove(),1800)};
+  gmPos(p);gmSaveProg()}
+$('gmTl').addEventListener('click',e=>{const b=e.target.closest('[data-gt]');if(b)gmTurn(b.dataset.gt)});
+$('gmHi').onclick=()=>{if(!G||G.over)return;const p=G.sel&&!G.sel.placed?G.sel:G.parts.find(x=>!x.placed);if(!p)return;G.hint++;gmStatus();gmShowName(p,1);
+  const s=$('gmS'),el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d',gmD(p,G.x0,G.y0,G.sb));el.setAttribute('class','hint');s.appendChild(el);setTimeout(()=>el.remove(),1800);gmSaveProg()};
+function gmSelect(step){if(!G||G.over)return;const l=G.parts.filter(p=>!p.placed);if(!l.length)return;const i=l.indexOf(G.sel),p=l[i<0?(step>0?0:l.length-1):(i+step+l.length)%l.length];$('gmLs').appendChild(p.g);gmMark(p);gmShowName(p)}
+function gmMark(p){G.sel=p;G.parts.forEach(x=>x.g&&x.g.classList.toggle('sel',x===p&&!x.placed))}
+addEventListener('keydown',e=>{if($('gm').hidden||!G||G.over||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,l=k.toLowerCase();
+  if(l==='r'||l==='e'||k==='ArrowRight')gmTurn('r');else if(l==='q'||k==='ArrowLeft')gmTurn('l');else if(l==='f')gmTurn('h');else if(l==='v')gmTurn('v');
+  else if(l==='h')$('gmHi').click();else if(l==='n'||k==='Tab')gmSelect(e.shiftKey?-1:1);else if(l==='p')gmSelect(-1);else if(k==='?'||k==='/')$('gmKeys').hidden=!$('gmKeys').hidden;else return;
+  e.preventDefault()});
+$('gmKb').onclick=()=>{$('gmKeys').hidden=!$('gmKeys').hidden};$('gmKeys').onclick=()=>{$('gmKeys').hidden=true};
 function gmWin(){
-  clearInterval(gmIv);G.over=true;
+  clearInterval(gmIv);G.over=true;GM.save=null;
   const c=G.cfg,t=Math.round((Date.now()-gmT0)/1000),bad=G.miss+2*G.hint,stars=bad<=Math.ceil(G.total*.2)?3:bad<=Math.ceil(G.total*.6)?2:1,
-    k=['jig',c.lvl,G.key,G.easy?'e':'h'].join('|'),old=GM.best[k],nb=!old||t<old.t,b0=gmBadgeSet();
-  let note=nb?(old?'New best time!':'First time solved'):'Best: '+gmFmt(old.t);
-  if(nb)GM.best[k]={t,s:stars};GM.done=(GM.done||0)+1;
+    mult=GDIF[G.dif][2],par=G.total*12,score=Math.max(G.total*20,Math.round(G.total*100*mult-G.miss*30-G.hint*80+Math.max(0,par-t)*mult*2)),
+    k=['jig',c.lvl,G.key,G.dif].join('|'),old=GM.best[k],nb=!old||score>(old.sc||0),b0=gmBadgeSet();
+  let note=nb?(old?'New best score!':'First time solved'):'Best score: '+old.sc;
+  if(nb)GM.best[k]={t,s:stars,sc:score};GM.done=(GM.done||0)+1;
   if(c.daily&&(!GM.daily||GM.daily.d!==c.daily)){
-    GM.daily={d:c.daily,t,s:stars};GM.streak=GM.lastDay===gmDay(Date.now()-864e5)?(GM.streak||0)+1:1;GM.lastDay=c.daily;GM.top=Math.max(GM.top||0,GM.streak);
+    GM.daily={d:c.daily,t,s:stars,sc:score};GM.streak=GM.lastDay===gmDay(Date.now()-864e5)?(GM.streak||0)+1:1;GM.lastDay=c.daily;GM.top=Math.max(GM.top||0,GM.streak);
     note=`Daily streak: ${GM.streak} day${GM.streak===1?'':'s'}`}
   gmSave();gmBadgeToast(b0);
-  gmResult(stars,c.daily?'Daily puzzle solved!':'Puzzle solved!',[['Time',gmFmt(t)],['Slip-ups',G.miss],['Hints',G.hint]],note,`${G.r.title} jigsaw${c.daily?' (daily)':''}: ${stars} of 3 stars in ${gmFmt(t)}`);
+  gmResult(stars,c.daily?'Daily puzzle solved!':'Puzzle solved!',[['Score',score],['Time',gmFmt(t)],['Slip-ups',G.miss],['Hints',G.hint]],note,`${G.r.title} jigsaw, ${GDIF[G.dif][0]}${c.daily?' (daily)':''}: ${score} points, ${stars} of 3 stars in ${gmFmt(t)}`);
 }
 
 // ----- name the shape -----
@@ -1672,9 +1742,9 @@ let gmLast='';
 const gmBuzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
 const gmDay=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const gmDailyLvl=()=>[1,2,0,3,1,2,3][Math.floor(new Date().setHours(0,0,0,0)/864e5)%7];
-function gmStats(){const b=GM.best,k=Object.keys(b);return{done:GM.done||0,lv:new Set(k.filter(x=>x.startsWith('jig')).map(x=>x.split('|')[1])).size,perfect:k.some(x=>!x.startsWith('jig')&&b[x].s2>=10),streak:Math.max(GM.top||0,GM.streak||0)}}
-function pzBadges(){let s={done:0,lv:0,perfect:false,streak:0};try{s=gmStats()}catch(e){}
-  return[['pz1','Puzzle piece','Solve your first map puzzle',s.done,1,'PZ'],['pz10','Puzzle fan','Finish 10 map puzzles',s.done,10,'P10'],['pzc','Cartographer','Solve a jigsaw at all 4 levels',s.lv,4,'4L'],['pzs','Sharp eye','Score 10 out of 10 in a name or find round',s.perfect?1:0,1,'10'],['pzd','Daily habit','Finish the daily puzzle 3 days in a row',s.streak,3,'D3']]}
+function gmStats(){const b=GM.best,k=Object.keys(b);return{done:GM.done||0,lv:new Set(k.filter(x=>x.startsWith('jig')).map(x=>x.split('|')[1])).size,perfect:k.some(x=>!x.startsWith('jig')&&b[x].s2>=10),expert:k.some(x=>x.startsWith('jig')&&x.endsWith('|3')),streak:Math.max(GM.top||0,GM.streak||0)}}
+function pzBadges(){let s={done:0,lv:0,perfect:false,expert:false,streak:0};try{s=gmStats()}catch(e){}
+  return[['pz1','Puzzle piece','Solve your first map puzzle',s.done,1,'PZ'],['pz10','Puzzle fan','Finish 10 map puzzles',s.done,10,'P10'],['pzc','Cartographer','Solve a jigsaw at all 4 levels',s.lv,4,'4L'],['pzs','Sharp eye','Score 10 out of 10 in a name or find round',s.perfect?1:0,1,'10'],['pzd','Daily habit','Finish the daily puzzle 3 days in a row',s.streak,3,'D3'],['pzx','Expert mapper','Finish an Expert jigsaw',s.expert?1:0,1,'EX']]}
 const gmBadgeSet=()=>{try{return new Set(badges().filter(b=>b.ok).map(b=>b.id))}catch(e){return null}};
 function gmBadgeToast(b0){if(!b0)return;try{const n=badges().filter(b=>b.ok&&!b0.has(b.id));if(n.length)toast('Badge unlocked: '+n.map(b=>b.t).join(', '))}catch(e){}}
 function gmResult(stars,title,rows,note,share){
@@ -1693,7 +1763,7 @@ $('gmR').addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(!
   gmGo(a==='next'?{...base,lvl:c.lvl+1,d:'',t:'',h:''}:c.daily?{...base,d:'',t:'',h:''}:{...c})});
 $('gmX').onclick=()=>{gmClose();gmMenu()};
 addEventListener('resize',()=>{if(G&&!$('gm').hidden&&!G.over)gmLay()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('gm').hidden){gmClose();gmMenu()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('gm').hidden){if(!$('gmKeys').hidden){$('gmKeys').hidden=true;return}gmClose();gmMenu()}});
 
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
