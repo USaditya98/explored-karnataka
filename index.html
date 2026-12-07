@@ -49,31 +49,34 @@ main{flex:1;position:relative;overflow:hidden}
 #map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 #map path{vector-effect:non-scaling-stroke;transition:fill .3s}
 #gT path{fill:var(--ward);stroke:none}
-#gTO path{fill:none;stroke:var(--cT);stroke-width:.7;stroke-opacity:.55;pointer-events:none}
-.zt #gTO path{stroke-width:1.2;stroke-opacity:.8}
-.zv #gTO path{stroke-width:2;stroke-opacity:1}
+#gTO path{fill:none;stroke:var(--cT);stroke-width:calc(.7px*var(--kT,1));stroke-opacity:.55;pointer-events:none}
+.zt #gTO path{stroke-width:calc(1.2px*var(--kT,1));stroke-opacity:.8}
+.zv #gTO path{stroke-width:calc(2px*var(--kT,1));stroke-opacity:1}
 #gG{display:none}.zv #gG{display:inline}
-#gG path{fill:none;stroke:var(--cG);stroke-width:1.3;stroke-dasharray:5 3;pointer-events:none}
-#gT path.pv{fill:var(--vi3)}
-#gT path.v{fill:var(--vi2);stroke:var(--vi)}
+#gG path{fill:none;stroke:var(--cG);stroke-width:calc(1.3px*var(--kO,1));stroke-dasharray:5 3;pointer-events:none}
+#gT path.pv{fill:var(--mv3,var(--vi3))}
+#gT path.v{fill:var(--mvf,var(--vi2));stroke:var(--mvs,var(--vi))}
 #gV{display:none}.zv #gV{display:inline}
-#gV path{fill:var(--ward);stroke:var(--cV);stroke-width:.6}
-#gV path.v{fill:var(--vi2);stroke:var(--vi)}
+#gV path{fill:var(--ward);stroke:var(--cV);stroke-width:calc(.6px*var(--kO,1))}
+#gV path.v{fill:var(--mvf,var(--vi2));stroke:var(--mvs,var(--vi))}
 .zv #gT path{fill:none;pointer-events:none}
-.zv #gT path.v{fill:var(--vi2);fill-opacity:.5}
+.zv #gT path.v{fill:var(--mvf,var(--vi2));fill-opacity:.5}
 #gW path{fill:transparent;stroke:none;pointer-events:none}
-#gW path.v{fill:var(--vi2)}
-.zin #gW path{fill:var(--ward);stroke:var(--wline);stroke-width:.6;pointer-events:auto}
-.zin #gW path.v{fill:var(--vi2);stroke:var(--vi)}
-#gD path{fill:none;stroke:var(--cD);stroke-width:2.6;pointer-events:none}
-#gSt path{fill:none;stroke:var(--vt);stroke-width:2.4;stroke-linejoin:round;pointer-events:none}   /* Karnataka's outline: always on, even when every layer is off */
+#gW path.v{fill:var(--mvf,var(--vi2))}
+.zin #gW path{fill:var(--ward);stroke:var(--wline);stroke-width:calc(.6px*var(--kO,1));pointer-events:auto}
+.zin #gW path.v{fill:var(--mvf,var(--vi2));stroke:var(--mvs,var(--vi))}
+#gD path{fill:none;stroke:var(--cD);stroke-width:calc(2.6px*var(--kD,1));pointer-events:none}
+#gD path,#gTO path,#gSt path{stroke-dasharray:var(--bd,none);stroke-linecap:round;stroke-linejoin:round}
+#gD,#gTO,#gSt{opacity:var(--bo,1)}
+#map.soft #gD,#map.soft #gTO,#map.soft #gSt{filter:url(#softB)}#map.soft.mv #gD,#map.soft.mv #gTO,#map.soft.mv #gSt{filter:none}
+#gSt path{fill:none;stroke:var(--vt);stroke-width:calc(2.4px*var(--kS,1));stroke-linejoin:round;pointer-events:none}   /* Karnataka's outline: always on, even when every layer is off */
 #gB *{pointer-events:none;vector-effect:non-scaling-stroke}
-#gH path{fill:transparent;stroke:var(--cH);stroke-width:1.3;stroke-dasharray:2 3;vector-effect:non-scaling-stroke;pointer-events:none}
-#gH{display:none}.zt #gH,.f-H #gH{display:inline}.zv #gH path{stroke-width:2}
-.f-H #gH path{pointer-events:auto;cursor:pointer}.f-H #gH path.hv{fill:var(--vi3);fill-opacity:.7}
+#gH path{fill:transparent;stroke:var(--cH);stroke-width:calc(1.3px*var(--kO,1));stroke-dasharray:2 3;vector-effect:non-scaling-stroke;pointer-events:none}
+#gH{display:none}.zt #gH,.f-H #gH{display:inline}.zv #gH path{stroke-width:calc(2px*var(--kO,1))}
+.f-H #gH path{pointer-events:auto;cursor:pointer}.f-H #gH path.hv{fill:var(--mv3,var(--vi3));fill-opacity:.7}
 #gKW path{fill:transparent;stroke:none;pointer-events:none;vector-effect:non-scaling-stroke}
-.zin #gKW path{fill:var(--ward);stroke:#9a8e82;stroke-width:.7;pointer-events:auto}
-#gKW path.v{fill:var(--vi2)!important;stroke:var(--vi)}
+.zin #gKW path{fill:var(--ward);stroke:#9a8e82;stroke-width:calc(.7px*var(--kO,1));pointer-events:auto}
+#gKW path.v{fill:var(--mvf,var(--vi2))!important;stroke:var(--mvs,var(--vi))}
 #gFo path{fill:var(--fo);stroke:var(--foS);stroke-width:.5;vector-effect:non-scaling-stroke;pointer-events:none}
 #gFo path.pa{fill:none;stroke:var(--paS);stroke-width:1.6;stroke-dasharray:6 3}
 .f-FO #gFo path{pointer-events:auto;cursor:pointer}
@@ -138,12 +141,18 @@ main{flex:1;position:relative;overflow:hidden}
 .hideD #gD,.hideT #gTO,.hideG #gG,.hideV #gV path:not(.v):not(.sel),.hideW #gW path:not(.v):not(.sel){display:none!important}
 .hideV #gV path.v{stroke:none}
 .lyr{position:absolute;right:64px;top:70px;width:min(310px,calc(100% - 76px));max-height:calc(100% - 150px);overflow-y:auto;background:var(--card);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:12px 14px;display:none;z-index:5}
-.lyr.open{display:block}
+.lyr.open{display:block}.lyr.peek{opacity:.12;transition:opacity .15s}
 .lyr h4{margin:0 0 6px;font:800 16px Outfit}
 .lyr label{display:flex;align-items:center;gap:10px;margin:0;min-height:44px;font:500 15px Inter;cursor:pointer}
 .lyr label.off{color:var(--mute);cursor:default}
 .lyr input{width:20px;height:20px;accent-color:var(--vi);flex:none}
 .lyr svg{flex:none;width:34px;height:10px}
+.sty{display:flex;align-items:center;gap:8px;min-height:44px;font:500 14px Inter,sans-serif}
+.sty>span{flex:1 1 auto;line-height:1.2}
+.sty input[type=color]{flex:none;width:36px;height:30px;padding:0;border:1.5px solid var(--line);border-radius:8px;background:none;cursor:pointer}
+.sty input[type=range]{flex:none;width:96px;accent-color:var(--vi)}
+.sty i{flex:none;width:36px}
+.sty em{flex:none;width:30px;text-align:right;font:600 12px Inter,sans-serif;color:var(--mute);font-style:normal}
 .lyr small{display:block;font-size:12px;color:var(--mute);line-height:1.3}
 #map path.sel{stroke:var(--co)!important;stroke-width:3!important}
 #map text{font-family:Inter,'Noto Sans Kannada',sans-serif;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--bg);pointer-events:none;text-anchor:middle}
@@ -379,6 +388,41 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
 #ccAdd{margin:0 0 12px}#ccAdd label{font:600 13px Inter,sans-serif;color:var(--mute);display:block;margin-bottom:4px}#ccRes{margin-top:8px}
 #gNr .nrp.done circle{fill:#2e9d5b}
 @media(min-width:960px){.cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}#nrList,#nrTal,#wlList,#colOne .plist,#vJournal .jlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}#nrList>p,#nrTal>p,#wlList>p{grid-column:1/-1}.trk.nrbar{bottom:60px}}
+
+/* map puzzle */
+.gm{position:fixed;inset:0;z-index:15;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}.gm[hidden]{display:none}
+.gmh{display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(115deg,#b3431f,#cf673a);color:#fff}
+.gmt{flex:1;line-height:1.15}.gmt b{display:block;font:800 17px Outfit,'Noto Sans Kannada',sans-serif}.gmt small{opacity:.92;font-size:12px}
+.gmb{border:0;background:rgba(255,255,255,.22);color:#fff;border-radius:10px;min-height:38px;min-width:38px;padding:0 12px;font:600 14px Inter,sans-serif;cursor:pointer}.gmb[hidden]{display:none}
+#gmTm{font:700 16px Outfit,sans-serif;min-width:40px;text-align:right}
+.gms{display:flex;justify-content:space-between;gap:8px;padding:8px 14px 0;font-size:13px;color:var(--mute)}.gms[hidden],.gmnm[hidden]{display:none}
+.gmnm{min-height:32px;padding:2px 14px 0;font:700 17px Outfit,'Noto Sans Kannada',sans-serif}.gmnm .muted{font:500 13px Inter,sans-serif}
+.gmbox{flex:1;position:relative;min-height:0}.gmbox[hidden]{display:none}
+#gmSvg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+#gmSvg .gmT{fill:var(--card);stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 4}
+#gmSvg .slot{fill:var(--ward);stroke:var(--dline);stroke-width:1;stroke-dasharray:3 2;vector-effect:non-scaling-stroke}
+#gmSvg .sil{fill:var(--wline);stroke:var(--wline);stroke-width:1}
+#gmSvg .hint{fill:var(--co);fill-opacity:.35;stroke:var(--co);stroke-width:3;animation:gmh .6s ease-in-out 3 alternate}
+@keyframes gmh{from{fill-opacity:.1}to{fill-opacity:.6}}
+.gp{cursor:grab;transition:transform .22s ease}.gp.drag{cursor:grabbing}
+.gp path{stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round;paint-order:stroke}
+.gp.drag path{stroke:var(--co);stroke-width:2.5}.gp.bad path{stroke:var(--co);stroke-width:3}
+.gp.done{pointer-events:none;cursor:default}.gp.done path{stroke:var(--card);stroke-width:1}
+.gp text{font:700 11px Inter,'Noto Sans Kannada',sans-serif;fill:#1b1512;stroke:#fff;stroke-width:3px;paint-order:stroke;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.gmq{flex:1;display:flex;flex-direction:column;gap:8px;padding:8px 14px 14px;overflow:auto;min-height:0}.gmq[hidden]{display:none}
+.gmqs{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.gmqv{flex:1;min-height:180px;width:100%}.gmqv .ot{fill:var(--wline);stroke:var(--card);stroke-width:1;vector-effect:non-scaling-stroke}.gmqv .tg{fill:var(--vi2);stroke:var(--co);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.gmqq{margin:0;font:700 17px Outfit,sans-serif;text-align:center}
+.gmo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gmo button{min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,'Noto Sans Kannada',sans-serif;cursor:pointer;padding:6px 8px}
+.gmo button.ok{background:#2e9d5b;border-color:#2e9d5b;color:#fff}.gmo button.no{background:var(--co);border-color:var(--co);color:#fff}
+.gmr{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:2}.gmr[hidden]{display:none}
+.gmcard{background:var(--card);border-radius:22px;padding:22px 20px;max-width:380px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.gmcard h2{margin:2px 0 2px}.gmstars{font-size:40px;color:#f2a20c;letter-spacing:4px;line-height:1.1}.gmstars span{color:var(--line)}
+.gmrows{display:flex;gap:8px;margin:12px 0}.gmrows div{flex:1;background:var(--bg);border-radius:12px;padding:8px 4px}.gmrows b{display:block;font:800 20px Outfit,sans-serif}.gmrows small{color:var(--mute);font-size:12px}
+.gmcard .row{display:flex;gap:8px}.gmcard .row .btn{flex:1}
+.gmL{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px;color:var(--ink);font:inherit;cursor:pointer}
+.gmL b{display:block;font:700 15px Inter,sans-serif}.gmL small{color:var(--mute);font-size:13px}.gmL.on{border-color:var(--vi);background:var(--vi3)}
+#gmSel label{display:block;font:600 13px Inter,sans-serif;margin-top:8px}#gmSel select{width:100%;margin-top:4px}
 </style>
 </head>
 <body>
@@ -389,7 +433,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
 </header>
 <main>
   <section class="view on" id="mapV">
-    <svg id="map" xmlns="http://www.w3.org/2000/svg"><defs><filter id="fogBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="fogB" stdDeviation="3"/></filter><clipPath id="elClip"></clipPath><filter id="elBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4"/></filter><mask id="fogM" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><rect x="-3000" y="-3000" width="6000" height="6000" fill="#fff"/><g id="fogH" fill="#000" filter="url(#fogBlur)"></g></mask></defs><g id="gT"></g><g id="gSh"></g><g id="gEr"></g><g id="gEl"></g><g id="gMt"></g><g id="gV"></g><g id="gFo"></g><g id="gRd"></g><g id="gB"></g><g id="gG"></g><g id="gH"></g><g id="gW"></g><g id="gKW"></g><g id="gTO"></g><g id="gD"></g><g id="gRx" style="pointer-events:none"></g><g id="gSt"></g><g id="gMask"></g><g id="gFog"><rect x="-3000" y="-3000" width="6000" height="6000" mask="url(#fogM)"/></g><g id="gPk"></g><g id="gTw"></g><g id="gPl"></g><g id="gNr"></g><g id="gEm"></g><g id="gTn"></g><g id="gRm" style="pointer-events:none"></g><g id="gTr"></g><g id="gL"></g><g id="gM"></g></svg>
+    <svg id="map" xmlns="http://www.w3.org/2000/svg"><defs><filter id="softB" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="softBv" stdDeviation="0"/></filter><filter id="fogBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="fogB" stdDeviation="3"/></filter><clipPath id="elClip"></clipPath><filter id="elBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4"/></filter><mask id="fogM" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><rect x="-3000" y="-3000" width="6000" height="6000" fill="#fff"/><g id="fogH" fill="#000" filter="url(#fogBlur)"></g></mask></defs><g id="gT"></g><g id="gSh"></g><g id="gEr"></g><g id="gEl"></g><g id="gMt"></g><g id="gV"></g><g id="gFo"></g><g id="gRd"></g><g id="gB"></g><g id="gG"></g><g id="gH"></g><g id="gW"></g><g id="gKW"></g><g id="gTO"></g><g id="gD"></g><g id="gRx" style="pointer-events:none"></g><g id="gSt"></g><g id="gMask"></g><g id="gFog"><rect x="-3000" y="-3000" width="6000" height="6000" mask="url(#fogM)"/></g><g id="gPk"></g><g id="gTw"></g><g id="gPl"></g><g id="gNr"></g><g id="gEm"></g><g id="gTn"></g><g id="gRm" style="pointer-events:none"></g><g id="gTr"></g><g id="gL"></g><g id="gM"></g></svg>
     <div class="load" id="load">Loading Karnataka boundaries…</div>
     <div class="search"><input type="text" id="q" placeholder="Search a place or village" autocomplete="off"><div class="res" id="res"></div></div>
     <div class="ctl"><button id="lyrBtn" aria-label="Map layers and jump to a place" title="Layers"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg></button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
@@ -403,6 +447,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
       <h4 style="margin-top:12px">Jump to</h4>
       <div class="focus"><select id="fD" aria-label="Focus on a district"></select><select id="fT" aria-label="Focus on a taluk" hidden></select></div>
       <div class="jump"><button id="zall" class="btn ghost">Whole state</button><button id="zblr" class="btn ghost">Bengaluru</button><button id="offBtn" class="offb" hidden>Save offline</button></div>
+      <details class="adv" id="sty"><summary>Map style: colours and line thickness</summary>
+      <div class="filt" id="styP"></div>
+      <div id="styB"></div>
+      <button class="btn ghost" id="styR" style="width:100%;margin-top:8px">Reset to default</button>
+      </details>
       <details class="adv"><summary>Choose layers yourself</summary>
       <h4>Boundaries</h4>
       <label><input type="checkbox" data-l="D" checked><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--cD)" stroke-width="3.5"/></svg>District</label>
@@ -412,7 +461,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
       <label><input type="checkbox" data-l="V" checked><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--cV)" stroke-width="1.5"/></svg><span>Village<small>Zoom in to see</small></span></label>
       <label><input type="checkbox" data-l="W" checked><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--wline)" stroke-width="1.5"/></svg>Bengaluru wards</label>
       <label><input type="checkbox" data-l="KW" checked><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="#9a8e82" stroke-width="1.5"/></svg><span>Town &amp; city wards<small>6,512 wards in 273 towns · zoom in</small></span></label>
-      <label class="off"><svg viewBox="0 0 34 10"><rect x="1" y="0" width="32" height="10" rx="3" fill="var(--vi2)"/></svg>Visited (fill)</label>
+      <label class="off"><svg viewBox="0 0 34 10"><rect x="1" y="0" width="32" height="10" rx="3" fill="var(--mvf,var(--vi2))"/></svg>Visited (fill)</label>
       <h4 style="margin-top:8px">Base map</h4>
       <label><input type="checkbox" data-l="NH" checked><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--nhc)" stroke-width="5"/><line x1="1" y1="5" x2="33" y2="5" stroke="var(--nh)" stroke-width="3"/></svg>National highways</label>
       <label><input type="checkbox" data-l="RD"><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--sh)" stroke-width="2.5"/></svg><span>State &amp; major roads<small>© OpenStreetMap contributors</small></span></label>
@@ -435,7 +484,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
     <div class="acts"><button class="mbtn pri" id="tapBtn" aria-label="I was here: tap a spot on the map to mark it" title="I was here"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button><button class="mbtn" id="gpsBtn" aria-label="GPS trip: track where you travel" title="GPS trip"><svg viewBox="0 0 24 24"><path d="m12 3 7 18-7-4-7 4z"/></svg></button></div>
   </section>
   <section class="view" id="exV"><div class="pad">
-    <div class="seg xtab" id="exTab"><button data-x="for">For you</button><button data-x="near">Near me</button><button data-x="col">Collections</button><button data-x="wish">My list</button></div>
+    <div class="seg xtab" id="exTab"><button data-x="for">For you</button><button data-x="near">Near me</button><button data-x="col">Collections</button><button data-x="wish">My list</button><button data-x="game">Puzzle</button></div>
     <div id="xFor">
     <h2>What to visit now</h2>
     <p class="muted" id="exSub">Places you haven't explored yet, ranked by season, distance and how much new ground they add.</p>
@@ -446,6 +495,14 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
     <div id="exPlanOut"></div>
     <h2 style="margin-top:18px">Ranked for you</h2>
     <div id="exList"></div>
+    </div>
+    <div id="xGame" hidden>
+    <h2>Map puzzle</h2>
+    <p class="muted">Put Karnataka back together piece by piece, or name the area that is lit up. Pick how small the pieces get: districts, taluks, hoblis or villages.</p>
+    <div class="seg" id="gmMode"><button data-gm="jig">Jigsaw</button><button data-gm="quiz">Name the shape</button></div>
+    <div id="gmLv"></div><div id="gmSel"></div><div id="gmOpt"></div>
+    <button class="btn vi" id="gmGo" style="width:100%;margin-top:12px">Start puzzle</button>
+    <p class="muted" id="gmStat" style="margin-top:10px"></p>
     </div>
     <div id="xNear" hidden>
     <h2>Unvisited near me</h2>
@@ -526,6 +583,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
 </main>
 <nav><button class="on" data-tab="mapV" aria-label="Map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></button><button data-tab="exV" aria-label="Explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Explore</span></button><button data-tab="listV" aria-label="Visited"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Visited</span></button><button data-tab="badgeV" aria-label="Badges"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg><span>Badges</span></button></nav>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="gm" id="gm" hidden role="dialog" aria-label="Map puzzle">
+  <div class="gmh"><button class="gmb" id="gmX" aria-label="Close puzzle">✕</button><div class="gmt"><b id="gmTi"></b><small id="gmSu"></small></div><span id="gmTm"></span><button class="gmb" id="gmHi">Hint</button></div>
+  <div class="gms" id="gmSt"></div><div class="gmnm" id="gmNm"></div>
+  <div class="gmbox" id="gmB"><svg id="gmSvg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <div class="gmq" id="gmQ" hidden></div>
+  <div class="gmr" id="gmR" hidden></div>
+</div>
 <div class="toast" id="toast"></div>
 <div class="updbar" id="updBar" role="status" hidden><span>A new version of the app is ready.</span><button class="btn vi sm" id="updGo">Update</button><button class="btn ghost sm" id="updNo" aria-label="Not now">Later</button></div>
 
@@ -692,8 +756,9 @@ function labels(){
   $('gL').innerHTML=h;
   $('gM').innerHTML=me?`<circle class="me" cx="${me[0]}" cy="${me[1]}" r="${6*s}"/>`:'';
 }
-let vwT=0;
-const setVB=()=>{svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);
+let vwT=0,softK=0;
+const softUpd=()=>{if(softK){const e=$('softBv');if(e)e.setAttribute('stdDeviation',(softK*view.w/(svg.clientWidth||360)).toFixed(3))}};
+const setVB=()=>{svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);softUpd();
   clearTimeout(vwT);vwT=setTimeout(()=>{try{localStorage.setItem('explored-ka-view',JSON.stringify([view.x,view.y,view.w]))}catch(e){}},500)};   // remembered for next time
 function fitB(b,pad){
   const[a,c]=[P(b[0],b[3]),P(b[2],b[1])],cw=svg.clientWidth||360,ch=svg.clientHeight||600;
@@ -913,7 +978,7 @@ $('zin').onclick=()=>zoom(1/1.5);$('zout').onclick=()=>zoom(1.5);$('zall').oncli
 $('tapBtn').onclick=()=>setMode(true);$('hintX').onclick=()=>setMode(false);$('coordBtn').onclick=()=>{setMode(false);coordSheet()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeS();setMode(false)}
   // keyboard on wide screens: / search, + and - zoom, arrows move the map, 1-4 switch tabs
-  if(e.ctrlKey||e.metaKey||e.altKey||innerWidth<960||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')||$('ov').classList.contains('open'))return;
+  if(e.ctrlKey||e.metaKey||e.altKey||innerWidth<960||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')||$('ov').classList.contains('open')||!$('gm').hidden)return;
   const k=e.key,mapOn=$('mapV')&&$('mapV').classList.contains('on');
   if(k>='1'&&k<='4'){const b=document.querySelectorAll('nav button')[+k-1];if(b){b.click();e.preventDefault()}return}
   if(k==='/'){e.preventDefault();tab('mapV');$('q').focus();return}
@@ -1351,6 +1416,234 @@ $('lyr').addEventListener('click',e=>{if(e.target.closest('[data-f],#zall,#zblr'
 $('lyr').addEventListener('change',e=>{if(e.target.closest('#fD,#fT'))$('lyr').classList.remove('open')});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#lyr,#lyrBtn'))$('lyr').classList.remove('open')});
 applyLY();
+
+// ---------- map style: colours, line thickness and soft borders (saved on this phone) ----------
+const MSK='explored-ka-style';let MS={c:{},w:{},ls:''};try{const x=JSON.parse(localStorage.getItem(MSK));if(x&&x.c&&x.w)MS={ls:'',...x}}catch(e){}
+const MSC=[['vt','State outline'],['cD','District border'],['cT','Taluk border'],['vi2','Visited fill'],['ward','Land, not visited'],['rv','Rivers and lakes']];
+const MSW=[['kS','State outline','vt'],['kD','District borders','cD'],['kT','Taluk borders','cT'],['kO','Village and ward lines',null]];
+const MSS=[['bs','Soft edge',0,4,.5,0,v=>v?v.toFixed(1)+' px':'off'],['bo','Border strength',.2,1,.05,1,v=>Math.round(v*100)+'%']];
+const MSL=[['','Solid'],['dash','Dashed'],['dot','Dotted']];
+const MSP=[['Default',{c:{},w:{},ls:''}],
+  ['Soft',{c:{},w:{kS:1.2,kD:1.5,kT:1.2,bs:1.5,bo:.7},ls:''}],
+  ['Bold',{c:{},w:{kS:2,kD:1.7,kT:1.7,kO:1.4},ls:''}],
+  ['Fine',{c:{},w:{kS:.8,kD:.6,kT:.6,kO:.6},ls:''}],
+  ['Mono',{c:{vt:'#000000',cD:'#222222',cT:'#777777',vi2:'#555555',ward:'#eeeeee',rv:'#999999'},w:{},ls:''}],
+  ['Blueprint',{c:{vt:'#ffd166',cD:'#ffffff',cT:'#9cc7ff',vi2:'#ffb347',ward:'#1f4e8c',rv:'#7fd0ff'},w:{},ls:''}]];
+function applyStyle(){
+  const r=document.documentElement.style,c=MS.c,w=MS.w,set=(k,v)=>v?r.setProperty(k,v):r.removeProperty(k);
+  set('--vt',c.vt);set('--cD',c.cD);set('--cT',c.cT);set('--ward',c.ward);
+  set('--mvf',c.vi2);set('--mvs',c.vi2&&`color-mix(in srgb,${c.vi2} 75%,#000)`);set('--mv3',c.vi2&&`color-mix(in srgb,${c.vi2} 24%,var(--card))`);
+  set('--rv',c.rv);set('--lk',c.rv&&`color-mix(in srgb,${c.rv} 30%,var(--card))`);
+  for(const k of ['kS','kD','kT','kO'])set('--'+k,w[k]&&w[k]!==1?String(w[k]):'');
+  set('--bo',w.bo&&w.bo!==1?String(w.bo):'');set('--bd',MS.ls==='dash'?'8 4':MS.ls==='dot'?'1 5':'');
+  softK=w.bs||0;svg.classList.toggle('soft',softK>0);softUpd();
+}
+// the blur is drawn in map units, so it is rescaled whenever the zoom changes; it is skipped while the map is moving to keep panning smooth
+{let mvT;const mv=()=>{svg.classList.add('mv');clearTimeout(mvT);mvT=setTimeout(()=>svg.classList.remove('mv'),220)};
+ svg.addEventListener('pointermove',e=>{if(softK&&(e.buttons||e.pointerType==='touch'))mv()});svg.addEventListener('wheel',()=>{if(softK)mv()},{passive:true})}
+function cssHex(p){const e=document.createElement('i');e.style.color='var('+p+')';document.body.appendChild(e);const m=getComputedStyle(e).color.match(/[\d.]+/g)||[0,0,0];e.remove();return'#'+m.slice(0,3).map(v=>(+v|0).toString(16).padStart(2,'0')).join('')}
+const msNorm=o=>JSON.stringify([o.c,o.w,o.ls||'']);
+function drawStyle(){
+  $('styP').innerHTML=MSP.map(([n,p],i)=>`<button data-sp="${i}" class="${msNorm(p)===msNorm(MS)?'on':''}">${n}</button>`).join('');
+  const wr=k=>MS.w[k]||1,
+    cp=k=>{const x=MSC.find(a=>a[0]===k);return`<input type="color" data-sc="${k}" value="${MS.c[k]||cssHex('--'+k)}" aria-label="${x[1]} colour">`},
+    sl=k=>`<input type="range" min="0.4" max="3" step="0.1" value="${wr(k)}" data-sw="${k}" aria-label="Thickness"><em>${wr(k).toFixed(1)}×</em>`,
+    ss=([k,n,lo,hi,st,df,f])=>{const v=MS.w[k]??df;return`<div class="sty"><span>${n}</span><input type="range" min="${lo}" max="${hi}" step="${st}" value="${v}" data-sw="${k}" aria-label="${n}"><em>${f(v)}</em></div>`};
+  $('styB').innerHTML=MSW.map(([k,n,ck])=>`<div class="sty"><span>${n}</span>${ck?cp(ck):'<i></i>'}${sl(k)}</div>`).join('')+
+    MSC.filter(([k])=>!MSW.some(x=>x[2]===k)).map(([k,n])=>`<div class="sty"><span>${n}</span>${cp(k)}</div>`).join('')+
+    `<h4 style="margin:10px 0 2px;font-size:14px">Border look</h4>`+MSS.map(ss).join('')+
+    `<div class="filt" id="styL" style="margin-top:6px">${MSL.map(([k,n])=>`<button data-ls="${k}" class="${MS.ls===k?'on':''}">${n}</button>`).join('')}</div>`;
+}
+function styleSave(){try{if(Object.keys(MS.c).length||Object.keys(MS.w).length||MS.ls)localStorage.setItem(MSK,JSON.stringify(MS));else localStorage.removeItem(MSK)}catch(e){}}
+$('styB').addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.sc)MS.c[t.dataset.sc]=t.value;
+  else if(t.dataset.sw){const k=t.dataset.sw,v=+t.value,s=MSS.find(x=>x[0]===k);
+    if(s){if(v===s[5])delete MS.w[k];else MS.w[k]=v;t.nextElementSibling.textContent=s[6](v)}
+    else{if(v===1)delete MS.w[k];else MS.w[k]=v;t.nextElementSibling.textContent=v.toFixed(1)+'×'}}
+  else return;
+  applyStyle();styleSave();$('styP').querySelectorAll('.on').forEach(b=>b.classList.remove('on'))});
+$('styB').addEventListener('click',e=>{const b=e.target.closest('[data-ls]');if(!b)return;MS.ls=b.dataset.ls;applyStyle();styleSave();drawStyle();$('styP').querySelectorAll('.on').forEach(x=>x.classList.remove('on'))});
+/* while a slider is held, fade the panel so the map shows */
+$('styB').addEventListener('pointerdown',e=>{if(e.target.matches('[type=range]')){$('lyr').classList.add('peek');const up=()=>{$('lyr').classList.remove('peek');removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointerup',up);addEventListener('pointercancel',up)}});
+$('styP').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;
+  MS=JSON.parse(JSON.stringify(MSP[+b.dataset.sp][1]));applyStyle();styleSave();drawStyle()});
+$('styR').onclick=()=>{MS={c:{},w:{},ls:''};applyStyle();styleSave();drawStyle()};
+$('sty').addEventListener('toggle',()=>{if($('sty').open)drawStyle()});
+applyStyle();
+
+// ---------- map puzzle: jigsaw and name-the-shape (Karnataka > district > taluk > hobli > village) ----------
+const GMK='explored-ka-game';let GM={best:{},done:0,cfg:{}};try{GM={...GM,...JSON.parse(localStorage.getItem(GMK))}}catch(e){}
+const gmSave=()=>{try{localStorage.setItem(GMK,JSON.stringify(GM))}catch(e){}};
+const GC={mode:'jig',lvl:0,d:'',t:'',h:'',easy:true,...GM.cfg};
+const GLV=[['Karnataka','31 districts'],['A district','its taluks'],['A taluk','its hoblis'],['A hobli','its villages']],GPL=['district','taluk','hobli','village'];
+let GMH=null,GMHT=null,G=null,Q=null,gmIv=0,gmT0=0;
+const gmHob=()=>GMH?Promise.resolve(GMH):getJSON('hobli.json').then(x=>{GMH=x;GMHT={};x.forEach(h=>(GMHT[h.t]??=[]).push(h));return x});
+const gmSh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gmPick=a=>a[Math.floor(Math.random()*a.length)];
+const gmFmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const gmName=p=>LANG==='kn'&&p.k?p.k:p.n;
+// ----- menu (Explore > Puzzle) -----
+function gmMenu(){
+  const c=GC,opt=(a,v,all)=>`<option value="">${all}</option>`+a.map(([val,t])=>`<option value="${esc(val)}"${val===v?' selected':''}>${esc(t)}</option>`).join('');
+  $('gmMode').querySelectorAll('[data-gm]').forEach(b=>b.classList.toggle('on',b.dataset.gm===c.mode));
+  $('gmLv').innerHTML=GLV.map(([a,b],i)=>`<button class="gmL${i===c.lvl?' on':''}" data-gl="${i}"><b>${a}</b><small>${c.mode==='jig'?'Put together':'Name'} ${b}</small></button>`).join('');
+  if(c.lvl>=3&&c.t&&!GMHT)gmHob().then(gmMenu).catch(()=>{});
+  let h='';
+  if(c.lvl>=1)h+=`<label>District<select class="f" id="gmD">${opt(D.map(d=>[d.n,d.n]),c.d,'Random district')}</select></label>`;
+  if(c.lvl>=2)h+=`<label>Taluk<select class="f" id="gmT"${c.d?'':' disabled'}>${opt(c.d?T.filter(t=>t.dt===c.d).map(t=>[t.id,t.n]):[],c.t,c.d?'Random taluk':'Pick a district first')}</select></label>`;
+  if(c.lvl>=3)h+=`<label>Hobli<select class="f" id="gmH"${c.t&&GMHT?'':' disabled'}>${opt(c.t&&GMHT?(GMHT[c.t]||[]).map(x=>[x.id,x.n]):[],c.h,c.t?(GMHT?'Random hobli':'Loading…'):'Pick a taluk first')}</select></label>`;
+  $('gmSel').innerHTML=h;
+  $('gmOpt').innerHTML=c.mode==='jig'?`<div class="seg" style="margin-top:12px"><button data-gd="1" class="${c.easy?'on':''}">Easy: outlines shown</button><button data-gd="0" class="${c.easy?'':'on'}">Hard: outline only</button></div>`:'';
+  $('gmStat').textContent=GM.done?`Puzzles solved: ${GM.done}`:'Drag each piece to where it belongs, or name the highlighted area.';
+}
+$('xGame').addEventListener('click',e=>{const c=GC;let b;
+  if(b=e.target.closest('[data-gm]'))c.mode=b.dataset.gm;
+  else if(b=e.target.closest('[data-gl]'))c.lvl=+b.dataset.gl;
+  else if(b=e.target.closest('[data-gd]'))c.easy=b.dataset.gd==='1';
+  else if(e.target.closest('#gmGo')){gmGo({...c});return}
+  else return;
+  GM.cfg={...c};gmSave();gmMenu()});
+$('xGame').addEventListener('change',e=>{const c=GC,t=e.target;
+  if(t.id==='gmD'){c.d=t.value;c.t='';c.h=''}else if(t.id==='gmT'){c.t=t.value;c.h='';if(c.t&&!GMHT)gmHob().then(gmMenu).catch(()=>{})}else if(t.id==='gmH')c.h=t.value;else return;
+  GM.cfg={...c};gmSave();gmMenu()});
+// ----- picking the pieces -----
+async function gmParts(c){
+  if(c.lvl===0)return{title:'Karnataka',key:'ka',parts:D.map((d,i)=>({id:'d'+i,n:d.n,k:d.k,r:d.r}))};
+  const dn=c.d||(c.t&&byId[c.t]?byId[c.t].dt:gmPick(D).n);
+  if(c.lvl===1)return{title:dn+' district',key:'d:'+dn,parts:T.filter(t=>t.dt===dn).map(t=>({id:t.id,n:t.n,k:t.k,r:t.r}))};
+  await gmHob();
+  if(c.lvl===2){
+    let tid=c.t&&byId[c.t]?c.t:null;
+    if(!tid){const ok=T.filter(t=>t.dt===dn&&(GMHT[t.id]||[]).length>=4);if(!ok.length)return null;tid=gmPick(ok).id}
+    const hs=GMHT[tid]||[];if(hs.length<3)return null;
+    return{title:byId[tid].n+' taluk',key:'t:'+tid,parts:hs.map(h=>({id:h.id,n:h.n,k:h.k,r:h.r}))};
+  }
+  let hl=null;
+  if(c.h&&GMH.find(x=>x.id===c.h))hl=[GMH.find(x=>x.id===c.h)];
+  else{const pool=GMH.filter(h=>(!c.t||h.t===c.t)&&(c.t||byId[h.t]?.dt===dn)&&h.nv>=8&&h.nv<=70);hl=gmSh(pool).slice(0,6)}
+  for(const h of hl){
+    const f=await getJSON('v/'+h.t+'.json'),vs=(Array.isArray(f)?f:f.v).filter(v=>v.h===h.id&&v.r&&v.r.length);
+    if(vs.length>=3)return{title:h.n+' hobli',key:'h:'+h.id,parts:vs.map(v=>({id:v.id,n:/^no data$/i.test(v.n)?'Unnamed area':v.n,k:v.k,r:v.r}))};
+  }
+  return null;
+}
+function gmGeo(ps){
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  ps.forEach(p=>{
+    p.pr=(p.r||[]).filter(r=>r&&r.length>2).map(r=>{const st=Math.ceil(r.length/260),o=[];for(let i=0;i<r.length;i+=st)o.push(P(r[i][0],r[i][1]));return o});
+    let a=1e9,b=1e9,c=-1e9,d=-1e9;p.pr.forEach(r=>r.forEach(([x,y])=>{if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;if(y>d)d=y}));
+    p.cx=(a+c)/2;p.cy=(b+d)/2;p.bw=c-a;p.bh=d-b;p.area=p.bw*p.bh;
+    x0=Math.min(x0,a);y0=Math.min(y0,b);x1=Math.max(x1,c);y1=Math.max(y1,d)});
+  return{x0,y0,x1,y1,pw:x1-x0,ph:y1-y0};
+}
+const gmD=(p,ox,oy,s)=>p.pr.map(r=>'M'+r.map(([x,y])=>((x-ox)*s).toFixed(1)+' '+((y-oy)*s).toFixed(1)).join('L')+'Z').join('');
+function gmShow(m){$('gmB').hidden=m!=='jig';$('gmQ').hidden=m!=='quiz';$('gmR').hidden=true;$('gmHi').hidden=m!=='jig';$('gmSt').hidden=m!=='jig';$('gmNm').hidden=m!=='jig'}
+function gmClose(){clearInterval(gmIv);G=null;Q=null;$('gm').hidden=true}
+async function gmGo(c){
+  if(!D.length||!T.length){toast('The map is still loading. Try again in a moment.');return}
+  clearInterval(gmIv);$('gm').hidden=false;gmShow(c.mode);$('gmTi').textContent='Loading…';$('gmSu').textContent='';$('gmTm').textContent='';
+  let r=null;try{r=await gmParts(c)}catch(e){}
+  if(!r||r.parts.length<3){gmClose();toast('Could not load that area. Check your connection or pick another one.');return}
+  c.mode==='jig'?gmJig(r,c):gmQuiz(r,c);
+}
+function gmTick(){$('gmTm').textContent=gmFmt(Math.round((Date.now()-gmT0)/1000))}
+// ----- jigsaw -----
+function gmJig(r,c){Q=null;
+  const ps=r.parts,g=gmGeo(ps);
+  gmSh(ps).forEach((p,i)=>p.rnd=i);ps.forEach((p,i)=>{p.i=i});
+  ps.slice().sort((a,b)=>b.area-a.area).slice(60).forEach(p=>p.given=true);   // with more than 60 pieces the smallest come already in place
+  ps.forEach(p=>{p.placed=!!p.given;p.col=`hsl(${(p.i*47)%360} 55% 64%)`});
+  G={r,cfg:c,parts:ps,...g,easy:c.easy,key:r.key,miss:0,hint:0,over:false,sel:null,left:ps.filter(p=>!p.placed).length,total:ps.filter(p=>!p.given).length};
+  gmT0=Date.now();clearInterval(gmIv);gmIv=setInterval(gmTick,1000);gmTick();
+  $('gmTi').textContent=r.title;$('gmSu').textContent='Put the '+GPL[c.lvl]+'s together';$('gmNm').innerHTML='<span class="muted">Pick up a piece to see its name</span>';
+  gmLay();gmStatus();
+}
+function gmLay(){
+  const box=$('gmB'),W=box.clientWidth,H=box.clientHeight,sv=$('gmSvg');if(!G||!W||!H)return;
+  const land=W>H*1.2,bw=land?W*.6:W,bh=land?H:H*.58,bR=[6,6,bw-12,bh-12],tR=land?[bw+6,6,W-bw-12,H-12]:[6,bh+6,W-12,H-bh-12];
+  Object.assign(G,{W,H,bR,tR});
+  const sb=Math.min(bR[2]/G.pw,bR[3]/G.ph)*.93;G.sb=sb;
+  G.ox=bR[0]+(bR[2]-G.pw*sb)/2;G.oy=bR[1]+(bR[3]-G.ph*sb)/2;
+  const loose=G.parts.filter(p=>!p.placed).sort((a,b)=>a.rnd-b.rnd),n=Math.max(1,loose.length),
+    cols=Math.max(1,Math.round(Math.sqrt(n*tR[2]/tR[3]))),rows=Math.ceil(n/cols),cw=tR[2]/cols,chh=tR[3]/rows,cell=Math.min(cw,chh);
+  loose.forEach((p,j)=>{p.sx=tR[0]+((j%cols)+.5)*cw;p.sy=tR[1]+(Math.floor(j/cols)+.5)*chh;p.kT=Math.min(5,cell*.78/Math.max(p.bw*sb,p.bh*sb,1))});
+  G.parts.forEach(p=>{p.tx=G.ox+(p.cx-G.x0)*sb;p.ty=G.oy+(p.cy-G.y0)*sb;p.tol=Math.max(18,Math.min(46,.4*Math.max(p.bw,p.bh)*sb));p.d=gmD(p,p.cx,p.cy,sb);
+    if(p.placed){p.x=p.tx;p.y=p.ty;p.sc=1}else{p.x=p.sx;p.y=p.sy;p.sc=p.kT}});
+  const tf=p=>`transform:translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) scale(${p.sc})`,
+    pc=p=>`<g class="gp${p.placed?' done':''}" data-i="${p.i}" style="${tf(p)}"><path d="${p.d}" style="fill:${p.col}"/>${p.placed&&p.bw*sb>=38&&!p.given?`<text>${esc(gmName(p))}</text>`:''}</g>`;
+  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  sv.innerHTML=`<rect class="gmT" x="${tR[0]}" y="${tR[1]}" width="${tR[2]}" height="${tR[3]}" rx="14"/>`+
+    `<g transform="translate(${G.ox.toFixed(1)} ${G.oy.toFixed(1)})" id="gmS">${G.parts.map(p=>`<path class="${G.easy?'slot':'sil'}" d="${gmD(p,G.x0,G.y0,sb)}"/>`).join('')}</g>`+
+    `<g id="gmDn">${G.parts.filter(p=>p.placed).map(pc).join('')}</g><g id="gmLs">${G.parts.filter(p=>!p.placed).map(pc).join('')}</g>`;
+  G.parts.forEach(p=>{p.g=sv.querySelector(`[data-i="${p.i}"]`)});
+}
+const gmPos=p=>{p.g.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) scale(${p.sc})`};
+function gmStatus(){$('gmSt').innerHTML=`<span>${G.total-G.left} of ${G.total} placed</span><span>${G.miss} slip-up${G.miss===1?'':'s'}${G.hint?` · ${G.hint} hint${G.hint===1?'':'s'}`:''}</span>`}
+function gmShowName(p){$('gmNm').innerHTML=`<b>${esc(p.n)}</b>${p.k&&p.k!==p.n?` <span class="muted">${esc(p.k)}</span>`:''}`}
+{const sv=$('gmSvg');let d=null;
+  const pt=e=>{const r=sv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  sv.addEventListener('pointerdown',e=>{if(!G||G.over)return;const g=e.target.closest('.gp');if(!g)return;const p=G.parts[+g.dataset.i];if(p.placed)return;
+    e.preventDefault();sv.setPointerCapture(e.pointerId);const[x,y]=pt(e);d={p,lift:e.pointerType==='touch'?42:0};
+    p.sc=1;p.x=x;p.y=y-d.lift;g.classList.add('drag');g.style.transition='none';$('gmLs').appendChild(g);gmPos(p);G.sel=p;gmShowName(p)});
+  sv.addEventListener('pointermove',e=>{if(!d)return;const[x,y]=pt(e);d.p.x=Math.max(0,Math.min(G.W,x));d.p.y=Math.max(0,Math.min(G.H,y-d.lift));gmPos(d.p)});
+  const up=()=>{if(!d)return;const p=d.p;d=null;p.g.classList.remove('drag');p.g.style.transition='';gmDrop(p)};
+  sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up)}
+function gmDrop(p){
+  const dist=Math.hypot(p.x-p.tx,p.y-p.ty),[a,b,w,h]=G.tR;
+  if(dist<=p.tol){
+    p.placed=true;p.x=p.tx;p.y=p.ty;p.sc=1;G.left--;gmPos(p);p.g.classList.add('done');$('gmDn').appendChild(p.g);
+    if(p.bw*G.sb>=38){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.textContent=gmName(p);p.g.appendChild(t)}
+    gmStatus();if(!G.left)gmWin();return}
+  if(p.x>=a&&p.x<=a+w&&p.y>=b&&p.y<=b+h){p.sc=p.kT;p.x=p.sx;p.y=p.sy}   // dropped back in the tray
+  else{G.miss++;gmStatus();p.g.classList.add('bad');setTimeout(()=>p.g&&p.g.classList.remove('bad'),400)}
+  gmPos(p)}
+$('gmHi').onclick=()=>{if(!G||G.over)return;const p=G.sel&&!G.sel.placed?G.sel:G.parts.find(x=>!x.placed);if(!p)return;G.hint++;gmStatus();gmShowName(p);
+  const s=$('gmS'),el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d',gmD(p,G.x0,G.y0,G.sb));el.setAttribute('class','hint');s.appendChild(el);setTimeout(()=>el.remove(),1800)};
+function gmWin(){
+  clearInterval(gmIv);G.over=true;
+  const t=Math.round((Date.now()-gmT0)/1000),bad=G.miss+2*G.hint,stars=bad<=Math.ceil(G.total*.2)?3:bad<=Math.ceil(G.total*.6)?2:1,
+    k=['jig',G.cfg.lvl,G.key,G.easy?'e':'h'].join('|'),old=GM.best[k],nb=!old||t<old.t;
+  if(nb)GM.best[k]={t,s:stars};GM.done=(GM.done||0)+1;gmSave();
+  gmResult(stars,'Puzzle solved!',[['Time',gmFmt(t)],['Slip-ups',G.miss],['Hints',G.hint]],nb?(old?'New best time!':'First time solved'):'Best: '+gmFmt(old.t));
+}
+// ----- name the shape -----
+function gmQuiz(r,c){G=null;
+  const ps=r.parts.filter(p=>p.n&&p.n!=='Unnamed area');
+  if(ps.length<4){gmClose();toast('That area has too few named pieces for a quiz.');return}
+  const geo=gmGeo(r.parts);
+  Q={r,cfg:c,ps,geo,rounds:gmSh(ps).slice(0,10),i:0,ok:0,streak:0,top:0};
+  gmT0=Date.now();clearInterval(gmIv);gmIv=setInterval(gmTick,1000);gmTick();
+  $('gmTi').textContent=r.title;$('gmSu').textContent='Name the '+GPL[c.lvl]+'s';gmRound();
+}
+function gmRound(){
+  const q=Q,p=q.rounds[q.i],c=q.cfg,g=q.geo,pad=Math.max(g.pw,g.ph)*.06,
+    o=gmSh([p,...gmSh(q.ps.filter(x=>x!==p&&x.n!==p.n)).slice(0,3)]);
+  q.o=o;q.p=p;q.lock=false;
+  $('gmQ').innerHTML=`<div class="gmqs"><span>Round ${q.i+1} of ${q.rounds.length}</span><span>${q.ok} right${q.streak>1?` · streak ${q.streak}`:''}</span></div>`+
+    `<svg viewBox="${(g.x0-pad).toFixed(1)} ${(g.y0-pad).toFixed(1)} ${(g.pw+2*pad).toFixed(1)} ${(g.ph+2*pad).toFixed(1)}" class="gmqv" role="img" aria-label="Map with one area highlighted">${q.r.parts.map(x=>`<path class="${x===p?'tg':'ot'}" d="${x.dq??=gmD(x,0,0,1)}"/>`).join('')}</svg>`+
+    `<p class="gmqq">Which ${GPL[c.lvl]} is highlighted?</p><div class="gmo">${o.map((x,j)=>`<button data-qo="${j}">${esc(gmName(x))}</button>`).join('')}</div>`;
+}
+$('gmQ').addEventListener('click',e=>{const b=e.target.closest('[data-qo]');if(!b||!Q||Q.lock)return;Q.lock=true;
+  const ok=Q.o[+b.dataset.qo]===Q.p;b.classList.add(ok?'ok':'no');if(!ok)$('gmQ').querySelectorAll('[data-qo]').forEach((x,j)=>{if(Q.o[j]===Q.p)x.classList.add('ok')});
+  if(ok){Q.ok++;Q.streak++;Q.top=Math.max(Q.top,Q.streak)}else Q.streak=0;
+  setTimeout(()=>{if(!Q)return;Q.i++;if(Q.i<Q.rounds.length)gmRound();else gmQuizEnd()},ok?700:1500)});
+function gmQuizEnd(){
+  clearInterval(gmIv);const t=Math.round((Date.now()-gmT0)/1000),n=Q.rounds.length,stars=Q.ok>=n*.9?3:Q.ok>=n*.6?2:1,
+    k=['quiz',Q.cfg.lvl,Q.r.key].join('|'),old=GM.best[k],nb=!old||Q.ok>old.s2||(Q.ok===old.s2&&t<old.t);
+  if(nb)GM.best[k]={t,s2:Q.ok};GM.done=(GM.done||0)+1;gmSave();
+  gmResult(stars,`${Q.ok} of ${n} right`,[['Score',Q.ok+'/'+n],['Best streak',Q.top],['Time',gmFmt(t)]],nb?(old?'New best score!':'First round done'):`Best: ${old.s2}/${n}`);
+}
+// ----- result card -----
+function gmResult(stars,title,rows,note){
+  $('gmR').hidden=false;
+  $('gmR').innerHTML=`<div class="gmcard"><div class="gmstars" aria-label="${stars} of 3 stars">${'★'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div><h2>${esc(title)}</h2><p class="muted">${esc((G||Q).r.title)}</p>
+    <div class="gmrows">${rows.map(([a,b])=>`<div><b>${esc(b)}</b><small>${a}</small></div>`).join('')}</div><p>${esc(note)}</p>
+    <div class="row"><button class="btn ghost" data-gr="menu">Close</button><button class="btn vi" data-gr="again">Play again</button></div></div>`;
+}
+$('gmR').addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(!b)return;const c=(G||Q).cfg;if(b.dataset.gr==='menu'){gmClose();gmMenu();return}gmGo({...c})});
+$('gmX').onclick=()=>{gmClose();gmMenu()};
+addEventListener('resize',()=>{if(G&&!$('gm').hidden&&!G.over)gmLay()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('gm').hidden){gmClose();gmMenu()}});
 
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
@@ -2414,14 +2707,14 @@ function drawNear(){
 }
 
 // ---------- Explore sub-tabs ----------
-let XT='for';try{const x=localStorage.getItem('explored-ka-xtab');if(['for','near','col','wish'].includes(x))XT=x}catch(e){}
-const XBOX={for:'xFor',near:'xNear',col:'xCol',wish:'xWish'};
+let XT='for';try{const x=localStorage.getItem('explored-ka-xtab');if(['for','near','col','wish','game'].includes(x))XT=x}catch(e){}
+const XBOX={for:'xFor',near:'xNear',col:'xCol',wish:'xWish',game:'xGame'};
 function exShow(x){
   if(x){XT=x;try{localStorage.setItem('explored-ka-xtab',x)}catch(e){}}
   if(XT!=='col')selReset();
   $('exTab').querySelectorAll('[data-x]').forEach(b=>b.classList.toggle('on',b.dataset.x===XT));
   for(const k in XBOX)$(XBOX[k]).hidden=k!==XT;
-  if(XT==='for')exRender();if(XT==='near')drawNr();if(XT==='col')drawCols();if(XT==='wish')drawWish();
+  if(XT==='for')exRender();if(XT==='near')drawNr();if(XT==='col')drawCols();if(XT==='wish')drawWish();if(XT==='game')gmMenu();
 }
 $('exTab').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b){exShow(b.dataset.x);$('exV').scrollTop=0}});
 $('goCol').onclick=()=>{tab('exV');COLSEL=null;exShow('col');$('exV').scrollTop=0};

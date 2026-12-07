@@ -8,7 +8,8 @@ It is plain HTML, CSS and JavaScript with static data files: no build step and n
 ## Using the app
 
 - **Map.** It starts empty. Open **Layers** and pick a *Show on map* chip (Districts, Taluks, Hoblis, Villages,
-  Wards, Places, Progress, District places, Taluk places, Fog, History eras, Terrain, River explorer, Rivers, Forests, Mountains), or tick layers yourself under *Choose layers yourself*.
+  Wards, Places, Progress, District places, Taluk places, Fog, History eras, Terrain, River explorer, Rivers, Forests, Mountains), or tick layers yourself under *Choose layers yourself*. Under *Map style* you can pick colours (state, district and taluk borders, visited fill, land, rivers), set line thickness (0.4× to 3×) or choose a preset (Default, Soft, Bold, Fine, Mono, Blueprint). *Border look* adds soft (blurred) edges, border strength and solid, dashed or dotted lines. The choice is saved on the device.
+- **Map puzzle.** Explore > Puzzle. *Jigsaw*: drag the pieces to where they belong (Karnataka's 31 districts, a district's taluks, a taluk's hoblis, or a hobli's villages), in Easy (outlines shown) or Hard (outline only). *Name the shape*: ten rounds naming the highlighted area. Best times are saved on the device.
   **Names only** switches label one level each (District, Taluk, Hobli, Village, Ward) and nothing else adds names.
 - **Mark a place.** Double-tap a village or ward on the map (a single tap opens its details), or tap a place and
   choose *Mark as visited*, use the pin button ("I was here") to tap the map, or
