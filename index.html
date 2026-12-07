@@ -825,6 +825,35 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .f-FG ~ .fogHud,.map-fog .fogHud{display:flex}
 .fogHud i{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,var(--gl),var(--vi2));box-shadow:0 0 0 3px color-mix(in srgb,var(--vi2) 30%,transparent)}
 .fogHud b{font:800 15px Outfit,Inter,sans-serif;color:var(--act)}
+
+/* explorer tools */
+.kx{z-index:40}
+.kx .ppseg{width:min(420px,calc(100vw - 28px))}.kx .ppseg button{font-size:13px;padding:0 4px}
+.kxb{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:520px;padding:12px 14px calc(26px + env(safe-area-inset-bottom));color:#fff;-webkit-overflow-scrolling:touch}
+.kxcard{border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.45);aspect-ratio:3/4;background:#111}.kxcard svg{display:block;width:100%;height:100%}
+.kxrow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.kxrow .btn{flex:1;min-width:120px;background:rgba(255,255,255,.16);color:#fff;border:0;box-shadow:none}.kxrow .btn.vi{background:var(--gl);color:#1b1305}
+.kxc{background:rgba(255,255,255,.09);border-radius:18px;padding:14px 16px;margin:0 0 12px}.kxc>b{display:block;font:800 17px Outfit,Inter,sans-serif;margin-bottom:4px}.kxc p{margin:0 0 8px;font-size:14px;line-height:1.45;opacity:.88}
+.kxc .kxrow{margin:8px 0 0}
+.kxbar{display:grid;grid-template-columns:118px 1fr 56px;align-items:center;gap:8px;font-size:13px;margin:6px 0}.kxbar i{height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}.kxbar u{display:block;height:100%;background:var(--gl);border-radius:99px;text-decoration:none}.kxbar em{font-style:normal;opacity:.75;text-align:right}
+.kxcmp{display:grid;justify-items:center;text-align:center;margin-top:6px}
+.kxrose{width:min(78vw,300px);height:auto}.kxrose .rg{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.35);stroke-width:2}.kxrose .tk line{stroke:rgba(255,255,255,.4);stroke-width:2}.kxrose .nl{fill:var(--gl);font:800 18px Outfit,Inter,sans-serif}
+.kxrose .ar{fill:#fff;transition:fill .25s}.kxrose.on .ar{fill:var(--gl)}.kxrose .hub{fill:#0b1613}
+#kxN,#kxA{transition:transform .28s linear}
+.kxdist{font:800 40px Outfit,Inter,sans-serif;margin-top:6px}.kxnm b{display:block;font:700 18px Outfit,Inter,sans-serif}.kxnm small{display:block;opacity:.75;font-size:13px}
+.kxhint{font-size:13px;opacity:.75;margin:8px 0 0;max-width:36ch}
+.kxfn{font-size:12.5px;line-height:1.45;opacity:.65;margin:6px 2px}
+.kxin{width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:11px 12px;margin:6px 0 4px;background:rgba(255,255,255,.14);color:#fff;font:15px Inter,sans-serif;resize:vertical}.kxin::placeholder{color:rgba(255,255,255,.55)}
+.kxhero{text-align:center;background:linear-gradient(135deg,var(--g1),var(--g2))}.kxhero small{display:block;opacity:.85;font-size:13px}.kxhero b{font:800 56px Outfit,Inter,sans-serif!important;margin:2px 0!important;color:var(--gl)}.kxhero span{font-size:14px;font-weight:600}
+.kxtri{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 12px;text-align:center}.kxtri>div{background:rgba(255,255,255,.09);border-radius:14px;padding:10px 6px}.kxtri .mid{background:rgba(255,255,255,.18)}.kxtri b{display:block;font:800 24px Outfit,Inter,sans-serif}.kxtri small{font-size:12px;opacity:.8}
+.kxgrid{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 6px}.kxgrid i{font-style:normal;font-size:11px;padding:4px 7px;border-radius:8px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.6)}
+.kxgrid i.b,.kxleg i.b{background:var(--gl);color:#1b1305}.kxgrid i.m,.kxleg i.m{background:#34d399;color:#06281c}.kxgrid i.t,.kxleg i.t{background:#60a5fa;color:#0a1d3a}
+.kxleg{display:flex;gap:12px;font-size:12px;opacity:.9}.kxleg span{display:flex;align-items:center;gap:5px}.kxleg i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.kxl{list-style:none;margin:0;padding:0}.kxl li{padding:7px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px;font-weight:600}.kxl li:first-child{border-top:0}.kxl small{display:block;font-weight:400;opacity:.7;font-size:12.5px}.kxm{opacity:.7;font-size:12.5px}
+.kxchips{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px}.kxchips button{flex:none;border:0;border-radius:99px;padding:9px 14px;background:rgba(255,255,255,.12);color:#fff;font:600 13px Inter,sans-serif;cursor:pointer}.kxchips button.on{background:#fff;color:#0f1f1a}
+.kxds{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.kxds span{font-size:12px;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.1)}.kxds span.on{background:var(--gl);color:#1b1305;font-weight:700}
+.kxph{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.09);border-radius:18px;padding:14px 16px;margin:0 0 10px}.kxpm{flex:1}.kxpm small{display:block;font-size:12.5px;opacity:.75}.kxpm b{display:block;font:700 24px 'Noto Sans Kannada','Nirmala UI',Inter,sans-serif;margin:3px 0}.kxpm em{font-style:normal;font-size:14px;color:var(--gl)}
+.kxsp{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.16);cursor:pointer;display:grid;place-items:center;transition:transform .15s var(--ease)}.kxsp:active{transform:scale(.9)}.kxsp svg{width:24px;height:24px;fill:#fff;stroke:#fff;stroke-width:1.6;stroke-linecap:round}
+.kxs{font-size:17px!important}
 </style>
 </head>
 <body data-tab="mapV">
@@ -1022,6 +1051,11 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
   <button class="btn sm pptaste" id="ppTaste" hidden>Tick dishes</button>
   <div class="ppnav"><button id="ppPrev" aria-label="Previous page">‹</button><div id="ppDots"></div><select id="ppJump" aria-label="Jump to a district" hidden></select><button id="ppNext" aria-label="Next page">›</button></div>
 </div>
+<div class="pp kx" id="kx" hidden role="dialog" aria-label="Explorer tools">
+  <div class="pph"><button class="gmb" id="kxX" aria-label="Close">✕</button><b id="kxT">Explorer type</b><span></span></div>
+  <div class="seg ppseg" id="kxTabs"><button data-k="ty">Type</button><button data-k="co">Compass</button><button data-k="ma">Match</button><button data-k="di">Speak</button></div>
+  <div class="kxb" id="kxB"></div>
+</div>
 <div class="toast" id="toast"></div>
 <div class="updbar" id="updBar" role="status" hidden><span>A new version of the app is ready.</span><button class="btn vi sm" id="updGo">Update</button><button class="btn ghost sm" id="updNo" aria-label="Not now">Later</button></div>
 
@@ -1099,6 +1133,7 @@ async function load(){
   $('gTO').innerHTML=tp.map(d=>`<path d="${d}"></path>`).join('');
   $('load').remove();fitAll();setTimeout(()=>{vbReady=true},700);
   try{if(START==='home'&&!new URLSearchParams(location.search).get('tab'))tab('homeV')}catch(e){}
+  try{kxIncoming()}catch(e){}
   // bring back where you left the map: position, zoom and the chosen quick filter
   try{const sv=JSON.parse(localStorage.getItem('explored-ka-view'));
     if(Array.isArray(sv)&&sv.length===3&&sv.every(Number.isFinite)&&sv[2]>=.6&&sv[2]<=900&&Math.abs(sv[0])<3000&&Math.abs(sv[1])<3000){view={x:sv[0],y:sv[1],w:sv[2],h:sv[2]*(svg.clientHeight||600)/(svg.clientWidth||360)};setVB()}}catch(e){}
@@ -2471,7 +2506,7 @@ function homeDraw(){const el=$('homeV');if(!el||!D.length||!T.length)return;
     <button class="hstreak ${st?'on':''}" data-h="daily">${HFLAME}<span>${st?st+'-day streak':'Start a streak'}</span></button></div></div>
   <div class="hw"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>
   <div class="hw"><div class="hlab">Nearest place you have not been to</div>${near?`<div class="hrow"><div class="hm"><b>${esc(exName(near.p.it))}</b><small>${esc(placeWhere(near.p.it))} · ${near.km<10?near.km.toFixed(1):Math.round(near.km)} km from ${esc(near.from)}</small></div><button class="btn vi sm" data-h="place">See place</button></div><div class="hlinks"><button data-h="near">More near me</button></div>`:'<p class="muted">You have been to every place on the list. Wow.</p>'}</div>
-  <div class="htiles"><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
+  <div class="htiles"><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass</b><span>Point me to the next place</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
   HOME_NEAR=near;
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('circle[data-t]').forEach(c=>c.style.strokeDashoffset=c.dataset.t)))}
 let HOME_NEAR=null;
@@ -2485,6 +2520,7 @@ $('homeV').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(
   else if(a==='week')gmGo({mode:'where',lvl:5,d:'',t:'',h:'',dif:1,week:gmWeekId()});
   else if(a==='fog'){tab('mapV');setFilter('FG')}
   else if(a==='food')tab('foodV');
+  else if(a==='kxt')kxOpen('ty');else if(a==='kxc')kxOpen('co');else if(a==='kxm')kxOpen('ma');else if(a==='kxd')kxOpen('di');
   else if(a==='map')tab('mapV')});
 $('appT').style.cursor='pointer';$('appT').setAttribute('role','button');$('appT').onclick=()=>tab('homeV');
 $('stStart').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;START=b.dataset.v;try{localStorage.setItem(HOMEK,START)}catch(err){}stStartDraw()});
@@ -2540,6 +2576,168 @@ function fdSummary(x,y,TH){const s=fdStats();return`<g transform="translate(${x}
   <text x="135" y="100" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">${s.ate}<tspan font-size="22" fill-opacity=".7"> / ${s.tot}</tspan></text><text x="135" y="124" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="2" fill="${TH.gl}">DISHES TASTED</text>
   <text x="135" y="168" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" fill-opacity=".9">${s.full} of 31 districts completed</text><text x="135" y="190" text-anchor="middle" font-size="11" fill="#fff" fill-opacity=".7">Tick dishes in Taste of Karnataka</text></g>`}
 fdLoad().then(()=>{try{if(D.length)paint()}catch(e){}}).catch(()=>{});
+
+// ---------- explorer tools: type card, live compass, map match and dialect atlas ----------
+const KXS={tab:'ty',inc:null,rg:'south'};
+const KXT={ty:'Explorer type',co:'Live compass',ma:'Map match',di:'Dialect atlas'};
+const KXG=[   // [id, name, blurb, collections it counts]
+  ['coast','Coast Hugger','Salt air, sand and sunsets. You follow the Arabian Sea.',['coast','islands']],
+  ['ghat','Ghat Wanderer','Mist, waterfalls and winding hill roads are your idea of a good day.',['falls','hills','peaks','caves','adventure']],
+  ['heri','Heritage Hunter','Forts, ruins and stone carvings. You read the walls.',['heritage','museums']],
+  ['pilg','Plains Pilgrim','You walk the old temple roads across the plains.',['temples']],
+  ['wild','Wild Tracker','Forests, birds and the odd tiger story.',['wild']],
+  ['wate','Water Chaser','Lakes, dams and rivers keep pulling you in.',['lakes','dams','rivers']],
+  ['city','City Slicker','Gardens, museums and city lights.',['city','gardens']]];
+function kxOpen(t){if(!D.length){toast('The map is still loading');return}$('kx').hidden=false;kxTab(t||'ty')}
+const kxTop=()=>{try{const t=kxType().top;return t?esc(t.g[1]):'Not yet typed'}catch(e){return'Explorer type'}};
+function kxClose(){$('kx').hidden=true;kxCmpStop();try{speechSynthesis.cancel()}catch(e){}}
+function kxTab(t){if(t!=='co')kxCmpStop();KXS.tab=t;$('kxT').textContent=KXT[t];$('kxTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===t));$('kxB').scrollTop=0;
+  try{({ty:kxDrawType,co:kxDrawCmp,ma:kxDrawMatch,di:kxDrawDial})[t]()}catch(e){$('kxB').innerHTML='<div class="kxc"><b>Something went wrong</b><p>Close this and try again.</p></div>'}}
+$('kxX').onclick=kxClose;$('kxTabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)kxTab(b.dataset.k)});
+const kxWrap=(s,n)=>{const o=[];let l='';for(const w of String(s).split(' ')){if(l&&(l+' '+w).length>n){o.push(l);l=w}else l=l?l+' '+w:w}if(l)o.push(l);return o};
+async function kxShareSvg(svg,fn,text){try{const img=new Image();
+  await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+  const c=document.createElement('canvas');c.width=1200;c.height=1600;c.getContext('2d').drawImage(img,0,0,1200,1600);
+  const file=await new Promise(r=>c.toBlob(b=>r(b&&new File([b],fn,{type:'image/png'})),'image/png'));
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text})}catch(e){if(e.name!=='AbortError')toast('Sharing failed')}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Card saved as an image')}
+ }catch(e){toast('Could not make the image')}}
+
+// ----- 1. explorer type -----
+function kxType(){const col2g={},cnt={},tot={};KXG.forEach(g=>{cnt[g[0]]=0;tot[g[0]]=0;g[3].forEach(c=>col2g[c]=g[0])});
+  let seen=0,far=null,fk=-1;const bl=[77.59,12.97];
+  for(const p of UNIQ){const gs=new Set((MEM.get(pid(p.it))||[]).map(c=>col2g[c]).filter(Boolean));gs.forEach(g=>tot[g]++);
+    if(itemDone(p.it)){seen++;gs.forEach(g=>cnt[g]++);if(p.it.ll){const k=dkm(bl,p.it.ll);if(k>fk){fk=k;far=p.it}}}}
+  const sc=KXG.map(g=>({g,n:cnt[g[0]],tot:tot[g[0]],s:cnt[g[0]]/Math.sqrt(Math.max(1,tot[g[0]]))})).sort((a,b)=>b.s-a.s||b.n-a.n);
+  const dd=ppData();let md=null;for(const k in dd)if(!md||dd[k].n>dd[md].n)md=k;
+  let since=0;for(const k in V)if(V[k].t&&(!since||V[k].t<since))since=V[k].t;
+  return{seen,sc,far,fk,md,mdn:md?dd[md].n:0,since,top:seen>=3&&sc[0].n>0?sc[0]:null}}
+function kxCardSvg(ty){const TH=KT.cur(),W=600,H=800,t=ty.top,s=stats(),sh=ppShape([STATE[0]],300,400),F=PPF;
+  const nm=kxWrap(t.g[1].toUpperCase(),11),bl=kxWrap(t.g[2],34),fog=typeof FOGPCT==='number'?FOGPCT:0;
+  const bars=ty.sc.filter(x=>x.n>0).slice(0,4),mx=Math.max(1,...bars.map(x=>x.n));
+  const st=[[ty.seen,'PLACES'],[s.dists.size,'DISTRICTS'],[s.tt.size,'TALUKS']];
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${F}"><defs><linearGradient id="kxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${TH.g1}"/><stop offset="1" stop-color="${TH.g2}"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#kxg)"/><path d="${sh}" transform="translate(420 470) scale(1.15)" fill="${TH.gl}" fill-opacity=".12"/>
+  <rect x="24" y="24" width="552" height="752" rx="22" fill="none" stroke="${TH.gl}" stroke-width="2.5" stroke-opacity=".8"/>
+  <text x="48" y="78" font-size="15" font-weight="700" letter-spacing="6" fill="${TH.gl}">MY EXPLORER TYPE</text>
+  ${nm.map((l,i)=>`<text x="46" y="${150+i*74}" font-size="68" font-weight="800" fill="#fff">${esc(l)}</text>`).join('')}
+  ${bl.map((l,i)=>`<text x="48" y="${150+nm.length*74-20+i*28}" font-size="21" fill="#fff" fill-opacity=".88">${esc(l)}</text>`).join('')}
+  <g transform="translate(48 ${190+nm.length*74+bl.length*14})">${st.map((x,i)=>`<g transform="translate(${i*172} 0)"><text font-size="52" font-weight="800" fill="#fff">${x[0]}</text><text y="26" font-size="13" font-weight="700" letter-spacing="3" fill="${TH.gl}">${x[1]}</text></g>`).join('')}</g>
+  <g transform="translate(48 ${440+(nm.length-1)*20})">${bars.map((x,i)=>`<text y="${i*44+14}" font-size="15" font-weight="600" fill="#fff">${esc(x.g[1])}</text><rect x="190" y="${i*44}" width="300" height="16" rx="8" fill="#fff" fill-opacity=".18"/><rect x="190" y="${i*44}" width="${Math.max(16,300*x.n/mx)}" height="16" rx="8" fill="${TH.gl}"/><text x="500" y="${i*44+14}" font-size="15" font-weight="700" fill="#fff">${x.n}</text>`).join('')}</g>
+  <g font-size="16" fill="#fff" fill-opacity=".92"><text x="48" y="640">${ty.far?`Farthest from Bengaluru: ${esc(exName(ty.far))} (${Math.round(ty.fk)} km)`:''}</text>
+  <text x="48" y="668">${ty.md?`Most visited district: ${esc(ty.md)} (${ty.mdn} ${ty.mdn===1?'visit':'visits'})`:''}</text>
+  <text x="48" y="696">${ty.since?'Exploring since '+ppDate(ty.since):''}${fog>0?' · Fog cleared '+(fog<10?fog.toFixed(1):Math.round(fog))+'%':''}</text></g>
+  <text x="48" y="748" font-size="14" font-weight="700" letter-spacing="4" fill="${TH.gl}">EXPLORED KARNATAKA</text></svg>`}
+function kxDrawType(){const ty=kxType(),B=$('kxB');
+  if(!ty.top){B.innerHTML=`<div class="kxc"><b>Not enough places yet</b><p>Explore at least 3 places and the app will work out what kind of explorer you are. You have ${ty.seen} so far.</p></div>`;return}
+  B.innerHTML=`<div class="kxcard">${kxCardSvg(ty)}</div><div class="kxrow"><button class="btn vi" id="kxShare">Share my card</button></div>
+  <div class="kxc"><b>How your type is picked</b><p>Every place you have explored counts toward the kinds of place it is: beaches, waterfalls, forts, temples and so on. The kind you lean towards most, compared with how many of those places exist, gives your type.</p>
+  ${ty.sc.map(x=>`<div class="kxbar"><span>${esc(x.g[1])}</span><i><u style="width:${x.tot?Math.round(x.n/x.tot*100):0}%"></u></i><em>${x.n} / ${x.tot}</em></div>`).join('')}</div>`;
+  $('kxShare').onclick=()=>kxShareSvg(kxCardSvg(kxType()),'karnataka-explorer-type.png','I am a '+ty.top.g[1]+' on Explored Karnataka')}
+
+// ----- 2. live compass -----
+const KC={run:false,pos:null,acc:0,head:null,tgt:null,skip:new Set(),w:null,rot:0,rotN:0,from:'',gerr:0};
+const kxBear=(a,b)=>{const kx=Math.cos(a[1]*Math.PI/180);return(Math.atan2((b[0]-a[0])*kx,b[1]-a[1])*180/Math.PI+360)%360};
+const kxDist=k=>k<1?Math.round(k*1000)+' m':(k<10?k.toFixed(1):Math.round(k))+' km';
+function kxOri(e){let h=null;
+  if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;
+  else if(e.alpha!=null&&(e.type==='deviceorientationabsolute'||e.absolute===true))h=((360-e.alpha)+((screen.orientation&&screen.orientation.angle)||0)+360)%360;
+  if(h==null)return;if(KC.head==null)KC.head=h;else{const d=((h-KC.head+540)%360)-180;KC.head=(KC.head+d*.35+360)%360}kxCmpPaint()}
+function kxCmpTarget(){if(!KC.pos)return;if(KC.tgt&&!itemDone(KC.tgt.it)&&!KC.skip.has(pid(KC.tgt.it)))return;let best=null,bk=1e9;
+  for(const p of allPlaces()){const it=p.it;if(!it.ll||itemDone(it)||KC.skip.has(pid(it)))continue;const k=dkm(KC.pos,it.ll);if(k<bk){bk=k;best=p}}KC.tgt=best}
+function kxSpin(cur,to){const d=((to-cur)%360+540)%360-180;return cur+d}
+function kxCmpPaint(){if(KXS.tab!=='co'||!$('kxA'))return;kxCmpTarget();const t=KC.tgt;
+  if(!KC.pos||!t){$('kxD').textContent=KC.pos?'Every place explored':'Finding you…';$('kxNm').textContent='';return}
+  const k=dkm(KC.pos,t.it.ll),b=kxBear(KC.pos,t.it.ll),h=KC.head,rel=h==null?b:(b-h+360)%360;
+  KC.rot=kxSpin(KC.rot,rel);KC.rotN=kxSpin(KC.rotN,h==null?0:-h);
+  $('kxA').style.transform=`rotate(${KC.rot}deg)`;$('kxN').style.transform=`rotate(${KC.rotN}deg)`;
+  $('kxRose').classList.toggle('on',h!=null&&(rel<14||rel>346)||k<.2);
+  $('kxD').textContent=k<.2?'You are here':kxDist(k);
+  $('kxNm').innerHTML=`<b>${esc(exName(t.it))}</b><small>${esc(placeWhere(t.it))} · ${DIR8[Math.round(b/45)%8]}</small>`;
+  $('kxHint').textContent=k<.2?'Open the place and add a photo to mark it explored.':h==null?(KC.nosensor?'Compass is off. The arrow points as if the top of the screen is north.':'Waiting for the compass. Hold your phone flat and move it in a figure of eight.'):(KC.gps?'Hold your phone flat. GPS accuracy about '+Math.round(KC.acc)+' m.':'No GPS, so this counts from '+esc(KC.from)+'.');
+  $('kxSee').hidden=false}
+async function kxCmpStart(){KC.run=true;KC.head=null;KC.nosensor='';KC.gps=false;
+  try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')KC.nosensor='denied'}}catch(e){KC.nosensor='denied'}
+  if(typeof DeviceOrientationEvent==='undefined')KC.nosensor='none';
+  addEventListener('deviceorientationabsolute',kxOri,true);addEventListener('deviceorientation',kxOri,true);
+  const fb=()=>{if(!KC.pos){const o=nearOrigin();KC.pos=o.ll;KC.from=o.name}};
+  if(navigator.geolocation){try{KC.w=navigator.geolocation.watchPosition(p=>{KC.pos=[p.coords.longitude,p.coords.latitude];KC.acc=p.coords.accuracy;KC.gps=true;kxCmpPaint()},err=>{KC.gerr=err&&err.code||1;fb();kxCmpPaint()},{enableHighAccuracy:true,maximumAge:2000,timeout:25000})}catch(e){fb()}}else fb();
+  kxDrawCmp()}
+function kxCmpStop(){if(KC.w!=null){try{navigator.geolocation.clearWatch(KC.w)}catch(e){}KC.w=null}removeEventListener('deviceorientationabsolute',kxOri,true);removeEventListener('deviceorientation',kxOri,true);KC.run=false;KC.head=null;KC.pos=null;KC.tgt=null;KC.gps=false}
+function kxDrawCmp(){const B=$('kxB');
+  if(!KC.run){B.innerHTML=`<div class="kxc"><b>Point me to the next place</b><p>A big arrow uses your phone's compass and GPS to point at the nearest place you have not explored. Walk the way it points. Hold the phone flat, and allow location and motion access when asked.</p><div class="kxrow"><button class="btn vi" id="kxGo">Start the compass</button></div></div>`;$('kxGo').onclick=kxCmpStart;return}
+  const tk=[];for(let a=0;a<360;a+=30)tk.push(`<line x1="0" y1="-100" x2="0" y2="${a%90?-92:-86}" transform="rotate(${a})"/>`);
+  B.innerHTML=`<div class="kxcmp"><svg viewBox="-115 -115 230 230" class="kxrose" id="kxRose" role="img" aria-label="Compass arrow"><g id="kxN"><circle r="104" class="rg"/><g class="tk">${tk.join('')}</g><text y="-72" text-anchor="middle" class="nl">N</text></g><g id="kxA"><path class="ar" d="M0-82 L30-14 L11-22 L11 62 L-11 62 L-11-22 L-30-14Z"/></g><circle r="6" class="hub"/></svg>
+  <div class="kxdist" id="kxD">Finding you…</div><div class="kxnm" id="kxNm"></div><p class="kxhint" id="kxHint"></p></div>
+  <div class="kxrow"><button class="btn vi" id="kxSee" hidden>See place</button><button class="btn" id="kxNext">Another place</button><button class="btn" id="kxStop">Stop</button></div>
+  <p class="kxfn">Tip: switch on live tracking from the map and places are marked for you as you walk. The compass only points.</p>`;
+  $('kxSee').onclick=()=>{if(KC.tgt){const it=KC.tgt.it;kxClose();goPlace(it)}};
+  $('kxNext').onclick=()=>{if(KC.tgt){KC.skip.add(pid(KC.tgt.it));KC.tgt=null;kxCmpPaint()}};
+  $('kxStop').onclick=()=>{kxCmpStop();kxDrawCmp()};kxCmpPaint()}
+
+// ----- 3. map match: your explored places travel inside a link, nothing is uploaded -----
+const kxNick=()=>{try{return localStorage.getItem('explored-ka-nick')||''}catch(e){return''}};
+const kxBits=(list,has)=>{const b=new Uint8Array(Math.ceil(list.length/8));list.forEach((x,i)=>{if(has(x))b[i>>3]|=1<<(i&7)});return b};
+const kxBit=(b,i)=>!!(b[i>>3]&(1<<(i&7)));
+const kxLists=()=>({ds:D.map(d=>d.n).sort(),ts:T.map(t=>t.id).sort(),ps:UNIQ.map(p=>pid(p.it)).sort()});
+function kxEncode(name){const L=kxLists(),dd=ppData(),td=ppTData(),nb=[...new TextEncoder().encode(String(name||'').slice(0,16))].slice(0,40);
+  const a=[1,L.ds.length,L.ts.length>>8,L.ts.length&255,L.ps.length>>8,L.ps.length&255,nb.length,...nb,...kxBits(L.ds,x=>dd[x]),...kxBits(L.ts,x=>td[x]),...kxBits(L.ps,x=>itemDone(UBY.get(x)))];
+  return btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function kxDecode(s){try{s=String(s).trim();const i=s.indexOf('m=');if(i>=0)s=s.slice(i+2);s=s.replace(/[^A-Za-z0-9_-]/g,'');if(s.length<10)return null;
+  const bin=atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),a=Uint8Array.from(bin,c=>c.charCodeAt(0)),L=kxLists();
+  if(a[0]!==1)return{err:'That link comes from a newer version of the app. Update and try again.'};
+  const nD=a[1],nT=a[2]<<8|a[3],nP=a[4]<<8|a[5];
+  if(nD!==L.ds.length||nT!==L.ts.length||nP!==L.ps.length)return{err:'That link was made with a different version of the places list, so the two maps can not be lined up.'};
+  let o=7;const nl=a[6],name=new TextDecoder().decode(a.slice(o,o+nl));o+=nl;
+  const bd=a.slice(o,o+=Math.ceil(nD/8)),bt=a.slice(o,o+=Math.ceil(nT/8)),bp=a.slice(o,o+=Math.ceil(nP/8));
+  if(a.length<o)return null;
+  return{name:name.trim(),ds:new Set(L.ds.filter((x,i)=>kxBit(bd,i))),ts:new Set(L.ts.filter((x,i)=>kxBit(bt,i))),ps:new Set(L.ps.filter((x,i)=>kxBit(bp,i)))}}catch(e){return null}}
+const kxLink=name=>location.origin+location.pathname+'#m='+kxEncode(name);
+function kxResult(f){const L=kxLists(),dd=ppData(),td=ppTData(),nm=f.name||'your friend',
+    mineP=new Set(L.ps.filter(x=>itemDone(UBY.get(x)))),both=[...mineP].filter(x=>f.ps.has(x)),onlyF=[...f.ps].filter(x=>!mineP.has(x)),onlyM=[...mineP].filter(x=>!f.ps.has(x)),
+    un=mineP.size+f.ps.size-both.length,pc=un?Math.round(both.length/un*100):0,
+    verdict=!un?'Both maps are empty so far.':pc>=50?'Travel twins':pc>=25?'Plenty in common':'Fresh pairing: lots to swap tips on';
+  const chip=d=>{const a=!!dd[d],b=f.ds.has(d);return`<i class="${a&&b?'b':a?'m':b?'t':''}" title="${esc(d)}">${esc(d)}</i>`};
+  const list=(arr,label,hint)=>arr.length?`<div class="kxc"><b>${label}</b><p>${hint}</p><ul class="kxl">${arr.slice(0,8).map(x=>{const it=UBY.get(x);return`<li>${esc(exName(it))}<small>${esc(placeWhere(it))}</small></li>`}).join('')}</ul>${arr.length>8?`<small class="kxm">and ${arr.length-8} more</small>`:''}</div>`:'';
+  const nb=L.ds.filter(x=>dd[x]&&f.ds.has(x)).length,nbt=L.ts.filter(x=>td[x]&&f.ts.has(x)).length;
+  return`<div class="kxc kxhero"><small>You and ${esc(nm)}</small><b>${pc}%</b><span>${verdict}</span></div>
+  <div class="kxtri"><div><b>${onlyM.length}</b><small>only you</small></div><div class="mid"><b>${both.length}</b><small>both</small></div><div><b>${onlyF.length}</b><small>only ${esc(nm)}</small></div></div>
+  <div class="kxc"><b>Districts</b><p>${nb} in common · you ${Object.keys(dd).length} · ${esc(nm)} ${f.ds.size}. Taluks in common: ${nbt}.</p><div class="kxgrid">${L.ds.map(chip).join('')}</div><div class="kxleg"><span><i class="b"></i>both</span><span><i class="m"></i>you</span><span><i class="t"></i>${esc(nm)}</span></div></div>
+  ${list(onlyF,'Go here next','Places '+esc(nm)+' has explored that you have not.')}${list(onlyM,'Tell '+esc(nm)+' about these','Places you have explored that '+esc(nm)+' has not.')}`}
+function kxDrawMatch(){const B=$('kxB');
+  B.innerHTML=(KXS.inc?(KXS.inc.err?`<div class="kxc"><b>Could not read that link</b><p>${esc(KXS.inc.err)}</p></div>`:kxResult(KXS.inc)):'')+
+  `<div class="kxc"><b>Share my map</b><p>Your link carries only a tick list of districts, taluks and places, plus the name below. No photos, no account, no server.</p><input id="kxNick" class="kxin" maxlength="16" placeholder="Your name (optional)" value="${esc(kxNick())}"><div class="kxrow"><button class="btn vi" id="kxSend">Share link</button><button class="btn" id="kxCopy">Copy link</button></div></div>
+  <div class="kxc"><b>Compare with a friend</b><p>Open the link they sent, or paste it here.</p><textarea id="kxPaste" class="kxin" rows="2" placeholder="Paste a friend's link"></textarea><div class="kxrow"><button class="btn" id="kxCmp">Compare</button></div></div>`;
+  const nick=()=>{const v=$('kxNick').value.trim();try{localStorage.setItem('explored-ka-nick',v)}catch(e){}return v};
+  $('kxSend').onclick=async()=>{const u=kxLink(nick());if(navigator.share){try{await navigator.share({title:'My Explored Karnataka map',text:'Compare your Karnataka map with mine:',url:u})}catch(e){if(e.name!=='AbortError')toast('Sharing failed')}}else kxCopy(u)};
+  $('kxCopy').onclick=()=>kxCopy(kxLink(nick()));
+  $('kxCmp').onclick=()=>{const d=kxDecode($('kxPaste').value);if(!d){toast('That does not look like a map link');return}KXS.inc=d;kxDrawMatch();$('kxB').scrollTop=0}}
+async function kxCopy(u){try{await navigator.clipboard.writeText(u);toast('Link copied')}catch(e){const t=$('kxPaste');if(t){t.value=u;t.select();toast('Select and copy the link')}else toast('Could not copy')}}
+function kxIncoming(){const h=location.hash;if(!/^#m=/.test(h))return;const d=kxDecode(h);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}KXS.inc=d||{err:'That link looks damaged.'};kxOpen('ma')}
+
+// ----- 4. dialect atlas -----
+const KXD=[
+ {id:'south',n:'Bengaluru and Old Mysuru',ds:['Bengaluru Urban','Bengaluru Rural','Bengaluru South','Mysuru','Mandya','Tumakuru','Chamarajanagara','Kolar','Chikkaballapura','Hassan'],
+  note:'The Kannada of films and the news. Bengaluru mixes in plenty of English and street slang.',
+  ph:[['How are you?','ಹೇಗಿದ್ದೀರಾ?','Hēgiddīrā?'],['Thank you','ಧನ್ಯವಾದಗಳು','Dhanyavādagaḷu'],['Where is the bus stand?','ಬಸ್ ಸ್ಟ್ಯಾಂಡ್ ಎಲ್ಲಿದೆ?','Bas stānḍ ellide?'],['What\'s up? (Bengaluru slang)','ಏನ್ ಗುರು?','Ēn guru?']]},
+ {id:'north',n:'Dharwad and Belagavi',ds:['Dharwad','Belagavi','Gadag','Haveri','Bagalkote','Vijayapura'],
+  note:'Sing-song and direct. Listen for "ri" on the end of a sentence to be polite, "bhāḷa" for very, and "aiti" where the south says "ide".',
+  ph:[['How are you?','ಹೆಂಗದೀರಿ?','Heṅgadīri?'],['Thank you very much','ಭಾಳ ಧನ್ಯವಾದ್ರಿ','Bhāḷa dhanyavādri'],['Where is the bus stand?','ಬಸ್ ಸ್ಟ್ಯಾಂಡ್ ಎಲ್ಲೈತ್ರಿ?','Bas stānḍ ellaitri?'],['Yes? What is it? (polite)','ಏನ್ರಿ?','Ēnri?']]},
+ {id:'kalyana',n:'Kalaburagi and Bidar',ds:['Kalaburagi','Bidar','Yadgir','Raichur','Koppal','Ballari','Vijayanagara'],
+  note:'Close to North Karnataka speech, with Urdu, Telugu and Marathi words from the old Hyderabad state next door.',
+  ph:[['How are you?','ಹ್ಯಾಂಗ ಇದ್ದೀರಿ?','Hyāṅga iddīri?'],['Thank you very much','ಭಾಳ ಉಪಕಾರ ರೀ','Bhāḷa upakāra rī'],['Where is the bus stand?','ಬಸ್ ಸ್ಟ್ಯಾಂಡ್ ಎಲ್ಲಿ ಐತಿ?','Bas stānḍ elli aiti?']]},
+ {id:'coast',n:'Mangaluru and Udupi',ds:['Dakshina Kannada','Udupi'],
+  note:'Tulu is the home language here, Kannada the language of work, with Konkani and Beary nearby. Tulu is mostly written in Kannada letters today.',
+  ph:[['How are you? (Tulu)','ಎಂಚ ಉಲ್ಲರ್?','Eñca ullar?'],['Thank you (said in Tulu too)','ಧನ್ಯವಾದ','Dhanyavāda'],['Where is the bus stand? (Kannada, as heard in Mangaluru)','ಬಸ್ ಸ್ಟ್ಯಾಂಡ್ ಎಲ್ಲಿ ಇದೆ?','Bas stānḍ elli ide?']]}];
+function kxSpeak(txt){try{const ss=window.speechSynthesis;if(!ss){toast('Speech is not available here');return}const vs=ss.getVoices(),v=vs.find(x=>/^kn/i.test(x.lang));
+  const u=new SpeechSynthesisUtterance(txt);u.lang='kn-IN';if(v)u.voice=v;u.rate=.8;ss.cancel();ss.speak(u);if(vs.length&&!v)toast('Your phone has no Kannada voice installed. Add one in its text-to-speech settings.')}catch(e){toast('Speech is not available here')}}
+function kxDrawDial(){const B=$('kxB'),r=KXD.find(x=>x.id===KXS.rg)||KXD[0],dd=ppData(),vis=r.ds.filter(d=>dd[d]).length;
+  B.innerHTML=`<div class="kxchips">${KXD.map(x=>`<button data-rg="${x.id}" class="${x.id===r.id?'on':''}">${esc(x.n)}</button>`).join('')}</div>
+  <div class="kxc"><b>${esc(r.n)}</b><p>${esc(r.note)}</p><div class="kxds">${r.ds.map(d=>`<span class="${dd[d]?'on':''}">${esc(d)}</span>`).join('')}</div><small class="kxm">You have been to ${vis} of ${r.ds.length} districts here.</small></div>
+  ${r.ph.map((p,i)=>`<div class="kxph"><div class="kxpm"><small>${esc(p[0])}</small><b lang="kn">${esc(p[1])}</b><em>${esc(p[2])}</em></div><button class="kxsp" data-sp="${i}" aria-label="Hear it"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>`).join('')}
+  <p class="kxfn">These phrases come from general knowledge and have not yet been checked by native speakers of each area. If you speak one of these and spot a mistake, or can add Kodava, Havyaka or Konkani, tell the developer. Tap the speaker to hear a phrase; it needs a Kannada voice on your phone.</p>`;
+  B.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{KXS.rg=b.dataset.rg;kxDrawDial()});
+  B.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>kxSpeak(r.ph[+b.dataset.sp][1]))}
 
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
