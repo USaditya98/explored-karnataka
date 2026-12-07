@@ -723,7 +723,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .thgrid button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit;box-shadow:0 2px 4px var(--shc);transition:transform .18s var(--ease),border-color .2s,box-shadow .25s}
 .thgrid button:active{transform:scale(.97)}
 .thgrid button.on{border-color:var(--g2);box-shadow:0 0 0 3px color-mix(in srgb,var(--g2) 25%,transparent),0 6px 16px var(--shc)}
-.thgrid .thp{position:relative;display:block;width:100%;height:46px;border-radius:10px;margin-bottom:6px;overflow:hidden}
+.thgrid .thp{position:relative;display:block;width:100%;height:64px;border-radius:10px;margin-bottom:6px;overflow:hidden}
 .thgrid .thp u{position:absolute;right:10px;bottom:-14px;width:34px;height:34px;border-radius:50%;border:3px solid var(--card);text-decoration:none}
 .thgrid b{font:700 15px Outfit,Inter,sans-serif}
 .thgrid small{font-size:12px;color:var(--mute);line-height:1.3}
@@ -880,6 +880,21 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .pkbar{display:flex;align-items:center;gap:10px;margin-top:6px}.pkbar i{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.pkbar u{display:block;height:100%;background:linear-gradient(90deg,var(--g1),var(--g2));text-decoration:none;transition:width .3s}.pkbar span{font-size:12.5px;color:var(--mute);white-space:nowrap}
 .trck span{flex:1}.pkx{margin-left:auto;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:0 6px}
 .pkadd{display:flex;gap:8px;margin-top:6px}.pkadd .kxin{margin:0;flex:1}.pkadd .btn{flex:none}
+
+.tpg{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.tpl li{display:flex;align-items:center;gap:10px}.tpl li>div{flex:1;min-width:0}.tpl .btn.sm{flex:none;background:var(--aci);color:var(--act);box-shadow:none}
+.tpd li{display:flex;align-items:center;gap:8px}.tpd li>div{flex:1;min-width:0}.tpc{display:flex;gap:3px;flex:none}.tpc button{border:0;background:var(--line);color:var(--ink);width:32px;height:32px;border-radius:8px;font-size:12px;cursor:pointer}.tpc button:disabled{opacity:.3}
+.tpbad{color:var(--cD);font-weight:600}
+
+.ofr{display:flex;align-items:flex-start;gap:12px}.ofi{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;margin-top:2px}
+.ofr.ok .ofi{background:var(--g2);color:#fff}.ofr.no .ofi{background:var(--aci);color:var(--cD)}.ofr>div{flex:1;min-width:0}
+.ofl li{font-size:14px;font-weight:400}
+
+.thp svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hw.hhero{position:relative;overflow:hidden}.hhero>*{position:relative}.hhero>.hscene{position:absolute;left:0;right:0;bottom:0;height:70%;opacity:.62;pointer-events:none}.hscene svg{display:block;width:100%;height:100%}
+.pmv{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 4px 14px var(--shc);margin-bottom:12px}.pmv svg{display:block;width:100%;height:auto}
+#pmPrint{display:none}
+@media print{body>*:not(#pmPrint){display:none!important}#pmPrint{display:block!important}#pmPrint svg{display:block;width:210mm;height:297mm}@page{size:A4;margin:0}html,body{background:#fff!important;margin:0!important}}
 </style>
 </head>
 <body data-tab="mapV">
@@ -1082,7 +1097,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 </div>
 <div class="pp kx" id="kx" hidden role="dialog" aria-label="Explorer tools">
   <div class="pph"><button class="gmb" id="kxX" aria-label="Close">✕</button><b id="kxT">Explorer type</b><span></span></div>
-  <div class="seg ppseg" id="kxTabs"><button data-k="ty">Type</button><button data-k="co">Compass</button><button data-k="hi">Hills</button><button data-k="ma">Match</button><button data-k="di">Speak</button><button data-k="he">Here</button><button data-k="tr">Trail</button><button data-k="pk">Pack</button></div>
+  <div class="seg ppseg" id="kxTabs"><button data-k="ty">Type</button><button data-k="co">Compass</button><button data-k="hi">Hills</button><button data-k="ma">Match</button><button data-k="di">Speak</button><button data-k="he">Here</button><button data-k="tr">Trail</button><button data-k="pk">Pack</button><button data-k="tp">Plan</button><button data-k="of">Offline</button><button data-k="pm">Print</button></div>
   <div class="kxb" id="kxB"></div>
 </div>
 <button class="trchip" id="trChip" hidden></button>
@@ -2531,12 +2546,12 @@ function homeDraw(){const el=$('homeV');if(!el||!D.length||!T.length)return;
     st=GM.lastDay===td||GM.lastDay===gmDay(Date.now()-864e5)?GM.streak||0:0,wk=gmWk(),near=homeNearest(),B=badges(),bo=B.filter(b=>b.ok).length;
   const C1=2*Math.PI*60,C2=2*Math.PI*44,f1=Math.min(1,nd/31),f2=Math.min(1,nt/Math.max(1,T.length));
   el.querySelector('.pad').innerHTML=`<p class="hhi">${hi}</p><h2 class="hh">Where to next?</h2>
-  <div class="hw hhero"><div class="hring"><svg viewBox="0 0 140 140" role="img" aria-label="${nd} of 31 districts and ${nt} of ${T.length} taluks explored"><circle cx="70" cy="70" r="60" class="tr"/><circle cx="70" cy="70" r="60" class="a1" style="stroke-dasharray:${C1};stroke-dashoffset:${C1}" data-t="${C1*(1-f1)}"/><circle cx="70" cy="70" r="44" class="tr"/><circle cx="70" cy="70" r="44" class="a2" style="stroke-dasharray:${C2};stroke-dashoffset:${C2}" data-t="${C2*(1-f2)}"/></svg><div class="hpc"><b>${pcs}%</b><small>explored</small></div></div>
+  <div class="hw hhero"><div class="hscene">${kiSvg(KT.id(),kiHero())}</div><div class="hring"><svg viewBox="0 0 140 140" role="img" aria-label="${nd} of 31 districts and ${nt} of ${T.length} taluks explored"><circle cx="70" cy="70" r="60" class="tr"/><circle cx="70" cy="70" r="60" class="a1" style="stroke-dasharray:${C1};stroke-dashoffset:${C1}" data-t="${C1*(1-f1)}"/><circle cx="70" cy="70" r="44" class="tr"/><circle cx="70" cy="70" r="44" class="a2" style="stroke-dasharray:${C2};stroke-dashoffset:${C2}" data-t="${C2*(1-f2)}"/></svg><div class="hpc"><b>${pcs}%</b><small>explored</small></div></div>
     <div class="hleg"><div><i style="background:var(--gl)"></i><b>${nd}<small> / 31</small></b><span>districts</span></div><div><i style="background:#fff"></i><b>${nt}<small> / ${T.length}</small></b><span>taluks</span></div>
     <button class="hstreak ${st?'on':''}" data-h="daily">${HFLAME}<span>${st?st+'-day streak':'Start a streak'}</span></button></div></div>
   <div class="hw"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>
   <div class="hw"><div class="hlab">Nearest place you have not been to</div>${near?`<div class="hrow"><div class="hm"><b>${esc(exName(near.p.it))}</b><small>${esc(placeWhere(near.p.it))} · ${near.km<10?near.km.toFixed(1):Math.round(near.km)} km from ${esc(near.from)}</small></div><button class="btn vi sm" data-h="place">See place</button></div><div class="hlinks"><button data-h="near">More near me</button></div>`:'<p class="muted">You have been to every place on the list. Wow.</p>'}</div>
-  <div class="htiles"><button class="hw tile wide" data-h="kxr"><b class="kxs">Hiker's trail kit</b><span>Turn-back timer, a way back along your path, checklist and offline tips</span></button><button class="hw tile wide" data-h="kxh"><b class="kxs">Where am I</b><span>Your spot in words, and a rescue message that works with no signal</span></button><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass &amp; hills</b><span>Next place, and hills near you</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
+  <div class="htiles"><button class="hw tile wide" data-h="kxp"><b class="kxs">Trip planner</b><span>Pick places, get a route split into days with honest estimates</span></button><button class="hw tile wide" data-h="kxo"><b class="kxs">No signal or weak GPS</b><span>Check what is saved offline, and set your position by hand</span></button><button class="hw tile wide" data-h="kxr"><b class="kxs">Hiker's trail kit</b><span>Turn-back timer, a way back along your path, checklist and offline tips</span></button><button class="hw tile wide" data-h="kxh"><b class="kxs">Where am I</b><span>Your spot in words, and a rescue message that works with no signal</span></button><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass &amp; hills</b><span>Next place, and hills near you</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
   HOME_NEAR=near;
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('circle[data-t]').forEach(c=>c.style.strokeDashoffset=c.dataset.t)))}
 let HOME_NEAR=null;
@@ -2550,11 +2565,11 @@ $('homeV').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(
   else if(a==='week')gmGo({mode:'where',lvl:5,d:'',t:'',h:'',dif:1,week:gmWeekId()});
   else if(a==='fog'){tab('mapV');setFilter('FG')}
   else if(a==='food')tab('foodV');
-  else if(a==='kxr')kxOpen('tr');else if(a==='kxh')kxOpen('he');else if(a==='kxt')kxOpen('ty');else if(a==='kxc')kxOpen('co');else if(a==='kxm')kxOpen('ma');else if(a==='kxd')kxOpen('di');
+  else if(a==='kxo')kxOpen('of');else if(a==='kxp')kxOpen('tp');else if(a==='kxr')kxOpen('tr');else if(a==='kxh')kxOpen('he');else if(a==='kxt')kxOpen('ty');else if(a==='kxc')kxOpen('co');else if(a==='kxm')kxOpen('ma');else if(a==='kxd')kxOpen('di');
   else if(a==='map')tab('mapV')});
 $('appT').style.cursor='pointer';$('appT').setAttribute('role','button');$('appT').onclick=()=>tab('homeV');
 $('stStart').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;START=b.dataset.v;try{localStorage.setItem(HOMEK,START)}catch(err){}stStartDraw()});
-$('stMode').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(!b)return;KT.setMode(b.dataset.md);stModeDraw();toast(b.dataset.md==='auto'?'Following your phone':b.textContent+' mode')});
+$('stMode').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(!b)return;KT.setMode(b.dataset.md);stModeDraw();try{thDraw();homeDraw()}catch(e){}toast(b.dataset.md==='auto'?'Following your phone':b.textContent+' mode')});
 function stModeDraw(){document.querySelectorAll('#stMode button').forEach(b=>{const on=b.dataset.md===KT.mode();b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})}
 function stStartDraw(){document.querySelectorAll('#stStart button').forEach(b=>b.classList.toggle('on',b.dataset.v===START))}
 
@@ -2611,7 +2626,7 @@ fdLoad().then(()=>{try{if(D.length)paint()}catch(e){}}).catch(()=>{});
 
 // ---------- explorer tools: type card, live compass, map match and dialect atlas ----------
 const KXS={tab:'ty',inc:null,rg:'south'};
-const KXT={ty:'Explorer type',co:'Live compass',hi:'Hills near you',ma:'Map match',di:'Dialect atlas',he:'Where am I',tr:'Trail kit',pk:'Packing list'};
+const KXT={ty:'Explorer type',co:'Live compass',hi:'Hills near you',ma:'Map match',di:'Dialect atlas',he:'Where am I',tr:'Trail kit',pk:'Packing list',tp:'Trip planner',of:'Offline check',pm:'Printable route map'};
 const KXG=[   // [id, name, blurb, collections it counts]
   ['coast','Coast Hugger','Salt air, sand and sunsets. You follow the Arabian Sea.',['coast','islands']],
   ['ghat','Ghat Wanderer','Mist, waterfalls and winding hill roads are your idea of a good day.',['falls','hills','peaks','caves','adventure']],
@@ -2624,7 +2639,7 @@ function kxOpen(t){if(!D.length){toast('The map is still loading');return}$('kx'
 const kxTop=()=>{try{const t=kxType().top;return t?esc(t.g[1]):'Not yet typed'}catch(e){return'Explorer type'}};
 function kxClose(){$('kx').hidden=true;kxCmpStop();khStop();trWatchStop();trChip();try{speechSynthesis.cancel()}catch(e){}}
 function kxTab(t){if(t!=='co'&&t!=='hi')kxCmpStop();if(t!=='he')khStop();if(t!=='tr')trWatchStop();KXS.tab=t;$('kxT').textContent=KXT[t];$('kxTabs').querySelectorAll('button').forEach(b=>{const on=b.dataset.k===t;b.classList.toggle('on',on);if(on)try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});$('kxB').scrollTop=0;
-  try{({ty:kxDrawType,co:kxDrawCmp,hi:kxDrawHills,ma:kxDrawMatch,di:kxDrawDial,he:kxDrawHere,tr:kxDrawTrail,pk:kxDrawPack})[t]()}catch(e){$('kxB').innerHTML='<div class="kxc"><b>Something went wrong</b><p>Close this and try again.</p></div>'}}
+  try{({ty:kxDrawType,co:kxDrawCmp,hi:kxDrawHills,ma:kxDrawMatch,di:kxDrawDial,he:kxDrawHere,tr:kxDrawTrail,pk:kxDrawPack,tp:kxDrawPlan,of:kxDrawOff,pm:kxDrawPm})[t]()}catch(e){$('kxB').innerHTML='<div class="kxc"><b>Something went wrong</b><p>Close this and try again.</p></div>'}}
 $('kxX').onclick=kxClose;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('kx').hidden)kxClose()});$('kxTabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)kxTab(b.dataset.k)});
 const kxWrap=(s,n)=>{const o=[];let l='';for(const w of String(s).split(' ')){if(l&&(l+' '+w).length>n){o.push(l);l=w}else l=l?l+' '+w:w}if(l)o.push(l);return o};
@@ -2693,8 +2708,8 @@ async function kxCmpStart(){KC.run=true;KC.head=null;KC.nosensor='';KC.gps=false
   try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')KC.nosensor='denied'}}catch(e){KC.nosensor='denied'}
   if(typeof DeviceOrientationEvent==='undefined')KC.nosensor='none';
   addEventListener('deviceorientationabsolute',kxOri,true);addEventListener('deviceorientation',kxOri,true);
-  const fb=()=>{if(!KC.pos){const o=nearOrigin();KC.pos=o.ll;KC.from=o.name}};
-  if(navigator.geolocation){try{KC.w=navigator.geolocation.watchPosition(p=>{KC.pos=[p.coords.longitude,p.coords.latitude];KC.acc=p.coords.accuracy;KC.gps=true;kxCmpPaint()},err=>{KC.gerr=err&&err.code||1;fb();kxCmpPaint()},{enableHighAccuracy:true,maximumAge:2000,timeout:25000})}catch(e){fb()}}else fb();
+  const fb=()=>{if(!KC.pos){const m=manLL(),o=m?{ll:m,name:'your hand-set position'}:nearOrigin();KC.pos=o.ll;KC.from=o.name}};
+  if(navigator.geolocation){try{KC.w=navigator.geolocation.watchPosition(p=>{KC.pos=manLL()||[p.coords.longitude,p.coords.latitude];KC.acc=p.coords.accuracy;KC.gps=true;kxCmpPaint()},err=>{KC.gerr=err&&err.code||1;fb();kxCmpPaint()},{enableHighAccuracy:true,maximumAge:2000,timeout:25000})}catch(e){fb()}}else fb();
   if(KXS.tab==='hi')kxDrawHills();else kxDrawCmp()}
 function kxCmpStop(){if(KC.w!=null){try{navigator.geolocation.clearWatch(KC.w)}catch(e){}KC.w=null}removeEventListener('deviceorientationabsolute',kxOri,true);removeEventListener('deviceorientation',kxOri,true);KC.run=false;KC.head=null;KC.pos=null;KC.tgt=null;KC.gps=false}
 function kxDrawCmp(){const B=$('kxB');
@@ -2793,22 +2808,24 @@ function khWhere(f){const pt=[f.lo,f.la],t=khTaluk(f.lo,f.la),d=t?t.dt:elDistric
   let place;if(vs[0])place=`Near ${vs[0].n} village (${dd(vs[0])})`;else if(town)place=`Nearest town: ${town.n} (${dd(town)})`;else place='Place name not available';
   const area=t?`${t.n} taluk, ${d} district, Karnataka`:d?`${d} district, Karnataka`:'Outside the Karnataka boundary data';
   return{pt,t,d,vs,town,place,area}}
-function khMsg(){const f=KH.fix;if(!f)return'';const w=khWhere(f),note=($('khNote')&&$('khNote').value.trim())||'',tm=new Date(f.t);
+function khCur(){const m=manLL();if(m)return{lo:m[0],la:m[1],acc:0,t:MANP.t,man:MANP.name};return KH.fix}
+const khQual=f=>{const a=f.acc||0;return 'GPS signal: '+(a<=25?'good':a<=80?'fair':'weak')+' (about '+Math.round(a)+' m). '};
+function khMsg(){const f=khCur();if(!f)return'';const w=khWhere(f),note=($('khNote')&&$('khNote').value.trim())||'',tm=new Date(f.t);
   const L=['HELP: this is where I am.'];if(note)L.push(note);
   L.push(w.place+'. '+w.area+'.');
-  L.push(`GPS: ${f.la.toFixed(5)}, ${f.lo.toFixed(5)}${f.acc?' (about '+Math.round(f.acc)+' m)':''}`);
-  L.push('Time: '+tm.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+(KH.live?'':' (last GPS fix)'));
+  L.push(f.man?`Position set by hand, near ${f.man}: ${f.la.toFixed(5)}, ${f.lo.toFixed(5)}`:`GPS: ${f.la.toFixed(5)}, ${f.lo.toFixed(5)}${f.acc?' (about '+Math.round(f.acc)+' m)':''}`);
+  L.push('Time: '+tm.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+(f.man?' (position set by hand)':KH.live?'':' (last GPS fix)'));
   L.push('Map: https://www.google.com/maps?q='+f.la.toFixed(5)+','+f.lo.toFixed(5));
   if(KH.bat!=null)L.push('Phone battery: '+KH.bat+'%');
   return L.join('\n')}
 const khAge=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
-function khPaint(){if(KXS.tab!=='he'||!$('khPl'))return;const f=KH.fix;
+function khPaint(){if(KXS.tab!=='he'||!$('khPl'))return;const f=khCur();
   if(!f){$('khSt').textContent=KH.err===1?'Location is blocked':KH.err?'No GPS signal yet':'Finding you…';$('khPl').textContent=KH.err===1?'Allow location for this site':'Waiting for GPS';$('khAd').textContent=KH.err===1?'Open your browser or phone settings, allow location, and come back.':'Go to open sky if you can. It can take a minute.';$('khCo').textContent='';$('khAc').textContent='';$('khNv').innerHTML='';$('khMsg').value='';return}
   const w=khWhere(f);
-  $('khSt').textContent=KH.live?'Live GPS':'Last known position, saved '+khAge(f.t);
+  $('khSt').textContent=f.man?'Position set by you, '+khAge(f.t):KH.live?'Live GPS':'Last known position, saved '+khAge(f.t);
   $('khPl').textContent=w.place;$('khAd').textContent=w.area;
   $('khCo').textContent=`${f.la.toFixed(5)}° N, ${f.lo.toFixed(5)}° E`;
-  $('khAc').textContent=(f.acc?'About '+Math.round(f.acc)+' m accuracy. ':'')+(KH.live?'':'This is where you were, not necessarily where you are.');
+  $('khAc').textContent=f.man?'You chose this by hand, so it is only as close as the place you picked.':khQual(f)+(KH.live?'':'This is where you were, not necessarily where you are.');
   const nv=w.vs.length?w.vs:(w.town?[w.town]:[]);
   $('khNv').innerHTML=nv.length?nv.map(v=>`<li>${esc(LANG==='kn'&&v.k?v.k:v.n)}<small>${kxDist(v.km)} ${khDir(w.pt,v.ll)}${v.t&&byId[v.t]?' · '+esc(byId[v.t].n):''}</small></li>`).join(''):'<li>Nothing nearby in the data<small></small></li>';
   $('khMsg').value=khMsg()}
@@ -2827,6 +2844,8 @@ async function khPrepDraw(){const el=$('khVi');if(!el)return;
 function kxDrawHere(){const B=$('kxB');let num='';try{num=localStorage.getItem(KHN)||''}catch(e){}
   B.innerHTML=`<div class="kxc kxhero khhero"><small id="khSt">Finding you…</small><b class="khpl" id="khPl">Waiting for GPS</b><span id="khAd"></span><code id="khCo"></code><small id="khAc"></small></div>
   <div class="kxc"><b>Nearest villages</b><ul class="kxl" id="khNv"></ul><p class="kxfn" id="khVi" style="margin:8px 0 0"></p></div>
+  <div class="kxc"><b>Weak GPS?</b><p id="khMan"></p><input id="khManQ" class="kxin" placeholder="Search a town or village" aria-label="Search a town or village"><ul class="kxl tpl" id="khManR"></ul>
+  <details class="trtip"><summary>How to get a better GPS fix</summary><ul><li>Go to open sky. Trees, valleys, buildings and thick walls block the signal.</li><li>Stand still for a minute or two. The first fix after a long time off is slow.</li><li>Set location to high accuracy and turn off battery saver while you wait.</li><li>Take off a thick or metal phone case, and do not hold the phone against your body.</li><li>Do not rely on a fix of 80 m or worse. Pick the nearest village sign above instead.</li></ul></details></div>
   <div class="kxc"><b>Rescue message</b><p>Built from what your phone knows right now. Nothing is sent until you press a button. A text message often goes through where data does not.</p>
   <input id="khNote" class="kxin" maxlength="140" placeholder="What is happening? (optional)">
   <input id="khNum" class="kxin" inputmode="tel" maxlength="20" placeholder="Number to text (optional, stays on this phone)" value="${esc(num)}">
@@ -2834,12 +2853,13 @@ function kxDrawHere(){const B=$('kxB');let num='';try{num=localStorage.getItem(K
   <div class="kxrow"><button class="btn vi" id="khSms">Text it</button><button class="btn" id="khShare">Share</button><button class="btn" id="khCopy">Copy</button></div>
   <div class="kxrow"><a class="btn khcall" href="tel:112">Call 112 (emergency)</a></div></div>
   <p class="kxfn">GPS works without internet, but it can be weak under thick tree cover or in a deep valley. If the position looks old, move to open ground and wait a minute. In an emergency call 112 first. A fix saved earlier is shown as the last known position.</p>`;
-  $('khNote').oninput=()=>{if(KH.fix)$('khMsg').value=khMsg()};
+  $('khNote').oninput=()=>{if(khCur())$('khMsg').value=khMsg()};
   $('khNum').oninput=()=>khStore(KHN,$('khNum').value.trim()||null);
-  const need=()=>{if(!KH.fix||!$('khMsg').value){toast('No position yet');return false}return true};
+  const need=()=>{if(!khCur()||!$('khMsg').value){toast('No position yet');return false}return true};
   $('khSms').onclick=()=>{if(!need())return;const n=$('khNum').value.trim().replace(/[^0-9+]/g,''),ios=/iPhone|iPad|iPod/.test(navigator.userAgent);location.href='sms:'+n+(ios?'&':'?')+'body='+encodeURIComponent($('khMsg').value)};
   $('khShare').onclick=async()=>{if(!need())return;if(navigator.share){try{await navigator.share({text:$('khMsg').value})}catch(e){if(e.name!=='AbortError')toast('Sharing failed')}}else kxCopyText($('khMsg').value)};
   $('khCopy').onclick=()=>{if(need())kxCopyText($('khMsg').value)};
+  khManDraw();$('khManQ').oninput=()=>{const r=$('khManR'),q=$('khManQ').value;if(q.trim().length<2){r.innerHTML='';return}r.innerHTML=khManSearch(q).map((x,i)=>`<li data-mi="${i}"><div><b>${esc(x.n)}</b><small>${esc(x.sub)}</small></div><button class="btn sm">Use</button></li>`).join('')||'<li><div>Nothing found'+(VI?'':'. Save village names to search villages too')+'</div></li>';r._res=khManSearch(q)};$('khManR').addEventListener('click',e=>{const li=e.target.closest('[data-mi]');if(!li)return;const x=$('khManR')._res[+li.dataset.mi];if(!x)return;manSet(x.ll[0],x.ll[1],x.n);$('khManQ').value='';$('khManR').innerHTML='';khManDraw();khPaint();toast('Using your position near '+x.n)});
   khStop();khStart();khPaint();khPrepDraw()}
 async function kxCopyText(t){try{await navigator.clipboard.writeText(t);toast('Message copied')}catch(e){const m=$('khMsg');m.select();toast('Select and copy the message')}}
 
@@ -2885,7 +2905,7 @@ function trSun(date,lat,lon){const R=Math.PI/180,D=864e5,J70=2440588,J00=2451545
   const dt=j=>new Date((j+.5-J70)*D);return{rise:dt(Jn-(Js-Jn)),set:dt(Js)}}
 const trT=d=>d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 const trHM=ms=>{const m=Math.max(0,Math.round(ms/6e4));return m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'};
-function trPlace(){if(TR.pos)return{ll:TR.pos,src:'your GPS position'};const f=khLoadFix();if(f)return{ll:[f.lo,f.la],src:'your last GPS fix'};const o=nearOrigin();return{ll:o.ll,src:o.name}}
+function trPlace(){const m=manLL();if(m)return{ll:m,src:'your hand-set position'};if(TR.pos)return{ll:TR.pos,src:'your GPS position'};const f=khLoadFix();if(f)return{ll:[f.lo,f.la],src:'your last GPS fix'};const o=nearOrigin();return{ll:o.ll,src:o.name}}
 function trWatchStart(){if(TR.w!=null||!navigator.geolocation)return;try{TR.w=navigator.geolocation.watchPosition(trFix,()=>{},{enableHighAccuracy:true,maximumAge:3000,timeout:30000})}catch(e){}}
 function trWatchStop(){if(TR.on)return;if(TR.w!=null){try{navigator.geolocation.clearWatch(TR.w)}catch(e){}TR.w=null}}
 function trFix(p){const ll=[p.coords.longitude,p.coords.latitude];TR.pos=ll;TR.acc=p.coords.accuracy;
@@ -2932,7 +2952,7 @@ function trDrawMain(){const B=$('kxB');TR.view='main';let ck={};try{ck=JSON.pars
   <p class="kxfn">Recording needs the app open. Lower the brightness to save battery. Leaving the app fully may pause it.</p></div>
   <div class="kxc"><b>Before you go</b>${TRCHECK.map((t,i)=>`<label class="trck"><input type="checkbox" data-c="${i}"${ck[i]?' checked':''}><span>${esc(t)}</span></label>`).join('')}<div class="kxrow"><button class="btn" id="trCkClr">Reset the list</button></div></div>
   <div class="kxc"><b>Tips and tricks</b><p>They work with no signal.</p>${TRTIPS.map(g=>`<details class="trtip"><summary>${esc(g[0])}</summary><ul>${g[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}</div>
-  <div class="kxrow"><button class="btn" id="trHere">Where am I and rescue text</button><button class="btn" id="trHills">Hills near me</button><button class="btn" id="trPack">Packing list</button></div>`;
+  <div class="kxrow"><button class="btn" id="trHere">Where am I and rescue text</button><button class="btn" id="trHills">Hills near me</button><button class="btn" id="trPack">Packing list</button><button class="btn" id="trOff">Offline check</button></div>`;
   const upd=()=>{const v=tb;$('trTb').innerHTML=sun.set<=now?'Sunset has passed.':v>now?`Turn back by <b>${trT(new Date(v))}</b> <small>(${trHM(v-now)} from now)</small>`:`<b>Time to turn back now.</b> <small>Sunset is in ${trHM(left)}.</small>`};upd();trTick();
   $('trDown').onchange=()=>{TR.down=+$('trDown').value;trDrawMain()};
   $('trRem').onclick=()=>{if(!trSetAlarm(tb)){toast('That time has already passed');return}trTick();toast('Reminder set')};
@@ -2942,7 +2962,7 @@ function trDrawMain(){const B=$('kxB');TR.view='main';let ck={};try{ck=JSON.pars
   $('trClr').onclick=()=>{if(confirm('Delete the saved trail?')){TR.pts=[];TR.bi=null;trSave();trDrawMain()}};
   B.querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{ck[c.dataset.c]=c.checked?1:0;try{localStorage.setItem(TCK,JSON.stringify(ck))}catch(e){}});
   $('trCkClr').onclick=()=>{try{localStorage.removeItem(TCK)}catch(e){}trDrawMain()};
-  $('trHere').onclick=()=>kxTab('he');$('trHills').onclick=()=>kxTab('hi');$('trPack').onclick=()=>kxTab('pk');
+  $('trHere').onclick=()=>kxTab('he');$('trHills').onclick=()=>kxTab('hi');$('trPack').onclick=()=>kxTab('pk');$('trOff').onclick=()=>kxTab('of');
   trWatchStart();trPaint()}
 function trDrawBack(){const B=$('kxB');TR.view='back';trWatchStart();trHeadOn();
   const tk=[];for(let a=0;a<360;a+=30)tk.push(`<line x1="0" y1="-100" x2="0" y2="${a%90?-92:-86}" transform="rotate(${a})"/>`);
@@ -3008,6 +3028,256 @@ function kxDrawPack(){const B=$('kxB'),{t,secs}=pkItems(),all=secs.flatMap(s=>s.
   $('pkTrail').onclick=()=>kxTab('tr');
   $('pkShare').onclick=async()=>{const txt=['Packing list: '+t.n+', '+PKS.days+(PKS.days===1?' day':' days'),...secs.flatMap(s=>['',s.h.toUpperCase(),...s.items.map(i=>(PKS.ticks[i.k]?'[x] ':'[ ] ')+i.t)])].join('\n');
     if(navigator.share){try{await navigator.share({text:txt})}catch(e){if(e.name!=='AbortError')toast('Sharing failed')}}else{try{await navigator.clipboard.writeText(txt);toast('List copied')}catch(e){toast('Could not copy')}}}}
+
+
+// ----- 9. trip planner: pick stops, order them, split into days, with honest estimates -----
+const TPK='explored-ka-trip',TMN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const tpLoad=()=>{const d={name:'My trip',start:'auto',ret:false,month:new Date().getMonth(),stops:[],maxH:6,visitH:1.5,speed:40};try{const x=JSON.parse(localStorage.getItem(TPK));if(x&&typeof x==='object')return{...d,...x,stops:Array.isArray(x.stops)?x.stops.filter(i=>typeof i==='string'):[]}}catch(e){}return d};
+let TP=tpLoad();const tpSave=()=>{try{localStorage.setItem(TPK,JSON.stringify(TP))}catch(e){}};
+function tpStartLL(){if(TP.start!=='auto'){const t=TWN.find(x=>x.id===TP.start);if(t)return t.l}const f=khLoadFix();return manLL()||TR.pos||(f?[f.lo,f.la]:nearOrigin().ll)}
+const tpStartName=()=>{if(TP.start!=='auto'){const t=TWN.find(x=>x.id===TP.start);if(t)return t.n}return 'your location'};
+const tpStops=()=>TP.stops.map(id=>UBY.get(id)).filter(Boolean);
+const tpRoad=(a,b)=>dkm(a,b)*1.35;   // roads wind: straight line x 1.35 is a fair guess, never exact
+const tpOk=(it,m)=>!it.m||it.m.length!==12?null:it.m[m]==='1';
+function tpSegDist(a,b,p){const kx=Math.cos(a[1]*Math.PI/180)*111.32,ky=110.57,bx=(b[0]-a[0])*kx,by=(b[1]-a[1])*ky,px=(p[0]-a[0])*kx,py=(p[1]-a[1])*ky,L=bx*bx+by*by,t=L?Math.max(0,Math.min(1,(px*bx+py*by)/L)):0;return Math.hypot(px-t*bx,py-t*by)}
+function tpOrder(){const s=tpStartLL(),its=tpStops();if(its.length<3){toast('Add at least 3 stops to reorder');return}
+  let rest=its.slice(),cur=s,path=[];while(rest.length){let bi=0,bk=1e9;rest.forEach((x,i)=>{const k=dkm(cur,x.ll);if(k<bk){bk=k;bi=i}});const n=rest.splice(bi,1)[0];path.push(n);cur=n.ll}
+  const len=p=>{let k=dkm(s,p[0].ll);for(let i=1;i<p.length;i++)k+=dkm(p[i-1].ll,p[i].ll);if(TP.ret)k+=dkm(p[p.length-1].ll,s);return k};
+  let imp=true,g=0;while(imp&&g++<60){imp=false;for(let i=0;i<path.length-1;i++)for(let j=i+1;j<path.length;j++){const np=path.slice(0,i).concat(path.slice(i,j+1).reverse(),path.slice(j+1));if(len(np)<len(path)-.01){path=np;imp=true}}}
+  TP.stops=path.map(pid);tpSave()}
+function tpPlan(){const s=tpStartLL(),its=tpStops();if(!its.length)return null;
+  const pts=[{ll:s,n:tpStartName()},...its.map(it=>({ll:it.ll,n:exName(it),it}))];if(TP.ret)pts.push({ll:s,n:tpStartName(),back:true});
+  const days=[{legs:[],drive:0,visit:0}];let tkm=0,th=0;
+  for(let i=1;i<pts.length;i++){const km=tpRoad(pts[i-1].ll,pts[i].ll),h=km/TP.speed;let d=days[days.length-1];
+    if(d.legs.length&&d.drive+d.visit+h>TP.maxH){d={legs:[],drive:0,visit:0};days.push(d)}
+    d.legs.push({from:pts[i-1],to:pts[i],km,h});d.drive+=h;if(!pts[i].back)d.visit+=TP.visitH;tkm+=km;th+=h}
+  return{days,tkm,th,n:its.length}}
+const tpH=h=>trHM(h*36e5);
+function tpSearch(q){const s=tpStartLL();q=q.toLowerCase();return UNIQ.filter(p=>!TP.stops.includes(pid(p.it))&&p.it.ll&&(p.it.n.toLowerCase().includes(q)||(byId[p.it.t]?.dt||'').toLowerCase().includes(q)||(p.it.vn||'').toLowerCase().includes(q))).map(p=>({it:p.it,km:dkm(s,p.it.ll),r:p.it.n.toLowerCase().startsWith(q)?0:p.it.n.toLowerCase().includes(q)?1:2})).sort((a,b)=>a.r-b.r||a.km-b.km).slice(0,8)}
+function tpNear(){const s=tpStartLL(),have=new Set(TP.stops);return UNIQ.filter(p=>p.it.ll&&!have.has(pid(p.it))&&!itemDone(p.it)).map(p=>({it:p.it,km:dkm(s,p.it.ll)})).sort((a,b)=>a.km-b.km).slice(0,8)}
+function tpOnWay(){const s=tpStartLL(),pts=[s,...tpStops().map(i=>i.ll)];if(pts.length<2)return[];const have=new Set(TP.stops),out=[];
+  for(const p of UNIQ){if(!p.it.ll||have.has(pid(p.it)))continue;let best=1e9;for(let i=1;i<pts.length;i++){const d=tpSegDist(pts[i-1],pts[i],p.it.ll);if(d<best)best=d}if(best<=12)out.push({it:p.it,km:best,way:1})}
+  return out.sort((a,b)=>a.km-b.km).slice(0,8)}
+function tpRows(list){return list.length?list.map(r=>{const ok=tpOk(r.it,TP.month);return`<li data-add="${esc(pid(r.it))}"><div><b>${esc(exName(r.it))}</b><small>${esc(placeWhere(r.it))} · ${r.way?(r.km<1?'right on the route':'about '+Math.round(r.km)+' km off the route'):kxDist(r.km)+' from the start'}${ok===false?' · not ideal in '+TMN[TP.month]:''}</small></div><button class="btn sm" aria-label="Add ${esc(exName(r.it))}">Add</button></li>`}).join(''):'<li>Nothing found<small></small></li>'}
+function tpText(){const p=tpPlan();if(!p)return'';const L=['Trip: '+TP.name,'From '+tpStartName()+', travelling in '+TMN[TP.month]];let n=0;
+  p.days.forEach((d,i)=>{L.push('','Day '+(i+1)+' (about '+tpH(d.drive)+' driving)');d.legs.forEach(l=>{L.push((l.to.back?'Back to ':++n+'. ')+l.to.n+(l.to.it?' ('+placeWhere(l.to.it)+')':'')+': about '+Math.round(l.km)+' km, '+tpH(l.h))})});
+  L.push('','Total: about '+Math.round(p.tkm)+' km by road and '+tpH(p.th)+' of driving over '+p.days.length+(p.days.length===1?' day':' days')+'. Estimates only: check the route and road conditions.');return L.join('\n')}
+function kxDrawPlan(){const B=$('kxB'),plan=tpPlan(),towns=TWN.filter(t=>t.rank>=2).sort((a,b)=>a.n.localeCompare(b.n));
+  const sel=(id,opts,v)=>`<select id="${id}" class="kxin">${opts.map(([val,l])=>`<option value="${val}"${String(val)===String(v)?' selected':''}>${l}</option>`).join('')}</select>`;
+  B.innerHTML=`<div class="kxc"><b>Trip planner</b><p>Pick the places, and it orders them, splits them into days and flags any that are out of season. Times are estimates from straight-line distance and a typical speed, not a map route.</p>
+  <input id="tpName" class="kxin" maxlength="30" value="${esc(TP.name)}" aria-label="Trip name">
+  <label class="kxlb">Start from${sel('tpStart',[['auto','My location'],...towns.map(t=>[t.id,esc(t.n)])],TP.start)}</label>
+  <label class="trck"><input type="checkbox" id="tpRet"${TP.ret?' checked':''}><span>Come back to the start at the end</span></label>
+  <div class="tpg"><label class="kxlb">Travelling in${sel('tpMon',TMN.map((m,i)=>[i,m]),TP.month)}</label><label class="kxlb">Driving per day${sel('tpMax',[[3,'up to 3 h'],[4,'up to 4 h'],[5,'up to 5 h'],[6,'up to 6 h'],[8,'up to 8 h']],TP.maxH)}</label>
+  <label class="kxlb">Time at each stop${sel('tpVis',[[.5,'30 min'],[1,'1 h'],[1.5,'1.5 h'],[2,'2 h'],[3,'3 h']],TP.visitH)}</label><label class="kxlb">Roads${sel('tpSp',[[30,'Slow (ghats, rain)'],[40,'Mixed'],[55,'Mostly highway']],TP.speed)}</label></div></div>
+  <div class="kxc"><b>Add stops</b><input id="tpQ" class="kxin" placeholder="Search a place or a district" aria-label="Search a place"><ul class="kxl tpl" id="tpRes"></ul>
+  <div class="kxrow"><button class="btn" id="tpNear">Unexplored, near the start</button><button class="btn" id="tpWay"${TP.stops.length?'':' disabled'}>Along my route</button></div></div>
+  ${plan?`<div class="kxc kxhero"><small>${esc(TP.name)}</small><b>${plan.days.length} ${plan.days.length===1?'day':'days'}</b><span>${plan.n} ${plan.n===1?'stop':'stops'} · about ${Math.round(plan.tkm)} km · ${tpH(plan.th)} driving</span></div>
+  ${plan.days.map((d,di)=>`<div class="kxc"><b>Day ${di+1}</b><small class="kxm">about ${tpH(d.drive)} driving${d.drive>TP.maxH?' · longer than your limit, so consider a stop on the way':''}</small><ul class="kxl tpd">${d.legs.map(l=>{const it=l.to.it,ix=it?TP.stops.indexOf(pid(it)):-1,ok=it?tpOk(it,TP.month):null;return`<li><div><b>${l.to.back?'Back to ':''}${esc(l.to.n)}</b><small>${it?esc(placeWhere(it))+' · ':''}about ${Math.round(l.km)} km, ${tpH(l.h)}${ok===false?' · <span class="tpbad">not ideal in '+TMN[TP.month]+'</span>':ok===true?' · good in '+TMN[TP.month]:''}</small></div>${it?`<span class="tpc"><button data-up="${ix}" aria-label="Move up"${ix<=0?' disabled':''}>▲</button><button data-dn="${ix}" aria-label="Move down"${ix>=TP.stops.length-1?' disabled':''}>▼</button><button data-rm="${ix}" aria-label="Remove">✕</button></span>`:''}</li>`}).join('')}</ul></div>`).join('')}
+  <div class="kxrow"><button class="btn vi" id="tpOrd">Order for the shortest route</button><button class="btn" id="tpShare">Share plan</button></div>
+  <div class="kxrow"><button class="btn" id="tpPack">Packing list</button><button class="btn" id="tpClr">Clear trip</button></div>
+  <div class="kxrow"><button class="btn vi" id="tpPrint">Printable route map</button><button class="btn" id="tpOff">Offline check</button></div>`:'<p class="kxfn">No stops yet. Search above, or tap "Unexplored, near the start".</p>'}
+  <p class="kxfn">Estimates only. Road distance is guessed at 1.35 times the straight line, and real time depends on traffic, road works, ghats and weather. Check opening hours, permits and the route before you leave. Stops marked "not ideal" are outside the best months in the app's notes.</p>`;
+  const set=(id,fn)=>{$(id).onchange=()=>{fn();tpSave();kxDrawPlan()}};
+  $('tpName').oninput=()=>{TP.name=$('tpName').value.slice(0,30)||'My trip';tpSave()};
+  set('tpStart',()=>TP.start=$('tpStart').value);set('tpMon',()=>TP.month=+$('tpMon').value);set('tpMax',()=>TP.maxH=+$('tpMax').value);set('tpVis',()=>TP.visitH=+$('tpVis').value);set('tpSp',()=>TP.speed=+$('tpSp').value);set('tpRet',()=>TP.ret=$('tpRet').checked);
+  const res=$('tpRes');const show=l=>{res.innerHTML=tpRows(l)};
+  $('tpQ').oninput=()=>{const q=$('tpQ').value.trim();if(q.length<2){res.innerHTML='';return}show(tpSearch(q))};
+  $('tpNear').onclick=()=>show(tpNear());$('tpWay').onclick=()=>{const w=tpOnWay();show(w);if(!w.length)toast('No unexplored places close to this route')};
+  res.addEventListener('click',e=>{const li=e.target.closest('[data-add]');if(!li)return;const id=li.dataset.add;if(!TP.stops.includes(id)&&TP.stops.length<20)TP.stops.push(id);else if(TP.stops.length>=20)toast('A trip can have up to 20 stops');tpSave();kxDrawPlan()});
+  B.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;[TP.stops[i-1],TP.stops[i]]=[TP.stops[i],TP.stops[i-1]];tpSave();kxDrawPlan()});
+  B.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dn;[TP.stops[i+1],TP.stops[i]]=[TP.stops[i],TP.stops[i+1]];tpSave();kxDrawPlan()});
+  B.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{TP.stops.splice(+b.dataset.rm,1);tpSave();kxDrawPlan()});
+  if(plan){$('tpOrd').onclick=()=>{tpOrder();kxDrawPlan()};$('tpPack').onclick=()=>kxTab('pk');$('tpOff').onclick=()=>kxTab('of');$('tpPrint').onclick=()=>kxTab('pm');$('tpClr').onclick=()=>{if(confirm('Clear this trip?')){TP.stops=[];tpSave();kxDrawPlan()}};
+    $('tpShare').onclick=async()=>{const txt=tpText();if(navigator.share){try{await navigator.share({title:TP.name,text:txt})}catch(e){if(e.name!=='AbortError')toast('Sharing failed')}}else{try{await navigator.clipboard.writeText(txt);toast('Plan copied')}catch(e){toast('Could not copy')}}}}}
+
+
+// ----- 10. no signal and weak GPS: an offline check for the trip, and a position you can set by hand -----
+const MPK='explored-ka-manual';let MANP=null;try{MANP=JSON.parse(localStorage.getItem(MPK))}catch(e){}
+const manLL=()=>MANP&&isFinite(MANP.lo)&&isFinite(MANP.la)&&Date.now()-MANP.t<432e5?[MANP.lo,MANP.la]:null;   // good for 12 hours
+function manSet(lo,la,name){MANP=name?{lo,la,name,t:Date.now()}:null;try{MANP?localStorage.setItem(MPK,JSON.stringify(MANP)):localStorage.removeItem(MPK)}catch(e){}}
+function khManDraw(){const p=$('khMan');if(!p)return;const m=manLL();
+  p.innerHTML=m?`Using your own position: <b>near ${esc(MANP.name)}</b> (set ${khAge(MANP.t)}). The Compass, Hills, Trail and trip planner use it too. <button class="btn sm" id="khManOff">Back to GPS</button>`:'If GPS is weak, pick the nearest town or village you can read on a sign. The app will use that as your position until you switch back, for up to 12 hours.';
+  if(m)$('khManOff').onclick=()=>{manSet(0,0,null);khManDraw();khPaint()}}
+function khManSearch(q){q=q.trim().toLowerCase();const out=[];if(q.length<2)return out;const o=khCur()||{lo:76.2,la:15},pt=[o.lo,o.la];
+  for(const t of TWN)if(t.n.toLowerCase().includes(q))out.push({n:t.n,sub:'Town',ll:t.l,r:t.n.toLowerCase().startsWith(q)?0:1});
+  if(VI)for(const r of VI)if(r[6].includes(q)){const tk=byId[r[1]];out.push({n:r[0],sub:'Village'+(tk?', '+tk.n+', '+tk.dt:''),ll:[r[2],r[3]],r:r[6].startsWith(q)?0:1});if(out.length>400)break}
+  return out.map(x=>({...x,km:dkm(pt,x.ll)})).sort((a,b)=>a.r-b.r||a.km-b.km).slice(0,8)}
+async function ofCached(u){try{return!!(await caches.match(u))}catch(e){return false}}
+function ofDistricts(){const s=new Set();for(const it of tpStops()){const d=byId[it.t]&&byId[it.t].dt;if(d)s.add(d)}const f=khLoadFix(),m=manLL(),p=m||(f&&[f.lo,f.la]);if(p){const d=elDistrict(p[0],p[1]);if(d)s.add(d)}return[...s].sort()}
+const ofUrls=dn=>[...T.filter(t=>t.dt===dn).map(t=>'v/'+t.id+'.json'),'hobli.json','forests.json','protected.json','roads.json','vindex.json','gindex.json','taluk_detail.json'];
+async function ofSave(dns,needV,say){const urls=new Set();dns.forEach(d=>ofUrls(d).forEach(u=>urls.add(u)));if(needV){urls.add('vindex.json');urls.add('gindex.json')}
+  const all=[...urls];let n=0;for(const u of all){try{const r=await fetch(u);await r.arrayBuffer()}catch(e){}n++;say(Math.round(n/all.length*100))}
+  for(const d of dns)if(!OFF.includes(d))OFF.push(d);try{localStorage.setItem('explored-ka-offline',JSON.stringify(OFF))}catch(e){}
+  try{await ensureVI()}catch(e){}}
+async function kxDrawOff(){const B=$('kxB');B.innerHTML='<div class="kxc"><b>Checking what is saved…</b></div>';
+  const app=(await ofCached('index.html'))&&(await ofCached('ka.json')),vil=!!VI||((await ofCached('vindex.json'))&&(await ofCached('gindex.json'))),dns=ofDistricts(),miss=dns.filter(d=>!OFF.includes(d)),total=2+dns.length,ready=(app?1:0)+(vil?1:0)+(dns.length-miss.length);
+  if(KXS.tab!=='of')return;
+  const row=(ok,t,s)=>`<li class="ofr ${ok?'ok':'no'}"><span class="ofi" aria-hidden="true">${ok?'✓':'!'}</span><div><b>${esc(t)}</b><small>${esc(s)}</small></div></li>`;
+  B.innerHTML=`<div class="kxc kxhero"><small>Ready for no signal?</small><b>${ready} of ${total}</b><span>${ready===total?'Everything this trip needs is saved on your phone':'Save the missing parts while you still have internet'}</span></div>
+  <div class="kxc"><b>What is on your phone</b><ul class="kxl">${row(app,'The app and Karnataka map',app?'Works with no signal':'Open the app once with internet so it saves itself')}${row(vil,'Village names',vil?'Saved, so Where am I can name villages':'Needed to name villages with no signal (about 3 MB)')}
+  ${dns.length?dns.map(d=>row(OFF.includes(d),d+' district',OFF.includes(d)?'Taluks, villages and roads saved':'Not saved yet')).join(''):'<li><div><b>No trip districts yet</b><small>Add stops in the Plan tab, or save a position, and the districts you need show here.</small></div></li>'}</ul>
+  <div class="kxrow"><button class="btn vi" id="ofGo"${ready===total?' disabled':''}>${ready===total?'All saved':'Save what is missing'}</button></div><p class="kxfn" id="ofSt">Saving uses mobile data, so use wifi if you can.</p></div>
+  <div class="kxc"><b>No signal tips</b><ul class="kxl ofl"><li><div>GPS works with no internet and no SIM. Only maps and place names need saving, and that is what this tab does.</div></li><li><div>Open the app once at the start of the day, so everything is ready.</div></li><li><div>Switch on airplane mode with location on. It saves a lot of battery.</div></li><li><div>Text messages often get through where data does not. The Here tab writes a rescue text.</div></li></ul></div>
+  <div class="kxrow"><button class="btn" id="ofHere">Where am I</button><button class="btn" id="ofPlan">Trip planner</button></div>`;
+  $('ofHere').onclick=()=>kxTab('he');$('ofPlan').onclick=()=>kxTab('tp');
+  if($('ofGo'))$('ofGo').onclick=async()=>{const b=$('ofGo');b.disabled=true;await ofSave(miss,!vil,p=>{$('ofSt').textContent='Saving '+p+'%'});toast('Saved for no-signal use');kxDrawOff()}}
+
+
+// ----- 11. illustrated scenes for the themes, and a printable route map -----
+const kiP=(d,f,o)=>`<path d="${d}" fill="${f}"${o!=null?` opacity="${o}"`:''}/>`;
+const kiTree=(x,y,h,w,f,o)=>kiP(`M${x} ${y-h}L${x+w} ${y-h*.4}H${x-w}ZM${x} ${y-h*.7}L${x+w*1.3} ${y}H${x-w*1.3}Z`,f,o);
+const kiWave=y=>`M0 ${y}Q15 ${y-6} 30 ${y}T60 ${y}T90 ${y}T120 ${y}T150 ${y}T180 ${y}T210 ${y}T240 ${y}V100H0Z`;
+const kiPalm=(x,h,l,f)=>{const tx=x+l,ty=92-h;return`<path d="M${x} 94Q${x+l*1.6} ${92-h*.5} ${tx} ${ty}" stroke="${f}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M${tx} ${ty}Q${tx-12} ${ty-10} ${tx-22} ${ty-2}M${tx} ${ty}Q${tx-6} ${ty-16} ${tx-16} ${ty-14}M${tx} ${ty}Q${tx+8} ${ty-16} ${tx+18} ${ty-12}M${tx} ${ty}Q${tx+14} ${ty-10} ${tx+24} ${ty-1}" stroke="${f}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`};
+const kiEl=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${f}"><ellipse cx="0" cy="-26" rx="26" ry="16"/><circle cx="27" cy="-34" r="11"/><path d="M34 -30Q43 -20 38 -4" stroke="${f}" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="21" cy="-31" rx="6" ry="9" fill="#fff" opacity=".2"/><rect x="-20" y="-16" width="8" height="18" rx="2"/><rect x="-6" y="-16" width="8" height="18" rx="2"/><rect x="8" y="-16" width="8" height="18" rx="2"/><rect x="18" y="-16" width="8" height="18" rx="2"/><path d="M-26 -30Q-34 -22 -32 -10" stroke="${f}" stroke-width="2" fill="none"/></g>`;
+const kiAca=(x,y,w,f)=>`<path d="M${x} 94V${y}" stroke="${f}" stroke-width="3" fill="none"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w/4}" fill="${f}"/>`;
+const KI={
+ forest:c=>`<circle cx="190" cy="30" r="12" fill="${c.gl}"/>`+kiP('M0 66Q30 44 62 58T124 52T184 60T240 46V100H0Z',c.g1,.35)+kiP('M0 78Q40 56 84 72T164 66T240 66V100H0Z',c.g1,.55)+[[18,92,28,8],[40,92,34,9],[64,94,24,7],[150,92,32,9],[176,94,38,10],[206,92,30,8],[228,94,22,7]].map(([x,y,h,w])=>kiTree(x,y,h,w,c.g1,.9)).join('')+kiP('M0 92Q60 86 120 92T240 90V100H0Z',c.g1),
+ karnataka:c=>`<circle cx="120" cy="46" r="30" fill="${c.gl}" opacity=".55"/><rect x="0" y="84" width="240" height="16" fill="${c.gl}"/>`+kiP('M80 70A40 38 0 0 1 160 70Z',c.g1)+`<rect x="76" y="68" width="88" height="32" fill="${c.g1}"/>`+[66,164].map(x=>`<rect x="${x}" y="52" width="10" height="48" fill="${c.g1}"/>`+kiP(`M${x-1} 52A6 6 0 0 1 ${x+11} 52Z`,c.g1)).join('')+`<rect x="119" y="26" width="2" height="8" fill="${c.g1}"/><circle cx="120" cy="25" r="2.5" fill="${c.g1}"/>`+[92,113,134].map(x=>kiP(`M${x} 100V88A7 7 0 0 1 ${x+14} 88V100Z`,c.gl,.9)).join(''),
+ water:c=>`<circle cx="62" cy="36" r="12" fill="${c.gl}"/>`+kiP('M0 58Q40 38 92 56T186 52T240 56V100H0Z',c.g1,.3)+[[58,52,8],[55,58,14],[52,64,20]].map(([x,y,w],i)=>`<rect x="${x}" y="${y}" width="${w}" height="2.5" rx="1" fill="${c.gl}" opacity="${.7-i*.1}"/>`).join('')+kiP(kiWave(68),'#fff',.18)+kiP(kiWave(79),c.g1,.35)+kiP(kiWave(90),c.g1,.6)+kiP('M146 74Q160 90 180 74Z',c.a)+`<circle cx="160" cy="66" r="3.5" fill="${c.g1}"/><path d="M164 68L178 82" stroke="${c.g1}" stroke-width="2" stroke-linecap="round"/>`,
+ hills:c=>`<circle cx="176" cy="56" r="20" fill="${c.a}" opacity=".9"/>`+kiP('M0 64L28 40L50 58L84 32L122 60L150 44L190 62L222 38L240 52V100H0Z',c.g1,.3)+kiP('M0 78L36 56L66 74L104 50L146 76L186 58L240 78V100H0Z',c.g1,.55)+`<rect x="0" y="62" width="240" height="8" fill="#fff" opacity=".22"/>`+kiP('M0 92L30 78L60 90L96 74L140 92L190 80L240 90V100H0Z',c.g1,.9)+`<path d="M96 74V62" stroke="${c.g1}" stroke-width="1.6"/>`+kiP('M96 62L107 65L96 68Z',c.a),
+ wildlife:c=>`<circle cx="46" cy="44" r="18" fill="${c.gl}" opacity=".85"/>`+kiAca(206,62,24,c.g1)+kiAca(20,70,16,c.g1)+kiEl(112,90,1,c.g1)+kiEl(176,91,.6,c.g1)+kiP('M0 92Q60 88 120 92T240 90V100H0Z',c.g1),
+ heritage:c=>`<circle cx="214" cy="26" r="13" fill="${c.gl}"/>`+kiP('M0 74Q50 56 110 72T240 68V100H0Z',c.g1,.35)+[30,66,102,138,174].map(x=>`<rect x="${x}" y="52" width="10" height="38" fill="${c.g1}" opacity=".88"/><rect x="${x-3}" y="47" width="16" height="6" fill="${c.g1}"/><rect x="${x-2}" y="88" width="14" height="6" fill="${c.g1}"/>`).join('')+`<rect x="20" y="38" width="176" height="9" fill="${c.g1}"/><rect x="14" y="32" width="188" height="6" fill="${c.g1}" opacity=".8"/><ellipse cx="218" cy="88" rx="15" ry="9" fill="${c.g1}" opacity=".85"/><ellipse cx="230" cy="92" rx="10" ry="6" fill="${c.g1}" opacity=".85"/>`+kiP('M0 94H240V100H0Z',c.g1),
+ coffee:c=>`<circle cx="60" cy="30" r="11" fill="${c.gl}" opacity=".9"/>`+kiP('M0 62Q60 40 120 58T240 52V100H0Z',c.g1,.4)+kiP('M0 76Q70 56 130 72T240 66V100H0Z',c.g1,.65)+[0,1,2].map(i=>`<path d="M0 ${80+i*5}Q70 ${62+i*5} 130 ${76+i*5}T240 ${70+i*5}" stroke="#fff" stroke-opacity=".3" stroke-width="1.4" fill="none" stroke-dasharray="2 3"/>`).join('')+kiP('M0 97Q80 88 140 96T240 92V100H0Z',c.g1)+`<g transform="translate(180 50)"><path d="M0 8H26V22Q26 34 13 34Q0 34 0 22Z" fill="${c.gl}"/><path d="M26 12Q38 12 36 21Q34 28 24 26" stroke="${c.gl}" stroke-width="3" fill="none"/><path d="M7 4Q3 -2 7 -8M16 4Q12 -2 16 -8" stroke="#fff" stroke-opacity=".7" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>`,
+ coast:c=>kiP('M98 62A22 22 0 0 1 142 62Z',c.gl)+`<rect x="0" y="62" width="240" height="38" fill="${c.g1}" opacity=".35"/><rect x="108" y="66" width="24" height="2.5" fill="${c.gl}" opacity=".7"/><rect x="112" y="71" width="16" height="2.5" fill="${c.gl}" opacity=".6"/><rect x="116" y="76" width="8" height="2.5" fill="${c.gl}" opacity=".5"/><path d="M10 74q6-3 12 0t12 0M156 80q6-3 12 0t12 0M64 86q6-3 12 0t12 0" stroke="#fff" stroke-opacity=".5" fill="none" stroke-width="1.5"/>`+kiP('M168 63H192L188 69H172Z',c.g1)+kiP('M180 61V41L192 59Z','#fff',.9)+kiP('M178 61V47L169 59Z','#fff',.7)+kiP('M0 92Q60 84 130 92T240 88V100H0Z',c.g1)+kiPalm(30,42,-2,c.g1)+kiPalm(212,38,6,c.g1),
+ temple:c=>{let o='';const tiers=[70,58,46,34,22];tiers.forEach((w,i)=>{const y=92-13*i;o+=kiP(`M${120-w/2} ${y}H${120+w/2}L${120+w/2-3} ${y-13}H${120-w/2+3}Z`,c.g1)+`<rect x="${120-w/2+3}" y="${y-5}" width="${w-6}" height="2" fill="${c.a}"/>`});
+  o+=kiP('M120 27L116 18H124Z',c.g1)+`<circle cx="120" cy="15" r="2.5" fill="${c.a}"/>`;
+  const garland=(x0,x1,xm)=>{let s='';for(let i=0;i<=12;i++){const t=i/12,x=(1-t)*(1-t)*x0+2*(1-t)*t*xm+t*t*x1,y=(1-t)*(1-t)*30+2*(1-t)*t*86+t*t*42;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${i%2?c.gl:c.a}"/>`}return s};
+  return`<circle cx="120" cy="50" r="40" fill="${c.gl}" opacity=".3"/>`+o+garland(0,86,44)+garland(240,154,196)+kiP('M0 92H240V100H0Z',c.g1)}
+};
+const kiDark=()=>{const r=document.documentElement.dataset.theme;return r?r==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)};
+const kiCol=(t,dark)=>({g1:t.g1,g2:t.g2,gl:t.gl,a:t.vi2[dark?1:0]});
+const kiDeep=(h,k)=>'#'+[1,3,5].map(j=>Math.round(parseInt(h.slice(j,j+2),16)*(1-k)).toString(16).padStart(2,'0')).join('');
+const kiHero=()=>{const c=kiCol(KT.cur(),kiDark());c.g1=kiDeep(c.g1,.5);return c};
+const kiSvg=(id,c,cls)=>`<svg class="${cls||'kisc'}" viewBox="0 0 240 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${(KI[id]||KI.forest)(c)}</svg>`;
+
+// ---- printable route map (A4, drawn as one SVG so the same picture prints, saves as PDF or saves as an image) ----
+const PMK='explored-ka-printmap';let PMS={scope:'route',ink:'full'};try{const x=JSON.parse(localStorage.getItem(PMK));if(x&&typeof x==='object')PMS={...PMS,...x}}catch(e){}
+const pmSave=()=>{try{localStorage.setItem(PMK,JSON.stringify(PMS))}catch(e){}};
+const PMDAY=['#d4440f','#0b6b5d','#5b2a86','#0a62a8','#b4761a','#a3123f','#2f6b1c','#38406e'];
+const pmFmt=(v,d)=>(+v.toFixed(d))+'';
+function pmBuild(plan){
+  const W=1000,H=1414,M=40,full=PMS.ink==='full',th=KT.cur(),c=kiCol(th,false),FW=920;
+  const tw=(s,fs)=>String(s).length*fs*.56;
+  const clip=(s,fs,w)=>{s=String(s);const m=Math.max(4,Math.floor(w/(fs*.54)));return s.length>m?s.slice(0,m-1)+'…':s};
+  // table blocks
+  const blocks=[];let n=0;
+  plan.days.forEach((d,i)=>{blocks.push({h:'day',i,d});d.legs.forEach(l=>blocks.push({h:'leg',l,n:l.to.back?0:++n,c:PMDAY[i%PMDAY.length]}))});
+  const bh=b=>b.h==='day'?30:b.l.to.back?24:38,tot=blocks.reduce((a,b)=>a+bh(b),0),cols=blocks.length>7?2:1;
+  let colA=blocks,colB=[];
+  if(cols===2){let acc=0,cut=blocks.length;for(let i=0;i<blocks.length;i++){acc+=bh(blocks[i]);if(acc>=tot/2){cut=blocks[i].h==='day'?i:i+1;break}}colA=blocks.slice(0,cut);colB=blocks.slice(cut)}
+  const sumH=a=>a.reduce((x,b)=>x+bh(b),0),tabH=Math.max(sumH(colA),sumH(colB))+38,colW=cols===2?440:FW;
+  const hdrH=130,mapY=M+hdrH+16,tabY=H-M-58-tabH,mapH=Math.max(420,tabY-14-mapY),mx=M,my=mapY,fw=FW,fh=mapH;
+  // projection
+  const kk=p=>[(p[0]-LON0)*KX,-(p[1]-LAT0)*KY];
+  const pts=[];plan.days.forEach(d=>d.legs.forEach(l=>pts.push(l.from.ll,l.to.ll)));
+  let lo0,lo1,la0,la1,pad;
+  if(PMS.scope==='state'){lo0=73.9;lo1=78.7;la0=11.5;la1=18.55;pad=1.02}
+  else{lo0=Math.min(...pts.map(p=>p[0]));lo1=Math.max(...pts.map(p=>p[0]));la0=Math.min(...pts.map(p=>p[1]));la1=Math.max(...pts.map(p=>p[1]));pad=1.34}
+  const a=kk([lo0,la1]),b=kk([lo1,la0]),bw=Math.max(b[0]-a[0],45)*pad,bhh=Math.max(b[1]-a[1],45)*pad,cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2,sc=Math.min(fw/bw,fh/bhh);
+  const X=p=>{const q=kk(p);return[mx+fw/2+(q[0]-cx)*sc,my+fh/2+(q[1]-cy)*sc]};
+  const vloL=LON0+(cx-fw/2/sc)/KX,vloR=LON0+(cx+fw/2/sc)/KX,vlaT=LAT0-(cy-fh/2/sc)/KY,vlaB=LAT0-(cy+fh/2/sc)/KY;
+  const inV=l=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of l){if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1]}return x1>=vloL&&x0<=vloR&&y1>=vlaB&&y0<=vlaT};
+  const lineD=(l,close)=>{let o='',px=-1e9,py=-1e9;for(const p of l){const[x,y]=X(p);if(Math.abs(x-px)+Math.abs(y-py)<1.4)continue;o+=(o?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);px=x;py=y}return o&&close?o+'Z':o};
+  const occ=[],free=(x,y,w,h)=>!occ.some(o=>x<o[0]+o[2]&&x+w>o[0]&&y<o[1]+o[3]&&y+h>o[1]),take=(x,y,w,h)=>occ.push([x,y,w,h]);
+  const halo='paint-order="stroke" stroke="#fff" stroke-width="3.6" stroke-linejoin="round"';
+  const inF=(x,y,m)=>x>mx+m&&x<mx+fw-m&&y>my+m&&y<my+fh-m;
+  const g=[];
+  // ground
+  g.push(`<rect x="${mx}" y="${my}" width="${fw}" height="${fh}" fill="${full?'#e6eef2':'#fff'}"/>`);
+  g.push(`<path d="${STATE.map(r=>lineD(r,1)).join('')}" fill="${full?'#fffdf8':'#fff'}" stroke="none"/>`);
+  // lakes, districts
+  if(BASE&&BASE.lk)g.push(`<g fill="#c4dfee" stroke="#9cc6dc" stroke-width=".6">${BASE.lk.filter(l=>l.r&&inV(l.r.flat?l.r.flat():l.r)).map(l=>`<path d="${l.r.map(r=>lineD(r,1)).join('')}"/>`).join('')}</g>`);
+  g.push(`<g fill="none" stroke="#cdc6b7" stroke-width=".9">${D.map(d=>d.r.filter(r=>r.length>2&&inV(r)).map(r=>`<path d="${lineD(r,1)}"/>`).join('')).join('')}</g>`);
+  // district names, faint
+  const dl=[];D.forEach(d=>{let best=null;for(const r of d.r)if(!best||r.length>best.length)best=r;if(!best)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of best){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}const[x,y]=X([(x0+x1)/2,(y0+y1)/2]);if(inF(x,y,50))dl.push(`<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="middle">${esc(d.n.toUpperCase())}</text>`)});
+  g.push(`<g font-size="12" fill="#b0a897" letter-spacing="1.6" font-weight="700">${dl.join('')}</g>`);
+  // rivers, rail, highways
+  const rk=sc<1.2?150:sc<3?60:20;
+  g.push(`<g fill="none" stroke="#7fb6d6" stroke-linecap="round" stroke-linejoin="round">${RIV.filter(r=>r.km>=rk).map(r=>r.l.filter(inV).map(l=>`<path stroke-width="${r.km>=150?2.2:1.4}" d="${lineD(l)}"/>`).join('')).join('')}</g>`);
+  if(BASE&&BASE.rl)g.push(`<path d="${BASE.rl.filter(inV).map(l=>lineD(l)).join('')}" fill="none" stroke="#6b6b6b" stroke-width="1.1" stroke-dasharray="6 3"/>`);
+  if(BASE&&BASE.nh){const nh=BASE.nh.map(r=>({r,ls:r.l.filter(inV)})).filter(x=>x.ls.length);g.push(`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${nh.map(x=>x.ls.map(l=>lineD(l)).join('')).join('')}" stroke="#fff" stroke-width="4.6"/><path d="${nh.map(x=>x.ls.map(l=>lineD(l)).join('')).join('')}" stroke="#d98a1e" stroke-width="2.4"/></g>`)}
+  // graticule
+  let st=2;for(const s of[.05,.1,.25,.5,1,2])if((vloR-vloL)/s<=7){st=s;break}
+  const gr=[],gt=[];
+  for(let lo=Math.ceil(vloL/st)*st;lo<=vloR;lo+=st){const x=X([lo,vlaT])[0];gr.push('M'+x.toFixed(1)+' '+my+'V'+(my+fh));gt.push(`<text x="${(x+3).toFixed(1)}" y="${my+fh-5}">${pmFmt(lo,2)}°E</text>`)}
+  for(let la=Math.ceil(vlaB/st)*st;la<=vlaT;la+=st){const y=X([vloL,la])[1];gr.push('M'+mx+' '+y.toFixed(1)+'H'+(mx+fw));gt.push(`<text x="${mx+4}" y="${(y-3).toFixed(1)}">${pmFmt(la,2)}°N</text>`)}
+  g.push(`<path d="${gr.join('')}" fill="none" stroke="#a89f8c" stroke-width=".7" stroke-dasharray="1 5"/><g font-size="11" fill="#7d7566">${gt.join('')}</g>`);
+  // route and numbers
+  const route=[],mark=[],lab=[];let sx=0;
+  plan.days.forEach((d,di)=>{const col=PMDAY[di%PMDAY.length];d.legs.forEach(l=>{const p=X(l.from.ll),q=X(l.to.ll);
+    route.push(`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`,`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${l.to.back?'9 6':'0'}"/>`);
+    const len=Math.hypot(q[0]-p[0],q[1]-p[1]);if(len>46){const mxp=(p[0]+q[0])/2,myp=(p[1]+q[1])/2,ang=Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI;route.push(`<path transform="translate(${mxp.toFixed(1)} ${myp.toFixed(1)}) rotate(${ang.toFixed(1)})" d="M6 0L-5 -6V6Z" fill="${col}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>`);
+      if(len>130){const nx=-(q[1]-p[1])/len,ny=(q[0]-p[0])/len,lx=mxp+nx*13,ly=myp+ny*13+4,s=Math.round(l.km)+' km';lab.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}" ${halo}>${s}</text>`)}}})});
+  // stop markers first, so they keep their labels
+  const stopPts=[];let sn=0;const startNm=tpStartName()==='your location'?'Start':tpStartName();
+  const s0=X(plan.days[0].legs[0].from.ll);stopPts.push({x:s0[0],y:s0[1],start:1,n:startNm});
+  plan.days.forEach((d,di)=>d.legs.forEach(l=>{if(l.to.back)return;const q=X(l.to.ll);stopPts.push({x:q[0],y:q[1],n:l.to.n,num:++sn,col:PMDAY[di%PMDAY.length]})}));
+  stopPts.forEach(s=>take(s.x-15,s.y-15,30,30));
+  stopPts.forEach(s=>{const fs=15,w=tw(s.n,fs)+4,cands=[[s.x+19,s.y+5,'start'],[s.x-19-w,s.y+5,'start'],[s.x-w/2,s.y-21,'start'],[s.x-w/2,s.y+30,'start']];
+    let pos=cands.find(([x,y])=>free(x,y-fs,w,fs+4)&&x>mx+2&&x+w<mx+fw-2)||cands[0];take(pos[0],pos[1]-fs,w,fs+4);
+    lab.push(`<text x="${pos[0].toFixed(1)}" y="${pos[1].toFixed(1)}" font-size="${fs}" font-weight="700" fill="#1b1b1b" ${halo}>${esc(s.n)}</text>`);
+    mark.push(s.start?`<path d="M${s.x.toFixed(1)} ${(s.y-14).toFixed(1)}L${(s.x+14).toFixed(1)} ${s.y.toFixed(1)}L${s.x.toFixed(1)} ${(s.y+14).toFixed(1)}L${(s.x-14).toFixed(1)} ${s.y.toFixed(1)}Z" fill="#222" stroke="#fff" stroke-width="2.5"/><text x="${s.x.toFixed(1)}" y="${(s.y+5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">S</text>`
+      :`<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="13" fill="${s.col}" stroke="#fff" stroke-width="2.5"/><text x="${s.x.toFixed(1)}" y="${(s.y+5).toFixed(1)}" text-anchor="middle" font-size="${s.num>9?12:14}" font-weight="700" fill="#fff">${s.num}</text>`)});
+  // towns
+  const tl=[];[...TWN].sort((p,q)=>q.rank-p.rank).forEach(t=>{if(t.rank<(sc>5?1:sc>1.2?2:3))return;const[x,y]=X(t.l);if(!inF(x,y,12))return;const fs=11,w=tw(t.n,fs);if(!free(x-4,y-fs,w+14,fs+6))return;take(x-4,y-fs,w+14,fs+6);tl.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="#444" stroke="#fff" stroke-width="1"/><text x="${(x+6).toFixed(1)}" y="${(y+4).toFixed(1)}" font-size="${fs}" fill="#333" ${halo}>${esc(t.n)}</text>`)});
+  // highway numbers
+  const hl=[];if(BASE&&BASE.nh)BASE.nh.forEach(r=>{let best=null;for(const l of r.l){const vis=l.filter(p=>{const[x,y]=X(p);return inF(x,y,20)});if(vis.length&&(!best||vis.length>best.length))best=vis}if(!best)return;const[x,y]=X(best[Math.floor(best.length/2)]),w=tw(r.n,10)+8;if(!free(x-w/2,y-8,w,16))return;take(x-w/2,y-8,w,16);hl.push(`<rect x="${(x-w/2).toFixed(1)}" y="${(y-8).toFixed(1)}" width="${w.toFixed(1)}" height="16" rx="4" fill="#d98a1e" stroke="#fff" stroke-width="1.4"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${esc(r.n)}</text>`)});
+  g.push(`<g>${route.join('')}</g>`,`<g>${hl.join('')}</g>`,`<g>${tl.join('')}</g>`,`<g>${mark.join('')}</g>`,`<g>${lab.join('')}</g>`);
+  // north arrow, scale bar
+  g.push(`<g transform="translate(${mx+fw-42} ${my+54})"><circle r="21" fill="#fff" fill-opacity=".92" stroke="#444" stroke-width="1.2"/><path d="M0 -15L7 9L0 4L-7 9Z" fill="#222"/><text y="-26" text-anchor="middle" font-size="14" font-weight="700" fill="#222">N</text></g>`);
+  let nk=200;for(const k of[1,2,5,10,20,25,50,100,200])if(k*sc>=100&&k*sc<=250){nk=k;break}
+  const bw2=nk*sc,sx0=mx+22,sy0=my+fh-44;
+  g.push(`<g><rect x="${sx0-10}" y="${sy0-20}" width="${(bw2+54).toFixed(1)}" height="46" rx="6" fill="#fff" fill-opacity=".9"/><rect x="${sx0}" y="${sy0}" width="${bw2.toFixed(1)}" height="8" fill="#fff" stroke="#222" stroke-width="1.2"/><rect x="${sx0}" y="${sy0}" width="${(bw2/2).toFixed(1)}" height="8" fill="#222"/><g font-size="12" fill="#222"><text x="${sx0}" y="${sy0-5}" text-anchor="middle">0</text><text x="${(sx0+bw2).toFixed(1)}" y="${sy0-5}" text-anchor="middle">${nk} km</text><text x="${sx0}" y="${sy0+22}" font-size="10" fill="#555">Straight-line distance</text></g></g>`);
+  // overview inset
+  if(PMS.scope!=='state'){const sk=STATE.flat().map(kk),k0=[Math.min(...sk.map(p=>p[0])),Math.min(...sk.map(p=>p[1]))],k1=[Math.max(...sk.map(p=>p[0])),Math.max(...sk.map(p=>p[1]))],si=Math.min(104/(k1[0]-k0[0]),126/(k1[1]-k0[1])),iw=118,ih=150;
+    const spots=[[mx+fw-iw-12,my+fh-ih-12],[mx+12,my+12]],sp=spots.find(([x,y])=>free(x,y,iw,ih));
+    if(sp){const[ix,iy]=sp,ox=ix+(iw-(k1[0]-k0[0])*si)/2,oy=iy+16+(ih-24-(k1[1]-k0[1])*si)/2,P2=p=>{const q=kk(p);return[ox+(q[0]-k0[0])*si,oy+(q[1]-k0[1])*si]};
+      const sd=STATE.map(r=>'M'+r.map(p=>P2(p).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z').join(''),r0=P2([vloL,vlaT]),r1=P2([vloR,vlaB]);
+      g.push(`<g><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="6" fill="#fff" fill-opacity=".94" stroke="#444" stroke-width="1"/><text x="${ix+iw/2}" y="${iy+13}" text-anchor="middle" font-size="11" font-weight="700" fill="#333">KARNATAKA</text><path d="${sd}" fill="#e9e3d4" stroke="#6b645a" stroke-width=".9"/><rect x="${Math.max(ix+2,r0[0]).toFixed(1)}" y="${Math.max(iy+16,r0[1]).toFixed(1)}" width="${Math.max(5,r1[0]-r0[0]).toFixed(1)}" height="${Math.max(5,r1[1]-r0[1]).toFixed(1)}" fill="#d4440f" fill-opacity=".18" stroke="#d4440f" stroke-width="1.6"/></g>`)}}
+  // header
+  const title=TP.name||'My trip',tfs=Math.max(24,Math.min(44,470/(title.length*.58))),sub=`${plan.n} ${plan.n===1?'stop':'stops'} · about ${Math.round(plan.tkm)} km · ${plan.days.length} ${plan.days.length===1?'day':'days'}`,sub2=`From ${startNm} · travelling in ${TMN[TP.month]}`;
+  const hd=`<defs><linearGradient id="pmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${th.g1}"/><stop offset="1" stop-color="${th.g2}"/></linearGradient><clipPath id="pmh"><rect x="${M}" y="${M}" width="${FW}" height="${hdrH}" rx="18"/></clipPath><clipPath id="pmc"><rect x="${mx}" y="${my}" width="${fw}" height="${fh}"/></clipPath></defs>`
+    +(full?`<rect x="${M}" y="${M}" width="${FW}" height="${hdrH}" rx="18" fill="url(#pmg)"/>`:`<rect x="${M}" y="${M+hdrH-4}" width="${FW}" height="4" rx="2" fill="${th.g2}"/>`)
+    +`<g clip-path="url(#pmh)"><svg x="${M+430}" y="${M}" width="490" height="${hdrH}" viewBox="0 0 240 100" preserveAspectRatio="xMaxYMax slice">${KI[th.id](c)}</svg></g>`
+    +`<text x="${M+30}" y="${M+54}" font-size="${tfs.toFixed(0)}" font-weight="700" fill="${full?'#fff':th.g1}">${esc(title)}</text><text x="${M+30}" y="${M+84}" font-size="19" fill="${full?'#fff':'#333'}">${esc(sub)}</text><text x="${M+30}" y="${M+110}" font-size="15" fill="${full?'#fff':'#555'}" fill-opacity=".9">${esc(sub2)}</text>`;
+  // table
+  const tb=[`<text x="${M}" y="${tabY+16}" font-size="16" font-weight="700" fill="${th.g1}" letter-spacing="1">STOPS, DISTANCES AND COORDINATES</text>`];
+  const drawCol=(list,x0)=>{let y=tabY+38;list.forEach(bk=>{
+    if(bk.h==='day'){const col=PMDAY[bk.i%PMDAY.length];tb.push(`<text x="${x0}" y="${y+14}" font-size="17" font-weight="700" fill="${col}">Day ${bk.i+1}</text><text x="${x0+62}" y="${y+14}" font-size="13" fill="#555">about ${esc(tpH(bk.d.drive))} driving</text><rect x="${x0}" y="${y+21}" width="${colW-10}" height="2" fill="${col}" fill-opacity=".5"/>`)}
+    else{const l=bk.l,it=l.to.it;
+      if(l.to.back)tb.push(`<text x="${x0+4}" y="${y+15}" font-size="13" fill="#444">Back to ${esc(l.to.n)} · about ${Math.round(l.km)} km, ${esc(tpH(l.h))}</text>`);
+      else{const ok=it?tpOk(it,TP.month):null,ll=l.to.ll,info=(it?placeWhere(it)+' · ':'')+ll[1].toFixed(4)+'°N '+ll[0].toFixed(4)+'°E'+(ok===false?' · not ideal in '+TMN[TP.month]:'');
+        tb.push(`<circle cx="${x0+11}" cy="${y+12}" r="10" fill="${bk.c}"/><text x="${x0+11}" y="${y+16.5}" text-anchor="middle" font-size="${bk.n>9?11:13}" font-weight="700" fill="#fff">${bk.n}</text><text x="${x0+30}" y="${y+15}" font-size="15" font-weight="700" fill="#1b1b1b">${esc(clip(l.to.n,15,colW-170))}</text><text x="${x0+colW-10}" y="${y+15}" text-anchor="end" font-size="13" fill="#333">${Math.round(l.km)} km · ${esc(tpH(l.h))}</text><text x="${x0+30}" y="${y+31}" font-size="12" fill="#666">${esc(clip(info,12,colW-44))}</text>`)}}
+    y+=bh(bk)})};
+  drawCol(colA,M);if(colB.length)drawCol(colB,M+480);
+  // footer
+  const ft=`<rect x="${M}" y="${H-M-52}" width="${FW}" height="1.2" fill="#bbb"/><g font-size="11" fill="#555"><text x="${M}" y="${H-M-34}">Straight lines show the order of the stops, not the road. Distances are estimates (straight line times 1.35) and times assume a typical speed.</text><text x="${M}" y="${H-M-19}">Check the road, permits, opening hours and weather before you go. Orange lines are highways, dashed grey lines are railways, blue are rivers.</text><text x="${M}" y="${H-M-4}" font-weight="700" fill="${th.g1}">Explored Karnataka</text><text x="${M+FW}" y="${H-M-4}" text-anchor="end">Printed ${esc(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))}</text></g>`;
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${hd}<g clip-path="url(#pmc)">${g.join('')}</g><rect x="${mx}" y="${my}" width="${fw}" height="${fh}" fill="none" stroke="#2a2a2a" stroke-width="2"/>${tb.join('')}${ft}</svg>`}
+function pmPrint(svg){let d=$('pmPrint');if(!d){d=document.createElement('div');d.id='pmPrint';document.body.appendChild(d)}d.innerHTML=svg;
+  const done=()=>{d.remove();removeEventListener('afterprint',done)};addEventListener('afterprint',done);setTimeout(()=>window.print(),60)}
+async function pmImage(svg,fn){try{const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+  const c=document.createElement('canvas');c.width=1654;c.height=2339;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+  const file=await new Promise(r=>c.toBlob(b=>r(b&&new File([b],fn,{type:'image/png'})),'image/png'));
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')toast('Sharing failed')}}
+  else if(file){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Map saved as a picture')}
+ }catch(e){toast('Could not make the picture')}}
+let PM_SVG='';
+async function kxDrawPm(){const B=$('kxB'),plan=tpPlan();
+  if(!plan){B.innerHTML='<div class="kxc"><b>Printable route map</b><p>Add some stops in the Plan tab first. Then you can print the route on paper, save it as a PDF, or save it as a picture to use with no signal.</p><div class="kxrow"><button class="btn vi" id="pmPlan">Open trip planner</button></div></div>';$('pmPlan').onclick=()=>kxTab('tp');return}
+  B.innerHTML='<div class="kxc"><b>Drawing the map…</b></div>';
+  if(!BASE){try{await loadBase()}catch(e){}}
+  if(KXS.tab!=='pm')return;
+  let svg='';try{svg=pmBuild(plan)}catch(e){B.innerHTML='<div class="kxc"><b>Could not draw the map</b><p>Try again, or reload the app.</p></div>';return}
+  PM_SVG=svg;
+  const chip=(k,v,l)=>`<button data-pm="${k}:${v}" class="${PMS[k]===v?'on':''}">${l}</button>`;
+  B.innerHTML=`<div class="kxchips">${chip('scope','route','Zoom to route')}${chip('scope','state','Whole of Karnataka')}${chip('ink','full','Full colour')}${chip('ink','light','Light ink')}</div>
+  <div class="pmv" role="img" aria-label="Route map of ${esc(TP.name)}">${svg}</div>
+  <div class="kxrow"><button class="btn vi" id="pmPrintB">Print or save as PDF</button><button class="btn" id="pmImgB">Save as picture</button></div>
+  <p class="kxfn">A4 portrait. In the print window choose Save as PDF to keep a copy on your phone. The picture works with no signal and can be shared or printed later. Stops, lines and distances come from your trip in the Plan tab.</p>`;
+  B.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.pm.split(':');PMS[k]=v;pmSave();kxDrawPm()});
+  $('pmPrintB').onclick=()=>pmPrint(PM_SVG);
+  $('pmImgB').onclick=()=>pmImage(PM_SVG,(TP.name||'trip').replace(/[^\w]+/g,'-').toLowerCase()+'-route-map.png')}
 
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
@@ -3683,8 +3953,8 @@ $('tripList').addEventListener('click',e=>{const b=e.target.closest('[data-trip]
   if(b.dataset.trip==='show'){tab('mapV');fitB(tripBounds(t.p),1.3);if(!ST.trips)toast('Trip lines are hidden. Turn them on in Settings.')}
   if(b.dataset.trip==='play')tripReplay(i);
   if(b.dataset.trip==='del'){TRK.splice(i,1);saveTrk();drawTracks();tripsDraw()}});
-function thDraw(){const cur=KT.id();$('thGrid').innerHTML=KT.T.map(t=>`<button role="radio" aria-checked="${t.id===cur}" data-th="${t.id}" class="${t.id===cur?'on':''}"><i class="thp" style="background:linear-gradient(135deg,${t.g1},${t.g2})"><u style="background:${t.vi2[0]}"></u></i><b>${t.n}</b><small>${t.d}</small></button>`).join('')}
-$('thGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;KT.set(b.dataset.th);thDraw();toast(KT.cur().n+' theme')});
+function thDraw(){const cur=KT.id();$('thGrid').innerHTML=KT.T.map(t=>`<button role="radio" aria-checked="${t.id===cur}" data-th="${t.id}" class="${t.id===cur?'on':''}"><i class="thp" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${kiSvg(t.id,kiCol(t,kiDark()))}</i><b>${t.n}</b><small>${t.d}</small></button>`).join('')}
+$('thGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;KT.set(b.dataset.th);thDraw();try{homeDraw()}catch(e){}toast(KT.cur().n+' theme')});
 function stDraw(){thDraw();stModeDraw();instDraw();stStartDraw();
   $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkAuto').checked=ST.bkAuto;$('stBkN').value=String(ST.bkEvery);bkPersist(false);
   for(const[id,key]of[['stFog','fog'],['stFogR','fogR'],['stPin','pin']])document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-ST[key])<.01));
