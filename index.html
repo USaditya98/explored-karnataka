@@ -897,6 +897,10 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 @media print{body>*:not(#pmPrint){display:none!important}#pmPrint{display:block!important}#pmPrint svg{display:block;width:210mm;height:297mm}@page{size:A4;margin:0}html,body{background:#fff!important;margin:0!important}}
 
 .sgd{margin:6px 0 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.5}.sgd summary{cursor:pointer;font-weight:700;color:var(--act)}.sgd p{margin:8px 0}.sgd .f{width:100%;margin-top:4px}
+
+.tlmap{display:block;width:100%;height:auto;margin-bottom:6px}.tlbg{fill:var(--bg);stroke:var(--line)}.tlp{fill:none;stroke:var(--act);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.tls{fill:#2bbf94;stroke:#fff;stroke-width:2}.tle{fill:#d4440f;stroke:#fff;stroke-width:2}.tln{font:700 12px Arial,sans-serif;fill:var(--mute)}
+.tldot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px}.tls2{background:#2bbf94}.tle2{background:#d4440f}
+.tlist li{display:flex;align-items:center;gap:10px;cursor:pointer}.tlist li>div{flex:1;min-width:0}.tlist b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body data-tab="mapV">
@@ -1900,7 +1904,7 @@ const cp=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}ca
 async function bkBuild(withPhotos=true){
   const visits={},photos={};
   for(const k in V){visits[k]={...V[k]};if(withPhotos)for(const key of photoKeys(k)){try{const p=await PH.get(key);if(p)photos[key]=p}catch(e){}}}
-  return{app:'explored-ka',v:5,when:new Date().toISOString(),visits,photos,tracks:TRK,wish:[...WISH],custom:CUST,food:FD,prefs:bkPrefs()};
+  return{app:'explored-ka',v:5,when:new Date().toISOString(),visits,photos,tracks:TRK,wish:[...WISH],custom:CUST,food:FD,prefs:bkPrefs(),trails:TRL};
 }
 function bkStat(){
   const n=Object.keys(V).length,s=$('bkStat');if(!s)return;
@@ -1934,6 +1938,7 @@ async function bkRestore(j,opt){
   if(Array.isArray(j.wish))for(const w of j.wish.slice(0,500))if(typeof w==='string'&&w.length<120)WISH.add(w);
   if(Array.isArray(j.custom)){CUST.push(...cleanCust(j.custom));custSave()}
   if(j.food&&typeof j.food==='object'){for(const k of Object.keys(j.food).slice(0,400)){const e=j.food[k];if(typeof k==='string'&&k.length<120&&k.includes('|')&&e&&typeof e.t==='number'&&['sweet','snack','dish','drink'].includes(e.c)&&!FD[k])FD[k]={t:e.t,c:e.c}}fdSave()}
+  if(Array.isArray(j.trails))tlMerge(j.trails);
   const pr=j.prefs&&typeof j.prefs==='object'?bkApplyPrefs(j.prefs,!!(opt&&opt.prefs)):0;
   migRefs();wishSave();TRK.sort((a,b)=>a.d-b.d);saveTrk();save();
   ST.bkAt=ST.bkAsk=Object.keys(V).length;stSave();   // what you just restored counts as backed up
@@ -2978,19 +2983,19 @@ function trDrawMain(){const B=$('kxB');TR.view='main';let ck={};try{ck=JSON.pars
   <div class="kxrow"><button class="btn ${TR.on?'':'vi'}" id="trRec">${TR.on?'Stop recording':'Start recording'}</button><button class="btn" id="trBack"${TR.pts.length>1?'':' disabled'}>Take me back</button></div>
   <div class="kxrow"><button class="btn" id="trWake">${TR.wl?'Screen stays on: turn off':'Keep the screen on'}</button><button class="btn" id="trClr"${TR.pts.length&&!TR.on?'':' disabled'}>Clear trail</button></div>
   <p class="kxfn">Recording needs the app open. Lower the brightness to save battery. Leaving the app fully may pause it.</p></div>
-  <div class="kxc"><b>Before you go</b>${TRCHECK.map((t,i)=>`<label class="trck"><input type="checkbox" data-c="${i}"${ck[i]?' checked':''}><span>${esc(t)}</span></label>`).join('')}<div class="kxrow"><button class="btn" id="trCkClr">Reset the list</button></div></div>
+  ${tlCard()}<div class="kxc"><b>Before you go</b>${TRCHECK.map((t,i)=>`<label class="trck"><input type="checkbox" data-c="${i}"${ck[i]?' checked':''}><span>${esc(t)}</span></label>`).join('')}<div class="kxrow"><button class="btn" id="trCkClr">Reset the list</button></div></div>
   <div class="kxc"><b>Tips and tricks</b><p>They work with no signal.</p>${TRTIPS.map(g=>`<details class="trtip"><summary>${esc(g[0])}</summary><ul>${g[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}</div>
   <div class="kxrow"><button class="btn" id="trHere">Where am I and rescue text</button><button class="btn" id="trHills">Hills near me</button><button class="btn" id="trPack">Packing list</button><button class="btn" id="trOff">Offline check</button></div>`;
   const upd=()=>{const v=tb;$('trTb').innerHTML=sun.set<=now?'Sunset has passed.':v>now?`Turn back by <b>${trT(new Date(v))}</b> <small>(${trHM(v-now)} from now)</small>`:`<b>Time to turn back now.</b> <small>Sunset is in ${trHM(left)}.</small>`};upd();trTick();
   $('trDown').onchange=()=>{TR.down=+$('trDown').value;trDrawMain()};
   $('trRem').onclick=()=>{if(!trSetAlarm(tb)){toast('That time has already passed');return}trTick();toast('Reminder set')};
-  $('trRec').onclick=()=>{if(TR.on){TR.on=false;trSave();trWatchStop();trChip();toast('Recording stopped. '+TR.pts.length+' points saved')}else{if(TR.pts.length&&!confirm('Start a new trail? The old one will be replaced.'))return;TR.pts=[];TR.bi=null;TR.on=true;trWatchStart();if(TR.pos)TR.pts.push([+TR.pos[0].toFixed(5),+TR.pos[1].toFixed(5)]);trSave();toast('Recording started. Keep the app open.')}trDrawMain()};
+  $('trRec').onclick=()=>{if(TR.on){TR.on=false;trSave();const sv=trLog();trMetaSave();trWatchStop();trChip();toast(sv?'Recording stopped and saved to Saved trails':'Recording stopped. Too short to save')}else{if(TR.pts.length>1&&!TR.lid)trLog();if(TR.pts.length&&!confirm(TR.pts.length>1?'Start a new trail? The current one stays in Saved trails.':'Start a new trail?'))return;TR.pts=[];TR.bi=null;TR.lid=null;TR.t0=Date.now();TR.on=true;trWatchStart();if(TR.pos)TR.pts.push([+TR.pos[0].toFixed(5),+TR.pos[1].toFixed(5)]);trSave();trMetaSave();toast('Recording started. Keep the app open.')}trDrawMain()};
   $('trBack').onclick=()=>{TR.bi=null;trDrawBack()};
   $('trWake').onclick=async()=>{TR.wantWake=!TR.wl;await trWake(TR.wantWake);trDrawMain()};
-  $('trClr').onclick=()=>{if(confirm('Delete the saved trail?')){TR.pts=[];TR.bi=null;trSave();trDrawMain()}};
+  $('trClr').onclick=()=>{if(confirm(TR.lid?'Clear the current trail? It stays in Saved trails.':'Delete the current trail? It has not been saved.')){TR.pts=[];TR.bi=null;TR.lid=null;TR.t0=0;trSave();trMetaSave();trDrawMain()}};
   B.querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{ck[c.dataset.c]=c.checked?1:0;try{localStorage.setItem(TCK,JSON.stringify(ck))}catch(e){}});
   $('trCkClr').onclick=()=>{try{localStorage.removeItem(TCK)}catch(e){}trDrawMain()};
-  $('trHere').onclick=()=>kxTab('he');$('trHills').onclick=()=>kxTab('hi');$('trPack').onclick=()=>kxTab('pk');$('trOff').onclick=()=>kxTab('of');
+  $('trHere').onclick=()=>kxTab('he');$('trHills').onclick=()=>kxTab('hi');$('trPack').onclick=()=>kxTab('pk');$('trOff').onclick=()=>kxTab('of');tlBind();
   trWatchStart();trPaint()}
 function trDrawBack(){const B=$('kxB');TR.view='back';trWatchStart();trHeadOn();
   const tk=[];for(let a=0;a<360;a+=30)tk.push(`<line x1="0" y1="-100" x2="0" y2="${a%90?-92:-86}" transform="rotate(${a})"/>`);
@@ -3382,6 +3387,49 @@ function sgInit(){
   $('sgDel').onclick=async()=>{if(!confirm('Delete the cloud copy from your Google Drive? Your data on this phone stays.'))return;
     try{const t=await gdToken(),f=await gdFind(t);if(f){const r=await fetch('https://www.googleapis.com/drive/v3/files/'+f.id,{method:'DELETE',headers:gdH(t)});if(!r.ok)throw gdErr(r)}SG.dH=null;SG.id=null;sgSave();toast('Cloud copy deleted')}catch(e){if(e&&e.code===401)GTOK=null;toast((e&&e.message)||'Could not delete')}}}
 sgInit();
+
+
+// ----- 13. saved trails: every recorded trail is kept in a list (up to 20), with a map, stats, a note, GPX and a way back -----
+const TLK='explored-ka-trails',TMK='explored-ka-crumbs-meta';
+const tlOk=t=>!!t&&typeof t.id==='string'&&/^[\w.-]{1,40}$/.test(t.id)&&Array.isArray(t.p)&&t.p.length>1&&t.p.length<=4100&&t.p.every(q=>Array.isArray(q)&&isFinite(q[0])&&isFinite(q[1]));
+let TRL=[];try{const a=JSON.parse(localStorage.getItem(TLK));if(Array.isArray(a))TRL=a.filter(tlOk).map(t=>({id:t.id,n:String(t.n||'Trail').slice(0,40),t0:+t.t0||0,t1:+t.t1||0,p:t.p.map(q=>[+q[0],+q[1]]),note:String(t.note||'').slice(0,400)}))}catch(e){}
+try{const m=JSON.parse(localStorage.getItem(TMK));if(m){TR.t0=+m.t0||0;TR.lid=typeof m.lid==='string'?m.lid:null}}catch(e){}
+const tlSave=()=>{try{localStorage.setItem(TLK,JSON.stringify(TRL));return true}catch(e){return false}};
+const trMetaSave=()=>{try{localStorage.setItem(TMK,JSON.stringify({t0:TR.t0||0,lid:TR.lid||null}))}catch(e){}};
+const tlName=t=>new Date(t).toLocaleString(undefined,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+function tlThin(p){if(p.length<=1500)return p;const o=[p[0]];for(let i=1;i<p.length-1;i++)if(dkm(o[o.length-1],p[i])>=.03)o.push(p[i]);o.push(p[p.length-1]);return o}
+function tlStore(){TRL.sort((a,b)=>b.t0-a.t0);while(TRL.length>20)TRL.pop();let g=0;while(!tlSave()&&TRL.length>1&&g++<20)TRL.pop();}
+// puts the trail being recorded (or last recorded) into the list
+function trLog(){if(TR.pts.length<2)return null;const now=Date.now();let e=TR.lid&&TRL.find(x=>x.id===TR.lid);
+  if(!e){const t0=TR.t0||now-trLen(TR.pts)/4*36e5;e={id:String(t0)+Math.random().toString(36).slice(2,5),n:'Trail '+tlName(t0),t0,t1:now,p:[],note:''};TRL.unshift(e);TR.lid=e.id}
+  e.p=tlThin(TR.pts.map(q=>q.slice()));e.t1=now;tlStore();return e}
+function tlMerge(a){let n=0;for(const e of a.slice(0,40)){if(!tlOk(e)||TRL.some(x=>x.id===e.id))continue;TRL.push({id:e.id,n:String(e.n||'Trail').slice(0,40),t0:+e.t0||0,t1:+e.t1||0,p:e.p.map(q=>[+q[0],+q[1]]),note:String(e.note||'').slice(0,400)});n++}if(n)tlStore();return n}
+function tlMap(t){const p=t.p,k=Math.cos(p.reduce((a,q)=>a+q[1],0)/p.length*Math.PI/180),q=p.map(([lo,la])=>[lo*k,-la]);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const[x,y]of q){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const W=300,H=200,m=20,s=Math.min((W-2*m)/Math.max(x1-x0,1e-5),(H-2*m)/Math.max(y1-y0,1e-5)),ox=(W-(x1-x0)*s)/2,oy=(H-(y1-y0)*s)/2,pt=q.map(([x,y])=>[+(ox+(x-x0)*s).toFixed(1),+(oy+(y-y0)*s).toFixed(1)]),d='M'+pt.map(a=>a.join(' ')).join('L'),a=pt[0],z=pt[pt.length-1];
+  return`<svg class="tlmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Shape of the trail, north is up"><rect width="${W}" height="${H}" rx="12" class="tlbg"/><path d="${d}" class="tlp"/><circle cx="${a[0]}" cy="${a[1]}" r="5.5" class="tls"/><circle cx="${z[0]}" cy="${z[1]}" r="5.5" class="tle"/><text x="${W-16}" y="24" text-anchor="middle" class="tln">N ↑</text></svg>`}
+function tlGpx(t){return'<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Explored Karnataka" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(t.n)+'</name>'+(t.t0?'<time>'+new Date(t.t0).toISOString()+'</time>':'')+'</metadata><trk><name>'+esc(t.n)+'</name>'+(t.note?'<desc>'+esc(t.note)+'</desc>':'')+'<trkseg>'+t.p.map(q=>'<trkpt lat="'+q[1]+'" lon="'+q[0]+'"/>').join('')+'</trkseg></trk></gpx>'}
+function tlStats(t){const km=trLen(t.p),ms=Math.max(0,t.t1-t.t0),h=ms/36e5;return{km,ms,sp:h>.02?km/h:0}}
+function tlCard(){const rows=TRL.map(t=>{const s=tlStats(t);return`<li data-tl="${esc(t.id)}"><div><b>${esc(t.n)}</b><small>${kxDist(s.km)} · ${trHM(s.ms)} · ${esc(tlName(t.t0))}</small></div><button class="btn sm" aria-label="Open ${esc(t.n)}">Open</button></li>`}).join('');
+  return`<div class="kxc"><b>Saved trails</b>${TRL.length?`<ul class="kxl tlist">${rows}</ul>`:'<p>When you stop recording, the trail is saved here, so you still have it after the next walk.</p>'}${!TR.on&&TR.pts.length>1&&!TR.lid?'<div class="kxrow"><button class="btn vi" id="trSv">Save the current trail</button></div>':''}${TRL.length?'<div class="kxrow"><button class="btn" id="tlAll">Delete all saved trails</button></div>':''}<p class="kxfn">Kept on this phone only (the latest 20), and included in your backup file and cloud sync.</p></div>`}
+function tlBind(){const B=$('kxB');B.querySelectorAll('[data-tl]').forEach(li=>li.onclick=()=>tlView(li.dataset.tl));
+  if($('trSv'))$('trSv').onclick=()=>{const e=trLog();trMetaSave();toast(e?'Trail saved':'Nothing to save');trDrawMain()};
+  if($('tlAll'))$('tlAll').onclick=()=>{if(!confirm('Delete all '+TRL.length+' saved trails? This cannot be undone.'))return;TRL=[];tlSave();if(!TR.on){TR.lid=null;trMetaSave()}trDrawMain()}}
+function tlView(id){const t=TRL.find(x=>x.id===id);if(!t){trDrawMain();return}TR.view='tlv';const B=$('kxB'),s=tlStats(t),sl=dkm(t.p[0],t.p[t.p.length-1]);
+  B.innerHTML=`<div class="kxc">${tlMap(t)}<p class="kxfn"><span class="tldot tls2"></span> start <span class="tldot tle2"></span> end · drawn from the points saved, north is up</p>
+  <ul class="kxl"><li>Distance walked<small>${kxDist(s.km)}${t.p.length>1?' · '+t.p.length+' points':''}</small></li><li>Time<small>${trHM(s.ms)}${s.sp?' · about '+s.sp.toFixed(1)+' km/h on average, with any stops':''}</small></li><li>Started<small>${esc(tlName(t.t0))}</small></li><li>Finished<small>${esc(tlName(t.t1))} · ${kxDist(sl)} in a straight line from the start</small></li></ul>
+  <label class="kxlb">Name<input id="tlN" class="kxin" maxlength="40" value="${esc(t.n)}"></label><label class="kxlb">Note<textarea id="tlNote" class="kxin" rows="3" maxlength="400" placeholder="Water at the stream, leeches after the second bend…">${esc(t.note)}</textarea></label>
+  <div class="kxrow"><button class="btn vi" id="tlBk">Take me back along this</button><button class="btn" id="tlGpx">Share GPX file</button></div>
+  <div class="kxrow"><button class="btn" id="tlTx">Share summary</button><button class="btn" id="tlDel">Delete</button></div>
+  <div class="kxrow"><button class="btn" id="tlX">Back to trails</button></div>
+  <p class="kxfn">A GPX file opens in most hiking and map apps. Only the shape and distance are saved; points are about 15 m apart, so the distance can be slightly short on winding paths.</p></div>`;
+  $('tlN').onchange=()=>{t.n=$('tlN').value.trim().slice(0,40)||'Trail '+tlName(t.t0);tlSave();toast('Name saved')};
+  $('tlNote').onchange=()=>{t.note=$('tlNote').value.slice(0,400);tlSave();toast('Note saved')};
+  $('tlX').onclick=trDrawMain;
+  $('tlDel').onclick=()=>{if(!confirm('Delete this trail?'))return;TRL=TRL.filter(x=>x.id!==t.id);tlSave();if(TR.lid===t.id&&!TR.on){TR.lid=null;trMetaSave()}trDrawMain()};
+  $('tlBk').onclick=()=>{if(TR.on){toast('Stop recording first');return}if(TR.pts.length>1&&!TR.lid)trLog();TR.pts=t.p.map(q=>q.slice());TR.lid=t.id;TR.t0=t.t0;TR.bi=null;trSave();trMetaSave();trDrawBack()};
+  const share=async(file,text,name)=>{try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:t.n})}else if(file){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Saved '+file.name)}else if(navigator.share){await navigator.share({title:t.n,text})}else{await navigator.clipboard.writeText(text);toast('Summary copied')}}catch(e){if(e&&e.name!=='AbortError')toast('Could not share')}};
+  $('tlGpx').onclick=()=>share(new File([tlGpx(t)],(t.n.replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'trail')+'.gpx',{type:'application/gpx+xml'}));
+  $('tlTx').onclick=()=>share(null,['Trail: '+t.n,'Date: '+tlName(t.t0)+' to '+tlName(t.t1),'Distance: '+kxDist(s.km)+', time '+trHM(s.ms),'Start: '+t.p[0][1].toFixed(5)+', '+t.p[0][0].toFixed(5),'End: '+t.p[t.p.length-1][1].toFixed(5)+', '+t.p[t.p.length-1][0].toFixed(5),...(t.note?['Note: '+t.note]:[])].join('\n'))}
 
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
