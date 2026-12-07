@@ -9,6 +9,7 @@
 <script>
 /* Themes: one table drives the CSS variables, the status-bar colour, the share card and the settings picker.
    Pairs are [light, dark]. */
+(function(){let l='min';try{l=localStorage.getItem('ka-layout')||'min'}catch(e){}document.documentElement.dataset.layout=l==='full'?'full':'min'})();
 window.KT=(function(){
   const T=[
   {id:'forest',n:'Forest',d:'Western Ghats green with gold',g1:'#075e54',g2:'#0f9b78',gl:'#ffd25a',sh:'10,50,40',
@@ -905,6 +906,26 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .wlf{display:flex;flex-direction:column;gap:8px}.wlc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wlf textarea{resize:vertical;font:inherit}
 .wll li{display:flex;align-items:center;gap:8px;cursor:pointer}.wll li>div{flex:1;min-width:0}.wll b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wll a.btn{text-decoration:none}
 .wlimg{display:block;max-width:100%;border-radius:10px;border:1px solid var(--line);margin:8px 0;cursor:zoom-in}#wlCall a.btn{text-decoration:none;display:grid;place-items:center}
+
+/* minimal layout: flat colour, hairlines, no shadows, no pictures */
+:root[data-layout=min]{--shc:transparent}
+:root[data-layout=min] header{background:var(--g1)}
+:root[data-layout=min] .btn.vi,:root[data-layout=min] .tip button:not(.x),:root[data-layout=min] .offb,:root[data-layout=min] .mbtn.pri{background:var(--g1);box-shadow:none;color:#fff}
+:root[data-layout=min] .hw,:root[data-layout=min] .kxc,:root[data-layout=min] .sgd{box-shadow:none;border:1px solid var(--line);border-radius:14px}
+:root[data-layout=min] .hw.hhero{background:var(--g1);box-shadow:none;border:0}
+:root[data-layout=min] .hscene{display:none}
+:root[data-layout=min] nav{box-shadow:none;border-top:1px solid var(--line)}
+:root[data-layout=min] nav button::before{display:none}
+:root[data-layout=min] nav button.on{box-shadow:inset 0 2px 0 var(--act)}
+:root[data-layout=min] nav button.on svg{transform:none}
+:root[data-layout=min] .kx .ppseg{background:none!important;border-bottom:1px solid var(--line);border-radius:0;padding:0}
+:root[data-layout=min] .kx .ppseg button{border-radius:0;padding:0 14px;min-height:42px}
+:root[data-layout=min] .kx .ppseg button.on{background:none!important;box-shadow:inset 0 -2px 0 var(--act)!important;color:var(--act)!important}
+:root[data-layout=min] .kxchips button.on{background:var(--aci);color:var(--act)}
+:root[data-layout=min] .kxtri>div,:root[data-layout=min] .thgrid button{box-shadow:none}
+.hmin{margin-top:6px}.hgrp{margin:20px 0 0}.hsec{margin:0 0 2px;font:700 12px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.hrw{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:13px 2px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}.hsec+.hrw{border-top:0}
+.hrw span{flex:1;min-width:0}.hrw b{display:block;font:600 16px Inter,sans-serif}.hrw small{display:block;margin-top:1px;color:var(--mute);font-size:13px;font-weight:400}.hrw em{font-style:normal;font-weight:600;font-size:14px;color:var(--mute)}.hrw i{font-style:normal;font-size:22px;line-height:1;color:var(--mute)}.hrw:active{background:var(--line)}
 </style>
 </head>
 <body data-tab="mapV">
@@ -1043,6 +1064,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
     <h3 class="sh">Light or dark</h3>
     <div class="seg" id="stMode" role="radiogroup" aria-label="Light or dark"><button data-md="auto">Auto</button><button data-md="light">Light</button><button data-md="dark">Dark</button></div>
     <p class="thn">Auto follows your phone. Light and dark both work with every theme.</p>
+    <h3 class="sh">Layout</h3>
+    <div class="seg" id="stLay" role="radiogroup" aria-label="Layout"><button data-ly="min">Minimal</button><button data-ly="full">Full</button></div>
+    <p class="thn">Minimal is a calm Home with short lists, flat cards and no decoration. Full brings back the big tiles, gradients and the theme picture.</p>
     <h3 class="sh">Start screen</h3>
     <div class="seg" id="stStart"><button data-v="home">Home</button><button data-v="map">Map</button></div>
     <h3 class="sh">Visits</h3>
@@ -1116,7 +1140,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 </div>
 <div class="pp kx" id="kx" hidden role="dialog" aria-label="Explorer tools">
   <div class="pph"><button class="gmb" id="kxX" aria-label="Close">✕</button><b id="kxT">Explorer type</b><span></span></div>
-  <div class="seg ppseg" id="kxTabs"><button data-k="ty">Type</button><button data-k="co">Compass</button><button data-k="hi">Hills</button><button data-k="ma">Match</button><button data-k="di">Speak</button><button data-k="he">Here</button><button data-k="tr">Trail</button><button data-k="pk">Pack</button><button data-k="tp">Plan</button><button data-k="of">Offline</button><button data-k="pm">Print</button><button data-k="wl">Wallet</button></div>
+  <div class="seg ppseg" id="kxTabs"><button data-k="tp">Plan</button><button data-k="wl">Wallet</button><button data-k="pk">Pack</button><button data-k="pm">Print</button><button data-k="he">Here</button><button data-k="tr">Trail</button><button data-k="of">Offline</button><button data-k="co">Compass</button><button data-k="hi">Hills</button><button data-k="ty">Type</button><button data-k="ma">Match</button><button data-k="di">Speak</button></div>
   <div class="kxb" id="kxB"></div>
 </div>
 <button class="trchip" id="trChip" hidden></button>
@@ -2590,7 +2614,7 @@ function homeDraw(){const el=$('homeV');if(!el||!D.length||!T.length)return;
   <div class="hw"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>
   <div class="hw"><div class="hlab">Nearest place you have not been to</div>${near?`<div class="hrow"><div class="hm"><b>${esc(exName(near.p.it))}</b><small>${esc(placeWhere(near.p.it))} · ${near.km<10?near.km.toFixed(1):Math.round(near.km)} km from ${esc(near.from)}</small></div><button class="btn vi sm" data-h="place">See place</button></div><div class="hlinks"><button data-h="near">More near me</button></div>`:'<p class="muted">You have been to every place on the list. Wow.</p>'}</div>
   <div class="htiles"><button class="hw tile wide" data-h="kxp"><b class="kxs">Trip planner</b><span>Pick places, get a route split into days with honest estimates</span></button><button class="hw tile wide" data-h="kxo"><b class="kxs">No signal or weak GPS</b><span>Check what is saved offline, and set your position by hand</span></button><button class="hw tile wide" data-h="kxw"><b class="kxs">Trip wallet</b><span>Bookings, permits, host numbers and an emergency card, all usable with no signal</span></button><button class="hw tile wide" data-h="kxr"><b class="kxs">Hiker's trail kit</b><span>Turn-back timer, a way back along your path, checklist and offline tips</span></button><button class="hw tile wide" data-h="kxh"><b class="kxs">Where am I</b><span>Your spot in words, and a rescue message that works with no signal</span></button><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass &amp; hills</b><span>Next place, and hills near you</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
-  HOME_NEAR=near;
+  HOME_NEAR=near;if(layNow()==='min'){const ht=el.querySelector('.htiles');if(ht)ht.outerHTML=homeMin(bo,B.length,wk)}
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('circle[data-t]').forEach(c=>c.style.strokeDashoffset=c.dataset.t)))}
 let HOME_NEAR=null;
 const ICONS_G='<svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>';
@@ -2603,11 +2627,14 @@ $('homeV').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(
   else if(a==='week')gmGo({mode:'where',lvl:5,d:'',t:'',h:'',dif:1,week:gmWeekId()});
   else if(a==='fog'){tab('mapV');setFilter('FG')}
   else if(a==='food')tab('foodV');
-  else if(a==='kxw')kxOpen('wl');else if(a==='kxo')kxOpen('of');else if(a==='kxp')kxOpen('tp');else if(a==='kxr')kxOpen('tr');else if(a==='kxh')kxOpen('he');else if(a==='kxt')kxOpen('ty');else if(a==='kxc')kxOpen('co');else if(a==='kxm')kxOpen('ma');else if(a==='kxd')kxOpen('di');
+  else if(a==='kxk')kxOpen('pk');else if(a==='kxn')kxOpen('pm');else if(a==='kxw')kxOpen('wl');else if(a==='kxo')kxOpen('of');else if(a==='kxp')kxOpen('tp');else if(a==='kxr')kxOpen('tr');else if(a==='kxh')kxOpen('he');else if(a==='kxt')kxOpen('ty');else if(a==='kxc')kxOpen('co');else if(a==='kxm')kxOpen('ma');else if(a==='kxd')kxOpen('di');
   else if(a==='map')tab('mapV')});
 $('appT').style.cursor='pointer';$('appT').setAttribute('role','button');$('appT').onclick=()=>tab('homeV');
 $('stStart').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;START=b.dataset.v;try{localStorage.setItem(HOMEK,START)}catch(err){}stStartDraw()});
 $('stMode').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(!b)return;KT.setMode(b.dataset.md);stModeDraw();try{thDraw();homeDraw()}catch(e){}toast(b.dataset.md==='auto'?'Following your phone':b.textContent+' mode')});
+const layNow=()=>document.documentElement.dataset.layout==='full'?'full':'min';
+function stLayDraw(){document.querySelectorAll('#stLay button').forEach(b=>{const on=b.dataset.ly===layNow();b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})}
+$('stLay').addEventListener('click',e=>{const b=e.target.closest('[data-ly]');if(!b)return;document.documentElement.dataset.layout=b.dataset.ly;try{localStorage.setItem('ka-layout',b.dataset.ly)}catch(x){}stLayDraw();try{homeDraw()}catch(x){}toast(b.dataset.ly==='min'?'Minimal layout':'Full layout')});
 function stModeDraw(){document.querySelectorAll('#stMode button').forEach(b=>{const on=b.dataset.md===KT.mode();b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})}
 function stStartDraw(){document.querySelectorAll('#stStart button').forEach(b=>b.classList.toggle('on',b.dataset.v===START))}
 
@@ -3324,8 +3351,8 @@ async function kxDrawPm(){const B=$('kxB'),plan=tpPlan();
 // ----- 12. cloud sync: one file in the person's own Google Drive (hidden app folder), merged, never overwritten -----
 const GCID='';   // optional: paste a Google OAuth client ID here and everyone who uses this copy of the app can connect
 const GDK='explored-ka-gcid',SGK='explored-ka-sync',GDS='https://www.googleapis.com/auth/drive.appdata',GDF='explored-karnataka-sync.json';
-const PRK=['ka-theme','ka-mode','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-pinthemes',SK];
-const PRP=['ka-theme','ka-mode','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-start','explored-ka-sosnum','explored-ka-nick'];   // plain text, the rest is JSON
+const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-pinthemes',SK];
+const PRP=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-start','explored-ka-sosnum','explored-ka-nick'];   // plain text, the rest is JSON
 const STSYNC=['proof','dbl','trips','fog','fogR','pin','bkAuto','bkRemind','bkEvery'];   // the settings that are about taste, not about this phone's backups
 function bkPrefs(){const p={};for(const k of PRK){let v=null;try{v=localStorage.getItem(k)}catch(e){}
   if(k===SK){const o={};for(const f of STSYNC)o[f]=ST[f];p[k]=JSON.stringify(o);continue}
@@ -3337,6 +3364,7 @@ function bkApplyPrefs(p,force){let n=0;
     if(!PRP.includes(k)){try{const x=JSON.parse(v);if(x===null||typeof x!=='object')continue}catch(e){continue}}
     else if(k==='ka-theme'&&!KT.T.some(t=>t.id===v))continue;
     else if(k==='ka-mode'&&!['auto','light','dark'].includes(v))continue;
+    else if(k==='ka-layout'&&!['min','full'].includes(v))continue;
     else if(v.length>40)continue;
     try{localStorage.setItem(k,v);n++}catch(e){}}
   return n}
@@ -3507,6 +3535,12 @@ async function wlEdit(id){const ex=WAL.items.find(x=>x.id===id);if(!ex&&WAL.item
     try{if(typeof pend==='string'){await WLDB.put(it.id,pend);it.img=1}else if(pend===null){await WLDB.del(it.id);it.img=0}}catch(e){toast('The photo could not be saved');}
     const i=WAL.items.findIndex(x=>x.id===it.id);if(i>=0)WAL.items[i]=it;else WAL.items.push(it);wlSave();toast('Saved');kxDrawWallet()}}
 
+// ----- 15. minimal layout: Home as short grouped lists -----
+function homeMin(bo,nb,wk){const r=(h,t,d,v)=>`<button class="hrw" data-h="${h}"><span><b>${t}</b>${d?`<small>${d}</small>`:''}</span>${v?`<em>${v}</em>`:''}<i aria-hidden="true">›</i></button>`,g=(t,rows)=>`<div class="hgrp"><h3 class="hsec">${t}</h3>${rows.join('')}</div>`;
+  return'<div class="hmin">'+g('Plan a trip',[r('kxp','Trip planner','Stops, days and distances'),r('kxw','Trip wallet','Bookings, permits, emergency card'),r('kxk','Packing list',''),r('kxn','Printable route map','')])
+  +g('On the trail',[r('kxh','Where am I','Your spot in words, and a rescue text'),r('kxr','Trail kit','Turn-back time, trail recording, tips'),r('kxo','No signal check','What is saved offline, weak GPS'),r('kxc','Compass and hills','')])
+  +g('Your progress',[r('pp','Passport',"",Object.keys(ppData()).length+' / 31'),r('badges','Badges','',bo+' / '+nb),r('food','Taste of Karnataka','',fdStats().ate+' / '+(fdStats().tot||74)),r('fog','Fog of war','',(FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT))+'%'),r('week','Weekly challenge','',wk.plays?wk.best+' / 1000':'New')])
+  +g('More',[r('kxt','Explorer type','',kxTop()),r('kxm','Map match',''),r('kxd','Dialects','')])+'</div>'}
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
 function drawDistricts(){
@@ -4183,7 +4217,7 @@ $('tripList').addEventListener('click',e=>{const b=e.target.closest('[data-trip]
   if(b.dataset.trip==='del'){TRK.splice(i,1);saveTrk();drawTracks();tripsDraw()}});
 function thDraw(){const cur=KT.id();$('thGrid').innerHTML=KT.T.map(t=>`<button role="radio" aria-checked="${t.id===cur}" data-th="${t.id}" class="${t.id===cur?'on':''}"><i class="thp" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${kiSvg(t.id,kiCol(t,kiDark()))}</i><b>${t.n}</b><small>${t.d}</small></button>`).join('')}
 $('thGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;KT.set(b.dataset.th);thDraw();try{homeDraw()}catch(e){}toast(KT.cur().n+' theme')});
-function stDraw(){thDraw();stModeDraw();instDraw();stStartDraw();
+function stDraw(){thDraw();stModeDraw();stLayDraw();instDraw();stStartDraw();
   $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkAuto').checked=ST.bkAuto;$('stBkN').value=String(ST.bkEvery);bkPersist(false);sgDraw();
   for(const[id,key]of[['stFog','fog'],['stFogR','fogR'],['stPin','pin']])document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-ST[key])<.01));
   svg.style.setProperty('--fogo',ST.fog);bkStat();tripsDraw();
