@@ -895,6 +895,8 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .pmv{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 4px 14px var(--shc);margin-bottom:12px}.pmv svg{display:block;width:100%;height:auto}
 #pmPrint{display:none}
 @media print{body>*:not(#pmPrint){display:none!important}#pmPrint{display:block!important}#pmPrint svg{display:block;width:210mm;height:297mm}@page{size:A4;margin:0}html,body{background:#fff!important;margin:0!important}}
+
+.sgd{margin:6px 0 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.5}.sgd summary{cursor:pointer;font-weight:700;color:var(--act)}.sgd p{margin:8px 0}.sgd .f{width:100%;margin-top:4px}
 </style>
 </head>
 <body data-tab="mapV">
@@ -1063,6 +1065,15 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
       <label class="row2"><span><b>Backup reminder</b><small>If automatic backup is off, remind me instead.</small></span><input type="checkbox" class="sw2" id="stBk"></label>
     </div>
     <div class="tools"><button class="btn vi" id="bkFile">Download backup file</button><label class="btn ghost" style="display:grid;place-items:center">Restore from backup file<input type="file" id="bkIn" accept=".json,application/json" hidden></label><button class="btn ghost" id="bkCopy">Copy backup as text</button><button class="btn ghost" id="bkRest">Restore from pasted text</button><button class="btn ghost" id="gjCopy">Copy visited areas as GeoJSON</button></div>
+    <h3 class="sh">Cloud sync</h3>
+    <div class="sset"><div class="row2 stack"><span><b>Google Drive</b><small id="sgSt"></small></span></div></div>
+    <div class="tools"><button class="btn vi" id="sgGo">Set up Google Drive</button><button class="btn ghost" id="sgOff" hidden>Disconnect</button><button class="btn ghost" id="sgDel" hidden>Delete cloud copy</button></div>
+    <details class="sgd" id="sgHow"><summary>How this works and setup</summary>
+      <p>Your visits, photos, trips, packing list, checklist and settings are copied to a hidden app folder in <b>your own</b> Google Drive. Only this app can open that folder. Nothing goes to any other server, and Google's sign-in code is only loaded when you tap the button.</p>
+      <p>Syncing <b>merges</b>: places and photos added on either phone are kept and nothing is overwritten. Deleting a place on one phone does not delete it on the other. For the trip, checklist and settings the latest synced copy is used, unless you changed them on this phone since the last sync, then this phone's version is kept. It syncs when you tap <b>Sync now</b>; Google asks you to confirm about once an hour. Photos make the file large, so use wifi.</p>
+      <p><b>One-time setup</b> (free, about 5 minutes): in Google Cloud Console create a project, turn on the <b>Google Drive API</b>, set up the OAuth consent screen (External; add yourself as a test user), then create an <b>OAuth client ID</b> of type <i>Web application</i> with the app's address as an authorised JavaScript origin. Paste the client ID here.</p>
+      <label class="kxlb">Google client ID<input id="sgCid" class="f" autocomplete="off" spellcheck="false" placeholder="1234-abc.apps.googleusercontent.com"></label>
+      <div class="tools"><button class="btn" id="sgCidSave">Save client ID</button></div></details>
     <h3 class="sh">Clear data</h3><p class="muted">Removes every visit, note, photo and trip from this phone. Badges reset too.</p>
     <div class="tools"><button class="btn" id="clrAll" style="background:var(--co);color:#fff">Clear all data</button></div>
     <p class="muted">Boundaries: Government of India LGD / Bharat Maps (2023 data, with districts renamed to 2025 names), shared openly by ramSeraph and DataMeet. Bengaluru wards: BBMP 2022 map with 243 wards. The new Greater Bengaluru map with 369 wards (November 2025) isn’t included yet. Population: 2011 census, where it matches the village. Roads: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), simplified for this app.</p>
@@ -1889,7 +1900,7 @@ const cp=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}ca
 async function bkBuild(withPhotos=true){
   const visits={},photos={};
   for(const k in V){visits[k]={...V[k]};if(withPhotos)for(const key of photoKeys(k)){try{const p=await PH.get(key);if(p)photos[key]=p}catch(e){}}}
-  return{app:'explored-ka',v:4,when:new Date().toISOString(),visits,photos,tracks:TRK,wish:[...WISH],custom:CUST,food:FD};
+  return{app:'explored-ka',v:5,when:new Date().toISOString(),visits,photos,tracks:TRK,wish:[...WISH],custom:CUST,food:FD,prefs:bkPrefs()};
 }
 function bkStat(){
   const n=Object.keys(V).length,s=$('bkStat');if(!s)return;
@@ -1902,7 +1913,7 @@ async function bkDownload(){
   ST.bkAt=ST.bkAsk=n;ST.bkDate=Date.now();stSave();bkStat();toast(`Backup saved: ${n} place${n===1?'':'s'}, ${(blob.size/1048576).toFixed(1)} MB`);
 }
 const bkNum=x=>Number.isFinite(+x)&&x!==null&&x!==''?+x:undefined,bkStr=(x,n=80)=>typeof x==='string'?x.slice(0,n):undefined;
-async function bkRestore(j){
+async function bkRestore(j,opt){
   if(!j||j.app!=='explored-ka'||!j.visits||typeof j.visits!=='object')throw 0;
   let n=0,ph=0,tn=0;
   for(const k in j.visits){const e=j.visits[k];
@@ -1923,9 +1934,10 @@ async function bkRestore(j){
   if(Array.isArray(j.wish))for(const w of j.wish.slice(0,500))if(typeof w==='string'&&w.length<120)WISH.add(w);
   if(Array.isArray(j.custom)){CUST.push(...cleanCust(j.custom));custSave()}
   if(j.food&&typeof j.food==='object'){for(const k of Object.keys(j.food).slice(0,400)){const e=j.food[k];if(typeof k==='string'&&k.length<120&&k.includes('|')&&e&&typeof e.t==='number'&&['sweet','snack','dish','drink'].includes(e.c)&&!FD[k])FD[k]={t:e.t,c:e.c}}fdSave()}
+  const pr=j.prefs&&typeof j.prefs==='object'?bkApplyPrefs(j.prefs,!!(opt&&opt.prefs)):0;
   migRefs();wishSave();TRK.sort((a,b)=>a.d-b.d);saveTrk();save();
   ST.bkAt=ST.bkAsk=Object.keys(V).length;stSave();   // what you just restored counts as backed up
-  paint();drawTracks();tripsDraw();bkStat();return{n,ph,tn};
+  paint();drawTracks();tripsDraw();bkStat();return{n,ph,tn,pr};
 }
 const bkDone=r=>{closeS();toast(`Restored ${r.n} place${r.n===1?'':'s'}${r.ph?`, ${r.ph} photo${r.ph===1?'':'s'}`:''}${r.tn?` and ${r.tn} trip${r.tn===1?'':'s'}`:''}`)};
 $('bkFile').onclick=bkDownload;
@@ -3279,6 +3291,82 @@ async function kxDrawPm(){const B=$('kxB'),plan=tpPlan();
   $('pmPrintB').onclick=()=>pmPrint(PM_SVG);
   $('pmImgB').onclick=()=>pmImage(PM_SVG,(TP.name||'trip').replace(/[^\w]+/g,'-').toLowerCase()+'-route-map.png')}
 
+
+// ----- 12. cloud sync: one file in the person's own Google Drive (hidden app folder), merged, never overwritten -----
+const GCID='';   // optional: paste a Google OAuth client ID here and everyone who uses this copy of the app can connect
+const GDK='explored-ka-gcid',SGK='explored-ka-sync',GDS='https://www.googleapis.com/auth/drive.appdata',GDF='explored-karnataka-sync.json';
+const PRK=['ka-theme','ka-mode','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-pinthemes',SK];
+const PRP=['ka-theme','ka-mode','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-start','explored-ka-sosnum','explored-ka-nick'];   // plain text, the rest is JSON
+const STSYNC=['proof','dbl','trips','fog','fogR','pin','bkAuto','bkRemind','bkEvery'];   // the settings that are about taste, not about this phone's backups
+function bkPrefs(){const p={};for(const k of PRK){let v=null;try{v=localStorage.getItem(k)}catch(e){}
+  if(k===SK){const o={};for(const f of STSYNC)o[f]=ST[f];p[k]=JSON.stringify(o);continue}
+  if(typeof v==='string'&&v.length<2e5)p[k]=v}return p}
+function bkApplyPrefs(p,force){let n=0;
+  for(const k of PRK){const v=p[k];if(typeof v!=='string'||v.length>2e5)continue;let cur=null;try{cur=localStorage.getItem(k)}catch(e){}
+    if(k===SK){if(!force)continue;try{const r=JSON.parse(v);if(r&&typeof r==='object'){let ch=0;for(const f of STSYNC)if(f in r&&typeof r[f]===typeof ST[f]&&r[f]!==ST[f]){ST[f]=r[f];ch=1}if(ch){stSave();n++}}}catch(e){}continue}
+    if(cur===v||(!force&&cur!=null))continue;
+    if(!PRP.includes(k)){try{const x=JSON.parse(v);if(x===null||typeof x!=='object')continue}catch(e){continue}}
+    else if(k==='ka-theme'&&!KT.T.some(t=>t.id===v))continue;
+    else if(k==='ka-mode'&&!['auto','light','dark'].includes(v))continue;
+    else if(v.length>40)continue;
+    try{localStorage.setItem(k,v);n++}catch(e){}}
+  return n}
+const sgHash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+'.'+s.length.toString(36)};
+let SG={on:0,at:0,pH:null,dH:null,id:null,sz:0};try{SG={...SG,...JSON.parse(localStorage.getItem(SGK))}}catch(e){}
+const sgSave=()=>{try{localStorage.setItem(SGK,JSON.stringify(SG))}catch(e){}};
+const gdCid=()=>{let v=GCID;try{v=localStorage.getItem(GDK)||GCID}catch(e){}return String(v||'').trim()};
+let GISP=null,GTOK=null;
+const gdLoad=()=>GISP||(GISP=new Promise((res,rej)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=res;s.onerror=()=>{GISP=null;rej(new Error('Could not reach Google. Check your connection and try again.'))};document.head.appendChild(s)}));
+async function gdToken(){if(GTOK&&GTOK.exp>Date.now()+6e4)return GTOK.t;const cid=gdCid();if(!cid)throw new Error('Add your Google client ID first (see How this works)');await gdLoad();
+  return new Promise((res,rej)=>{const tc=google.accounts.oauth2.initTokenClient({client_id:cid,scope:GDS,
+    callback:r=>{if(r.error)return rej(new Error(r.error_description||'Google sign-in failed: '+r.error));GTOK={t:r.access_token,exp:Date.now()+(r.expires_in||3600)*1e3};res(GTOK.t)},
+    error_callback:e=>rej(new Error(e&&e.type==='popup_closed'?'Sign-in was closed before it finished':e&&e.type==='popup_failed_to_open'?'The sign-in window was blocked. Allow pop-ups and try again':'Google sign-in failed'))});
+    tc.requestAccessToken({prompt:SG.on?'':'consent'})})}
+function gdErr(r){const e=new Error(r.status===401?'Google sign-in expired. Tap again to sign in.':r.status===403?'Google refused. Check that the Google Drive API is turned on for your client ID.':r.status===404?'The cloud file is gone.':'Google said no ('+r.status+')');e.code=r.status;return e}
+const gdH=t=>({Authorization:'Bearer '+t});
+async function gdFind(t){const r=await fetch('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id,modifiedTime,size)&orderBy=modifiedTime%20desc&q='+encodeURIComponent("name='"+GDF+"' and trashed=false"),{headers:gdH(t)});if(!r.ok)throw gdErr(r);const j=await r.json();return j.files&&j.files[0]||null}
+async function gdGet(t,id){const r=await fetch('https://www.googleapis.com/drive/v3/files/'+id+'?alt=media',{headers:gdH(t)});if(!r.ok)throw gdErr(r);return r.text()}
+async function gdPut(t,id,text){const meta=id?{}:{name:GDF,parents:['appDataFolder'],mimeType:'application/json'},base='https://www.googleapis.com/upload/drive/v3/files';
+  const r1=await fetch((id?base+'/'+id:base)+'?uploadType=resumable',{method:id?'PATCH':'POST',headers:{...gdH(t),'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':'application/json'},body:JSON.stringify(meta)});
+  if(!r1.ok)throw gdErr(r1);const loc=r1.headers.get('Location');
+  if(loc){const r2=await fetch(loc,{method:'PUT',headers:{'Content-Type':'application/json'},body:text});if(!r2.ok)throw gdErr(r2);return(await r2.json()).id||id}
+  // some browsers hide the Location header: fall back to one request (fine up to about 5 MB)
+  const bd='kxsync'+Date.now(),body='--'+bd+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+bd+'\r\nContent-Type: application/json\r\n\r\n'+text+'\r\n--'+bd+'--';
+  const r3=await fetch((id?base+'/'+id:base)+'?uploadType=multipart',{method:id?'PATCH':'POST',headers:{...gdH(t),'Content-Type':'multipart/related; boundary='+bd},body});if(!r3.ok)throw gdErr(r3);return(await r3.json()).id||id}
+let SGBUSY=false;
+const sgSay=t=>{const s=$('sgSt');if(s)s.textContent=t};
+async function sgSync(){if(SGBUSY)return;if(!navigator.onLine){toast('No internet. Sync when you have signal');return}
+  SGBUSY=true;const go=$('sgGo');if(go)go.disabled=true;
+  try{sgSay('Signing in to Google…');const tok=await gdToken();
+    sgSay('Looking for your cloud copy…');const f=await gdFind(tok);
+    const lh=sgHash(JSON.stringify(bkPrefs()));let got={n:0,ph:0,tn:0,pr:0};
+    if(f){sgSay('Downloading your cloud copy…');const txt=await gdGet(tok,f.id);let j;try{j=JSON.parse(txt)}catch(e){throw new Error('The cloud copy is damaged. Use Delete cloud copy, then sync again.')}
+      if(!j||j.app!=='explored-ka')throw new Error('The cloud file is not from this app');
+      // trip, checklist and settings: if you did not change them here since the last sync, take the cloud version
+      const force=SG.pH!=null&&lh===SG.pH&&j.prefs&&typeof j.prefs==='object'&&sgHash(JSON.stringify(j.prefs))!==lh;
+      got=await bkRestore(j,{prefs:force})}
+    sgSay('Uploading…');const b=await bkBuild(true),dh=sgHash(JSON.stringify({...b,when:0}));let id=f&&f.id;
+    if(!f||dh!==SG.dH)id=await gdPut(tok,id,JSON.stringify(b));
+    const n=Object.keys(V).length;ST.bkAt=ST.bkAsk=n;ST.bkDate=Date.now();stSave();
+    SG={on:1,at:Date.now(),pH:sgHash(JSON.stringify(b.prefs)),dH:dh,id,sz:JSON.stringify(b).length};sgSave();bkStat();sgDraw();
+    toast(got.n||got.ph||got.tn?`Synced: ${got.n} new place${got.n===1?'':'s'}${got.ph?`, ${got.ph} photo${got.ph===1?'':'s'}`:''} from the cloud`:'Synced: your cloud copy is up to date');
+    if(got.pr){toast('Settings and trip updated from the cloud');setTimeout(()=>location.reload(),1600)}
+  }catch(e){if(e&&e.code===401)GTOK=null;sgDraw();toast((e&&e.message)||'Sync failed')}
+  finally{SGBUSY=false;const g=$('sgGo');if(g)g.disabled=false}}
+function sgDraw(){const s=$('sgSt');if(!s)return;const cid=gdCid(),go=$('sgGo');
+  s.textContent=SG.on?`Connected. Last synced ${new Date(SG.at).toLocaleString(undefined,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}, about ${(SG.sz/1048576).toFixed(1)} MB.`:cid?'Not connected yet.':'Needs a Google client ID once. See How this works.';
+  go.textContent=SG.on?'Sync now':cid?'Connect Google Drive':'Set up Google Drive';
+  $('sgOff').hidden=!SG.on;$('sgDel').hidden=!SG.on;$('sgCid').value=cid}
+function sgInit(){
+  $('sgGo').onclick=()=>{if(!gdCid()&&!SG.on){const d=$('sgHow');d.open=true;d.scrollIntoView({block:'center'});toast('Paste your client ID first');return}
+    if(!SG.on&&!confirm('Copy your visits, photos, trips, packing list and settings to a hidden folder in your own Google Drive? Only this app can see that folder.'))return;sgSync()};
+  $('sgCidSave').onclick=()=>{const v=$('sgCid').value.trim();if(v&&!/^[\w.-]+\.apps\.googleusercontent\.com$/.test(v)){toast('That does not look like a client ID. It ends in .apps.googleusercontent.com');return}try{v?localStorage.setItem(GDK,v):localStorage.removeItem(GDK)}catch(e){}GTOK=null;sgDraw();toast(v?'Client ID saved':'Client ID removed')};
+  $('sgOff').onclick=()=>{if(!confirm('Disconnect from Google Drive? Your cloud copy stays in your Drive until you delete it.'))return;
+    try{if(GTOK&&window.google&&google.accounts&&google.accounts.oauth2)google.accounts.oauth2.revoke(GTOK.t,()=>{})}catch(e){}GTOK=null;SG={on:0,at:0,pH:null,dH:null,id:null,sz:0};sgSave();sgDraw();toast('Disconnected')};
+  $('sgDel').onclick=async()=>{if(!confirm('Delete the cloud copy from your Google Drive? Your data on this phone stays.'))return;
+    try{const t=await gdToken(),f=await gdFind(t);if(f){const r=await fetch('https://www.googleapis.com/drive/v3/files/'+f.id,{method:'DELETE',headers:gdH(t)});if(!r.ok)throw gdErr(r)}SG.dH=null;SG.id=null;sgSave();toast('Cloud copy deleted')}catch(e){if(e&&e.code===401)GTOK=null;toast((e&&e.message)||'Could not delete')}}}
+sgInit();
+
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
 function drawDistricts(){
@@ -3956,7 +4044,7 @@ $('tripList').addEventListener('click',e=>{const b=e.target.closest('[data-trip]
 function thDraw(){const cur=KT.id();$('thGrid').innerHTML=KT.T.map(t=>`<button role="radio" aria-checked="${t.id===cur}" data-th="${t.id}" class="${t.id===cur?'on':''}"><i class="thp" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${kiSvg(t.id,kiCol(t,kiDark()))}</i><b>${t.n}</b><small>${t.d}</small></button>`).join('')}
 $('thGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;KT.set(b.dataset.th);thDraw();try{homeDraw()}catch(e){}toast(KT.cur().n+' theme')});
 function stDraw(){thDraw();stModeDraw();instDraw();stStartDraw();
-  $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkAuto').checked=ST.bkAuto;$('stBkN').value=String(ST.bkEvery);bkPersist(false);
+  $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkAuto').checked=ST.bkAuto;$('stBkN').value=String(ST.bkEvery);bkPersist(false);sgDraw();
   for(const[id,key]of[['stFog','fog'],['stFogR','fogR'],['stPin','pin']])document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-ST[key])<.01));
   svg.style.setProperty('--fogo',ST.fog);bkStat();tripsDraw();
 }
