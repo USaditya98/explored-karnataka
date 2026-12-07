@@ -860,6 +860,12 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .khhero{text-align:left}.khhero small{display:block;opacity:.85;font-size:12.5px;letter-spacing:.04em}.khhero .khpl{display:block;font:800 22px Outfit,Inter,sans-serif!important;margin:4px 0 2px!important;color:#fff!important;line-height:1.2}.khhero span{display:block;font-size:14px;opacity:.95}.khhero code{display:block;margin:10px 0 2px;font:600 15px ui-monospace,Menlo,Consolas,monospace;color:var(--gl)}
 .khcall{display:grid;place-items:center;text-decoration:none;min-height:44px;border-radius:12px;font-weight:700}
 #khMsg{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
+
+.kx .ppseg button{padding:0 2px;font-size:12px}
+.khlf{font-size:15px;line-height:1.4}.khlf b{color:var(--gl)}
+.khl li{display:flex;align-items:center;gap:12px;padding:10px 6px;border-radius:12px;transition:background .2s}.khl li.on{background:rgba(255,255,255,.14)}.khl li.on .khla{fill:var(--gl)}
+.khla{flex:none;width:34px;height:34px;fill:#fff;transition:transform .28s linear,fill .2s}
+.khl b{display:block;font:700 15px Outfit,Inter,sans-serif}.khl small{display:block;opacity:.7;font-size:12.5px;font-weight:400;margin-top:1px}
 </style>
 </head>
 <body data-tab="mapV">
@@ -1059,7 +1065,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 </div>
 <div class="pp kx" id="kx" hidden role="dialog" aria-label="Explorer tools">
   <div class="pph"><button class="gmb" id="kxX" aria-label="Close">✕</button><b id="kxT">Explorer type</b><span></span></div>
-  <div class="seg ppseg" id="kxTabs"><button data-k="ty">Type</button><button data-k="co">Compass</button><button data-k="ma">Match</button><button data-k="di">Speak</button><button data-k="he">Here</button></div>
+  <div class="seg ppseg" id="kxTabs"><button data-k="ty">Type</button><button data-k="co">Compass</button><button data-k="hi">Hills</button><button data-k="ma">Match</button><button data-k="di">Speak</button><button data-k="he">Here</button></div>
   <div class="kxb" id="kxB"></div>
 </div>
 <div class="toast" id="toast"></div>
@@ -2512,7 +2518,7 @@ function homeDraw(){const el=$('homeV');if(!el||!D.length||!T.length)return;
     <button class="hstreak ${st?'on':''}" data-h="daily">${HFLAME}<span>${st?st+'-day streak':'Start a streak'}</span></button></div></div>
   <div class="hw"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>
   <div class="hw"><div class="hlab">Nearest place you have not been to</div>${near?`<div class="hrow"><div class="hm"><b>${esc(exName(near.p.it))}</b><small>${esc(placeWhere(near.p.it))} · ${near.km<10?near.km.toFixed(1):Math.round(near.km)} km from ${esc(near.from)}</small></div><button class="btn vi sm" data-h="place">See place</button></div><div class="hlinks"><button data-h="near">More near me</button></div>`:'<p class="muted">You have been to every place on the list. Wow.</p>'}</div>
-  <div class="htiles"><button class="hw tile wide" data-h="kxh"><b class="kxs">Where am I</b><span>Your spot in words, and a rescue message that works with no signal</span></button><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass</b><span>Point me to the next place</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
+  <div class="htiles"><button class="hw tile wide" data-h="kxh"><b class="kxs">Where am I</b><span>Your spot in words, and a rescue message that works with no signal</span></button><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass &amp; hills</b><span>Next place, and hills near you</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
   HOME_NEAR=near;
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('circle[data-t]').forEach(c=>c.style.strokeDashoffset=c.dataset.t)))}
 let HOME_NEAR=null;
@@ -2585,7 +2591,7 @@ fdLoad().then(()=>{try{if(D.length)paint()}catch(e){}}).catch(()=>{});
 
 // ---------- explorer tools: type card, live compass, map match and dialect atlas ----------
 const KXS={tab:'ty',inc:null,rg:'south'};
-const KXT={ty:'Explorer type',co:'Live compass',ma:'Map match',di:'Dialect atlas',he:'Where am I'};
+const KXT={ty:'Explorer type',co:'Live compass',hi:'Hills near you',ma:'Map match',di:'Dialect atlas',he:'Where am I'};
 const KXG=[   // [id, name, blurb, collections it counts]
   ['coast','Coast Hugger','Salt air, sand and sunsets. You follow the Arabian Sea.',['coast','islands']],
   ['ghat','Ghat Wanderer','Mist, waterfalls and winding hill roads are your idea of a good day.',['falls','hills','peaks','caves','adventure']],
@@ -2597,8 +2603,8 @@ const KXG=[   // [id, name, blurb, collections it counts]
 function kxOpen(t){if(!D.length){toast('The map is still loading');return}$('kx').hidden=false;kxTab(t||'ty')}
 const kxTop=()=>{try{const t=kxType().top;return t?esc(t.g[1]):'Not yet typed'}catch(e){return'Explorer type'}};
 function kxClose(){$('kx').hidden=true;kxCmpStop();khStop();try{speechSynthesis.cancel()}catch(e){}}
-function kxTab(t){if(t!=='co')kxCmpStop();if(t!=='he')khStop();KXS.tab=t;$('kxT').textContent=KXT[t];$('kxTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===t));$('kxB').scrollTop=0;
-  try{({ty:kxDrawType,co:kxDrawCmp,ma:kxDrawMatch,di:kxDrawDial,he:kxDrawHere})[t]()}catch(e){$('kxB').innerHTML='<div class="kxc"><b>Something went wrong</b><p>Close this and try again.</p></div>'}}
+function kxTab(t){if(t!=='co'&&t!=='hi')kxCmpStop();if(t!=='he')khStop();KXS.tab=t;$('kxT').textContent=KXT[t];$('kxTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===t));$('kxB').scrollTop=0;
+  try{({ty:kxDrawType,co:kxDrawCmp,hi:kxDrawHills,ma:kxDrawMatch,di:kxDrawDial,he:kxDrawHere})[t]()}catch(e){$('kxB').innerHTML='<div class="kxc"><b>Something went wrong</b><p>Close this and try again.</p></div>'}}
 $('kxX').onclick=kxClose;$('kxTabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)kxTab(b.dataset.k)});
 const kxWrap=(s,n)=>{const o=[];let l='';for(const w of String(s).split(' ')){if(l&&(l+' '+w).length>n){o.push(l);l=w}else l=l?l+' '+w:w}if(l)o.push(l);return o};
 async function kxShareSvg(svg,fn,text){try{const img=new Image();
@@ -2652,7 +2658,7 @@ function kxOri(e){let h=null;
 function kxCmpTarget(){if(!KC.pos)return;if(KC.tgt&&!itemDone(KC.tgt.it)&&!KC.skip.has(pid(KC.tgt.it)))return;let best=null,bk=1e9;
   for(const p of allPlaces()){const it=p.it;if(!it.ll||itemDone(it)||KC.skip.has(pid(it)))continue;const k=dkm(KC.pos,it.ll);if(k<bk){bk=k;best=p}}KC.tgt=best}
 function kxSpin(cur,to){const d=((to-cur)%360+540)%360-180;return cur+d}
-function kxCmpPaint(){if(KXS.tab!=='co'||!$('kxA'))return;kxCmpTarget();const t=KC.tgt;
+function kxCmpPaint(){if(KXS.tab==='hi'){khlPaint();return}if(KXS.tab!=='co'||!$('kxA'))return;kxCmpTarget();const t=KC.tgt;
   if(!KC.pos||!t){$('kxD').textContent=KC.pos?'Every place explored':'Finding you…';$('kxNm').textContent='';return}
   const k=dkm(KC.pos,t.it.ll),b=kxBear(KC.pos,t.it.ll),h=KC.head,rel=h==null?b:(b-h+360)%360;
   KC.rot=kxSpin(KC.rot,rel);KC.rotN=kxSpin(KC.rotN,h==null?0:-h);
@@ -2668,7 +2674,7 @@ async function kxCmpStart(){KC.run=true;KC.head=null;KC.nosensor='';KC.gps=false
   addEventListener('deviceorientationabsolute',kxOri,true);addEventListener('deviceorientation',kxOri,true);
   const fb=()=>{if(!KC.pos){const o=nearOrigin();KC.pos=o.ll;KC.from=o.name}};
   if(navigator.geolocation){try{KC.w=navigator.geolocation.watchPosition(p=>{KC.pos=[p.coords.longitude,p.coords.latitude];KC.acc=p.coords.accuracy;KC.gps=true;kxCmpPaint()},err=>{KC.gerr=err&&err.code||1;fb();kxCmpPaint()},{enableHighAccuracy:true,maximumAge:2000,timeout:25000})}catch(e){fb()}}else fb();
-  kxDrawCmp()}
+  if(KXS.tab==='hi')kxDrawHills();else kxDrawCmp()}
 function kxCmpStop(){if(KC.w!=null){try{navigator.geolocation.clearWatch(KC.w)}catch(e){}KC.w=null}removeEventListener('deviceorientationabsolute',kxOri,true);removeEventListener('deviceorientation',kxOri,true);KC.run=false;KC.head=null;KC.pos=null;KC.tgt=null;KC.gps=false}
 function kxDrawCmp(){const B=$('kxB');
   if(!KC.run){B.innerHTML=`<div class="kxc"><b>Point me to the next place</b><p>A big arrow uses your phone's compass and GPS to point at the nearest place you have not explored. Walk the way it points. Hold the phone flat, and allow location and motion access when asked.</p><div class="kxrow"><button class="btn vi" id="kxGo">Start the compass</button></div></div>`;$('kxGo').onclick=kxCmpStart;return}
@@ -2815,6 +2821,33 @@ function kxDrawHere(){const B=$('kxB');let num='';try{num=localStorage.getItem(K
   $('khCopy').onclick=()=>{if(need())kxCopyText($('khMsg').value)};
   khStop();khStart();khPaint();khPrepDraw()}
 async function kxCopyText(t){try{await navigator.clipboard.writeText(t);toast('Message copied')}catch(e){const m=$('khMsg');m.select();toast('Select and copy the message')}}
+
+
+// ----- 6. hills near you: which way the known hills and treks lie, and which one you are facing -----
+const KHL={list:null,key:'',rows:[]};
+async function khlLoad(){if(KHL.list)return KHL.list;const out=[];
+  const add=(n,k,ll,d,s,kind,it)=>{if(!ll)return;if(out.some(o=>dkm(o.ll,ll)<3&&(o.n.toLowerCase().includes(n.toLowerCase().split(' ')[0])||n.toLowerCase().includes(o.n.toLowerCase().split(' ')[0]))))return;out.push({n,k,ll,d,s,kind,it})};
+  try{const m=await getJSON('mountains.json');(m.p||[]).forEach(p=>add(p.n,p.k,p.l,'','','Peak',null))}catch(e){}
+  for(const it of(COLS.peaks?COLS.peaks.items:[]))add(it.n,it.k,it.ll,it.d,it.s,'Hill or trek',it);
+  for(const it of(COLS.hills?COLS.hills.items:[]))add(it.n,it.k,it.ll,it.d,it.s,'Hill station',it);
+  return KHL.list=out}
+function khlRows(){const o=KC.pos;if(!o||!KHL.list)return[];return KHL.list.map(h=>({h,km:dkm(o,h.ll),b:kxBear(o,h.ll)})).filter(x=>x.km<=120).sort((a,b)=>a.km-b.km).slice(0,12)}
+function khlPaint(){if(KXS.tab!=='hi'||!$('khlL'))return;
+  if(!KC.pos){$('khlF').textContent=KC.gerr===1?'Location is blocked. Allow it to see hills near you.':'Finding you…';return}
+  if(!KHL.list){$('khlF').textContent='Loading hills…';return}
+  const key=KC.pos[0].toFixed(3)+','+KC.pos[1].toFixed(3);
+  if(key!==KHL.key){KHL.key=key;KHL.rows=khlRows();
+    $('khlL').innerHTML=KHL.rows.length?KHL.rows.map((r,i)=>`<li data-i="${i}"><svg viewBox="-12 -12 24 24" class="khla" aria-hidden="true"><path d="M0-10 L7 7 L0 3 L-7 7Z"/></svg><div><b>${esc(LANG==='kn'&&r.h.k?r.h.k:r.h.n)}</b><small>${kxDist(r.km)} ${DIR8[Math.round(r.b/45)%8]} · ${r.h.kind}${r.h.s?' · '+esc(r.h.s):''}</small></div></li>`).join(''):'<li>No known hills within 120 km of here.<small></small></li>'}
+  const h=KC.head;
+  $('khlL').querySelectorAll('li[data-i]').forEach(li=>{const r=KHL.rows[+li.dataset.i],a=li.querySelector('.khla'),rel=h==null?r.b:(r.b-h+360)%360;a.dataset.r=String(kxSpin(+(a.dataset.r||0),rel));a.style.transform=`rotate(${a.dataset.r}deg)`;li.classList.toggle('on',h!=null&&(rel<12||rel>348))});
+  let best=null,bs=1e9;if(h!=null)for(const r of KHL.rows){const d=Math.abs(((r.b-h+540)%360)-180);if(d<=14){const sc=d+r.km/40;if(sc<bs){bs=sc;best=r}}}
+  $('khlF').innerHTML=h==null?(KC.nosensor?'The compass is off, so arrows point as if the top of the screen is north.':'Waiting for the compass. Hold your phone flat and move it in a figure of eight.'):best?`You are facing <b>${esc(LANG==='kn'&&best.h.k?best.h.k:best.h.n)}</b>, ${kxDist(best.km)} away`:'Turn slowly. A hill is highlighted when you face it.'}
+async function kxDrawHills(){const B=$('kxB');
+  if(!KC.run){B.innerHTML=`<div class="kxc"><b>Hills near you</b><p>Shows the known hills, peaks and treks around you, which way each lies and how far, and tells you which one you are facing. Hold the phone flat. It works with no signal once the app is open.</p><div class="kxrow"><button class="btn vi" id="khlGo">Start</button></div></div>`;$('khlGo').onclick=kxCmpStart;return}
+  B.innerHTML=`<div class="kxc khlf"><span id="khlF">Finding you…</span></div><ul class="kxl khl" id="khlL"></ul>
+  <p class="kxfn">The app knows about 80 named hills and treks, not every hill. It has no heights and cannot tell whether a hill is hidden behind another, so use this for direction, not to name a view. Check trek permits and the weather before you go.</p><div class="kxrow"><button class="btn" id="khlStop">Stop</button></div>`;
+  $('khlStop').onclick=()=>{kxCmpStop();kxDrawHills()};KHL.key='';
+  await khlLoad();khlPaint()}
 
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
