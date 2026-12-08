@@ -67,6 +67,8 @@ Settings has a **How to install** card at the top with the steps for your device
 4. **Watch it colour in.** The place fills, the ring on Home grows, and you may get a badge or a passport stamp.
 5. **Take a backup** (Settings, Backup & restore) before you rely on it. See [section 17](#17-backup-restore-and-moving-phones).
 
+> **Tip:** Prefer to be shown? Open **Tutorials** on Home. The **Welcome tour** takes one minute, and there is a short guided tutorial for every feature (see [Tutorials](#tutorials-learn-by-doing)).
+
 ---
 
 ## 4. Finding your way around
@@ -128,9 +130,32 @@ Home gathers everything in one place.
   - **Your progress**: Passport, Badges, Taste of Karnataka, Fog of war, Weekly challenge.
   - **More**: Explorer type, Map match, Dialects.
 
+- **More** also has **Tutorials** (guided walkthroughs, see below) and the **User guide**.
+
 **Settings > Start screen** switches the app to open on the Map instead of Home.
 
 The **User guide** (a row at the bottom of Home, and **Settings > Help**) opens this guide inside the app. It is saved on your phone, so it works with no signal. Use its search box to find anything.
+
+### Tutorials: learn by doing
+
+**Tutorials** (Home, in the More group, and **Settings > Help**) are short guided walkthroughs. Each one switches to the right screen, dims everything else and draws a ring around the real button it is talking about, with a short card of instructions. Nothing is changed on your phone while you watch.
+
+- **Next** and **Back** move through the steps. **Skip** (or the phone's Back button) closes the tutorial. You can also use the arrow keys on a keyboard.
+- Finished tutorials show a tick, so you can see what is left. Your progress is saved and included in backups.
+- Each Explorer tool (Plan, Wallet, Pack and so on) has a **?** button in its top bar that starts the tutorial for that tool.
+- The first time you open the app with no places marked, it offers the **Welcome tour** once.
+- Tutorials are part of the app itself, so they work with no internet.
+
+There are 24 tutorials in six groups:
+
+| Group | Tutorials |
+|---|---|
+| **Start here** | Welcome tour, Getting around |
+| **The map** | The map and layers, Mark places as visited, Fog of war |
+| **Explore and play** | Explore, Collections and My list, Map puzzle, Visited and Journal, Passport, Badges, Taste of Karnataka |
+| **Trip tools** | Trip planner, Trip wallet, Packing list, Printable route map |
+| **On the trail** | Where am I and rescue text, Trail kit and recording, Work with no internet, Compass and hills |
+| **More** | Explorer type and Match, Dialects, Backup and restore, Themes and settings |
 
 ---
 
@@ -400,7 +425,12 @@ An A4 map of the trip with districts, rivers, highways with their numbers, railw
 
 ### Offline: no signal or weak GPS
 
-A checklist of what is saved on the phone: the app and map, village names, and each district in your trip plan or around your last position. **Save what is missing** downloads the rest (use wifi). It also has no-signal tips: GPS works without internet or a SIM, airplane mode with location on saves battery, and text messages often get through when data does not.
+A checklist of what is saved on the phone, with a tick beside every part that works with no signal: the app and map, village search and names, hoblis, rivers, roads, forests and parks, the river explorer, history eras, Taste of Karnataka, terrain and hills, badges, this guide, and each district in your trip plan or around your last position.
+
+- **Everything except the village boundaries saves itself** a few seconds after the app first loads with internet (about 9 MB). You get a message when it is done. If you open the app offline before that finishes, the missing rows show a ! and finish the next time you are online.
+- **Save what is missing** downloads the districts your trip needs (use wifi).
+- **All of Karnataka** > **Save all villages** saves every village boundary (about 41 MB, use wifi). It shows progress, has a **Stop** button, and carries on where it left off if you tap it again. After it finishes, village maps, names and marking work anywhere with no signal.
+- **What needs internet:** Google Drive backup and sync, the Open Google Drive button, Google Maps links, and the first download or install. It also has no-signal tips: GPS works without internet or a SIM, airplane mode with location on saves battery, and text messages often get through when data does not.
 
 ### Compass
 
@@ -481,7 +511,7 @@ Open Settings with the sliders icon in the header (tap it again to go back).
 | **Automatic backup** | On / off, every 10, 25 or 50 places | Saves a backup file to Downloads by itself. |
 | **Backup reminder** | On / off | If automatic backup is off, reminds you instead. |
 | **Backup & restore** | buttons | See [section 17](#17-backup-restore-and-moving-phones). |
-| **Help** | Open the user guide | Opens this guide inside the app. Works offline. |
+| **Help** | Tutorials, Open the user guide | Tutorials are guided walkthroughs of every feature. The guide opens inside the app. Both work offline. |
 | **Clear all data** | button | Removes every visit, note, photo and trip from the phone. Badges reset too. Undo is available until you reload. |
 
 **Every setting is saved automatically** on the phone and is still there after you close and reopen the app. If the phone's storage is full or blocked you will see a "Could not save your settings" message. Settings are also included in the backup file and in the automatic sync.
@@ -544,7 +574,7 @@ Settings shows whether the browser has marked the app's storage as protected, wh
 
 **Village names show as "nearest town".** Tap **Save village names** in Here (needs signal once).
 
-**It does not work offline.** Open **Offline** and tap **Save what is missing** while on wifi. Install the app first (section 2).
+**It does not work offline.** Open the app once with internet and wait a minute: it saves its data by itself and shows a message. Then open **Explorer tools > Offline** and check every row has a tick. Use **Save all villages** while on wifi if you want every village map. Install the app first (section 2).
 
 **I marked a place by accident.** Open it (Visited, or the map) and tap **Remove from visited**. The app asks you to confirm first, and tells you if its journal notes and photos will go with it. Removing places from My list or from one of your collections also asks first. Turn off double-tap in Settings if it keeps happening.
 

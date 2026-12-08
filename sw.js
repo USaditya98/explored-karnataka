@@ -1,6 +1,6 @@
 // Explored Karnataka service worker: app shell offline + map data cached as you use it.
 // Bump these names whenever you want every phone to throw away what it cached before.
-const SHELL = 'ka-shell-v72', DATA = 'ka-data-v2', FONTS = 'ka-fonts-v1', DOCS = 'ka-docs-v1';
+const SHELL = 'ka-shell-v74', DATA = 'ka-data-v2', FONTS = 'ka-fonts-v1', DOCS = 'ka-docs-v1';
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './ka.json', './base.json', './rivers.json', './mountains.json'];
 const SHELL_PATHS = new Set(SHELL_FILES.map(f => new URL(f, self.location).pathname));
@@ -21,8 +21,23 @@ async function docsPrecache() {
 self.addEventListener('activate', e => {
   const keep = [SHELL, DATA, FONTS, DOCS];
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => !keep.includes(k)).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+    .then(() => self.clients.claim()).then(() => corePrecache()));
 });
+
+// Everything except the village tiles is saved in the background after the first visit, so every feature
+// (search, rivers, history eras, Taste of Karnataka, terrain, hills, guide) works with no signal.
+const CORE = ['hobli.json', 'gindex.json', 'vindex.json', 'forests.json', 'protected.json', 'roads.json', 'eras.json', 'food.json',
+  'riverdb.json', 'riverfeat.json', 'rivervil.json', 'badgedata.json', 'elevation.json', 'districts.json', 'taluks.json'];
+async function corePrecache() {
+  const c = await caches.open(DATA);
+  let n = 0;
+  for (const f of CORE) {
+    const u = new URL('./' + f, self.location).href;
+    try { if (await c.match(u)) { n++; continue; } const r = await fetch(u); if (r.ok) { await c.put(u, r); n++; } } catch (e) { /* offline now: try again next start */ }
+  }
+  const cs = await self.clients.matchAll();
+  cs.forEach(x => x.postMessage({ type: 'core-ready', n, of: CORE.length }));
+}
 
 // Tapping a notification brings the app back to the front
 self.addEventListener('notificationclick', e => {

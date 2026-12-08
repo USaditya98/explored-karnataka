@@ -946,6 +946,23 @@ body[data-dir=b] .view.on{animation:slB .3s var(--ease) backwards}
 .bk{width:40px;height:40px;border-radius:12px;border:0;background:var(--aci,var(--line));color:var(--act,var(--ink));display:grid;place-items:center;cursor:pointer;flex:none}
 .gmb svg{display:block}
 nav button{touch-action:manipulation}
+
+/* tutorials */
+#tu{position:fixed;inset:0;z-index:60;touch-action:none}#tu[hidden]{display:none}
+#tuRing{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(8,10,16,.66),0 0 0 3px var(--vi,#c2512f);transition:left .28s var(--ease,ease),top .28s var(--ease,ease),width .28s var(--ease,ease),height .28s var(--ease,ease);pointer-events:none}
+#tuCard{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;background:var(--card,#fff);color:var(--ink);border-radius:18px;padding:16px 16px 12px;box-shadow:0 14px 40px rgba(0,0,0,.4);animation:fade .25s ease backwards}
+#tuCard.tup{bottom:auto;top:calc(14px + env(safe-area-inset-top))}
+#tu.nt #tuCard{bottom:50%;transform:translateY(50%)}#tu.nt #tuCard.tup{top:auto}
+#tuCard small{display:block;color:var(--mute);font:700 11px Inter;letter-spacing:.06em;text-transform:uppercase}
+#tuCard b{display:block;font:800 19px/1.2 Outfit;margin:3px 0 6px}#tuCard p{margin:0;font-size:14px;line-height:1.45}
+.tub{display:flex;align-items:center;gap:8px;margin-top:12px}.tub span{flex:1;text-align:center;color:var(--mute);font-size:12px}.tub .btn{min-height:40px;padding:0 14px}
+.tub .btn[hidden]{display:none}
+.tur{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:11px 2px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.tur b{display:block;font-size:15px}.tur small{color:var(--mute);font-size:12px}
+.tuk{flex:none;width:30px;height:30px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:12px}.tuk.ok{background:var(--vi,#c2512f);color:#fff}
+.tuh4{margin:16px 0 2px;font:800 12px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#kxHelp{font-weight:800;font-size:16px;margin-left:auto}
+@media (prefers-reduced-motion:reduce){#tuRing{transition:none}}
 </style>
 </head>
 <body data-tab="mapV">
@@ -1128,7 +1145,7 @@ nav button{touch-action:manipulation}
       <label class="kxlb">Google client ID<input id="sgCid" class="f" autocomplete="off" spellcheck="false" placeholder="1234-abc.apps.googleusercontent.com"></label>
       <div class="tools"><button class="btn" id="sgCidSave">Save client ID</button></div></details>
     </details>
-    <h3 class="sh">Help</h3><div class="tools"><button class="btn ghost" id="gdOpenS">Open the user guide</button></div>
+    <h3 class="sh">Help</h3><div class="tools"><button class="btn ghost" id="tuOpenS">Tutorials: learn each feature step by step</button><button class="btn ghost" id="gdOpenS">Open the user guide</button></div>
     <h3 class="sh">Clear data</h3><p class="muted">Removes every visit, note, photo and trip from this phone. Badges reset too.</p>
     <div class="tools"><button class="btn" id="clrAll" style="background:var(--co);color:#fff">Clear all data</button></div>
     <p class="muted">Boundaries: Government of India LGD / Bharat Maps (2023 data, with districts renamed to 2025 names), shared openly by ramSeraph and DataMeet. Bengaluru wards: BBMP 2022 map with 243 wards. The new Greater Bengaluru map with 369 wards (November 2025) isn’t included yet. Population: 2011 census, where it matches the village. Roads: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), simplified for this app.</p>
@@ -1162,11 +1179,12 @@ nav button{touch-action:manipulation}
   <div class="ppnav"><button id="ppPrev" aria-label="Previous page">‹</button><div id="ppDots"></div><select id="ppJump" aria-label="Jump to a district" hidden></select><button id="ppNext" aria-label="Next page">›</button></div>
 </div>
 <div class="pp kx" id="kx" hidden role="dialog" aria-label="Explorer tools">
-  <div class="pph"><button class="gmb" id="kxX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="kxT">Explorer type</b><span></span></div>
+  <div class="pph"><button class="gmb" id="kxX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="kxT">Explorer type</b><button class="gmb" id="kxHelp" aria-label="How this works">?</button></div>
   <div class="seg ppseg" id="kxTabs"><button data-k="tp">Plan</button><button data-k="wl">Wallet</button><button data-k="pk">Pack</button><button data-k="pm">Print</button><button data-k="he">Here</button><button data-k="tr">Trail</button><button data-k="of">Offline</button><button data-k="co">Compass</button><button data-k="hi">Hills</button><button data-k="ty">Type</button><button data-k="ma">Match</button><button data-k="di">Speak</button></div>
   <div class="kxb" id="kxB"></div>
 </div>
 <div class="pp kx" id="gd" hidden role="dialog" aria-label="User guide"><div class="pph"><button class="gmb" id="gdX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>User guide</b><span></span></div><iframe id="gdF" title="User guide"></iframe></div>
+<div id="tu" hidden role="dialog" aria-label="Tutorial"><div id="tuRing"></div><div id="tuCard"><div class="tuc"><small id="tuT"></small><b id="tuH"></b><p id="tuB"></p></div><div class="tub"><button id="tuSkip" class="btn ghost">Skip</button><span id="tuN"></span><button id="tuPrev" class="btn ghost">Back</button><button id="tuNext" class="btn vi">Next</button></div></div></div>
 <button class="trchip" id="trChip" hidden></button>
 <div class="toast" id="toast"></div>
 <div class="updbar" id="updBar" role="status" hidden><span>A new version of the app is ready.</span><button class="btn vi sm" id="updGo">Update</button><button class="btn ghost sm" id="updNo" aria-label="Not now">Later</button></div>
@@ -2679,7 +2697,7 @@ $('homeV').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(
   else if(a==='week')gmGo({mode:'where',lvl:5,d:'',t:'',h:'',dif:1,week:gmWeekId()});
   else if(a==='fog'){tab('mapV');setFilter('FG')}
   else if(a==='food')tab('foodV');
-  else if(a==='guide'){gdOpen()}else if(a==='kxk')kxOpen('pk');else if(a==='kxn')kxOpen('pm');else if(a==='kxw')kxOpen('wl');else if(a==='kxo')kxOpen('of');else if(a==='kxp')kxOpen('tp');else if(a==='kxr')kxOpen('tr');else if(a==='kxh')kxOpen('he');else if(a==='kxt')kxOpen('ty');else if(a==='kxc')kxOpen('co');else if(a==='kxm')kxOpen('ma');else if(a==='kxd')kxOpen('di');
+  else if(a==='tutorials')tuList();else if(a==='guide'){gdOpen()}else if(a==='kxk')kxOpen('pk');else if(a==='kxn')kxOpen('pm');else if(a==='kxw')kxOpen('wl');else if(a==='kxo')kxOpen('of');else if(a==='kxp')kxOpen('tp');else if(a==='kxr')kxOpen('tr');else if(a==='kxh')kxOpen('he');else if(a==='kxt')kxOpen('ty');else if(a==='kxc')kxOpen('co');else if(a==='kxm')kxOpen('ma');else if(a==='kxd')kxOpen('di');
   else if(a==='map')tab('mapV')});
 $('appT').style.cursor='pointer';$('appT').setAttribute('role','button');$('appT').onclick=()=>tab('homeV');
 $('stStart').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;START=b.dataset.v;try{localStorage.setItem(HOMEK,START)}catch(err){svFail()}stStartDraw()});
@@ -2755,7 +2773,7 @@ const KXG=[   // [id, name, blurb, collections it counts]
 // ----- the user guide opens inside the app (works offline: the service worker keeps a copy) -----
 function gdOpen(){const f=$('gdF');if(!f.getAttribute('src'))f.src='docs/index.html?embed=1';if($('gd').hidden)navOpen('gd',()=>gdClose(true));$('gd').hidden=false}
 function gdClose(fp){if(!$('gd').hidden)navClose('gd',fp===true);$('gd').hidden=true}
-$('gdX').onclick=()=>gdClose();$('gdOpenS').onclick=gdOpen;
+$('gdX').onclick=()=>gdClose();$('bkDriveOpen').addEventListener('click',e=>{if(!navigator.onLine){e.preventDefault();toast('You are offline. Google Drive needs internet.')}});$('gdOpenS').onclick=gdOpen;
 function kxOpen(t){if(!D.length){toast('The map is still loading');return}if($('kx').hidden)navOpen('kx',()=>kxClose(true));$('kx').hidden=false;kxTab(t||'ty')}
 const kxTop=()=>{try{const t=kxType().top;return t?esc(t.g[1]):'Not yet typed'}catch(e){return'Explorer type'}};
 function kxClose(fp){if(!$('kx').hidden)navClose('kx',fp===true);$('kx').hidden=true;kxCmpStop();khStop();trWatchStop();trChip();try{speechSynthesis.cancel()}catch(e){}}
@@ -3232,17 +3250,31 @@ async function ofSave(dns,needV,say){const urls=new Set();dns.forEach(d=>ofUrls(
   const all=[...urls];let n=0;for(const u of all){try{const r=await fetch(u);await r.arrayBuffer()}catch(e){}n++;say(Math.round(n/all.length*100))}
   for(const d of dns)if(!OFF.includes(d))OFF.push(d);try{localStorage.setItem('explored-ka-offline',JSON.stringify(OFF))}catch(e){}
   try{await ensureVI()}catch(e){}}
+// what each feature needs saved, so the Offline tab can say what will work with no signal
+const OFGRP=[['Map and boundaries',['ka.json','base.json']],['Village search and names',['vindex.json','gindex.json']],['Hoblis',['hobli.json']],['Rivers, roads, forests and parks',['rivers.json','roads.json','forests.json','protected.json','mountains.json']],['River explorer',['riverdb.json','riverfeat.json','rivervil.json']],['History eras',['eras.json']],['Taste of Karnataka',['food.json']],['Terrain and Hills',['elevation.json']],['Badges',['badgedata.json']],['District and taluk facts',['districts.json','taluks.json']],['This user guide',['docs/index.html']]];
+async function ofCore(){const out=[];for(const[t,fs]of OFGRP){let ok=true;for(const f of fs)if(!(await ofCached(f))){ok=false;break}out.push([t,ok])}return out}
+let OFSTOP=false;
+async function ofAll(say){OFSTOP=false;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  const urls=T.map(t=>'v/'+t.id+'.json').concat(['taluk_detail.json','ward_full.json']),todo=[];for(const u of urls)if(!(await ofCached(u)))todo.push(u);
+  let n=0,fail=0;const q=todo.slice();
+  const worker=async()=>{while(q.length&&!OFSTOP){const u=q.shift();try{const r=await fetch(u);if(!r.ok)throw 0;await r.arrayBuffer()}catch(e){fail++}n++;say(n,todo.length,fail)}};
+  await Promise.all([worker(),worker(),worker()]);return{n,fail,total:todo.length,stopped:OFSTOP}}
 async function kxDrawOff(){const B=$('kxB');B.innerHTML='<div class="kxc"><b>Checking what is saved…</b></div>';
-  const app=(await ofCached('index.html'))&&(await ofCached('ka.json')),vil=!!VI||((await ofCached('vindex.json'))&&(await ofCached('gindex.json'))),dns=ofDistricts(),miss=dns.filter(d=>!OFF.includes(d)),total=2+dns.length,ready=(app?1:0)+(vil?1:0)+(dns.length-miss.length);
+  const core=await ofCore(),coreOk=core.every(x=>x[1]);let tilesN=0;for(const t of T)if(await ofCached('v/'+t.id+'.json'))tilesN++;
+  const app=(await ofCached('index.html'))&&(await ofCached('ka.json')),vil=!!VI||((await ofCached('vindex.json'))&&(await ofCached('gindex.json'))),dns=ofDistricts(),miss=dns.filter(d=>!OFF.includes(d)),total=3+dns.length,ready=(app?1:0)+(vil?1:0)+(coreOk?1:0)+(dns.length-miss.length);
   if(KXS.tab!=='of')return;
   const row=(ok,t,s)=>`<li class="ofr ${ok?'ok':'no'}"><span class="ofi" aria-hidden="true">${ok?'✓':'!'}</span><div><b>${esc(t)}</b><small>${esc(s)}</small></div></li>`;
   B.innerHTML=`<div class="kxc kxhero"><small>Ready for no signal?</small><b>${ready} of ${total}</b><span>${ready===total?'Everything this trip needs is saved on your phone':'Save the missing parts while you still have internet'}</span></div>
-  <div class="kxc"><b>What is on your phone</b><ul class="kxl">${row(app,'The app and Karnataka map',app?'Works with no signal':'Open the app once with internet so it saves itself')}${row(vil,'Village names',vil?'Saved, so Where am I can name villages':'Needed to name villages with no signal (about 3 MB)')}
+  <div class="kxc"><b>What is on your phone</b><ul class="kxl">${row(app,'The app and Karnataka map',app?'Works with no signal':'Open the app once with internet so it saves itself')}${core.map(([t,ok])=>row(ok,t,ok?'Works with no signal':'Saves itself a few seconds after the app first loads with internet')).join('')}${row(vil,'Village names',vil?'Saved, so Where am I can name villages':'Needed to name villages with no signal (about 3 MB)')}
   ${dns.length?dns.map(d=>row(OFF.includes(d),d+' district',OFF.includes(d)?'Taluks, villages and roads saved':'Not saved yet')).join(''):'<li><div><b>No trip districts yet</b><small>Add stops in the Plan tab, or save a position, and the districts you need show here.</small></div></li>'}</ul>
   <div class="kxrow"><button class="btn vi" id="ofGo"${ready===total?' disabled':''}>${ready===total?'All saved':'Save what is missing'}</button></div><p class="kxfn" id="ofSt">Saving uses mobile data, so use wifi if you can.</p></div>
+  <div class="kxc"><b>All of Karnataka</b><p class="kxfn">${tilesN} of ${T.length} taluks have their village boundaries saved. Saving every village takes about 41 MB, so use wifi. After that, village maps, names and marking work anywhere with no signal.</p><div class="kxrow"><button class="btn vi" id="ofAll"${tilesN===T.length?' disabled':''}>${tilesN===T.length?'All villages saved':'Save all villages'}</button><button class="btn ghost" id="ofStop" hidden>Stop</button></div><p class="kxfn" id="ofAllSt"></p></div>
+  <div class="kxc"><b>What needs internet</b><ul class="kxl ofl"><li><div>Google Drive backup and sync, and the Open Google Drive button.</div></li><li><div>Google Maps links (they open the Google Maps app or site).</div></li><li><div>The first download of the app and its data, and installing it.</div></li><li><div>Everything else in the app works offline once the list above shows ticks.</div></li></ul></div>
   <div class="kxc"><b>No signal tips</b><ul class="kxl ofl"><li><div>GPS works with no internet and no SIM. Only maps and place names need saving, and that is what this tab does.</div></li><li><div>Open the app once at the start of the day, so everything is ready.</div></li><li><div>Switch on airplane mode with location on. It saves a lot of battery.</div></li><li><div>Text messages often get through where data does not. The Here tab writes a rescue text.</div></li></ul></div>
   <div class="kxrow"><button class="btn" id="ofHere">Where am I</button><button class="btn" id="ofPlan">Trip planner</button></div>`;
   $('ofHere').onclick=()=>kxTab('he');$('ofPlan').onclick=()=>kxTab('tp');
+  $('ofAll').onclick=async()=>{if(!navigator.onLine){toast('You are offline. Connect to save the villages.');return}const b=$('ofAll'),st=$('ofAllSt'),sp=$('ofStop');b.disabled=true;sp.hidden=false;sp.onclick=()=>{OFSTOP=true};
+    const r=await ofAll((n,tot,f)=>{st.textContent='Saving '+n+' of '+tot+' files'+(f?' ('+f+' failed)':'')+'…'});toast(r.stopped?'Stopped. Tap again to carry on where it left off':r.fail?r.fail+' files could not be saved. Tap again to retry':'All villages saved for no-signal use');if(KXS.tab==='of')kxDrawOff()};
   if($('ofGo'))$('ofGo').onclick=async()=>{const b=$('ofGo');b.disabled=true;await ofSave(miss,!vil,p=>{$('ofSt').textContent='Saving '+p+'%'});toast('Saved for no-signal use');kxDrawOff()}}
 
 
@@ -3407,7 +3439,7 @@ async function kxDrawPm(){const B=$('kxB'),plan=tpPlan();
 // ----- 12. cloud sync: one file in the person's own Google Drive (hidden app folder), merged, never overwritten -----
 const GCID='';   // optional: paste a Google OAuth client ID here and everyone who uses this copy of the app can connect
 const GDK='explored-ka-gcid',SGK='explored-ka-sync',GDS='https://www.googleapis.com/auth/drive.appdata',GDF='explored-karnataka-sync.json';
-const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-pinthemes',SK];
+const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-pinthemes','explored-ka-tutorials',SK];
 const PRP=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-start','explored-ka-sosnum','explored-ka-nick'];   // plain text, the rest is JSON
 const STSYNC=['proof','dbl','trips','fog','fogR','pin','bkAuto','bkRemind','bkEvery'];   // the settings that are about taste, not about this phone's backups
 function bkPrefs(){const p={};for(const k of PRK){let v=null;try{v=localStorage.getItem(k)}catch(e){}
@@ -3471,7 +3503,7 @@ function sgDraw(){const s=$('sgSt');if(!s)return;const cid=gdCid(),go=$('sgGo');
   go.textContent=SG.on?'Sync now':cid?'Connect Google Drive':'Set up Google Drive';
   $('sgOff').hidden=!SG.on;$('sgDel').hidden=!SG.on;$('sgCid').value=cid}
 function sgInit(){
-  $('sgGo').onclick=()=>{if(!gdCid()&&!SG.on){const d=$('sgHow');d.open=true;d.scrollIntoView({block:'center'});toast('Paste your client ID first');return}
+  $('sgGo').onclick=()=>{if(!navigator.onLine){toast('You are offline. Google Drive sync needs internet.');return}if(!gdCid()&&!SG.on){const d=$('sgHow');d.open=true;d.scrollIntoView({block:'center'});toast('Paste your client ID first');return}
     if(!SG.on&&!confirm('Copy your visits, photos, trips, packing list and settings to a hidden folder in your own Google Drive? Only this app can see that folder.'))return;sgSync()};
   $('sgCidSave').onclick=()=>{const v=$('sgCid').value.trim();if(v&&!/^[\w.-]+\.apps\.googleusercontent\.com$/.test(v)){toast('That does not look like a client ID. It ends in .apps.googleusercontent.com');return}try{v?localStorage.setItem(GDK,v):localStorage.removeItem(GDK)}catch(e){}GTOK=null;sgDraw();toast(v?'Client ID saved':'Client ID removed')};
   $('sgOff').onclick=()=>{if(!confirm('Disconnect from Google Drive? Your cloud copy stays in your Drive until you delete it.'))return;
@@ -3596,7 +3628,7 @@ function homeMin(bo,nb,wk){const r=(h,t,d,v)=>`<button class="hrw" data-h="${h}"
   return'<div class="hmin">'+g('Plan a trip',[r('kxp','Trip planner','Stops, days and distances'),r('kxw','Trip wallet','Bookings, permits, emergency card'),r('kxk','Packing list',''),r('kxn','Printable route map','')])
   +g('On the trail',[r('kxh','Where am I','Your spot in words, and a rescue text'),r('kxr','Trail kit','Turn-back time, trail recording, tips'),r('kxo','No signal check','What is saved offline, weak GPS'),r('kxc','Compass and hills','')])
   +g('Your progress',[r('pp','Passport',"",Object.keys(ppData()).length+' / 31'),r('badges','Badges','',bo+' / '+nb),r('food','Taste of Karnataka','',fdStats().ate+' / '+(fdStats().tot||74)),r('fog','Fog of war','',(FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT))+'%'),r('week','Weekly challenge','',wk.plays?wk.best+' / 1000':'New')])
-  +g('More',[r('kxt','Explorer type','',kxTop()),r('kxm','Map match',''),r('kxd','Dialects',''),r('guide','User guide','How to use every feature, works with no signal')])+'</div>'}
+  +g('More',[r('kxt','Explorer type','',kxTop()),r('kxm','Map match',''),r('kxd','Dialects',''),r('tutorials','Tutorials','Step by step, point at the real buttons',(TUD.length)+' / '+TU.length),r('guide','User guide','How to use every feature, works with no signal')])+'</div>'}
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
 function drawDistricts(){
@@ -4112,7 +4144,8 @@ const _lb2=labels;labels=function(){_lb2();if(LIVE)drawTracks(LIVE.st.pts);else 
 
 // ---------- installable web app: service worker, install, offline, locate, wake lock ----------
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{});
-  navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='data-updated')showUpd()})}
+  navigator.serviceWorker.addEventListener('message',e=>{if(!e.data)return;if(e.data.type==='data-updated')showUpd();else if(e.data.type==='core-ready'&&e.data.n===e.data.of){try{if(!localStorage.getItem('explored-ka-core')){localStorage.setItem('explored-ka-core','1');toast('Saved for no signal: the app and its data now work offline')}}catch(x){}}})}
+addEventListener('offline',()=>toast('You are offline. Everything saved on this phone still works.'));addEventListener('online',()=>toast('Back online'));
 // "A new version is ready": the app is network-first when opened, but a copy left open in the background never reloads itself.
 // sw.js carries a release number (SHELL), so we compare the one we started with against what the server has now.
 let updSeen=null,updAt=0,updHide=false;
@@ -4785,7 +4818,163 @@ vShow();
 stDraw();
 
 load();
+// ----- 16. tutorials: guided walkthroughs that highlight the real buttons, one for every feature (all offline) -----
+const TUK='explored-ka-tutorials';let TUD=[];try{TUD=JSON.parse(localStorage.getItem(TUK))||[]}catch(e){}
+const tuSave=()=>{try{localStorage.setItem(TUK,JSON.stringify(TUD))}catch(e){svFail()}};
+let TUR=null,TUIGN=0;const tuWait=ms=>new Promise(r=>setTimeout(r,ms));
+function tuReset(keep){TUIGN=Date.now();try{if(keep!=='kx'&&!$('kx').hidden)kxClose()}catch(e){}try{if(!$('pp').hidden)ppClose()}catch(e){}try{if(!$('gm').hidden)gmClose()}catch(e){}try{if(!$('gd').hidden)gdClose()}catch(e){}try{if($('ov').classList.contains('open'))closeS()}catch(e){}$('lyr').classList.remove('open')}
+const tuNv=id=>()=>{tuReset();const b=document.querySelector('nav [data-tab="'+id+'"]');if(b)b.click();else tab(id)};
+const tuKx=t=>()=>{tuReset('kx');if($('kx').hidden)kxOpen(t);else kxTab(t)};
+const tuLy=on=>()=>{$('lyr').classList.toggle('open',on)};
+const tuClk=(sel,txt)=>()=>{const b=[...document.querySelectorAll(sel)].find(x=>!txt||x.textContent.trim().startsWith(txt));if(b)b.click()};
+const tuSeq=(...f)=>async()=>{for(const x of f){await x();await tuWait(250)}};
+const TU=[
+{id:'welcome',g:'Start here',t:'Welcome tour',d:'The whole app in one minute',s:[
+ [tuNv('homeV'),null,'Welcome to Explored Karnataka','This app colours in every district, taluk, village and ward of Karnataka that you visit. Your data stays on your phone and the app works with no internet.'],
+ [tuNv('homeV'),'.hhero','Your progress','The ring shows how much of Karnataka you have explored. It grows every time you mark a place as visited.'],
+ [null,'nav','The bottom bar','Home, Map, Explore, Game, Visited and Badges. Swipe left or right to move between tabs. Tap the tab you are on to scroll back to the top.'],
+ [tuNv('mapV'),'#lyrBtn','The map starts empty','Open Layers to choose what to see: districts, taluks, villages, rivers, history and more.'],
+ [tuNv('homeV'),'.hmin, .htiles','Every tool is on Home','Trip planner, wallet, trail kit, offline check and more. Tap a row to open it. Each tool has a ? button that shows how it works.'],
+ [null,'#setBtn','Settings','Themes, light or dark, layout, backups and this user guide live here.'],
+ [tuNv('homeV'),null,'You are ready','Find every tutorial again under Home, Tutorials, or in Settings under Help. Take a backup now and then.']]},
+{id:'around',g:'Start here',t:'Getting around',d:'Back, swipe and Home',s:[
+ [tuNv('homeV'),'nav','Six tabs','Tap a tab to switch. Home is always the first one, so you are never lost.'],
+ [null,null,'Swipe between tabs','Swipe left or right on Home, Explore, Game, Visited or Badges to go to the next or previous tab. Swiping is off on the map so it does not fight with panning.'],
+ [null,null,'The Back button','Your phone\'s Back button or swipe-back goes back one screen at a time: it closes a sheet, a tool or the passport first, then goes back through the tabs you visited.'],
+ [tuNv('homeV'),'#setBtn','Settings and back arrows','Open Settings here. Screens like Settings, Explorer tools and the Passport have a back arrow at the top left.'],
+ [null,'#langBtn','English or Kannada','This button switches place names between English and Kannada.']]},
+{id:'map',g:'The map',t:'The map and layers',d:'Search, layers, zoom',s:[
+ [tuNv('mapV'),'#q','Search','Type a town, village or place. Tap a result to zoom there and open its details.'],
+ [tuSeq(tuNv('mapV'),tuLy(false)),'#lyrBtn','Layers','This opens the layers panel.'],
+ [tuSeq(tuNv('mapV'),tuLy(true)),'#filt','Quick views','None, Districts, Taluks, Villages, Places, Progress and Fog. Progress shades each district by how much you have explored.'],
+ [tuLy(true),'#moreV','More views','Hoblis, wards, history eras, terrain, the river explorer, forests and mountains are in here.'],
+ [tuSeq(tuNv('mapV'),tuLy(false)),'#zin','Zoom','Use + and -, pinch with two fingers, or double-tap. Villages appear when you zoom in.'],
+ [null,'#locBtn','Show my location','Centres the map on you, using GPS. GPS works without internet.']]},
+{id:'mark',g:'The map',t:'Mark places as visited',d:'Four ways to colour the map',s:[
+ [tuNv('mapV'),null,'Tap a place','Tap any village or ward on the map to open its details, then tap Mark as visited. Double-tap marks it straight away (you can turn that off in Settings).'],
+ [tuNv('mapV'),'#tapBtn','I was here','Tap this pin, then tap the map where you were. Every area under that spot is marked.'],
+ [tuNv('mapV'),'#gpsBtn','GPS trip','Live tracking marks places as you travel. You can also import a GPS track file here.'],
+ [tuNv('listV'),'#vTab','Journal','Each visit keeps a date, notes and up to 8 photos in the Journal.'],
+ [null,null,'Removing a place','Open a place and tap Remove from visited. The app asks you to confirm first, and warns you if its notes and photos will be deleted.']]},
+{id:'fog',g:'The map',t:'Fog of war',d:'Lift the fog as you travel',s:[
+ [tuSeq(tuNv('mapV'),tuLy(true),tuClk('#filt button','Fog'),tuLy(false)),'#fogHud','Fog of war','Karnataka sits under fog. Every place you visit lifts it in a soft circle. This counter shows how much you have cleared.'],
+ [tuNv('setV'),'#stFog','Fog darkness','Choose how thick the fog is: Light, Medium or Dark.'],
+ [tuNv('setV'),'#stFogR','How far fog clears','Choose how big each cleared circle is: A little, Normal or A lot.']]},
+{id:'explore',g:'Explore and play',t:'Explore: what to visit',d:'Ranked places and nearby gems',s:[
+ [tuNv('exV'),'#exTab','Four tabs','For you, Near me, Collections and My list.'],
+ [tuSeq(tuNv('exV'),tuClk('#exTab button','For you')),'#exMonth','Pick a month','Places are ranked by season, distance and how much new ground they add. Choose the month and where you start from.'],
+ [null,'#exPlan','Plan a weekend trip','Builds a ready suggestion from the best places for your month.'],
+ [null,'#exList','Ranked for you','Tap a place for details. Tap the star to add it to My list.'],
+ [tuClk('#exTab button','Near me'),'#nrRange','Near me','See unvisited places, untouched taluks and unexplored villages within 25 to 200 km.']]},
+{id:'collections',g:'Explore and play',t:'Collections and My list',d:'Themed lists and your own',s:[
+ [tuSeq(tuNv('exV'),tuClk('#exTab button','Collections')),'#colMode','By theme or by district','Sixteen illustrated themes (temples, waterfalls, forts and more), or every district with its own profile.'],
+ [null,'#colQ','Search all places','Find any place across all collections.'],
+ [null,'#colGrid','Open a collection','Tap Select to pick several places and mark them visited or add them to another list. Remove asks you first.'],
+ [tuClk('#exTab button','My list'),'#wlList','My list','Your bucket list. Tap the star on any place to add it, and tap it again to remove it (the app asks first).']]},
+{id:'game',g:'Explore and play',t:'Map puzzle',d:'Jigsaw, quizzes and challenges',s:[
+ [tuNv('game'),'#gmDay','Daily and weekly challenges','The same puzzle for everyone each day, with a streak. The weekly challenge gives everyone the same ten places.'],
+ [null,'#gmMode','Choose a game','Jigsaw, Name it, Find it, Where is it? and Rivers.'],
+ [null,'#gmLv','Choose the size','Pieces can be districts, taluks, hoblis or villages. Higher levels turn and flip the pieces.'],
+ [null,'#gmGo','Start','Drag a piece to where it belongs. Twist with a second finger to turn it. Your best times are saved.']]},
+{id:'visited',g:'Explore and play',t:'Visited and Journal',d:'Everything you have explored',s:[
+ [tuNv('listV'),'.stats','Your totals','Area, districts, taluks, wards and villages you have explored.'],
+ [null,'#dlist','By district','Tap a district to zoom to it on the map.'],
+ [null,'#nearMe','Nearby unexplored villages','Finds villages around you that you have not marked.'],
+ [tuClk('#vTab button','Journal'),'#vJournal','Journal','Add a visit date, notes and photos to any place.']]},
+{id:'passport',g:'Explore and play',t:'Passport',d:'Ink stamps for every district',s:[
+ [tuNv('listV'),'#ppOpen','My passport','Tap here to open your passport book.'],
+ [tuSeq(tuNv('listV'),()=>$('ppOpen').click()),'#ppMode','Districts, Taluks and Food','Districts has one stamp per district. Taluks has a slot for each taluk. Food has a stamp for every dish you have tried.'],
+ [null,'#ppBook','Flip the pages','Swipe, tap the page edges or use the arrows. Each stamp shows your first-visit date and how many places you have there.'],
+ [null,'#ppShare','Share a page','Saves or shares the current page as a picture.']]},
+{id:'badges',g:'Explore and play',t:'Badges',d:'Achievements and sharing',s:[
+ [tuNv('badgeV'),'#bgrid','Badges','58 achievements for districts, taluks, rivers, peaks, history, food and puzzles. Each new badge gets a celebration.'],
+ [null,'#badgeV [data-share]','Share my map','Makes a progress card in post or story size, in your theme colours.'],
+ [null,'#goCol','Collections','Finishing a collection of famous places earns badges too.']]},
+{id:'taste',g:'Explore and play',t:'Taste of Karnataka',d:'74 dishes, one stamp per district',s:[
+ [tuNv('foodV'),'#foodV .fdh','Taste of Karnataka','Every district has its signature sweets, snacks, dishes and drinks.'],
+ [null,'#foodV .pad','Tick what you have tried','Finish a district to earn a Taste stamp. Stamps also appear in the passport, and six food badges are waiting.']]},
+{id:'plan',g:'Trip tools',t:'Trip planner',d:'Stops, days and distances',s:[
+ [tuKx('tp'),'#tpName','Name and start','Give the trip a name and choose where you start from. Pick the month, how long you drive each day and the roads.'],
+ [null,'#tpQ','Add stops','Search for places (up to 20), or use Unexplored near the start and Along my route.'],
+ [null,'#tpOrd, #tpWay','Order for the shortest route','With 3 or more stops, this reorders them into the shortest route. The plan splits into days with distance and driving time, and flags stops in the wrong season.'],
+ [null,'#tpShare, #tpNear','Share, pack or print','Once you have stops, Share plan, Packing list, Printable route map and Offline check appear under the days.']]},
+{id:'wallet',g:'Trip tools',t:'Trip wallet',d:'Emergency card and bookings',s:[
+ [tuKx('wl'),'#wlN','Emergency card','Add your name, blood group, allergies, medicines and two contacts with call buttons. It is added to your rescue message.'],
+ [null,'#wlAdd','Bookings and permits','Add a booking, ticket, stay, permit, ID or insurance with a date, phone number, notes and a photo.'],
+ [null,'#wlList, #wlAdd','Works with no signal','Everything here is saved on your phone. Keep backups private and use your phone\'s screen lock.']]},
+{id:'pack',g:'Trip tools',t:'Packing list',d:'Tick off what you pack',s:[
+ [tuKx('pk'),'#pkNew','Choose a trip type','Monsoon trek, dry-season trek, beach weekend, temple tour, wildlife safari or hill-station stay.'],
+ [null,'#pkAdd','Add your own items','The trip-length stepper changes the clothing counts. Your ticks are saved for each trip type.'],
+ [null,'#pkShare','Share or reset','Share the list as text, or untick everything.']]},
+{id:'print',g:'Trip tools',t:'Printable route map',d:'An A4 map for no signal',s:[
+ [tuKx('pm'),'#pmc, #pmPlan, #kxB','Choose the look','The route map needs a trip. Add stops in the trip planner, then come back here to zoom to your route or show all of Karnataka, in full colour or light ink, with your emergency card if you like.'],
+ [null,'#pmPrintB, #pmPlan','Print or save as PDF','Opens the print window.'],
+ [null,'#pmImgB, #pmPlan','Save as picture','Makes a PNG that works with no signal.']]},
+{id:'here',g:'On the trail',t:'Where am I and rescue text',d:'Your place in words',s:[
+ [tuKx('he'),'.kxhero, #kxB','Your place in words','Shows the nearest village, taluk and district with your coordinates and GPS quality. It works with no internet.'],
+ [null,'#khManQ','Weak GPS?','Search the nearest town or village you can read on a sign. The app uses it as your position for up to 12 hours.'],
+ [null,'#khMsg','Rescue message','Contains your place, coordinates, time, a map link and battery. Send it with Text it, Share or Copy. Nothing is sent unless you press a button.'],
+ [null,'#khSms','Text it','Opens your messaging app. Text messages often get through when data does not.']]},
+{id:'trail',g:'On the trail',t:'Trail kit and recording',d:'Turn-back time and a way home',s:[
+ [tuKx('tr'),'#trDown, #trTb','Turn-back time','Worked out from sunset, how long the walk down takes and a 30 minute margin. Also set a phone alarm.'],
+ [null,'#trRec','Record your trail','Saves a point about every 15 metres. Keep the app open and lower the brightness.'],
+ [null,'#trBack','Take me back','An arrow points back along your own path. Every trail is saved in Saved trails, where you can share it as a GPX file.'],
+ [null,'#trCkClr','Before-you-go checklist','Tick things off before you leave. Offline tips for being lost, rescue signals and finding direction are below.']]},
+{id:'offline',g:'On the trail',t:'Work with no internet',d:'Save everything for no signal',s:[
+ [tuKx('of'),'#kxB','Ready for no signal?','Each row shows a tick when that feature works with no internet. Most of it saves itself after your first visit.'],
+ [null,'#ofGo','Save what is missing','Saves the districts your trip needs. Use wifi.'],
+ [null,'#ofAll','Save all villages','Saves every village boundary in Karnataka (about 41 MB, use wifi). It shows progress and you can stop and carry on later.']]},
+{id:'compass',g:'On the trail',t:'Compass and hills',d:'Point at places and peaks',s:[
+ [tuKx('co'),'#kxRose, #kxB','Compass','An arrow points at the nearest place you have not been to, using your phone\'s compass. Hold the phone flat.'],
+ [tuKx('hi'),'#kxB','Hills','Lists known hills, peaks and treks within 120 km, with an arrow that turns as you turn. It gives direction, not heights.']]},
+{id:'type',g:'More',t:'Explorer type and Match',d:'Your type, and compare with a friend',s:[
+ [tuKx('ty'),'#kxB','Explorer type','The app reads which kinds of places you have explored and gives you a type, with a card you can share. It needs at least 3 places.'],
+ [tuKx('ma'),'#kxNick','Match with a friend','Make a Share link holding only a tick list of your places and your first name. Open a friend\'s link to compare maps. Nothing is uploaded.']]},
+{id:'speak',g:'More',t:'Dialects',d:'Hear how regions speak',s:[
+ [tuKx('di'),'#kxB','Speak','Phrases for four regions in Kannada script and Latin spelling. Tap the speaker to hear them (needs a Kannada voice in your phone\'s text-to-speech settings).']]},
+{id:'backup',g:'More',t:'Backup and restore',d:'Keep your data safe',s:[
+ [tuSeq(tuNv('setV')),'#bkStat','Your data lives on this phone','Clearing browser data or switching phones would lose it, so take a backup now and then.'],
+ [null,'#bkFile','Download backup file','Saves a file to Downloads with your visits, photos, trips, wallet and settings.'],
+ [null,'#bkDrive','Send to Google Drive','Opens your phone\'s share list. Choose Drive. No account setup or key needed.'],
+ [null,'#bkIn','Restore','Pick a backup file, from Drive or Downloads. A restore merges, so nothing you have is overwritten.'],
+ [null,'#stBkAuto','Automatic backup','Saves a file to Downloads by itself after every 10, 25 or 50 new places.']]},
+{id:'themes',g:'More',t:'Themes and settings',d:'Make it yours',s:[
+ [tuNv('setV'),'#thGrid','Nine themes','Each has an illustrated scene and recolours the whole app.'],
+ [null,'#stMode','Light or dark','Auto follows your phone. Every theme has both.'],
+ [null,'#stLay','Layout','Minimal is a calm list-style Home. Full brings back big tiles and pictures.'],
+ [null,'#stStart','Start screen','Open on Home or on the Map.'],
+ [null,'#stProof','Visit options','Double-tap marking and requiring a photo are in this group.']]}
+];
+const TUHELP={tp:'plan',wl:'wallet',pk:'pack',pm:'print',he:'here',tr:'trail',of:'offline',co:'compass',hi:'compass',ty:'type',ma:'type',di:'speak'};
+function tuList(){const gs=[];TU.forEach(t=>{let g=gs.find(x=>x[0]===t.g);if(!g)gs.push(g=[t.g,[]]);g[1].push(t)});
+  openS(`<h3>Tutorials</h3><p class="muted">Short guided walkthroughs that point at the real buttons. They work with no internet. ${TUD.length} of ${TU.length} done.</p>`+gs.map(([g,ts])=>`<h4 class="tuh4">${esc(g)}</h4>`+ts.map(t=>`<button class="tur" data-tu="${t.id}"><span class="tuk ${TUD.includes(t.id)?'ok':''}" aria-hidden="true">${TUD.includes(t.id)?'✓':'▶'}</span><span><b>${esc(t.t)}</b><small>${esc(t.d)} · ${t.s.length} steps</small></span></button>`).join('')).join(''))}
+function tuStart(id){const t=TU.find(x=>x.id===id);if(!t)return;try{if($('ov').classList.contains('open'))closeS()}catch(e){}TUR={t,i:0};$('tu').hidden=false;tuShow()}
+async function tuShow(){const R=TUR;if(!R)return;const{t,i}=R,s=t.s[i],n=t.s.length,ring=$('tuRing'),card=$('tuCard');
+  if(s[0]){TUIGN=Date.now();try{await s[0]()}catch(e){}TUIGN=Date.now()}
+  let el=null;if(s[1]){for(let k=0;k<18&&TUR===R;k++){for(const sel of s[1].split(/,\s*(?=[#.\[a-z])/)){let c=document.querySelector(sel);if(c&&c.type==='file')c=c.parentElement;if(c&&(c.offsetParent!==null||getComputedStyle(c).position==='fixed')&&c.getBoundingClientRect().width>0){el=c;break}}if(el)break;await tuWait(100)}}
+  if(TUR!==R)return;
+  $('tuT').textContent=t.t;$('tuH').textContent=s[2];$('tuB').textContent=s[3];$('tuN').textContent=(i+1)+' of '+n;$('tuPrev').hidden=!i;$('tuNext').textContent=i===n-1?'Done':'Next';
+  $('tu').classList.toggle('nt',!el);$('tu').dataset.exp=s[1]?1:0;
+  if(el){const vh=innerHeight,tall=el.getBoundingClientRect().height>vh*.42;try{el.scrollIntoView({block:tall?'start':'center',behavior:'instant'})}catch(e){}await tuWait(120);const r=el.getBoundingClientRect(),p=6;let top=r.top,hh=r.height;if(tall){hh=vh*.36;top=Math.max(top,72)}
+    ring.style.cssText=`left:${Math.max(4,r.left-p)}px;top:${top-p}px;width:${Math.min(r.width+p*2,innerWidth-8)}px;height:${hh+p*2}px`;
+    card.classList.toggle('tup',top+hh/2>vh*.55)}
+  else{ring.style.cssText='left:50%;top:50%;width:0;height:0';card.classList.remove('tup')}
+  $('tuNext').focus({preventScroll:true})}
+function tuHide(){TUR=null;$('tu').hidden=true}
+function tuEnd(done){const R=TUR;if(!R)return;if(done&&!TUD.includes(R.t.id)){TUD.push(R.t.id);tuSave()}tuHide();tuReset();document.querySelector('nav [data-tab="homeV"]').click()}
+$('tuNext').onclick=()=>{if(!TUR)return;if(TUR.i<TUR.t.s.length-1){TUR.i++;tuShow()}else tuEnd(true)};
+$('tuPrev').onclick=()=>{if(TUR&&TUR.i>0){TUR.i--;tuShow()}};
+$('tuSkip').onclick=()=>tuEnd(false);
+$('tu').addEventListener('click',e=>{if(e.target===$('tu'))$('tuNext').click()});
+addEventListener('keydown',e=>{if(!TUR)return;if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();$('tuNext').click()}else if(e.key==='ArrowLeft'){$('tuPrev').click()}else if(e.key==='Escape')tuEnd(false)});
+addEventListener('popstate',()=>{if(TUR&&Date.now()-TUIGN>900)tuHide()},true);   // the phone's Back button ends a tutorial first
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tu]');if(b){e.preventDefault();tuStart(b.dataset.tu)}});
+$('kxHelp').onclick=()=>{const id=TUHELP[KXS.tab];if(id)tuStart(id)};
+$('tuOpenS').onclick=tuList;
+// first visit: offer the welcome tour once
+setTimeout(()=>{try{if(!localStorage.getItem('explored-ka-tu-seen')&&!Object.keys(V).length&&!TUR&&!$('ov').classList.contains('open')){localStorage.setItem('explored-ka-tu-seen','1');openS('<h3>Welcome</h3><p class="muted">New here? Take a one minute tour of the app. You can find more tutorials any time under Home, Tutorials.</p><div class="tools"><button class="btn vi" data-tu="welcome">Start the tour</button><button class="btn ghost" data-close>Maybe later</button></div>')}}catch(e){}},3500);
 }
+
 </script>
 </body>
 </html>
