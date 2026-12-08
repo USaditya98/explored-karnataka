@@ -1,0 +1,565 @@
+# Explored Karnataka: user guide
+
+Everything the app does and how to use it, from first install to backups.
+For how the app is built and published, see the [README](../README.md).
+
+**Contents**
+
+1. [What this app is](#1-what-this-app-is)
+2. [Install and first start](#2-install-and-first-start)
+3. [Quick start: your first five minutes](#3-quick-start-your-first-five-minutes)
+4. [Finding your way around](#4-finding-your-way-around)
+5. [Home](#5-home)
+6. [The map](#6-the-map)
+7. [Marking places as visited](#7-marking-places-as-visited)
+8. [Explore](#8-explore)
+9. [Map puzzle (the Game tab)](#9-map-puzzle-the-game-tab)
+10. [Visited, Journal and Passport](#10-visited-journal-and-passport)
+11. [Badges and sharing](#11-badges-and-sharing)
+12. [Fog of war](#12-fog-of-war)
+13. [Taste of Karnataka](#13-taste-of-karnataka)
+14. [Explorer tools](#14-explorer-tools)
+15. [Trip recipes: step by step](#15-trip-recipes-step-by-step)
+16. [Settings reference](#16-settings-reference)
+17. [Backup, restore and moving phones](#17-backup-restore-and-moving-phones)
+18. [Privacy and where your data lives](#18-privacy-and-where-your-data-lives)
+19. [Troubleshooting and questions](#19-troubleshooting-and-questions)
+20. [Accuracy and limits](#20-accuracy-and-limits)
+
+---
+
+## 1. What this app is
+
+Explored Karnataka colours in every district, taluk, village and Bengaluru ward of Karnataka that you visit, and turns the map into a game, a passport, a trip planner and a no-signal hiking kit.
+
+- It is a **web app that installs like an app** (a PWA). No account, no sign-in, no server.
+- Your visits stay **on your phone**. Nothing is uploaded unless you press a share or backup button.
+- Most of it **works with no internet or mobile signal** once the data is saved on the phone.
+- It has an English and a Kannada place-name switch, nine themes, light and dark modes, and a minimal or full layout.
+
+---
+
+## 2. Install and first start
+
+**Open it** at https://usaditya98.github.io/explored-karnataka/ in your phone's browser.
+
+**Install it** so it opens full screen and works offline:
+
+| Device | Steps |
+| --- | --- |
+| Android (Chrome) | Tap **Install** when it shows, or the browser menu, then **Install app** / **Add to Home screen**. |
+| iPhone (Safari) | Tap **Share**, then **Add to Home Screen**. The header also shows an **Install** button with these steps. |
+| Computer (Chrome, Edge) | Click the install icon in the address bar. |
+
+Settings has a **How to install** card at the top with the steps for your device first. It disappears once the app is installed.
+
+**First start.** The app loads the Karnataka boundaries (a few seconds the first time). After that it opens instantly, even offline. The map starts empty: nothing is coloured until you visit places.
+
+**Location.** Features that use GPS (Where am I, Compass, Trail, Near me, GPS trips) ask for location permission the first time. GPS needs no internet or SIM. If you said no by mistake, allow Location for the site in your browser's site settings.
+
+---
+
+## 3. Quick start: your first five minutes
+
+1. **Look at Home.** The ring shows how much of Karnataka you have explored (0% at the start).
+2. **Open the Map** (bottom bar) and tap **Layers** (the stack icon, top right). Choose **Districts** or **Taluks** to see the boundaries.
+3. **Mark somewhere you have been.** Search for a town or village in the search box, tap it, then tap **Mark as visited**. Or tap the **pin button** ("I was here") and tap the map where you were.
+4. **Watch it colour in.** The place fills, the ring on Home grows, and you may get a badge or a passport stamp.
+5. **Take a backup** (Settings, Backup & restore) before you rely on it. See [section 17](#17-backup-restore-and-moving-phones).
+
+---
+
+## 4. Finding your way around
+
+### The bottom bar
+
+Six buttons, left to right:
+
+| Button | What it opens |
+| --- | --- |
+| **Home** | The start screen: progress, today's challenge, nearest unvisited place, and every tool. |
+| **Map** | The Karnataka map. |
+| **Explore** | Place suggestions, near me, collections, your list. |
+| **Game** | The map puzzle (a tab inside Explore). |
+| **Visited** | Everything you have explored, the journal and the passport. |
+| **Badges** | Achievements. |
+
+### The header
+
+- **App title**: tap to go back to Home.
+- **Percentage** and thin bar: how much of Karnataka's area you have explored.
+- **Language button**: switches place names between English and Kannada.
+- **Install**: appears on iPhone (and where installing is possible).
+- **Settings** (sliders icon): opens Settings. Tap it again to go back to where you were.
+
+### The Back button
+
+The phone's **Back button or swipe-back goes back one screen at a time**. It closes whatever is on top first (a sheet, the Explorer tools, the Passport or a puzzle), then steps back through the tabs you visited. It only leaves the app when you are on the first screen. You can also tap **Home** in the bottom bar at any time.
+
+### Layouts
+
+**Settings > Layout** has two choices:
+
+- **Minimal** (default): Home is a short list in four groups (Plan a trip, On the trail, Your progress, More) with counts on the right, flat cards with thin lines, and underlined tabs.
+- **Full**: big tiles, gradients and the theme picture behind the progress ring.
+
+Every tool is on Home in both layouts. Nothing is removed.
+
+---
+
+## 5. Home
+
+Home gathers everything in one place.
+
+- **Greeting and progress ring.** Districts and taluks explored, with the percentage of Karnataka in the middle.
+- **Streak.** Days in a row you have played the daily puzzle.
+- **Today's challenge.** The daily jigsaw, the same for everyone on a given date. Tap **Play**.
+- **Nearest place you have not been to.** Measured from your location, your last map spot or your last visit. Tap **See place** or **More near me**.
+- **Lists of tools**, in four groups:
+  - **Plan a trip**: Trip planner, Trip wallet, Packing list, Printable route map.
+  - **On the trail**: Where am I, Trail kit, No signal check, Compass and hills.
+  - **Your progress**: Passport, Badges, Taste of Karnataka, Fog of war, Weekly challenge.
+  - **More**: Explorer type, Map match, Dialects.
+
+**Settings > Start screen** switches the app to open on the Map instead of Home.
+
+---
+
+## 6. The map
+
+The map starts empty and shows only what you choose.
+
+### Search
+
+The box at the top finds any place, town or village by name. Tap a result to zoom there and open its details.
+
+### Layers (the stack icon)
+
+- **Quick views**: None, Districts, Taluks, Villages, Places, Progress.
+- **Whole state** and **Bengaluru**: jump buttons.
+- **More views**: Hoblis, Wards, District places, Taluk places, Fog, History eras, Terrain, River explorer, Rivers, Forests, Mountains.
+- **Style**: presets (Default, Soft, Bold, Fine, Mono, Blueprint). Under **Customise colours and lines** you can change colours, line thickness (0.4x to 3x), soft edges, border strength, and solid, dashed or dotted lines. **Reset to default** undoes it.
+- **More options**:
+  - **Place themes**: show places by kind.
+  - **Names only**: label one level at a time (District, Taluk, Hobli, Village, Ward) and nothing else.
+  - **Jump to**: pick a district or taluk to zoom to.
+  - **Save offline**: saves that area for no-signal use.
+  - **Choose layers yourself**: tick boundaries and base-map layers one by one (districts, taluks, hoblis, gram panchayats, villages, wards, highways, roads, railways, rivers, forests, parks, mountains, tourist places, towns).
+
+Your choices are remembered.
+
+### Map buttons
+
+- **Zoom in and out** with the + and - buttons, pinch, or the mouse wheel.
+- **Show my location** (target icon): centres the map on you.
+- **I was here** (pin): tap the map where you were. See [section 7](#7-marking-places-as-visited).
+- **GPS trip** (arrow): track a trip live, import a GPS track, or run a simulated trip.
+
+### Map views worth knowing
+
+- **Progress**: shades each district by how much of it you have explored.
+- **Fog**: see [section 12](#12-fog-of-war).
+- **History eras**: 27 periods with approximate district shading, capitals, sites and trade routes.
+- **Terrain**: elevation, contours and slope.
+- **River explorer**: 30 major rivers with course, districts, tributaries, dams, waterfalls and villages along the bank.
+
+---
+
+## 7. Marking places as visited
+
+There are four ways. Use whichever fits.
+
+1. **Double-tap** a village or ward on the map. A single tap just opens its details. (Turn double-tap off in Settings > Visits if you keep marking by accident.)
+2. **Tap a place, then Mark as visited.** The details sheet has the button.
+3. **I was here** (pin button): tap the map at the spot where you were. Every area under that spot is marked.
+4. **GPS trip** (arrow button): turn on live tracking and places are marked as you pass through them. You can also **import a GPS track** from a file (GPX, KML, GeoJSON or Google Timeline JSON) and every village along it is marked. A simulated trip is there for trying it out.
+
+Other ways:
+
+- **Visited > Import visits from photos**: reads the location stored in your photos.
+- **Collections > Select**: tick several places and mark them all at once, with a date you choose.
+- **Settings > Require a photo**: if you turn this on, marking a place needs a photo, checked against the place's location when the photo has one.
+
+Each visit keeps a date, notes and up to 8 photos in the **Journal**.
+
+---
+
+## 8. Explore
+
+The Explore tab has four tabs.
+
+### For you
+
+About 550 tourist places ranked by **season**, **distance** and **how much new ground they add**.
+
+1. Pick the **month**, where you are **starting from**, and how far you will go (100 km, 250 km, 500 km, Anywhere).
+2. Tick **Only places in season** if you want to hide the off-season ones.
+3. Tap **Plan a weekend trip** for a ready suggestion, or browse **Ranked for you**.
+4. Tap a place for its details. Tap the star to add it to **My list**.
+
+### Near me
+
+Unvisited places, untouched taluks and unexplored villages within 25, 50, 100 or 200 km of where you are (or a place you choose).
+
+- Pick the range and the kind of place.
+- **Show these on the map** puts them on the map.
+- **Find unexplored villages** lists villages close by that you have not marked.
+
+### Collections
+
+Places grouped into **16 illustrated themes** (temples, waterfalls, forts, beaches, hill stations and more), or **By district**.
+
+- A district card opens a profile: history, food, heritage, nature, best time to visit, and its taluks with their own pages.
+- **Select** lets you pick several places and mark them visited, add them to **My list**, or add them to another collection.
+- **＋ New collection** makes your own: name it, pick an icon, then search for places, taluks, wards or villages to add. You can rename it, remove places, show it on the map, or delete it.
+- The search box at the top searches every place across collections.
+
+### My list
+
+Your bucket list. Tap the **star** on any place to add it. Places you later mark visited stay listed.
+
+---
+
+## 9. Map puzzle (the Game tab)
+
+Tap **Game**, choose a mode, choose the level, then **Start puzzle**.
+
+### Jigsaw
+
+Put the map back together. Choose the size: Karnataka's 31 districts, a district's taluks, a taluk's hoblis, a hobli's villages, every village of a taluk, or every village of a whole district (for the last two you pick 20, 40 or 60 loose pieces; the smaller villages come already in place).
+
+Four difficulties:
+
+| Level | What changes |
+| --- | --- |
+| Easy | Outlines are shown. |
+| Medium | Only the outer shape is shown. |
+| Hard | Pieces start turned and flipped. Use the Left, Right and Flip buttons, or tap a piece to turn it. |
+| Expert | No shape, only a frame, no names while dragging, and the biggest piece is placed first. |
+
+**Controls**
+
+- Drag a piece to where it belongs. It snaps in when it is close and upright (within a few degrees).
+- **Twist with a second finger** while holding a piece to turn it to any angle.
+- **Zoom** with + and -, pinch, Ctrl + wheel, or the + and - keys. Drag empty space to move around. The view slides when you carry a piece to the edge.
+- Keyboard: Q or Left arrow turns left; E, R or Right arrow turns right; F flips left-right; V flips top-bottom; hold Shift for small 15 degree turns; N or Tab next piece; P or Shift+Tab previous piece; H hint; ? shows the list; Esc closes.
+
+Scoring uses the difficulty, your time, slip-ups and hints. An unfinished puzzle is saved: a **Continue your puzzle** card appears on the Game tab.
+
+### Other modes
+
+- **Name it**: ten rounds naming the highlighted area.
+- **Find it**: ten rounds tapping a named area on the map.
+- **Where is it?**: ten famous places, tap where each is. Within 10 km scores 100; the score falls with distance.
+- **Rivers**: a river lights up, pick its name from four.
+
+### Challenges
+
+- **Daily challenge**: the same jigsaw for everyone on a date, with a day streak.
+- **Weekly challenge**: the same ten places for everyone for the week. Share your score to compare, since the app has no server and keeps no global leaderboard.
+
+The result card shows stars, with share and next level. Best times and scores are saved on the device. There are seven puzzle badges.
+
+---
+
+## 10. Visited, Journal and Passport
+
+### Places
+
+The **Visited** tab shows your totals (area, districts, taluks, wards, villages), a **By district** list (tap one to zoom there) and your places by date. **Nearby unexplored villages** finds villages around you.
+
+### Journal
+
+Open the **Journal** tab to keep a visit date, notes and up to 8 photos for each place.
+
+### My passport
+
+Tap **My passport** at the top of Visited. It is a book you flip through by swiping, tapping the page edges or using the arrows.
+
+- A cover, then six pages with one slot per district.
+- The first time you visit a district it gets an **ink stamp** with its shape, your first-visit date, how many places you have there, and a polaroid of your earliest photo there.
+- Unvisited districts show a dashed outline.
+- The **Taluks** switch gives one page per district with a slot for each taluk. A jump menu takes you to a district.
+- A **Food** page set holds a stamp for every dish you have tried (see [section 13](#13-taste-of-karnataka)).
+- **Share page** saves or shares the current page as an image.
+
+---
+
+## 11. Badges and sharing
+
+**Badges** has 58 achievements: districts, taluks, villages, rivers, peaks, history, collections, food and puzzles. Each new badge gets a full-screen celebration; several earned at once play one after another.
+
+**Share my map** (on Visited and Badges) makes a progress card in post (4:5) or story (9:16) size, in your theme colours, to share or save.
+
+**Map match** (Explorer tools) compares your map with a friend's. See [section 14](#14-explorer-tools).
+
+---
+
+## 12. Fog of war
+
+Open **Layers > Fog**, or the **Fog of war** row on Home.
+
+Karnataka sits under dark, cloudy fog tinted with your theme. Every place you visit **lifts the fog** in a soft circle (taluks and wards lift their whole shape plus a halo). A counter shows how much you have cleared, and toasts mark 1, 2, 5, 10, 25, 50 and 75 percent.
+
+In **Settings > Map**:
+
+- **Fog darkness**: Light, Medium or Dark.
+- **Fog clears**: A little, Normal or A lot (the size of each circle).
+
+The percentage is an estimate that adds up the circles, so overlapping areas count twice.
+
+---
+
+## 13. Taste of Karnataka
+
+Open it from Home. Every district has its signature sweets, snacks, dishes and drinks: 74 in all, from Mysore pak and Dharwad pedha to Pandi curry and Udupi masala dosa.
+
+- **Tick** each one when you have tried it.
+- Finishing a district earns a **Taste stamp**.
+- The passport has a **Food** page set, and stamped districts show a small **TASTE 2/3** tag.
+- Six food badges: First bite, Foodie, Gourmand, Full plate, Sweet tooth, Thirst quencher.
+- Your ticks are included in the backup file.
+
+---
+
+## 14. Explorer tools
+
+The tools are one screen with tabs, opened from Home. The tabs show in two rows, in this order: **Plan, Wallet, Pack, Print, Here, Trail, Offline, Compass, Hills, Type, Match, Speak**. Tap the **X** or press Back to close.
+
+### Plan: trip planner
+
+1. Choose the **start** (your location or a town), the **month** you travel, **hours of driving per day**, **time at each stop** and the **roads** (Slow for ghats or rain, Mixed, Mostly highway).
+2. **Add stops** by searching (up to 20), or tap **Unexplored, near the start** or **Along my route** (unexplored places within about 12 km of your route's legs).
+3. **Order for the shortest route** reorders the stops.
+4. The plan splits into **days** with distance and driving time per leg.
+5. A stop is flagged **not ideal** when the travel month is outside the best months in the app's notes.
+6. **Share** the plan as text, open the **packing list**, or tap **Print**.
+
+> **Note:** Road distance is the straight line times 1.35, and time comes from the speed you pick, so treat it as a guide, not a map route. The trip is kept on the phone.
+
+### Wallet: trip wallet
+
+- **Emergency card**: your name, blood group, allergies, regular medicines and two contacts with call buttons.
+- **Documents and bookings**: booking, ticket, stay, permit, ID, insurance or other, each with a title, date, phone number (tap to call), notes and a photo.
+- Everything opens with no signal.
+- The emergency card is added to the rescue text in **Here** (you can switch it off) and can be printed in a box on the route map.
+- It is included in the backup file (photos too), so keep that file private. Photos of IDs are not locked inside the app, so use your phone's screen lock.
+- A restore never overwrites an item you already have.
+
+### Pack: packing list
+
+Six trip types: monsoon trek, dry-season trek, beach weekend, temple tour, wildlife safari, hill-station stay.
+
+- Each has a short Karnataka tip and a grouped list to tick off.
+- The **trip-length stepper** (1 to 10 days) changes the clothing counts.
+- A progress bar shows how much is packed.
+- Add your own items, remove items, share the list as text, or untick everything.
+- Ticks and your own items are saved separately for each trip type.
+
+### Print: printable route map
+
+An A4 map of the trip with districts, rivers, highways with their numbers, railways, towns, a latitude and longitude grid, a scale bar, a north arrow, a small Karnataka inset, numbered stops coloured by day, and a table of distances, times and coordinates.
+
+- Choose **Zoom to route** or **Whole of Karnataka**.
+- Choose **Full colour** or **Light ink**.
+- Choose to include the **Emergency card** box (if you filled in the wallet).
+- **Print or save as PDF** opens the print window. **Save as picture** makes a PNG that works with no signal.
+
+> **Note:** Lines between stops are straight, showing the order, not the road.
+
+### Here: where am I
+
+- Says where you are in words: nearest village (or town if village names are not saved), taluk and district, with your coordinates and accuracy. The last fix is saved, so you still see where you were if the signal drops.
+- **Save village names** downloads the village list once (about 3 MB) so it names villages with no signal.
+- **Signal quality**: good, fair or weak, with the accuracy in metres.
+- **Weak GPS?** card: pick the nearest town or village you can read on a sign. It is used as your position for up to 12 hours by Here, Compass, Trail and the trip planner, until you tap **Back to GPS**.
+- **Rescue message**: place, coordinates, time, a map link, and battery (where the phone reports it), plus an optional note. Send it with **Text it** (opens your messaging app, optionally to a number you save on the phone), **Share** or **Copy**. Nothing is sent unless you press a button.
+- **Call 112** dials the emergency number.
+
+> **Important:** This does not replace a guide, a paper map or telling someone your route.
+
+### Trail: hiker's trail kit
+
+- **Turn-back time**: worked out from sunset at your position, the time you say the walk down takes, and a 30-minute margin, with an in-app reminder.
+- **Trail recording**: saves a point about every 15 metres. A red **Recording trail** chip shows while it runs; there is a keep-screen-on option.
+- **Take me back**: an arrow points back along your own path. It moves on as you reach each point and skips ahead if you cut a corner.
+- **Before-you-go checklist**: keeps your ticks.
+- **Tips and tricks**, all offline: if you are lost, rescue signals, finding direction without a compass, saving battery, water and weather, animals.
+- **Saved trails**: every trail is kept when you stop or start a new one (the latest 20). Open one to see its shape (north up), distance, time, average speed and start and end times. Give it a name and a note, **Take me back along this**, **Share GPX file** for a hiking or map app, or share a text summary.
+
+> **Tip:** Recording and reminders need the app open, so lower the brightness rather than closing it, and set a phone alarm as well. Only points about every 15 m are saved, so distances can read slightly short on winding paths.
+
+### Offline: no signal or weak GPS
+
+A checklist of what is saved on the phone: the app and map, village names, and each district in your trip plan or around your last position. **Save what is missing** downloads the rest (use wifi). It also has no-signal tips: GPS works without internet or a SIM, airplane mode with location on saves battery, and text messages often get through when data does not.
+
+### Compass
+
+A big arrow points at the nearest unexplored place using your phone's compass and GPS, with the distance. It turns to the theme accent colour when you face it. Hold the phone flat. It only points; to have places marked as you walk, use live tracking on the map. On a computer (no compass) it points relative to north from your last visit.
+
+### Hills
+
+Lists known hills, peaks, treks and hill stations within 120 km (about 80 are in the app), with distance and direction. Each has an arrow that turns as you turn the phone, and the hill you are facing is highlighted and named. It has no heights and cannot tell whether a hill is hidden behind another, so it gives direction, not an identification of a view. Works with no signal.
+
+### Type: explorer type
+
+The app reads which kinds of place you have explored and gives you a type: Coast Hugger, Ghat Wanderer, Heritage Hunter, Plains Pilgrim, Wild Tracker, Water Chaser or City Slicker. A card shows your totals, top kinds, the place farthest from Bengaluru and your most visited district, and can be shared as an image. It needs at least 3 places.
+
+### Match: map match
+
+**Share link** makes a short link holding only a tick list of your districts, taluks and places and an optional first name. No photos, no account, nothing uploaded. Opening a friend's link, or pasting it, shows how much your maps overlap, who has been where, and places each of you should visit next. Both phones need the same version of the app.
+
+### Speak: dialect atlas
+
+Phrases (how are you, thank you, where is the bus stand) for Bengaluru and Old Mysuru, Dharwad and Belagavi, Kalaburagi and Bidar, and Mangaluru and Udupi. Each shows Kannada script, a Latin spelling and a speaker button that reads it out (this needs a Kannada voice in your phone's text-to-speech settings). The phrases have not been checked by native speakers. Kodava, Havyaka and Konkani are not included yet.
+
+---
+
+## 15. Trip recipes: step by step
+
+### Plan and print a trip
+
+1. **Home > Trip planner.** Set start, month, driving hours and stops.
+2. Tap **Order for the shortest route**.
+3. Check the days and any **not ideal** flags.
+4. Open **Pack** and tick the packing list for your trip type.
+5. Open **Wallet** and enter bookings, permits and the emergency card.
+6. Open **Print**, choose Light ink and the Emergency card box, then **Print or save as PDF** (and **Save as picture** as a no-signal copy).
+
+### Before you leave signal behind (trek or remote drive)
+
+1. On wifi, open **Offline** and tap **Save what is missing**.
+2. On the map, open Layers > More options > **Save offline** for the area.
+3. In **Here**, tap **Save village names**.
+4. Open **Trail** and tick through the **before-you-go checklist**.
+5. Set the **turn-back time** and also set a phone alarm.
+6. Tell someone your route.
+
+### On the trail with weak or no signal
+
+1. Open **Trail** and start **recording**. Keep the app open and the screen dim.
+2. Check **Here** for your place in words and the GPS quality. If GPS is poor, use **Weak GPS?** and pick the nearest town on a sign.
+3. If you need to head back, open **Trail** and use **Take me back**.
+4. If you need help, open **Here**, add a note, and use **Text it**. Messages often get through when data does not. **Call 112** if you have signal.
+
+### Move to a new phone
+
+1. Old phone: Settings > Backup & restore > **Send backup to Google Drive** (or **Download backup file**).
+2. New phone: install the app, then Settings > **Restore from backup file** and pick the file.
+3. Check Visited and Settings. Places merge; nothing is overwritten.
+
+---
+
+## 16. Settings reference
+
+Open Settings with the sliders icon in the header (tap it again to go back).
+
+| Setting | Choices | What it does |
+| --- | --- | --- |
+| **Theme** | Forest, Karnataka, Water, Hills, Wildlife, Heritage, Coffee, Coast, Temple | Recolours the header, buttons, bar, map, game, badges and share cards. Each has an illustrated scene. Default: Forest. |
+| **Light or dark** | Auto, Light, Dark | Auto follows the phone. Every theme has both. |
+| **Layout** | Minimal, Full | See [section 4](#layouts). Default: Minimal. |
+| **Start screen** | Home, Map | What the app opens on. |
+| **Double-tap to mark** | On / off | Double-tap a village or ward to mark it. |
+| **Require a photo** | On / off (default off) | Marking a place needs a photo, checked against its location. |
+| **Show my GPS trips** | On / off | Draws recorded trips as lines on the map. |
+| **Fog darkness** | Light, Medium, Dark | How thick the fog is. |
+| **Fog clears** | A little, Normal, A lot | Size of each cleared circle. |
+| **Pin size** | Small, Medium, Large | Size of map pins. |
+| **My trips** | per trip | Show, replay or delete each recorded trip. |
+| **Trip alerts** | On / off | New places and badges while you track a trip in the background. Asks permission the first time. |
+| **Season tip** | On / off (default on) | Once a day, suggests a place in season near you. |
+| **Automatic backup** | On / off, every 10, 25 or 50 places | Saves a backup file to Downloads by itself. |
+| **Backup reminder** | On / off | If automatic backup is off, reminds you instead. |
+| **Backup & restore** | buttons | See [section 17](#17-backup-restore-and-moving-phones). |
+| **Clear all data** | button | Removes every visit, note, photo and trip from the phone. Badges reset too. Undo is available until you reload. |
+
+**Every setting is saved automatically** on the phone and is still there after you close and reopen the app. If the phone's storage is full or blocked you will see a "Could not save your settings" message. Settings are also included in the backup file and in the automatic sync.
+
+---
+
+## 17. Backup, restore and moving phones
+
+> **Important:** Your data lives only in this browser's storage. Clearing browser data, uninstalling, or switching phones starts you from zero. **Take a backup now and then.**
+
+### What a backup contains
+
+Visits, journal notes, photos, GPS trips, your list, your own collections, saved trails, the trip plan, packing list and checklist, food ticks, the wallet (with photos), and your settings.
+
+### Back up
+
+In **Settings > Backup & restore**:
+
+- **Download backup file**: saves a `.json` file to Downloads.
+- **Send backup to Google Drive**: opens your phone's share list with the file. Choose **Drive**. No setup, no key, no account linking. On a computer or a browser that cannot share files it downloads the file and opens Google Drive so you can drop it in.
+- **Open Google Drive**: a link straight to your Drive.
+- **Copy backup as text**: copies the backup as text (useful for small backups).
+- **Automatic backup** and **Backup reminder**: see the settings table.
+- **Copy visited areas as GeoJSON**: for use in other map tools.
+
+### Restore
+
+- **Restore from backup file (Drive or Downloads)**: pick the file. The picker on Android can browse Google Drive.
+- **Restore from pasted text**: paste text you copied earlier.
+
+A restore **merges**: places, photos and wallet items you already have are kept and nothing is overwritten. Older backup files still restore.
+
+### Automatic sync (advanced)
+
+Under **Automatic sync (advanced)**, collapsed by default, the app can keep two phones in step through a hidden app folder in your own Google Drive. It needs a Google client ID that you create yourself (about five minutes in Google Cloud Console), so most people should use the share-sheet backup above. The steps are in the same section.
+
+### Protected storage
+
+Settings shows whether the browser has marked the app's storage as protected, which makes it less likely to be cleared when the phone is low on space.
+
+---
+
+## 18. Privacy and where your data lives
+
+- Visits, photos, trips and settings are stored in your browser (localStorage and IndexedDB) on your phone.
+- **No account, no analytics, no server.** The app sends nothing anywhere on its own.
+- Things that leave your phone only when you press a button: **Share** (cards, plans, text, GPX), **Text it** (rescue message), **Send backup to Google Drive**, **Share link** (Match, which holds only a tick list and optional first name), and the optional Automatic sync.
+- The map data, fonts and place data are downloaded from the app's own site and cached for offline use. Roads and rivers carry OpenStreetMap credits.
+- Photos of IDs in the Wallet are not locked inside the app. Use the phone's screen lock, and keep backup files private.
+
+---
+
+## 19. Troubleshooting and questions
+
+**The map is empty.** That is normal at the start. Open Layers and choose Districts, Taluks or Villages, then mark places.
+
+**Location or compass does not work.** Allow Location for the site in your browser settings. Compass needs a phone with a compass and may ask for motion permission. Hold the phone flat. On a computer there is no compass.
+
+**GPS is slow or inaccurate indoors.** Go outside or near a window. In Here, use **Weak GPS?** and pick the nearest town on a sign.
+
+**Village names show as "nearest town".** Tap **Save village names** in Here (needs signal once).
+
+**It does not work offline.** Open **Offline** and tap **Save what is missing** while on wifi. Install the app first (section 2).
+
+**I marked a place by accident.** Open it (Visited, or the map) and tap **Remove from visited**. Turn off double-tap in Settings if it keeps happening.
+
+**Back leaves the app.** It does so only from the first screen. From anywhere else, Back goes one screen back.
+
+**Send backup to Google Drive does nothing.** The share list needs a tap shortly after the button. If it does not appear, the file is saved to Downloads instead; upload it at drive.google.com. If the app asks you to tap again, tap the button a second time.
+
+**I lost everything.** If you have a backup, use Restore. Without a backup the data cannot be recovered, because it never left the phone.
+
+**The app shows old content after an update.** Reload the page once. The app refreshes saved data in the background and tells you when a data file has changed.
+
+**Photos or tracks are not imported.** Photos need location stored in them; many apps strip it. For tracks, use GPX, KML, GeoJSON or Google Timeline JSON.
+
+**Printing the route map.** Use **Print or save as PDF** on a computer or a phone that supports printing. **Save as picture** works everywhere.
+
+---
+
+## 20. Accuracy and limits
+
+- Boundaries: Government of India LGD and Bharat Maps (2023 data, districts renamed to 2025 names). Bengaluru wards use the 2022 map with 243 wards; the newer 369-ward map is not included yet.
+- Tourist places were located using OpenStreetMap and some pins are approximate. Descriptions, district profiles and best-season notes were compiled for this app. Please report mistakes.
+- Trip distances use 1.35 times the straight line; times are estimates. They are not turn-by-turn directions.
+- Sunrise and sunset are calculated on the phone and are good to a few minutes.
+- The fog percentage adds up circles, so overlaps count twice.
+- Hills gives direction only, with no heights.
+- Dialect phrases have not been checked by native speakers.
+- Recording and reminders need the app open. Set a phone alarm as well.
+- The app is a planning and fun tool. It does not replace a guide, a paper map, proper gear, or telling someone your route.
