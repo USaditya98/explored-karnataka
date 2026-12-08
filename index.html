@@ -996,6 +996,50 @@ nav button{touch-action:manipulation}
 .tuh4{margin:16px 0 2px;font:800 12px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 #kxHelp{font-weight:800;font-size:16px;margin-left:auto}
 @media (prefers-reduced-motion:reduce){#tuRing{transition:none}}
+
+/* ---- UX pass: calmer Home, lighter header, grouped Settings ---- */
+.hw.hhero{flex-wrap:wrap}
+.hhero .hlv{flex:1 1 100%;display:block;width:100%;margin:2px 0 0;padding:10px 12px;border:0;border-radius:14px;background:rgba(0,0,0,.2);color:#fff;font:inherit;text-align:left;cursor:pointer}
+.hhero .hlv .hlvh span{color:rgba(255,255,255,.8)}.hhero .hlv .hlvh{margin-bottom:6px}.hhero .hlv .hlvh b{font-size:15px}
+.hhero .hlv small{color:rgba(255,255,255,.82);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hhero .hlv .pb{background:rgba(255,255,255,.25)}.hhero .hlv .pb i{background:var(--gl)}
+.hhero .hlvg{border:1px solid rgba(246,214,117,.8)!important;box-shadow:none}
+.hw.hslim{padding:10px 14px}.hslim .hic{width:34px;height:34px}.hslim .hic svg{width:18px;height:18px}.hslim .hm b{font-size:15px}.hslim .hm small{font-size:12px;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hgs{padding:14px 16px 6px}.hgsh{display:flex;align-items:baseline;gap:8px}.hgsh b{font:800 16px Outfit,Inter,sans-serif}.hgsh span{flex:1;color:var(--mute);font-size:13px}
+.hgsx{background:none;border:0;color:var(--mute);font:600 13px Inter,sans-serif;padding:6px 4px;min-height:36px;cursor:pointer}
+.hgsr{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-top:1px solid var(--line);margin-top:8px;padding:12px 0 10px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-height:56px}
+.hgsr:first-of-type{margin-top:10px}.hgsr span{flex:1;min-width:0}.hgsr b{display:block;font-size:15px}.hgsr small{display:block;color:var(--mute);font-size:12px;margin-top:1px}.hgsr em{color:var(--mute);font-style:normal;font-size:20px}
+.hgsc{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800;color:#fff}
+.hgsr.ok .hgsc{background:var(--act);border-color:var(--act)}.hgsr.ok b{text-decoration:line-through;text-decoration-thickness:1px;color:var(--mute)}
+@media(max-width:959px){
+  body:not([data-tab=mapV]) .pct,body:not([data-tab=mapV]) header .bar{display:none}
+  body:not([data-tab=homeV]) #instBtn{display:none}
+  header .lang{min-width:44px;min-height:44px}
+}
+.stsec{margin:0 0 10px}.stsec>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:0 16px;background:var(--card);border-radius:16px;cursor:pointer;font:800 17px Outfit,Inter,sans-serif;box-shadow:0 1px 3px var(--shc)}
+.stsec>summary::-webkit-details-marker{display:none}.stsec>summary::after{content:'›';font-size:24px;color:var(--mute);transform:rotate(90deg);transition:transform .2s var(--ease)}
+.stsec[open]>summary::after{transform:rotate(-90deg)}.stsec[open]>summary{margin-bottom:4px}
+.stsec>.sh:first-of-type{margin-top:14px}
+.inst details>summary{cursor:pointer;color:var(--act);font-weight:700;font-size:14px;padding:10px 0;min-height:44px;display:flex;align-items:center}
+.inst details[open]>summary{margin-bottom:6px}
+
+/* ---- UX pass 2: Explore filters, Visited, five-tab bar ---- */
+.exflt{margin:12px 0 0}.exflt>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 14px;background:var(--card);border-radius:14px;cursor:pointer;font-size:14px;box-shadow:var(--sh1)}
+.exflt>summary::-webkit-details-marker{display:none}.exflt>summary span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.exflt>summary em{font-style:normal;color:var(--act);font-weight:700;font-size:13px;flex:none}
+.exflt[open]>summary{margin-bottom:10px}
+#exPlan{position:sticky;bottom:10px;z-index:3;margin:12px 0;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:4;margin:-4px -16px 0;padding:6px 16px;background:var(--bg)}.vhead h2{margin:0;font-size:20px}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div{padding:9px 10px;font-size:11px;line-height:1.25}.stats b{font-size:18px!important}
+.dtools{display:grid;gap:8px;margin:8px 0 10px}.dtools input{width:100%}
+.bklk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.bklk button{background:var(--card);border:0;border-radius:16px;padding:12px 14px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;box-shadow:var(--sh1);min-height:60px}
+.bklk b{display:block;font:800 15px Outfit,Inter,sans-serif}.bklk small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+@media(max-width:959px){
+  nav{align-items:flex-end;overflow:visible}
+  nav button[data-tab=mapV]{margin-top:-24px;min-height:80px;justify-content:flex-end;padding-bottom:7px}
+  :root nav button[data-tab=mapV]::before{display:block!important;top:0;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:var(--act)!important;opacity:1!important;transform:none!important;box-shadow:0 6px 16px color-mix(in srgb,var(--act) 45%,transparent);border:4px solid var(--card)}
+  nav button[data-tab=mapV] svg{position:absolute!important;top:15px;left:50%;margin-left:-13px;width:26px;height:26px;stroke:#fff;opacity:1!important}
+  nav button[data-tab=mapV].on svg{transform:scale(1.05)}
+}
 </style>
 </head>
 <body data-tab="mapV">
@@ -1070,9 +1114,11 @@ nav button{touch-action:manipulation}
     <div id="xFor">
     <h2>What to visit now</h2>
     <p class="muted" id="exSub">Places you haven't explored yet, ranked by season, distance and how much new ground they add.</p>
+    <details class="exflt" id="exFlt"><summary id="exFltS"><span>Filters</span><em>Change</em></summary>
     <div class="exrow"><div><label for="exMonth">Month</label><select class="f" id="exMonth"></select></div><div><label for="exFrom">Starting from</label><select class="f" id="exFrom"></select></div></div>
     <div class="seg" id="exRange" style="margin-top:12px"><button data-r="100">100 km</button><button data-r="250">250 km</button><button data-r="500">500 km</button><button data-r="0">Anywhere</button></div>
     <label class="chk"><input type="checkbox" id="exSeason"> Only places in season</label>
+    </details>
     <button class="btn vi" id="exPlan" style="width:100%">Plan a weekend trip</button>
     <div id="exPlanOut"></div>
     <h2 style="margin-top:18px">Ranked for you</h2>
@@ -1114,13 +1160,13 @@ nav button{touch-action:manipulation}
     </div>
   </div></section>
   <section class="view" id="listV"><div class="pad">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>Your explored places</h2><button class="btn vi" data-share>Share my map</button></div>
+    <div class="vhead"><h2>Your explored places</h2><button class="btn vi sm" data-share>Share my map</button></div>
     <button class="ppcard" id="ppOpen"><span class="ppc"><svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><circle cx="12" cy="10" r="3.6"/><path d="M8 16.5h8"/></svg></span><span class="ppm"><b>My passport</b><small id="ppCnt">0 of 31 district stamps</small><i class="ppb"><u id="ppBar"></u></i></span><span class="ppgo">›</span></button>
     <div class="seg" id="vTab" style="margin-top:12px"><button data-v="pl">Places</button><button data-v="jr">Journal</button></div>
     <div id="vJournal" hidden></div>
     <div id="vPlaces">
-    <div class="stats"><div><b id="sA">0</b>km² explored</div><div><b id="sD">0/31</b>districts touched</div><div><b id="sT">0/234</b>taluks visited</div><div><b id="sW">0/243</b>Bengaluru wards</div><div><b id="sV">0</b>villages visited</div><div><b id="sPop">0</b>people in them (2011 census, where known)</div></div>
-    <h2 style="margin-top:18px">By district</h2><p class="muted">Villages explored in each district. Tap one to zoom in.</p><div id="dlist"></div>
+    <div class="stats"><div><b id="sA">0</b>km² explored</div><div><b id="sD">0/31</b>districts</div><div><b id="sT">0/234</b>taluks</div><div><b id="sW">0/243</b>Bengaluru wards</div><div><b id="sV">0</b>villages</div><div><b id="sPop" title="People living in the villages you visited (2011 census, where known)">0</b>people reached</div></div>
+    <h2 style="margin-top:18px">By district</h2><div class="dtools"><input class="f" id="dQ" type="search" placeholder="Search districts" aria-label="Search districts" autocomplete="off"><div class="seg" id="dSort"><button data-ds="x">Most explored</button><button data-ds="a">A to Z</button></div></div><div id="dlist"></div>
     <div class="tools"><button class="btn vi" id="nearMe">Nearby unexplored villages</button><label class="btn ghost" style="display:grid;place-items:center">Import visits from photos<input type="file" accept="image/jpeg,image/*" multiple id="phIn" hidden></label></div>
     <div id="list"></div>
     </div>
@@ -1128,6 +1174,7 @@ nav button{touch-action:manipulation}
   <section class="view" id="setV"><div class="pad">
     <div class="sth"><button class="bk" id="setBack" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Settings</h2></div>
     <div class="inst" id="instCard" hidden></div>
+    <details class="stsec" open><summary>Appearance</summary>
     <h3 class="sh">Theme</h3>
     <p class="thn">Changes the header, buttons, tab bar, map colours, game and celebrations everywhere.</p>
     <div class="thgrid" id="thGrid" role="radiogroup" aria-label="Theme"></div>
@@ -1139,6 +1186,8 @@ nav button{touch-action:manipulation}
     <p class="thn">Minimal is a calm Home with short lists, flat cards and no decoration. Full brings back the big tiles, gradients and the theme picture.</p>
     <h3 class="sh">Start screen</h3>
     <div class="seg" id="stStart"><button data-v="home">Home</button><button data-v="map">Map</button></div>
+    </details>
+    <details class="stsec"><summary>Visits and map</summary>
     <h3 class="sh">Visits</h3>
     <div class="sset">
       <label class="row2"><span><b>Double-tap to mark</b><small>Double-tap a village or ward on the map to mark it visited. A single tap still opens the place.</small></span><input type="checkbox" class="sw2" id="stDbl"></label>
@@ -1151,6 +1200,8 @@ nav button{touch-action:manipulation}
       <div class="row2 stack"><b>Fog clears</b><div class="seg" id="stFogR"><button data-v="0.7">A little</button><button data-v="1">Normal</button><button data-v="1.8">A lot</button></div></div>
       <div class="row2 stack"><b>Pin size</b><div class="seg" id="stPin"><button data-v="0.8">Small</button><button data-v="1">Medium</button><button data-v="1.4">Large</button></div></div>
     </div>
+    </details>
+    <details class="stsec"><summary>Trips and alerts</summary>
     <h3 class="sh">My trips</h3>
     <div id="tripList"></div>
     <h3 class="sh">Notifications</h3>
@@ -1159,6 +1210,8 @@ nav button{touch-action:manipulation}
       <label class="row2"><span><b>Season tip</b><small>Once a day, suggest a place that is in season near you.</small></span><input type="checkbox" class="sw2" id="nfTip"></label>
     </div>
     <p class="muted" id="nfSt"></p>
+    </details>
+    <details class="stsec"><summary>Backup and your data</summary>
     <h3 class="sh">Backup &amp; restore</h3>
     <div class="sset">
       <div class="row2 stack"><span><b>Your data stays on this device</b><small id="bkStat"></small></span></div>
@@ -1168,19 +1221,23 @@ nav button{touch-action:manipulation}
     </div>
     <div class="tools"><button class="btn vi" id="bkFile">Download backup file</button><button class="btn" id="bkDrive">Send backup to Google Drive</button><a class="btn ghost" id="bkDriveOpen" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">Open Google Drive</a><label class="btn ghost" style="display:grid;place-items:center;text-align:center">Restore from backup file (Drive or Downloads)<input type="file" id="bkIn" accept=".json,application/json" hidden></label><button class="btn ghost" id="bkCopy">Copy backup as text</button><button class="btn ghost" id="bkRest">Restore from pasted text</button><button class="btn ghost" id="gjCopy">Copy visited areas as GeoJSON</button></div>
     <p class="thn">No setup or key needed: <b>Send backup to Google Drive</b> opens your phone's share list, pick Drive. To restore, tap <b>Restore from backup file</b> and choose the file from Drive.</p>
-    <h3 class="sh">Help</h3><div class="tools"><button class="btn ghost" id="tuOpenS">Tutorials: learn each feature step by step</button><button class="btn ghost" id="gdOpenS">Open the user guide</button></div>
     <h3 class="sh">Clear data</h3><p class="muted">Removes every visit, note, photo and trip from this phone. Badges reset too.</p>
     <div class="tools"><button class="btn" id="clrAll" style="background:var(--co);color:#fff">Clear all data</button></div>
+    </details>
+    <details class="stsec"><summary>Help and about</summary>
+    <div class="tools" style="margin-top:12px"><button class="btn ghost" id="tuOpenS">Tutorials: learn each feature step by step</button><button class="btn ghost" id="gdOpenS">Open the user guide</button></div>
     <p class="muted">Boundaries: Government of India LGD / Bharat Maps (2023 data, with districts renamed to 2025 names), shared openly by ramSeraph and DataMeet. Bengaluru wards: BBMP 2022 map with 243 wards. The new Greater Bengaluru map with 369 wards (November 2025) isn’t included yet. Population: 2011 census, where it matches the village. Roads: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), simplified for this app.</p>
+    </details>
   </div></section>
   <section class="view" id="badgeV"><div class="pad">
+    <div class="bklk"><button data-gl="game"><b>Map puzzles</b><small>Daily and weekly challenges</small></button><button data-gl="rw"><b>Rewards</b><small>Levels, themes and frames</small></button></div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 id="bTitle">Badges</h2><button class="btn vi" data-share>Share my map</button></div>
     <p class="muted">Earn badges as you explore, and by finishing collections of famous places.</p>
     <div class="bgrid" id="bgrid"></div>
     <div class="tools"><button class="btn vi" id="goCol">Browse collections</button></div>
   </div></section>
 </main>
-<nav><button data-tab="homeV" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></button><button class="on" data-tab="mapV" aria-label="Map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></button><button data-tab="exV" aria-label="Explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Explore</span></button><button data-tab="game" aria-label="Game"><svg viewBox="0 0 24 24"><path d="M5 5h4.5a2.5 2.5 0 1 1 5 0H19v4.5a2.5 2.5 0 1 1 0 5V19H5v-4.5a2.5 2.5 0 1 1 0-5z"/></svg><span>Game</span></button><button data-tab="listV" aria-label="Visited"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Visited</span></button><button data-tab="badgeV" aria-label="Badges"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg><span>Badges</span></button></nav>
+<nav><button data-tab="homeV" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></button><button data-tab="exV" aria-label="Explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Explore</span></button><button class="on" data-tab="mapV" aria-label="Map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></button><button data-tab="listV" aria-label="Visited"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Visited</span></button><button data-tab="badgeV" aria-label="Rewards"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg><span>Rewards</span></button></nav>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 <div class="gm" id="gm" hidden role="dialog" aria-label="Map puzzle">
   <div class="gmh"><button class="gmb" id="gmX" aria-label="Close puzzle">✕</button><div class="gmt"><b id="gmTi"></b><small id="gmSu"></small></div><span id="gmTm"></span><button class="gmb gmk" id="gmKb" title="Keyboard shortcuts (press ?)">Keys</button><button class="gmb" id="gmHi">Hint</button></div>
@@ -1683,7 +1740,7 @@ async function goVisit(id){tab('mapV');
 
 let PREVTAB='mapV';
 let LASTNB='';
-function tab(id){const pv=LASTNB;navTab(id);if(id!=='setV')PREVTAB=id;if(id==='homeV'){try{homeDraw()}catch(e){}}if(id==='foodV'){try{fdDraw()}catch(e){}}let nb=id;document.body.dataset.tab=id;try{if(id==='exV'&&XT==='game')nb='game'}catch(e){}   // the Game button is the Explore page's puzzle panel
+function tab(id){const pv=LASTNB;navTab(id);if(id!=='setV')PREVTAB=id;if(id==='homeV'){try{homeDraw()}catch(e){}}if(id==='foodV'){try{fdDraw()}catch(e){}}let nb=id;document.body.dataset.tab=id;try{if(id==='exV'&&XT==='game')nb='badgeV'}catch(e){}   // the puzzle panel belongs to the Rewards tab
   if(pv!==nb)document.body.dataset.dir=navDir(pv,nb);LASTNB=nb;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===nb));document.body.dataset.tab=nb}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){try{navigator.vibrate&&navigator.vibrate(6)}catch(x){}
@@ -1691,7 +1748,7 @@ document.querySelector('nav').addEventListener('click',e=>{const b=e.target.clos
     if(b.dataset.tab==='game'){exShow('game');tab('exV');$('exV').scrollTop=0;return}
     if(b.dataset.tab==='exV'&&XT==='game')exShow('for');tab(b.dataset.tab);if(b.dataset.tab==='exV')exShow();if(b.dataset.tab==='listV')vShow()}});
 // ----- app-like movement: slide direction follows the order of the bottom bar, and you can swipe between tabs -----
-const ORD=['homeV','mapV','exV','game','listV','badgeV'];
+const ORD=['homeV','exV','mapV','listV','badgeV'];
 function navDir(a,b){const i=ORD.indexOf(a),j=ORD.indexOf(b);if(i>-1&&j>-1)return j>=i?'f':'b';if(a==='setV'||a==='foodV')return 'b';return 'f'}
 (function(){let x0=0,y0=0,t0=0,ok=false;const main=document.querySelector('main');
   const blocked=t=>{if(!t||!t.closest)return true;if(t.closest('input,textarea,select,.gal,.seg,.tw,table,.ppseg,[contenteditable],#ov,#kx,#pp,#gm,#gd,.lyr,.res,#selBar'))return true;
@@ -1864,6 +1921,7 @@ function exRender(){
   fm.value=EX.from==='gps'&&!EX.gps?'':EX.from||TWN.find(BLRT)?.id||'';
   $('exRange').querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===EX.range));
   $('exSeason').checked=EX.season;
+  try{const mo=$('exMonth').selectedOptions[0],fo=$('exFrom').selectedOptions[0];$('exFltS').innerHTML='<span>'+esc((mo?mo.text.replace(' (now)','').slice(0,3):'')+' · '+(fo?fo.text.replace('My location (GPS)','My location'):'')+' · '+(EX.range?EX.range+' km':'anywhere')+(EX.season?' · in season':''))+'</span><em>Change</em>'}catch(e){}
   const all=exItems(),cnt={},list=all.filter(r=>(cnt[r.dt]=(cnt[r.dt]||0)+1)<=4);
   $('exSub').textContent=`${all.length} unexplored place${all.length===1?'':'s'}${EX.season?' in season in '+MON[EX.m-1]:''} ${EX.range?'within '+EX.range+' km of':'from'} ${o.name}. Showing up to 4 per district; distances are in a straight line.`;
   $('exList').innerHTML=list.slice(0,30).map(r=>`<button class="item" data-col="${r.k}" data-j="${r.j}"><span class="m"><b>${esc(exName(r.it))}</b><small>${esc(exDist(r.dt))} · ${esc(r.col)}</small><span class="tags">${r.pk?'<i class="pk">Peak season</i>':r.inS?'<i class="in">In season</i>':'<i>Off season</i>'}${r.nd?'<i class="nw">New district</i>':r.nt?'<i class="nw">New taluk</i>':''}</span><small>${esc(r.it.s||'')}</small></span><span class="a">${Math.round(r.km)} km</span></button>`).join('')||'<p class="muted">Nothing matches. Try a longer distance, another month, or turn off “Only places in season”.</p>';
@@ -2770,17 +2828,30 @@ function homeDraw(){const el=$('homeV');if(!el||!D.length||!T.length)return;
   el.querySelector('.pad').innerHTML=`<p class="hhi">${hi}</p><h2 class="hh">Where to next?</h2>
   <div class="hw hhero"><div class="hscene">${kiSvg(KT.id(),kiHero())}</div><div class="hring"><svg viewBox="0 0 140 140" role="img" aria-label="${nd} of 31 districts and ${nt} of ${T.length} taluks explored"><circle cx="70" cy="70" r="60" class="tr"/><circle cx="70" cy="70" r="60" class="a1" style="stroke-dasharray:${C1};stroke-dashoffset:${C1}" data-t="${C1*(1-f1)}"/><circle cx="70" cy="70" r="44" class="tr"/><circle cx="70" cy="70" r="44" class="a2" style="stroke-dasharray:${C2};stroke-dashoffset:${C2}" data-t="${C2*(1-f2)}"/></svg><div class="hpc"><b>${pcs}%</b><small>explored</small></div></div>
     <div class="hleg"><div><i style="background:var(--gl)"></i><b>${nd}<small> / 31</small></b><span>districts</span></div><div><i style="background:#fff"></i><b>${nt}<small> / ${T.length}</small></b><span>taluks</span></div>
-    <button class="hstreak ${st?'on':''}" data-h="daily">${HFLAME}<span>${st?st+'-day streak':'Start a streak'}</span></button></div></div>
-  ${lvStrip()}
-  <div class="hw"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>
+    <button class="hstreak ${st?'on':''}" data-h="daily">${HFLAME}<span>${st?st+'-day streak':'Start a streak'}</span></button></div>${lvStrip()}</div>
+  ${gsCard()}
+  <div class="hw hslim"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>
   <div class="hw"><div class="hlab">Nearest place you have not been to</div>${near?`<div class="hrow"><div class="hm"><b>${esc(exName(near.p.it))}</b><small>${esc(placeWhere(near.p.it))} · ${near.km<10?near.km.toFixed(1):Math.round(near.km)} km from ${esc(near.from)}</small></div><button class="btn vi sm" data-h="place">See place</button></div><div class="hlinks"><button data-h="near">More near me</button></div>`:'<p class="muted">You have been to every place on the list. Wow.</p>'}</div>
   <div class="htiles"><button class="hw tile wide" data-h="kxp"><b class="kxs">Trip planner</b><span>Pick places, get a route split into days with honest estimates</span></button><button class="hw tile wide" data-h="kxo"><b class="kxs">No signal or weak GPS</b><span>Check what is saved offline, and set your position by hand</span></button><button class="hw tile wide" data-h="kxw"><b class="kxs">Trip wallet</b><span>Bookings, permits, host numbers and an emergency card, all usable with no signal</span></button><button class="hw tile wide" data-h="kxr"><b class="kxs">Hiker's trail kit</b><span>Turn-back timer, a way back along your path, checklist and offline tips</span></button><button class="hw tile wide" data-h="kxh"><b class="kxs">Where am I</b><span>Your spot in words, and a rescue message that works with no signal</span></button><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass &amp; hills</b><span>Next place, and hills near you</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile wide" data-h="rewards"><b class="kxs">Rewards</b><span>Themes, stamp inks, card frames and fog looks you unlock as you level up</span></button><button class="hw tile wide" data-h="tutorials"><b class="kxs">Tutorials</b><span>Step-by-step walkthroughs of every feature</span></button><button class="hw tile wide" data-h="guide"><b class="kxs">User guide</b><span>How to use every feature, with screenshots</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
   HOME_NEAR=near;if(layNow()==='min'){const ht=el.querySelector('.htiles');if(ht)ht.outerHTML=homeMin(bo,B.length,wk)}
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('circle[data-t]').forEach(c=>c.style.strokeDashoffset=c.dataset.t)))}
 let HOME_NEAR=null;
+// getting started: four first steps for a new user, with the points each is worth; hides itself when done or when dismissed
+var GSK='explored-ka-gs-hide';
+function gsSteps(){const P=ptsCalc(true),r=P.rows;let tu=0;try{tu=(JSON.parse(localStorage.getItem('explored-ka-tutorials'))||[]).length}catch(e){}
+  return[['map','Mark your first place as visited','Open the map and tap a village · +10 pts',Object.keys(V).length>0],
+    ['visited','Add a note or a photo to a visit','In Visited, open a place · +3 or +5 pts',r[4][1]+r[5][1]>0],
+    ['daily','Play today\'s challenge','A quick puzzle · +5 pts',((GM&&GM.done)||0)>0],
+    ['tutorials','Try a tutorial','A one minute walkthrough · +20 pts',tu>0]]}
+function gsCard(){try{if(localStorage.getItem(GSK))return'';const S=gsSteps(),n=S.filter(s=>s[3]).length;if(n>=S.length)return'';
+  return`<div class="hw hgs"><div class="hgsh"><b>Getting started</b><span>${n} of ${S.length}</span><button class="hgsx" data-h="gshide" aria-label="Hide getting started">Hide</button></div><div class="pb"><i style="width:${n/S.length*100}%"></i></div>${S.map(s=>`<button class="hgsr${s[3]?' ok':''}" data-h="gs-${s[0]}"><i class="hgsc" aria-hidden="true">${s[3]?'✓':''}</i><span><b>${s[1]}</b><small>${s[2]}</small></span><em aria-hidden="true">›</em></button>`).join('')}</div>`}catch(e){return''}}
 const ICONS_G='<svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>';
+$('badgeV').addEventListener('click',e=>{const b=e.target.closest('[data-gl]');if(!b)return;if(b.dataset.gl==='game'){exShow('game');tab('exV');$('exV').scrollTop=0}else rewOpen()});
 $('homeV').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const a=b.dataset.h;
   if(a==='daily'){const td=gmDay(Date.now()),dd=GM.daily&&GM.daily.d===td;if(dd){toast('Today\'s challenge is done. Come back tomorrow to keep your streak.');return}gmGo({mode:'jig',lvl:gmDailyLvl(),d:'',t:'',h:'',dif:1,daily:td})}
+  else if(a==='gshide'){try{localStorage.setItem(GSK,'1')}catch(x){}homeDraw();toast('Hidden. Tutorials are still under Home.')}
+  else if(a==='gs-map')tab('mapV');else if(a==='gs-visited')tab('listV');else if(a==='gs-tutorials')tuList();
+  else if(a==='gs-daily'){const td=gmDay(Date.now());if(GM.daily&&GM.daily.d===td){toast('Today\'s challenge is done.');return}gmGo({mode:'jig',lvl:gmDailyLvl(),d:'',t:'',h:'',dif:1,daily:td})}
   else if(a==='place'&&HOME_NEAR)goPlace(HOME_NEAR.p.it);
   else if(a==='near'){tab('exV');exShow('near')}
   else if(a==='pp')ppOpen(0);
@@ -3667,12 +3738,18 @@ function homeMin(bo,nb,wk){const r=(h,t,d,v)=>`<button class="hrw" data-h="${h}"
   +g('More',[r('kxt','Explorer type','',kxTop()),r('kxm','Map match',''),r('kxd','Dialects',''),r('tutorials','Tutorials','Step by step, point at the real buttons',(TUD.length)+' / '+TU.length),r('guide','User guide','How to use every feature, works with no signal')])+'</div>'}
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
+var DSORT='x';
 function drawDistricts(){
   if(!$('dlist')||!T.length)return;
   const vt={};for(const k in V)if(k[0]==='v')vt[V[k].tk]=(vt[V[k].tk]||0)+1;
-  const rows=D.map(d=>{const ts=T.filter(t=>t.dt===d.n);const tot=ts.reduce((a,t)=>a+(t.nv||0),0),vis=ts.reduce((a,t)=>a+(V[t.id]?t.nv:(vt[t.id]||0)),0);return{d,tot,vis,tal:ts.length,tv:ts.filter(t=>V[t.id]||vt[t.id]).length}}).sort((a,b)=>b.vis/b.tot-a.vis/a.tot||a.d.n.localeCompare(b.d.n));
-  $('dlist').innerHTML=rows.map(r=>`<button class="dist" data-dn="${esc(r.d.n)}"><span class="m"><b>${esc(nm(r.d))}</b><small>${r.tv} of ${r.tal} taluks touched</small><div class="pb"><i style="width:${r.tot?Math.min(100,r.vis/r.tot*100):0}%"></i></div></span><span class="n">${r.vis.toLocaleString()} / ${r.tot.toLocaleString()}</span></button>`).join('');
+  const q=($('dQ').value||'').trim().toLowerCase();document.querySelectorAll('#dSort button').forEach(b=>b.classList.toggle('on',b.dataset.ds===DSORT));
+  let rows=D.map(d=>{const ts=T.filter(t=>t.dt===d.n);const tot=ts.reduce((a,t)=>a+(t.nv||0),0),vis=ts.reduce((a,t)=>a+(V[t.id]?t.nv:(vt[t.id]||0)),0);return{d,tot,vis,tal:ts.length,tv:ts.filter(t=>V[t.id]||vt[t.id]).length}});
+  rows=DSORT==='a'?rows.sort((a,b)=>a.d.n.localeCompare(b.d.n)):rows.sort((a,b)=>b.vis/b.tot-a.vis/a.tot||a.d.n.localeCompare(b.d.n));
+  if(q)rows=rows.filter(r=>(r.d.n+' '+nm(r.d)).toLowerCase().includes(q));
+  $('dlist').innerHTML=!rows.length?'<p class="muted">No district matches that.</p>':rows.map(r=>`<button class="dist" data-dn="${esc(r.d.n)}"><span class="m"><b>${esc(nm(r.d))}</b><small>${r.tv} of ${r.tal} taluks touched</small><div class="pb"><i style="width:${r.tot?Math.min(100,r.vis/r.tot*100):0}%"></i></div></span><span class="n">${r.vis.toLocaleString()} / ${r.tot.toLocaleString()}</span></button>`).join('');
 }
+$('dQ').addEventListener('input',()=>drawDistricts());
+$('dSort').addEventListener('click',e=>{const b=e.target.closest('[data-ds]');if(!b)return;DSORT=b.dataset.ds;drawDistricts()});
 $('dlist').addEventListener('click',e=>{const b=e.target.closest('[data-dn]');if(!b)return;const d=D.find(x=>x.n===b.dataset.dn);if(d){tab('mapV');fitB(d.b,1.15);toast(nm(d)+' district')}});
 
 // ---------- language ----------
@@ -4218,7 +4295,8 @@ function instHTML(){const P=[['ios','iPhone'],['and','Android'],['pc','Computer'
   '<div class="seg instseg">'+P.map(([k,n])=>'<button data-p="'+k+'" class="'+(k===INPLAT?'on':'')+'">'+n+'</button>').join('')+'</div>'+
   '<ol class="isteps">'+instSteps(INPLAT)+'</ol>'}
 async function instNow(){if(!DEFER)return false;DEFER.prompt();try{await DEFER.userChoice}catch(e){}DEFER=null;$('instBtn').hidden=true;instDraw();return true}
-function instDraw(){const c=$('instCard');if(isInstalled()){c.hidden=true;return}c.hidden=false;c.innerHTML=instHTML()}
+function instDraw(){const c=$('instCard');if(isInstalled()){c.hidden=true;return}c.hidden=false;const o=c.querySelector('details')&&c.querySelector('details').open;const P=[['ios','iPhone'],['and','Android'],['pc','Computer']];
+  c.innerHTML='<div class="ih"><b>Install the app</b><small>Full screen, its own icon, and it works without internet.</small></div>'+(DEFER?'<button class="btn vi inow">Install now</button>':'')+'<details'+(o?' open':'')+'><summary>'+(DEFER?'Other ways to install':'How to install')+'</summary><div class="seg instseg">'+P.map(([k,n])=>'<button data-p="'+k+'" class="'+(k===INPLAT?'on':'')+'">'+n+'</button>').join('')+'</div><ol class="isteps">'+instSteps(INPLAT)+'</ol></details>'}
 document.addEventListener('click',e=>{
   const sg=e.target.closest('.instseg [data-p]');if(sg){INPLAT=sg.dataset.p;instDraw();const so=document.querySelector('#sheet .inst');if(so)so.innerHTML=instHTML();return}
   if(e.target.closest('.inow')){instNow();return}
@@ -4865,7 +4943,7 @@ const TUK='explored-ka-tutorials';let TUD=[];try{TUD=JSON.parse(localStorage.get
 const tuSave=()=>{try{localStorage.setItem(TUK,JSON.stringify(TUD))}catch(e){svFail()}lvSoon()};
 let TUR=null,TUIGN=0;const tuWait=ms=>new Promise(r=>setTimeout(r,ms));
 function tuReset(keep){TUIGN=Date.now();try{if(keep!=='kx'&&!$('kx').hidden)kxClose()}catch(e){}try{if(!$('pp').hidden)ppClose()}catch(e){}try{if(!$('gm').hidden)gmClose()}catch(e){}try{if(!$('gd').hidden)gdClose()}catch(e){}try{if(!$('rw').hidden)rewClose()}catch(e){}try{if($('ov').classList.contains('open'))closeS()}catch(e){}$('lyr').classList.remove('open')}
-const tuNv=id=>()=>{tuReset();const b=document.querySelector('nav [data-tab="'+id+'"]');if(b)b.click();else tab(id)};
+const tuNv=id=>()=>{tuReset();if(id==='game'){exShow('game');tab('exV');return}const b=document.querySelector('nav [data-tab="'+id+'"]');if(b)b.click();else tab(id)};
 const tuKx=t=>()=>{tuReset('kx');if($('kx').hidden)kxOpen(t);else kxTab(t)};
 const tuLy=on=>()=>{$('lyr').classList.toggle('open',on)};
 const tuClk=(sel,txt)=>()=>{const b=[...document.querySelectorAll(sel)].find(x=>!txt||x.textContent.trim().startsWith(txt));if(b)b.click()};
@@ -5004,7 +5082,7 @@ function tuList(){const gs=[];TU.forEach(t=>{let g=gs.find(x=>x[0]===t.g);if(!g)
 function tuStart(id){const t=TU.find(x=>x.id===id);if(!t)return;try{if($('ov').classList.contains('open'))closeS()}catch(e){}TUR={t,i:0};$('tu').hidden=false;tuShow()}
 async function tuShow(){const R=TUR;if(!R)return;const{t,i}=R,s=t.s[i],n=t.s.length,ring=$('tuRing'),card=$('tuCard');
   if(s[0]){TUIGN=Date.now();try{await s[0]()}catch(e){}TUIGN=Date.now()}
-  let el=null;if(s[1]){for(let k=0;k<18&&TUR===R;k++){for(const sel of s[1].split(/,\s*(?=[#.\[a-z])/)){let c=document.querySelector(sel);if(c&&c.type==='file')c=c.parentElement;if(c&&(c.offsetParent!==null||getComputedStyle(c).position==='fixed')&&c.getBoundingClientRect().width>0){el=c;break}}if(el)break;await tuWait(100)}}
+  let el=null;if(s[1]){for(let k=0;k<18&&TUR===R;k++){for(const sel of s[1].split(/,\s*(?=[#.\[a-z])/)){let c=document.querySelector(sel);if(c){let dd=c.closest('details:not([open])');while(dd){dd.open=true;dd=dd.parentElement&&dd.parentElement.closest('details:not([open])')}}if(c&&c.type==='file')c=c.parentElement;if(c&&(c.offsetParent!==null||getComputedStyle(c).position==='fixed')&&c.getBoundingClientRect().width>0){el=c;break}}if(el)break;await tuWait(100)}}
   if(TUR!==R)return;
   $('tuI').innerHTML=ill(t.id,54);$('tuT').textContent=t.t;$('tuH').textContent=s[2];$('tuB').textContent=s[3];$('tuN').textContent=(i+1)+' of '+n;$('tuPrev').hidden=!i;$('tuNext').textContent=i===n-1?'Done':'Next';
   $('tu').classList.toggle('nt',!el);$('tu').dataset.exp=s[1]?1:0;
@@ -5055,7 +5133,7 @@ function ptsCalc0(){
   const nxt=LVL[lv]||null,base=LVL[lv-1][0];
   return{rows,total,lv,rank:LVL[lv-1][1],base,next:nxt?nxt[0]:null,nextRank:nxt?nxt[1]:'',pct:nxt?Math.min(100,(total-base)/(nxt[0]-base)*100):100}}
 function lvStrip(){try{rewFog()}catch(e){}const P=ptsCalc();
-  return`<button class="hw hlv${P.lv>=12?' hlvg':''}" data-h="points" aria-label="Level ${P.lv}, ${esc(P.rank)}, ${P.total} points. Open points and levels"><div class="hlvr">${emblem(P.lv,48)}<div class="hlvm"><div class="hlvh"><b>Level ${P.lv} · ${esc(P.rank)}</b><span>${P.total.toLocaleString()} pts</span></div><div class="pb"><i style="width:${P.pct.toFixed(1)}%"></i></div><small>${P.next!=null?(P.next-P.total).toLocaleString()+' pts to '+esc(P.nextRank)+' · unlocks '+esc(rewAtTxt(P.lv+1)):'Top level reached'}</small></div></div></button>`}
+  return`<button class="hlv${P.lv>=12?' hlvg':''}" data-h="points" aria-label="Level ${P.lv}, ${esc(P.rank)}, ${P.total} points. Open points and levels"><div class="hlvr">${emblem(P.lv,40)}<div class="hlvm"><div class="hlvh"><b>Level ${P.lv} · ${esc(P.rank)}</b><span>${P.total.toLocaleString()} pts</span></div><div class="pb"><i style="width:${P.pct.toFixed(1)}%"></i></div><small>${P.next!=null?(P.next-P.total).toLocaleString()+' pts to '+esc(P.nextRank)+' · unlocks '+esc(rewAtTxt(P.lv+1)):'Top level reached'}</small></div></div></button>`}
 function ptsSheet(){const P=ptsCalc(true);
   openS(`<h3>Points and levels</h3>
   <div class="ptsh">${emblem(P.lv,68)}<div><div class="ptsl">Level ${P.lv}</div><b>${esc(P.rank)}</b><span>${P.total.toLocaleString()} points</span></div></div>

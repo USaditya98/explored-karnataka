@@ -13,7 +13,7 @@ For how the app is built and published, see the [README](../README.md).
 6. [The map](#6-the-map)
 7. [Marking places as visited](#7-marking-places-as-visited)
 8. [Explore](#8-explore)
-9. [Map puzzle (the Game tab)](#9-map-puzzle-the-game-tab)
+9. [Map puzzles](#9-map-puzzles)
 10. [Visited, Journal and Passport](#10-visited-journal-and-passport)
 11. [Badges and sharing](#11-badges-and-sharing)
 12. [Fog of war](#12-fog-of-war)
@@ -75,23 +75,22 @@ Settings has a **How to install** card at the top with the steps for your device
 
 ### The bottom bar
 
-Six buttons, left to right:
+Five buttons, left to right. **Map** is the raised round button in the middle.
 
 | Button | What it opens |
 | --- | --- |
-| **Home** | The start screen: progress, today's challenge, nearest unvisited place, and every tool. |
-| **Map** | The Karnataka map. |
-| **Explore** | Place suggestions, near me, collections, your list. |
-| **Game** | The map puzzle (a tab inside Explore). |
-| **Visited** | Everything you have explored, the journal and the passport. |
-| **Badges** | Achievements. |
+| **Home** | The start screen: your level, a Getting started checklist for new users, today's challenge, nearest unvisited place, and every tool. |
+| **Explore** | Place suggestions, near me, collections, your list. Month, starting point and distance sit behind one **Filters** line. |
+| **Map** (middle) | The Karnataka map. |
+| **Visited** | Everything you have explored, the journal and the passport. Districts can be searched and sorted. |
+| **Rewards** | Badges, plus shortcuts to the **Map puzzles** and to **Rewards** (levels, themes and frames). |
 
 ### The header
 
 - **App title**: tap to go back to Home.
-- **Percentage** and thin bar: how much of Karnataka's area you have explored.
+- **Percentage** and thin bar: how much of Karnataka's area you have explored. They show on the Map screen only on a phone.
 - **Language button**: switches place names between English and Kannada.
-- **Install**: appears on iPhone (and where installing is possible).
+- **Install**: appears on Home on iPhone (and where installing is possible). Settings has the same, with steps tucked under **Other ways to install**.
 - **Settings** (sliders icon): opens Settings. Tap it again to go back to where you were.
 
 ### The Back button
@@ -257,9 +256,9 @@ Your bucket list. Tap the **star** on any place to add it. Places you later mark
 
 ---
 
-## 9. Map puzzle (the Game tab)
+## 9. Map puzzles
 
-Tap **Game**, choose a mode, choose the level, then **Start puzzle**.
+Open **Rewards** and tap **Map puzzles** (or play today's challenge from Home), choose a mode, choose the level, then **Start puzzle**.
 
 ### Jigsaw
 
@@ -281,7 +280,7 @@ Four difficulties:
 - **Zoom** with + and -, pinch, Ctrl + wheel, or the + and - keys. Drag empty space to move around. The view slides when you carry a piece to the edge.
 - Keyboard: Q or Left arrow turns left; E, R or Right arrow turns right; F flips left-right; V flips top-bottom; hold Shift for small 15 degree turns; N or Tab next piece; P or Shift+Tab previous piece; H hint; ? shows the list; Esc closes.
 
-Scoring uses the difficulty, your time, slip-ups and hints. An unfinished puzzle is saved: a **Continue your puzzle** card appears on the Game tab.
+Scoring uses the difficulty, your time, slip-ups and hints. An unfinished puzzle is saved: a **Continue your puzzle** card appears on the puzzle page.
 
 ### Other modes
 
