@@ -35,7 +35,7 @@ Explored Karnataka colours in every district, taluk, village and Bengaluru ward 
 - It is a **web app that installs like an app** (a PWA). No account, no sign-in, no server.
 - Your visits stay **on your phone**. Nothing is uploaded unless you press a share or backup button.
 - Most of it **works with no internet or mobile signal** once the data is saved on the phone.
-- It has an English and a Kannada place-name switch, nine themes, light and dark modes, and a minimal or full layout.
+- It has an English and a Kannada place-name switch, nine themes and more rewards that unlock as you level up, light and dark modes, and a minimal or full layout.
 
 ---
 
@@ -122,12 +122,14 @@ Home gathers everything in one place.
 
 - **Greeting and progress ring.** Districts and taluks explored, with the percentage of Karnataka in the middle.
 - **Streak.** Days in a row you have played the daily puzzle.
+- **Level card.** Your level, rank, points and progress to the next level. Tap it for details (see [Points, levels and unlocks](#points-levels-and-unlocks)).
+  - **Rewards** is a row in the Your progress group (a tile in the Full layout).
 - **Today's challenge.** The daily jigsaw, the same for everyone on a given date. Tap **Play**.
 - **Nearest place you have not been to.** Measured from your location, your last map spot or your last visit. Tap **See place** or **More near me**.
 - **Lists of tools**, in four groups:
   - **Plan a trip**: Trip planner, Trip wallet, Packing list, Printable route map.
   - **On the trail**: Where am I, Trail kit, No signal check, Compass and hills.
-  - **Your progress**: Passport, Badges, Taste of Karnataka, Fog of war, Weekly challenge.
+  - **Your progress**: Passport, Rewards, Badges, Taste of Karnataka, Fog of war, Weekly challenge.
   - **More**: Explorer type, Map match, Dialects.
 
 - **More** also has **Tutorials** (guided walkthroughs, see below) and the **User guide**.
@@ -146,13 +148,13 @@ The **User guide** (a row at the bottom of Home, and **Settings > Help**) opens 
 - The first time you open the app with no places marked, it offers the **Welcome tour** once.
 - Tutorials are part of the app itself, so they work with no internet.
 
-There are 24 tutorials in six groups:
+There are 26 tutorials in six groups:
 
 | Group | Tutorials |
 |---|---|
 | **Start here** | Welcome tour, Getting around |
 | **The map** | The map and layers, Mark places as visited, Fog of war |
-| **Explore and play** | Explore, Collections and My list, Map puzzle, Visited and Journal, Passport, Badges, Taste of Karnataka |
+| **Explore and play** | Explore, Collections and My list, Map puzzle, Visited and Journal, Passport, Badges, Points and levels, Rewards, Taste of Karnataka |
 | **Trip tools** | Trip planner, Trip wallet, Packing list, Printable route map |
 | **On the trail** | Where am I and rescue text, Trail kit and recording, Work with no internet, Compass and hills |
 | **More** | Explorer type and Match, Dialects, Backup and restore, Themes and settings |
@@ -327,6 +329,53 @@ Tap **My passport** at the top of Visited. It is a book you flip through by swip
 
 **Map match** (Explorer tools) compares your map with a friend's. See [section 14](#14-explorer-tools).
 
+### Points, levels and unlocks
+
+Everything you do earns points. The card under the ring on Home shows your **level**, your **rank** and a bar to the next level. Tap it to see where your points come from and all the levels.
+
+| What | Points |
+|---|---|
+| Village visited | 10 each |
+| Ward visited | 15 each |
+| Taluk marked whole | 60 each |
+| District reached | 40 each |
+| Visit with a note | 3 each |
+| Visit with a photo | 5 each |
+| Badge earned | 100 each |
+| Dish tried (Taste of Karnataka) | 5 each, plus 50 for finishing a district |
+| Puzzle solved | 5 each, plus 10 for each day of your best daily streak |
+| Tutorial finished | 20 each |
+
+There are twelve ranks: Newcomer (level 1), Wanderer (100 points), Trailfinder (300), Pathfinder (700), Ranger (1,300), Voyager (2,200), Trailblazer (3,500), Pioneer (5,500), Explorer (8,000), Cartographer (11,500), Karnataka scholar (16,000) and Legend (22,000). Reaching a new level gets a full-screen celebration.
+
+### Rewards
+
+**Rewards** (a row on Home, a tile in the Full layout, and the **See all rewards** button in the points sheet) lists everything you unlock, in four tabs. Each reward shows the level it needs and the points for it. Unlocked rewards have a **Use** button; locked ones show a bar with how many points you still need. The top of the screen shows the next reward.
+
+| Level | Points | Unlocks |
+|---|---|---|
+| 1 Newcomer | 0 | Forest and Karnataka themes, theme-colour stamps, no frame, Night fog |
+| 2 Wanderer | 100 | Water theme, Line frame |
+| 3 Trailfinder | 300 | Hills theme, Gold ink, Mist fog |
+| 4 Pathfinder | 700 | Wildlife theme, Double frame |
+| 5 Ranger | 1,300 | Coast theme, Ink black stamps |
+| 6 Voyager | 2,200 | Coffee theme, Gold frame, Parchment fog |
+| 7 Trailblazer | 3,500 | Heritage theme, Sunset ink |
+| 8 Pioneer | 5,500 | Temple theme, Corner frame |
+| 9 Explorer | 8,000 | Midnight ink, Storm fog |
+| 10 Cartographer | 11,500 | Royal frame |
+| 11 Karnataka scholar | 16,000 | Royal purple ink |
+| 12 Legend | 22,000 | Legend frame (royal frame with a crest) and a gold edge on the Home level card |
+
+- **Themes** recolour the whole app.
+- **Stamps** change the ink on your Passport stamps.
+- **Cards** are frames drawn on the progress card from **Share my map** (Visited or Badges). Your level and rank are printed at the top of every card.
+- **Fog** changes the colour of the fog on the map (switch on **Fog** in the map layers).
+
+A reward you are using stays selected. If points drop because you removed places and you fall below a reward's level, stamps, frames and fog go back to the default, and your current theme stays.
+
+> **Note:** Points are worked out from what is on your phone, not counted as you go. If you remove a place, its points go too. A backup restore brings every point back. Level progress is saved in backups.
+
 ---
 
 ## 12. Fog of war
@@ -495,7 +544,7 @@ Open Settings with the sliders icon in the header (tap it again to go back).
 
 | Setting | Choices | What it does |
 | --- | --- | --- |
-| **Theme** | Forest, Karnataka, Water, Hills, Wildlife, Heritage, Coffee, Coast, Temple | Recolours the header, buttons, bar, map, game, badges and share cards. Each has an illustrated scene. Default: Forest. |
+| **Theme** | Forest, Karnataka, Water, Hills, Wildlife, Heritage, Coffee, Coast, Temple | Water to Temple unlock at levels 2 to 8, see [Rewards](#rewards). Recolours the header, buttons, bar, map, game, badges and share cards. Each has an illustrated scene. Default: Forest. |
 | **Light or dark** | Auto, Light, Dark | Auto follows the phone. Every theme has both. |
 | **Layout** | Minimal, Full | See [section 4](#layouts). Default: Minimal. |
 | **Start screen** | Home, Map | What the app opens on. |
