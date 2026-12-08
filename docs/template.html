@@ -15,6 +15,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="assets/docs.css">
 <script>var EMB=/[?&]embed=1/.test(location.search);if(EMB)document.documentElement.classList.add('embed');try{var t=EMB?(({light:'light',dark:'dark'})[localStorage.getItem('ka-mode')]||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')):localStorage.getItem('kd-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-t',t)}catch(e){}</script>
+<script>window.KD_THEMES={{THEMES}};
+/* the guide wears the app's current theme: same palette, same light or dark (read from the app's saved settings, so it works offline and inside the app) */
+window.kdApply=function(){try{var r=document.documentElement,K=window.KD_THEMES||{},id=localStorage.getItem('ka-theme')||'forest',t=K[id]||K.forest;if(!t)return;
+if(/[?&]embed=1/.test(location.search)){var m=localStorage.getItem('ka-mode');r.setAttribute('data-t',m==='dark'||m==='light'?m:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}
+var d=r.getAttribute('data-t')==='dark',i=d?1:0,s=r.style,mix=function(a,p,b){return 'color-mix(in srgb,'+a+' '+p+'%,'+b+')'};
+s.setProperty('--bg',t.bg[i]);s.setProperty('--line',t.line[i]);s.setProperty('--g1',t.g1);s.setProperty('--g2',t.g2);s.setProperty('--gold',t.gl);
+s.setProperty('--acc',t.act[i]);s.setProperty('--accT',d?t.bg[1]:'#fff');s.setProperty('--chip',t.aci[i]);s.setProperty('--chipT',t.act[i]);
+s.setProperty('--bg2',mix(t.bg[i],92,t.g1));s.setProperty('--code',mix(t.bg[i],88,t.g1));
+s.setProperty('--hero1',mix(t.g1,78,'#000'));s.setProperty('--hero2',d?mix(t.g2,75,'#000'):t.g2);
+if(d)s.setProperty('--card',mix(t.bg[1],94,'#fff'));else s.removeProperty('--card');
+var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=t.g1}catch(e){}};
+window.kdApply();</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to the guide</a>

@@ -173,6 +173,16 @@ const feats = [
   ['thm', 'Nine themes', 'Illustrated scenes, light and dark, minimal or full layout.', idOf(16)],
 ].map(([k, t, d, h]) => '<a class="fc" href="#' + h + '"><i><svg viewBox="0 0 24 24" aria-hidden="true">' + ic[k] + '</svg></i><b>' + t + '</b><span>' + d + '</span></a>').join('');
 
+/* ---- the app's theme palettes, so the guide can wear whichever theme the app is using ---- */
+function themesJson() {
+  const src = fs.readFileSync(path.join(D, '..', 'index.html'), 'utf8');
+  const m = src.match(/window\.KT=\(function\(\)\{\s*const T=(\[[\s\S]*?\]);\s*const ld=/);
+  if (!m) throw new Error('could not find the theme list in index.html');
+  const T = new Function('return ' + m[1])(), o = {};
+  T.forEach(t => { o[t.id] = { g1: t.g1, g2: t.g2, gl: t.gl, bg: t.bg, line: t.line, act: t.act, aci: t.aci }; });
+  return JSON.stringify(o);
+}
+
 /* ---- write the page ---- */
 const tpl = fs.readFileSync(path.join(D, 'template.html'), 'utf8');
 const out = tpl
@@ -180,6 +190,7 @@ const out = tpl
   .replace('{{NAV}}', () => nav)
   .replace('{{CONTENT}}', () => content)
   .replace('{{INDEX}}', () => JSON.stringify(index).replace(/</g, '\\u003c'))
+  .replace('{{THEMES}}', () => themesJson())
   .replace('{{START}}', '#' + idOf(3))
   .replace(/\{\{APP\}\}/g, APP)
   .replace(/\{\{REPO\}\}/g, REPO)

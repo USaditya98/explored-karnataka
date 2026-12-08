@@ -934,7 +934,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 nav button span{font-size:10.5px}
 
 #bkDriveOpen{text-decoration:none;display:grid;place-items:center;text-align:center}
-#sgAdv{margin-top:14px}
+
 
 /* app-like movement */
 @keyframes slF{from{opacity:0;transform:translateX(36px)}}
@@ -1168,16 +1168,6 @@ nav button{touch-action:manipulation}
     </div>
     <div class="tools"><button class="btn vi" id="bkFile">Download backup file</button><button class="btn" id="bkDrive">Send backup to Google Drive</button><a class="btn ghost" id="bkDriveOpen" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">Open Google Drive</a><label class="btn ghost" style="display:grid;place-items:center;text-align:center">Restore from backup file (Drive or Downloads)<input type="file" id="bkIn" accept=".json,application/json" hidden></label><button class="btn ghost" id="bkCopy">Copy backup as text</button><button class="btn ghost" id="bkRest">Restore from pasted text</button><button class="btn ghost" id="gjCopy">Copy visited areas as GeoJSON</button></div>
     <p class="thn">No setup or key needed: <b>Send backup to Google Drive</b> opens your phone's share list, pick Drive. To restore, tap <b>Restore from backup file</b> and choose the file from Drive.</p>
-    <details class="sgd" id="sgAdv"><summary>Automatic sync (advanced, needs a Google client ID)</summary>
-    <div class="sset"><div class="row2 stack"><span><b>Google Drive</b><small id="sgSt"></small></span></div></div>
-    <div class="tools"><button class="btn vi" id="sgGo">Set up Google Drive</button><button class="btn ghost" id="sgOff" hidden>Disconnect</button><button class="btn ghost" id="sgDel" hidden>Delete cloud copy</button></div>
-    <details class="sgd" id="sgHow"><summary>How this works and setup</summary>
-      <p>Your visits, photos, trips, packing list, checklist and settings are copied to a hidden app folder in <b>your own</b> Google Drive. Only this app can open that folder. Nothing goes to any other server, and Google's sign-in code is only loaded when you tap the button.</p>
-      <p>Syncing <b>merges</b>: places and photos added on either phone are kept and nothing is overwritten. Deleting a place on one phone does not delete it on the other. For the trip, checklist and settings the latest synced copy is used, unless you changed them on this phone since the last sync, then this phone's version is kept. It syncs when you tap <b>Sync now</b>; Google asks you to confirm about once an hour. Photos make the file large, so use wifi.</p>
-      <p><b>One-time setup</b> (free, about 5 minutes): in Google Cloud Console create a project, turn on the <b>Google Drive API</b>, set up the OAuth consent screen (External; add yourself as a test user), then create an <b>OAuth client ID</b> of type <i>Web application</i> with the app's address as an authorised JavaScript origin. Paste the client ID here.</p>
-      <label class="kxlb">Google client ID<input id="sgCid" class="f" autocomplete="off" spellcheck="false" placeholder="1234-abc.apps.googleusercontent.com"></label>
-      <div class="tools"><button class="btn" id="sgCidSave">Save client ID</button></div></details>
-    </details>
     <h3 class="sh">Help</h3><div class="tools"><button class="btn ghost" id="tuOpenS">Tutorials: learn each feature step by step</button><button class="btn ghost" id="gdOpenS">Open the user guide</button></div>
     <h3 class="sh">Clear data</h3><p class="muted">Removes every visit, note, photo and trip from this phone. Badges reset too.</p>
     <div class="tools"><button class="btn" id="clrAll" style="background:var(--co);color:#fff">Clear all data</button></div>
@@ -2145,7 +2135,7 @@ async function bkRestore(j,opt){
 }
 const bkDone=r=>{closeS();toast(`Restored ${r.n} place${r.n===1?'':'s'}${r.ph?`, ${r.ph} photo${r.ph===1?'':'s'}`:''}${r.tn?` and ${r.tn} trip${r.tn===1?'':'s'}`:''}`)};
 $('bkFile').onclick=bkDownload;
-// manual "sync" with no setup: share the backup file and pick Google Drive in the share sheet; restore by choosing the file from Drive
+// Drive backup with no setup: share the backup file and pick Google Drive in the share sheet; restore by choosing the file from Drive
 let BKD=null;   // a backup file that is ready to share
 const bkDLabel='Send backup to Google Drive';
 async function bkDriveShare(auto){const b=$('bkDrive'),n=Object.keys(V).length;
@@ -3370,7 +3360,7 @@ async function kxDrawOff(){const B=$('kxB');B.innerHTML='<div class="kxc"><b>Che
   ${dns.length?dns.map(d=>row(OFF.includes(d),d+' district',OFF.includes(d)?'Taluks, villages and roads saved':'Not saved yet')).join(''):'<li><div><b>No trip districts yet</b><small>Add stops in the Plan tab, or save a position, and the districts you need show here.</small></div></li>'}</ul>
   <div class="kxrow"><button class="btn vi" id="ofGo"${ready===total?' disabled':''}>${ready===total?'All saved':'Save what is missing'}</button></div><p class="kxfn" id="ofSt">Saving uses mobile data, so use wifi if you can.</p></div>
   <div class="kxc"><b>All of Karnataka</b><p class="kxfn">${tilesN} of ${T.length} taluks have their village boundaries saved. Saving every village takes about 41 MB, so use wifi. After that, village maps, names and marking work anywhere with no signal.</p><div class="kxrow"><button class="btn vi" id="ofAll"${tilesN===T.length?' disabled':''}>${tilesN===T.length?'All villages saved':'Save all villages'}</button><button class="btn ghost" id="ofStop" hidden>Stop</button></div><p class="kxfn" id="ofAllSt"></p></div>
-  <div class="kxc"><b>What needs internet</b><ul class="kxl ofl"><li><div>Google Drive backup and sync, and the Open Google Drive button.</div></li><li><div>Google Maps links (they open the Google Maps app or site).</div></li><li><div>The first download of the app and its data, and installing it.</div></li><li><div>Everything else in the app works offline once the list above shows ticks.</div></li></ul></div>
+  <div class="kxc"><b>What needs internet</b><ul class="kxl ofl"><li><div>Sending a backup to Google Drive and the Open Google Drive button.</div></li><li><div>Google Maps links (they open the Google Maps app or site).</div></li><li><div>The first download of the app and its data, and installing it.</div></li><li><div>Everything else in the app works offline once the list above shows ticks.</div></li></ul></div>
   <div class="kxc"><b>No signal tips</b><ul class="kxl ofl"><li><div>GPS works with no internet and no SIM. Only maps and place names need saving, and that is what this tab does.</div></li><li><div>Open the app once at the start of the day, so everything is ready.</div></li><li><div>Switch on airplane mode with location on. It saves a lot of battery.</div></li><li><div>Text messages often get through where data does not. The Here tab writes a rescue text.</div></li></ul></div>
   <div class="kxrow"><button class="btn" id="ofHere">Where am I</button><button class="btn" id="ofPlan">Trip planner</button></div>`;
   $('ofHere').onclick=()=>kxTab('he');$('ofPlan').onclick=()=>kxTab('tp');
@@ -3537,9 +3527,8 @@ async function kxDrawPm(){const B=$('kxB'),plan=tpPlan();
   $('pmImgB').onclick=()=>pmImage(PM_SVG,(TP.name||'trip').replace(/[^\w]+/g,'-').toLowerCase()+'-route-map.png')}
 
 
-// ----- 12. cloud sync: one file in the person's own Google Drive (hidden app folder), merged, never overwritten -----
-const GCID='';   // optional: paste a Google OAuth client ID here and everyone who uses this copy of the app can connect
-const GDK='explored-ka-gcid',SGK='explored-ka-sync',GDS='https://www.googleapis.com/auth/drive.appdata',GDF='explored-karnataka-sync.json';
+// ----- 12. settings and preferences inside backup files -----
+try{localStorage.removeItem('explored-ka-sync');localStorage.removeItem('explored-ka-gcid')}catch(e){}   // leftovers from the removed Google Drive auto-sync
 const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-pinthemes','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew',SK];
 const PRP=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-start','explored-ka-sosnum','explored-ka-nick'];   // plain text, the rest is JSON
 const STSYNC=['proof','dbl','trips','fog','fogR','pin','bkAuto','bkRemind','bkEvery'];   // the settings that are about taste, not about this phone's backups
@@ -3557,61 +3546,7 @@ function bkApplyPrefs(p,force){let n=0;
     else if(v.length>40)continue;
     try{localStorage.setItem(k,v);n++}catch(e){}}
   return n}
-const sgHash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+'.'+s.length.toString(36)};
-let SG={on:0,at:0,pH:null,dH:null,id:null,sz:0};try{SG={...SG,...JSON.parse(localStorage.getItem(SGK))}}catch(e){}
-const sgSave=()=>{try{localStorage.setItem(SGK,JSON.stringify(SG))}catch(e){}};
-const gdCid=()=>{let v=GCID;try{v=localStorage.getItem(GDK)||GCID}catch(e){}return String(v||'').trim()};
-let GISP=null,GTOK=null;
-const gdLoad=()=>GISP||(GISP=new Promise((res,rej)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=res;s.onerror=()=>{GISP=null;rej(new Error('Could not reach Google. Check your connection and try again.'))};document.head.appendChild(s)}));
-async function gdToken(){if(GTOK&&GTOK.exp>Date.now()+6e4)return GTOK.t;const cid=gdCid();if(!cid)throw new Error('Add your Google client ID first (see How this works)');await gdLoad();
-  return new Promise((res,rej)=>{const tc=google.accounts.oauth2.initTokenClient({client_id:cid,scope:GDS,
-    callback:r=>{if(r.error)return rej(new Error(r.error_description||'Google sign-in failed: '+r.error));GTOK={t:r.access_token,exp:Date.now()+(r.expires_in||3600)*1e3};res(GTOK.t)},
-    error_callback:e=>rej(new Error(e&&e.type==='popup_closed'?'Sign-in was closed before it finished':e&&e.type==='popup_failed_to_open'?'The sign-in window was blocked. Allow pop-ups and try again':'Google sign-in failed'))});
-    tc.requestAccessToken({prompt:SG.on?'':'consent'})})}
-function gdErr(r){const e=new Error(r.status===401?'Google sign-in expired. Tap again to sign in.':r.status===403?'Google refused. Check that the Google Drive API is turned on for your client ID.':r.status===404?'The cloud file is gone.':'Google said no ('+r.status+')');e.code=r.status;return e}
-const gdH=t=>({Authorization:'Bearer '+t});
-async function gdFind(t){const r=await fetch('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id,modifiedTime,size)&orderBy=modifiedTime%20desc&q='+encodeURIComponent("name='"+GDF+"' and trashed=false"),{headers:gdH(t)});if(!r.ok)throw gdErr(r);const j=await r.json();return j.files&&j.files[0]||null}
-async function gdGet(t,id){const r=await fetch('https://www.googleapis.com/drive/v3/files/'+id+'?alt=media',{headers:gdH(t)});if(!r.ok)throw gdErr(r);return r.text()}
-async function gdPut(t,id,text){const meta=id?{}:{name:GDF,parents:['appDataFolder'],mimeType:'application/json'},base='https://www.googleapis.com/upload/drive/v3/files';
-  const r1=await fetch((id?base+'/'+id:base)+'?uploadType=resumable',{method:id?'PATCH':'POST',headers:{...gdH(t),'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':'application/json'},body:JSON.stringify(meta)});
-  if(!r1.ok)throw gdErr(r1);const loc=r1.headers.get('Location');
-  if(loc){const r2=await fetch(loc,{method:'PUT',headers:{'Content-Type':'application/json'},body:text});if(!r2.ok)throw gdErr(r2);return(await r2.json()).id||id}
-  // some browsers hide the Location header: fall back to one request (fine up to about 5 MB)
-  const bd='kxsync'+Date.now(),body='--'+bd+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+bd+'\r\nContent-Type: application/json\r\n\r\n'+text+'\r\n--'+bd+'--';
-  const r3=await fetch((id?base+'/'+id:base)+'?uploadType=multipart',{method:id?'PATCH':'POST',headers:{...gdH(t),'Content-Type':'multipart/related; boundary='+bd},body});if(!r3.ok)throw gdErr(r3);return(await r3.json()).id||id}
-let SGBUSY=false;
-const sgSay=t=>{const s=$('sgSt');if(s)s.textContent=t};
-async function sgSync(){if(SGBUSY)return;if(!navigator.onLine){toast('No internet. Sync when you have signal');return}
-  SGBUSY=true;const go=$('sgGo');if(go)go.disabled=true;
-  try{sgSay('Signing in to Google…');const tok=await gdToken();
-    sgSay('Looking for your cloud copy…');const f=await gdFind(tok);
-    const lh=sgHash(JSON.stringify(bkPrefs()));let got={n:0,ph:0,tn:0,pr:0};
-    if(f){sgSay('Downloading your cloud copy…');const txt=await gdGet(tok,f.id);let j;try{j=JSON.parse(txt)}catch(e){throw new Error('The cloud copy is damaged. Use Delete cloud copy, then sync again.')}
-      if(!j||j.app!=='explored-ka')throw new Error('The cloud file is not from this app');
-      // trip, checklist and settings: if you did not change them here since the last sync, take the cloud version
-      const force=SG.pH!=null&&lh===SG.pH&&j.prefs&&typeof j.prefs==='object'&&sgHash(JSON.stringify(j.prefs))!==lh;
-      got=await bkRestore(j,{prefs:force})}
-    sgSay('Uploading…');const b=await bkBuild(true),dh=sgHash(JSON.stringify({...b,when:0}));let id=f&&f.id;
-    if(!f||dh!==SG.dH)id=await gdPut(tok,id,JSON.stringify(b));
-    const n=Object.keys(V).length;ST.bkAt=ST.bkAsk=n;ST.bkDate=Date.now();stSave();
-    SG={on:1,at:Date.now(),pH:sgHash(JSON.stringify(b.prefs)),dH:dh,id,sz:JSON.stringify(b).length};sgSave();bkStat();sgDraw();
-    toast(got.n||got.ph||got.tn?`Synced: ${got.n} new place${got.n===1?'':'s'}${got.ph?`, ${got.ph} photo${got.ph===1?'':'s'}`:''} from the cloud`:'Synced: your cloud copy is up to date');
-    if(got.pr){toast('Settings and trip updated from the cloud');setTimeout(()=>location.reload(),1600)}
-  }catch(e){if(e&&e.code===401)GTOK=null;sgDraw();toast((e&&e.message)||'Sync failed')}
-  finally{SGBUSY=false;const g=$('sgGo');if(g)g.disabled=false}}
-function sgDraw(){const s=$('sgSt');if(!s)return;const cid=gdCid(),go=$('sgGo');
-  s.textContent=SG.on?`Connected. Last synced ${new Date(SG.at).toLocaleString(undefined,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}, about ${(SG.sz/1048576).toFixed(1)} MB.`:cid?'Not connected yet.':'Automatic sync needs a Google client ID once (see How this works). For no setup, use Send backup to Google Drive above.';
-  go.textContent=SG.on?'Sync now':cid?'Connect Google Drive':'Set up Google Drive';
-  $('sgOff').hidden=!SG.on;$('sgDel').hidden=!SG.on;$('sgCid').value=cid}
-function sgInit(){
-  $('sgGo').onclick=()=>{if(!navigator.onLine){toast('You are offline. Google Drive sync needs internet.');return}if(!gdCid()&&!SG.on){const d=$('sgHow');d.open=true;d.scrollIntoView({block:'center'});toast('Paste your client ID first');return}
-    if(!SG.on&&!confirm('Copy your visits, photos, trips, packing list and settings to a hidden folder in your own Google Drive? Only this app can see that folder.'))return;sgSync()};
-  $('sgCidSave').onclick=()=>{const v=$('sgCid').value.trim();if(v&&!/^[\w.-]+\.apps\.googleusercontent\.com$/.test(v)){toast('That does not look like a client ID. It ends in .apps.googleusercontent.com');return}try{v?localStorage.setItem(GDK,v):localStorage.removeItem(GDK)}catch(e){}GTOK=null;sgDraw();toast(v?'Client ID saved':'Client ID removed')};
-  $('sgOff').onclick=()=>{if(!confirm('Disconnect from Google Drive? Your cloud copy stays in your Drive until you delete it.'))return;
-    try{if(GTOK&&window.google&&google.accounts&&google.accounts.oauth2)google.accounts.oauth2.revoke(GTOK.t,()=>{})}catch(e){}GTOK=null;SG={on:0,at:0,pH:null,dH:null,id:null,sz:0};sgSave();sgDraw();toast('Disconnected')};
-  $('sgDel').onclick=async()=>{if(!confirm('Delete the cloud copy from your Google Drive? Your data on this phone stays.'))return;
-    try{const t=await gdToken(),f=await gdFind(t);if(f){const r=await fetch('https://www.googleapis.com/drive/v3/files/'+f.id,{method:'DELETE',headers:gdH(t)});if(!r.ok)throw gdErr(r)}SG.dH=null;SG.id=null;sgSave();toast('Cloud copy deleted')}catch(e){if(e&&e.code===401)GTOK=null;toast((e&&e.message)||'Could not delete')}}}
-sgInit();
+
 
 
 // ----- 13. saved trails: every recorded trail is kept in a list (up to 20), with a map, stats, a note, GPX and a way back -----
@@ -3694,7 +3629,7 @@ function kxDrawWallet(){const B=$('kxB'),m=WAL.me,bl=['','A+','A-','B+','B-','AB
   <div class="wlc"><input id="wlC2N" class="kxin" maxlength="30" placeholder="Contact 2 name" value="${esc(m.c2n)}" aria-label="Contact 2 name"><input id="wlC2P" class="kxin" type="tel" inputmode="tel" maxlength="16" placeholder="Phone" value="${esc(m.c2p)}" aria-label="Contact 2 phone"></div></div>
   <label class="trck"><input type="checkbox" id="wlR"${m.rescue?' checked':''}><span>Add this to my rescue text</span></label><div class="kxrow" id="wlCall"></div></div>
   <div class="kxc"><b>Documents and bookings</b>${items.length?`<ul class="kxl wll">${items.map(t=>`<li data-wl="${esc(t.id)}"><div><b>${esc(t.t||wlTy(t.k))}</b><small>${esc(wlTy(t.k))}${t.d?' · '+esc(wlDate(t.d)):''}${t.img?' · photo':''}</small></div>${t.ph?`<a class="btn sm" href="tel:${esc(t.ph)}" aria-label="Call ${esc(t.t||'')}">Call</a>`:''}<button class="btn sm">Open</button></li>`).join('')}</ul>`:emp('wallet','<p>Add bookings, tickets, permits and the number of your host, with a photo if you have one. All of it opens with no signal.</p>')}<div class="kxrow"><button class="btn vi" id="wlAdd">Add</button></div></div>
-  <p class="kxfn">Kept on this phone only. It is also in your backup file and in cloud sync if you use them, so keep those private. Photos of IDs are not locked inside the app, so use your phone's screen lock.</p>`;
+  <p class="kxfn">Kept on this phone only. It is also in your backup file, so keep that file private. Photos of IDs are not locked inside the app, so use your phone's screen lock.</p>`;
   const call=()=>{const c=[[WAL.me.c1n,WAL.me.c1p],[WAL.me.c2n,WAL.me.c2p]].filter(x=>x[1]);$('wlCall').innerHTML=c.map(x=>`<a class="btn" href="tel:${esc(x[1])}">Call ${esc(x[0]||x[1])}</a>`).join('')};call();
   const f=(id,k,fn)=>{$(id).onchange=$(id).oninput=()=>{WAL.me[k]=fn?fn($(id).value):$(id).value;wlSave();if(k==='c1p'||k==='c2p'||k==='c1n'||k==='c2n')call()}};
   f('wlN','name');f('wlB','blood');f('wlA','allergy');f('wlM','meds');f('wlC1N','c1n');f('wlC1P','c1p',wlPh);f('wlC2N','c2n');f('wlC2P','c2p',wlPh);
@@ -4414,7 +4349,7 @@ $('tripList').addEventListener('click',e=>{const b=e.target.closest('[data-trip]
 function thDraw(){const cur=KT.id();$('thGrid').innerHTML=KT.T.map(t=>`<button role="radio" aria-checked="${t.id===cur}" data-th="${t.id}" class="${t.id===cur?'on':''}${thLocked(t.id)?' lk':''}"><i class="thp" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${kiSvg(t.id,kiCol(t,kiDark()))}</i><b>${t.n}</b><small>${thLocked(t.id)?'Reach level '+thLvl(t.id)+' ('+LVL[thLvl(t.id)-1][1]+')':t.d}</small></button>`).join('')}
 $('thGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;if(thLocked(b.dataset.th)){toast('Reach level '+thLvl(b.dataset.th)+' ('+LVL[thLvl(b.dataset.th)-1][1]+') to unlock the '+thName(b.dataset.th)+' theme');return}KT.set(b.dataset.th);thDraw();try{homeDraw()}catch(e){}toast(KT.cur().n+' theme')});
 function stDraw(){thDraw();stModeDraw();stLayDraw();instDraw();stStartDraw();
-  $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkAuto').checked=ST.bkAuto;$('stBkN').value=String(ST.bkEvery);bkPersist(false);sgDraw();
+  $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkAuto').checked=ST.bkAuto;$('stBkN').value=String(ST.bkEvery);bkPersist(false);
   for(const[id,key]of[['stFog','fog'],['stFogR','fogR'],['stPin','pin']])document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-ST[key])<.01));
   svg.style.setProperty('--fogo',ST.fog);bkStat();tripsDraw();
 }

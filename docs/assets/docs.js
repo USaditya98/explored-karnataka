@@ -7,10 +7,14 @@
   /* theme: light, dark, remembered */
   var saved = null;
   try { saved = localStorage.getItem('kd-theme'); } catch (e) {}
-  function setTheme(t) { root.setAttribute('data-t', t); try { localStorage.setItem('kd-theme', t); } catch (e) {} }
+  function setTheme(t) { root.setAttribute('data-t', t); try { localStorage.setItem('kd-theme', t); } catch (e) {} if (window.kdApply) kdApply(); }
   if (!saved) saved = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   root.setAttribute('data-t', saved);
   $('#theme').addEventListener('click', function () { setTheme(root.getAttribute('data-t') === 'dark' ? 'light' : 'dark'); });
+
+  /* follow the app's theme and light or dark, also while the guide is open */
+  addEventListener('storage', function (e) { if (!e.key || e.key === 'ka-theme' || e.key === 'ka-mode') { if (window.kdApply) kdApply(); } });
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (window.kdApply) kdApply(); }); } catch (e) {}
 
   /* mobile drawer */
   var side = $('nav.side'), scrim = $('.scrim');

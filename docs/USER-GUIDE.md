@@ -136,7 +136,7 @@ Home gathers everything in one place.
 
 **Settings > Start screen** switches the app to open on the Map instead of Home.
 
-The **User guide** (a row at the bottom of Home, and **Settings > Help**) opens this guide inside the app. It is saved on your phone, so it works with no signal. Use its search box to find anything.
+The **User guide** (a row at the bottom of Home, and **Settings > Help**) opens this guide inside the app. It is saved on your phone, so it works with no signal. Use its search box to find anything. Inside the app the guide wears your current theme, in light or dark, and changes with it. The screenshots stay as they were taken.
 
 ### Tutorials: learn by doing
 
@@ -482,7 +482,7 @@ A checklist of what is saved on the phone, with a tick beside every part that wo
 - **Everything except the village boundaries saves itself** a few seconds after the app first loads with internet (about 9 MB). You get a message when it is done. If you open the app offline before that finishes, the missing rows show a ! and finish the next time you are online.
 - **Save what is missing** downloads the districts your trip needs (use wifi).
 - **All of Karnataka** > **Save all villages** saves every village boundary (about 41 MB, use wifi). It shows progress, has a **Stop** button, and carries on where it left off if you tap it again. After it finishes, village maps, names and marking work anywhere with no signal.
-- **What needs internet:** Google Drive backup and sync, the Open Google Drive button, Google Maps links, and the first download or install. It also has no-signal tips: GPS works without internet or a SIM, airplane mode with location on saves battery, and text messages often get through when data does not.
+- **What needs internet:** Sending a backup to Google Drive, the Open Google Drive button, Google Maps links, and the first download or install. It also has no-signal tips: GPS works without internet or a SIM, airplane mode with location on saves battery, and text messages often get through when data does not.
 
 ### Compass
 
@@ -566,7 +566,7 @@ Open Settings with the sliders icon in the header (tap it again to go back).
 | **Help** | Tutorials, Open the user guide | Tutorials are guided walkthroughs of every feature. The guide opens inside the app. Both work offline. |
 | **Clear all data** | button | Removes every visit, note, photo and trip from the phone. Badges reset too. Undo is available until you reload. |
 
-**Every setting is saved automatically** on the phone and is still there after you close and reopen the app. If the phone's storage is full or blocked you will see a "Could not save your settings" message. Settings are also included in the backup file and in the automatic sync.
+**Every setting is saved automatically** on the phone and is still there after you close and reopen the app. If the phone's storage is full or blocked you will see a "Could not save your settings" message. Settings are also included in the backup file.
 
 ---
 
@@ -596,10 +596,6 @@ In **Settings > Backup & restore**:
 
 A restore **merges**: places, photos and wallet items you already have are kept and nothing is overwritten. Older backup files still restore.
 
-### Automatic sync (advanced)
-
-Under **Automatic sync (advanced)**, collapsed by default, the app can keep two phones in step through a hidden app folder in your own Google Drive. It needs a Google client ID that you create yourself (about five minutes in Google Cloud Console), so most people should use the share-sheet backup above. The steps are in the same section.
-
 ### Protected storage
 
 Settings shows whether the browser has marked the app's storage as protected, which makes it less likely to be cleared when the phone is low on space.
@@ -610,7 +606,7 @@ Settings shows whether the browser has marked the app's storage as protected, wh
 
 - Visits, photos, trips and settings are stored in your browser (localStorage and IndexedDB) on your phone.
 - **No account, no analytics, no server.** The app sends nothing anywhere on its own.
-- Things that leave your phone only when you press a button: **Share** (cards, plans, text, GPX), **Text it** (rescue message), **Send backup to Google Drive**, **Share link** (Match, which holds only a tick list and optional first name), and the optional Automatic sync.
+- Things that leave your phone only when you press a button: **Share** (cards, plans, text, GPX), **Text it** (rescue message), **Send backup to Google Drive**, **Share link** (Match, which holds only a tick list and optional first name).
 - The map data, fonts and place data are downloaded from the app's own site and cached for offline use. Roads and rivers carry OpenStreetMap credits.
 - Photos of IDs in the Wallet are not locked inside the app. Use the phone's screen lock, and keep backup files private.
 
