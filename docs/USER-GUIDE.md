@@ -96,6 +96,13 @@ Six buttons, left to right:
 
 The phone's **Back button or swipe-back goes back one screen at a time**. It closes whatever is on top first (a sheet, the Explorer tools, the Passport or a puzzle), then steps back through the tabs you visited. It only leaves the app when you are on the first screen. You can also tap **Home** in the bottom bar at any time.
 
+### Moving around like an app
+
+- **Swipe left or right** on Home, Explore, Game, Visited or Badges to go to the next or previous tab. Screens slide in from the direction you are going. Swiping is off on the map so it does not fight with panning, and in lists that scroll sideways.
+- **Tap the tab you are already on** to scroll back to the top.
+- **Back arrows** (top left) close the Explorer tools, the Passport, this guide and Settings. They do the same as the phone's Back button.
+- Buttons give a tiny vibration on phones that support it.
+
 ### Layouts
 
 **Settings > Layout** has two choices:
@@ -539,7 +546,7 @@ Settings shows whether the browser has marked the app's storage as protected, wh
 
 **It does not work offline.** Open **Offline** and tap **Save what is missing** while on wifi. Install the app first (section 2).
 
-**I marked a place by accident.** Open it (Visited, or the map) and tap **Remove from visited**. Turn off double-tap in Settings if it keeps happening.
+**I marked a place by accident.** Open it (Visited, or the map) and tap **Remove from visited**. The app asks you to confirm first, and tells you if its journal notes and photos will go with it. Removing places from My list or from one of your collections also asks first. Turn off double-tap in Settings if it keeps happening.
 
 **Back leaves the app.** It does so only from the first screen. From anywhere else, Back goes one screen back.
 

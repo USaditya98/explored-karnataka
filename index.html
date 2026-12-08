@@ -935,6 +935,17 @@ nav button span{font-size:10.5px}
 
 #bkDriveOpen{text-decoration:none;display:grid;place-items:center;text-align:center}
 #sgAdv{margin-top:14px}
+
+/* app-like movement */
+@keyframes slF{from{opacity:0;transform:translateX(36px)}}
+@keyframes slB{from{opacity:0;transform:translateX(-36px)}}
+body[data-dir=f] .view.on{animation:slF .3s var(--ease) backwards}
+body[data-dir=b] .view.on{animation:slB .3s var(--ease) backwards}
+.kx,#gd,#pp{animation:slF .3s var(--ease) backwards}
+.sth{display:flex;align-items:center;gap:10px;margin-bottom:6px}.sth h2{margin:0}
+.bk{width:40px;height:40px;border-radius:12px;border:0;background:var(--aci,var(--line));color:var(--act,var(--ink));display:grid;place-items:center;cursor:pointer;flex:none}
+.gmb svg{display:block}
+nav button{touch-action:manipulation}
 </style>
 </head>
 <body data-tab="mapV">
@@ -1065,7 +1076,7 @@ nav button span{font-size:10.5px}
     </div>
   </div></section>
   <section class="view" id="setV"><div class="pad">
-    <h2>Settings</h2>
+    <div class="sth"><button class="bk" id="setBack" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Settings</h2></div>
     <div class="inst" id="instCard" hidden></div>
     <h3 class="sh">Theme</h3>
     <p class="thn">Changes the header, buttons, tab bar, map colours, game and celebrations everywhere.</p>
@@ -1144,18 +1155,18 @@ nav button span{font-size:10.5px}
   <div class="gmr" id="gmR" hidden></div>
 </div>
 <div class="pp" id="pp" hidden role="dialog" aria-label="Passport">
-  <div class="pph"><button class="gmb" id="ppX" aria-label="Close passport">✕</button><b>My passport</b><span id="ppPg"></span><button class="btn sm" id="ppShare">Share page</button></div>
+  <div class="pph"><button class="gmb" id="ppX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>My passport</b><span id="ppPg"></span><button class="btn sm" id="ppShare">Share page</button></div>
   <div class="seg ppseg" id="ppMode"><button data-m="d" class="on">Districts</button><button data-m="t">Taluks</button><button data-m="f">Food</button></div>
   <div class="ppbook" id="ppBook"></div>
   <button class="btn sm pptaste" id="ppTaste" hidden>Tick dishes</button>
   <div class="ppnav"><button id="ppPrev" aria-label="Previous page">‹</button><div id="ppDots"></div><select id="ppJump" aria-label="Jump to a district" hidden></select><button id="ppNext" aria-label="Next page">›</button></div>
 </div>
 <div class="pp kx" id="kx" hidden role="dialog" aria-label="Explorer tools">
-  <div class="pph"><button class="gmb" id="kxX" aria-label="Close">✕</button><b id="kxT">Explorer type</b><span></span></div>
+  <div class="pph"><button class="gmb" id="kxX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="kxT">Explorer type</b><span></span></div>
   <div class="seg ppseg" id="kxTabs"><button data-k="tp">Plan</button><button data-k="wl">Wallet</button><button data-k="pk">Pack</button><button data-k="pm">Print</button><button data-k="he">Here</button><button data-k="tr">Trail</button><button data-k="of">Offline</button><button data-k="co">Compass</button><button data-k="hi">Hills</button><button data-k="ty">Type</button><button data-k="ma">Match</button><button data-k="di">Speak</button></div>
   <div class="kxb" id="kxB"></div>
 </div>
-<div class="pp kx" id="gd" hidden role="dialog" aria-label="User guide"><div class="pph"><button class="gmb" id="gdX" aria-label="Close">✕</button><b>User guide</b><span></span></div><iframe id="gdF" title="User guide"></iframe></div>
+<div class="pp kx" id="gd" hidden role="dialog" aria-label="User guide"><div class="pph"><button class="gmb" id="gdX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>User guide</b><span></span></div><iframe id="gdF" title="User guide"></iframe></div>
 <button class="trchip" id="trChip" hidden></button>
 <div class="toast" id="toast"></div>
 <div class="updbar" id="updBar" role="status" hidden><span>A new version of the app is ready.</span><button class="btn vi sm" id="updGo">Update</button><button class="btn ghost sm" id="updNo" aria-label="Not now">Later</button></div>
@@ -1449,7 +1460,8 @@ $('sheet').addEventListener('change',async e=>{
 const photoKeys=id=>{const v=V[id];return v?[...(v.ph?[id]:[]),...(v.g||[]).map(n=>id+'#'+n)]:[]};
 const unmark=u=>{const ks=photoKeys(u.id);delete V[u.id];save();[u.id,...ks].forEach(k=>PH.del(k).catch(()=>{}))};
 // removing a visit also removes its journal, so ask for a second tap when there is something to lose
-function sureRemove(b,id){const v=V[id];if(!(v.note||v.ph||v.g?.length)||b.dataset.sure)return true;b.dataset.sure=1;b.textContent='Tap again to delete journal too';return false}
+// removing a visited place always asks first, and says when its journal notes and photos go with it
+function sureRemove(u){const v=V[u.id]||{},j=v.note||v.ph||v.g?.length;return confirm('Remove '+(u.n?'"'+u.n+'"':'this place')+' from your visited places?'+(j?' Its journal notes and photos will be deleted too.':'')+' This cannot be undone.')}
 const markLbl=()=>PROOF?'Add photo &amp; mark visited':'Mark as visited';
 const proofTag=v=>v&&PROOF?(v.pf==='exif'?'<span class="badge pf">✓ Photo, location matches</span>':v.pf==='photo'?'<span class="badge pf">✓ Photo proof</span>':v.pf==='gps'||v.src==='gps'?'<span class="badge pf">✓ Tracked by GPS</span>':'<span class="badge">No photo proof</span>'):'';
 function setMode(m){mode=m;$('hint').classList.toggle('show',m)}
@@ -1517,7 +1529,7 @@ async function coords(u){
 }
 $('sheet').addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,u=sel;
-  if(a==='tog'){if(V[u.id]){if(!sureRemove(b,u.id))return;unmark(u);paint();open(u)}else needPhoto([u],()=>{paint();open(u)})}
+  if(a==='tog'){if(V[u.id]){if(!sureRemove(u))return;unmark(u);paint();open(u)}else needPhoto([u],()=>{paint();open(u)})}
   if(a==='zoom'){closeS();tab('mapV');fitB(u.b,isW(u)||isV(u)?2.2:1.6)}
   if(a==='coords')coords(u);
 });
@@ -1564,10 +1576,24 @@ async function goVisit(id){tab('mapV');
   const u=byId[id];fitB(u.b,isW(u)?2.2:1.6);open(u)}
 
 let PREVTAB='mapV';
-function tab(id){navTab(id);if(id!=='setV')PREVTAB=id;if(id==='homeV'){try{homeDraw()}catch(e){}}if(id==='foodV'){try{fdDraw()}catch(e){}}let nb=id;document.body.dataset.tab=id;try{if(id==='exV'&&XT==='game')nb='game'}catch(e){}   // the Game button is the Explore page's puzzle panel
+let LASTNB='';
+function tab(id){const pv=LASTNB;navTab(id);if(id!=='setV')PREVTAB=id;if(id==='homeV'){try{homeDraw()}catch(e){}}if(id==='foodV'){try{fdDraw()}catch(e){}}let nb=id;document.body.dataset.tab=id;try{if(id==='exV'&&XT==='game')nb='game'}catch(e){}   // the Game button is the Explore page's puzzle panel
+  if(pv!==nb)document.body.dataset.dir=navDir(pv,nb);LASTNB=nb;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===nb));document.body.dataset.tab=nb}
-document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){if(b.dataset.tab==='game'){exShow('game');tab('exV');$('exV').scrollTop=0;return}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){try{navigator.vibrate&&navigator.vibrate(6)}catch(x){}
+    const cv=document.querySelector('.view.on');if(b.classList.contains('on')&&cv&&cv.id!=='mapV'&&b.dataset.tab!=='game'){cv.scrollTo({top:0,behavior:'smooth'});return}
+    if(b.dataset.tab==='game'){exShow('game');tab('exV');$('exV').scrollTop=0;return}
     if(b.dataset.tab==='exV'&&XT==='game')exShow('for');tab(b.dataset.tab);if(b.dataset.tab==='exV')exShow();if(b.dataset.tab==='listV')vShow()}});
+// ----- app-like movement: slide direction follows the order of the bottom bar, and you can swipe between tabs -----
+const ORD=['homeV','mapV','exV','game','listV','badgeV'];
+function navDir(a,b){const i=ORD.indexOf(a),j=ORD.indexOf(b);if(i>-1&&j>-1)return j>=i?'f':'b';if(a==='setV'||a==='foodV')return 'b';return 'f'}
+(function(){let x0=0,y0=0,t0=0,ok=false;const main=document.querySelector('main');
+  const blocked=t=>{if(!t||!t.closest)return true;if(t.closest('input,textarea,select,.gal,.seg,.tw,table,.ppseg,[contenteditable],#ov,#kx,#pp,#gm,#gd,.lyr,.res,#selBar'))return true;
+    for(let n=t;n&&n!==main;n=n.parentElement){if(n.scrollWidth>n.clientWidth+4){const o=getComputedStyle(n).overflowX;if(o==='auto'||o==='scroll')return true}}return false};
+  main.addEventListener('touchstart',e=>{ok=false;if(e.touches.length!==1)return;const v=document.querySelector('.view.on');if(!v||v.id==='mapV')return;if($('ov').classList.contains('open')||blocked(e.target))return;ok=true;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+  main.addEventListener('touchend',e=>{if(!ok)return;ok=false;const c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2||Date.now()-t0>650)return;
+    const cur=document.querySelector('nav button.on'),i=ORD.indexOf(cur&&cur.dataset.tab),j=i+(dx<0?1:-1);if(i<0||j<0||j>=ORD.length)return;const b=document.querySelector('nav [data-tab="'+ORD[j]+'"]');if(b)b.click()},{passive:true});
+})();
 // ----- the phone's back button steps back one screen at a time instead of leaving the app -----
 const NAV=[];let NAVN=0,NAVB=0,NAVQ=[],NAVPOP=false,CURTAB='';
 const navAfter=fn=>{if(NAVB>0)NAVQ.push(fn);else fn()};
@@ -3858,7 +3884,7 @@ function info(u,kind){
 $('sheet').addEventListener('click',async e=>{const b=e.target.closest('[data-i]');if(!b)return;const u=$('sheet')._u,kind=$('sheet').dataset.kind;if(!u)return;
   const bb=u.b||(()=>{let b=[1e9,1e9,-1e9,-1e9];u.r.forEach(r=>r.forEach(([lo,la])=>{b=[Math.min(b[0],lo),Math.min(b[1],la),Math.max(b[2],lo),Math.max(b[3],la)]}));return b})();
   if(b.dataset.i==='zoom'||b.dataset.i==='hv'){closeS();tab('mapV');fitB(bb,1.4);if(b.dataset.i==='hv'){setMask(u.r);if(FILTER!=='V')setFilter('V')}}
-  if(b.dataset.i==='kwtog'){if(V[u.id]){if(!sureRemove(b,u.id))return;unmark(u);paint();info(u,kind)}else needPhoto([u],()=>{paint();info(u,kind)})}
+  if(b.dataset.i==='kwtog'){if(V[u.id]){if(!sureRemove(u))return;unmark(u);paint();info(u,kind)}else needPhoto([u],()=>{paint();info(u,kind)})}
   if(b.dataset.i==='gj'){const g={type:'Feature',properties:{name:u.n,kind},geometry:u.r.length>1?{type:'MultiPolygon',coordinates:u.r.map(r=>[r])}:{type:'Polygon',coordinates:[u.r[0]]}};try{await navigator.clipboard.writeText(JSON.stringify(g));toast('Boundary copied')}catch(err){toast('Copy blocked here')}}
 });
 const _labels=labels;labels=function(){_labels();if(MTN)drawPeaks();lazyLayers();drawNear();drawErM();drawTnM();drawRxM()};
@@ -4252,6 +4278,7 @@ function stDraw(){thDraw();stModeDraw();stLayDraw();instDraw();stStartDraw();
   for(const[id,key]of[['stFog','fog'],['stFogR','fogR'],['stPin','pin']])document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-ST[key])<.01));
   svg.style.setProperty('--fogo',ST.fog);bkStat();tripsDraw();
 }
+$('setBack').onclick=()=>tab(PREVTAB);
 $('setBtn').onclick=()=>{if($('setV').classList.contains('on')){tab(PREVTAB);return}tab('setV');stDraw()};
 $('stProof').onchange=e=>{ST.proof=PROOF=e.target.checked;stSave();toast(PROOF?'A photo is now needed to mark a place visited':'Marking a place visited is one tap again')};
 $('stDbl').onchange=e=>{ST.dbl=e.target.checked;stSave();toast(ST.dbl?'Double-tap a village or ward to mark it':'Double-tap marking is off')};
@@ -4268,7 +4295,7 @@ const wishSave=()=>{try{localStorage.setItem(WK,JSON.stringify([...WISH]))}catch
 const wid=(k,it)=>'p:'+pid(it);   // by place, so the same place starred in two collections is one entry
 const wished=(k,it)=>WISH.has(wid(k,it));
 const starBtn=(k,it)=>{const on=wished(k,it);return`<button class="star ${on?'on':''}" data-wish="${esc(wid(k,it))}" aria-pressed="${on}" aria-label="My list: ${esc(it.n)}" title="Add to or remove from My list">★</button>`};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-wish]');if(!b)return;const id=b.dataset.wish,on=!WISH.has(id);on?WISH.add(id):WISH.delete(id);wishSave();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wish]');if(!b)return;const id=b.dataset.wish,on=!WISH.has(id);if(!on&&!confirm('Remove this place from your list?'))return;on?WISH.add(id):WISH.delete(id);wishSave();
   document.querySelectorAll('[data-wish]').forEach(x=>{if(x.dataset.wish===id){x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)}});
   toast(on?'Added to your list':'Removed from your list');drawPins();if(XT==='wish')drawWish()});
 const allPlaces=(custom)=>[...UNIQ,...(custom?CUST.flatMap(c=>custRows(c).filter(r=>r.k.startsWith("u_"))):[])];
@@ -4529,7 +4556,7 @@ function bulk(a){
   if(a==='trip')return tripStart(rows);
   if(a==='list'){let n=0;rows.forEach(r=>{const id=wid(r.k,r.it);if(!WISH.has(id)){WISH.add(id);n++}});wishSave();drawPins();selReset();drawCols();toast(n?`${n} added to My list`:'They are already in My list');return}
   if(a==='col'){ccPick(rows.map(r=>r.k.startsWith('u_')?{...r.it}:wid(r.k,r.it)));return}
-  if(a==='rm'&&CV.cc){const idx=new Set(rows.map(r=>r.ci));CV.cc.items=CV.cc.items.filter((_,i)=>!idx.has(i));custSave();selReset();drawCols();toast(`${rows.length} removed from ${CV.cc.n}`)}
+  if(a==='rm'&&CV.cc){if(!confirm('Remove '+rows.length+' place'+(rows.length===1?'':'s')+' from '+CV.cc.n+'? The places stay in the app; only this collection changes.'))return;const idx=new Set(rows.map(r=>r.ci));CV.cc.items=CV.cc.items.filter((_,i)=>!idx.has(i));custSave();selReset();drawCols();toast(`${rows.length} removed from ${CV.cc.n}`)}
 }
 
 // --- creating, renaming and filling your own collections
