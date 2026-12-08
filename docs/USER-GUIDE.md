@@ -352,6 +352,8 @@ There are twelve ranks: Newcomer (level 1), Wanderer (100 points), Trailfinder (
 
 ### Rewards
 
+When you unlock something new, a red dot appears on the **Rewards** tab and the new items carry a **New** chip. Both go away once you have opened the Rewards list.
+
 **Rewards** (a row on Home, a tile in the Full layout, and the **See all rewards** button in the points sheet) lists everything you unlock, in four tabs. Each reward shows the level it needs and the points for it. Unlocked rewards have a **Use** button; locked ones show a bar with how many points you still need. The top of the screen shows the next reward.
 
 | Level | Points | Unlocks |

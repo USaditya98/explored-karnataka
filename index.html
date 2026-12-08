@@ -1039,6 +1039,17 @@ nav button{touch-action:manipulation}
   nav button[data-tab=mapV] svg{position:relative;top:-21px;stroke:#fff;opacity:1!important}
   nav button[data-tab=mapV].on svg{transform:scale(1.05)}
 }
+
+/* ---- UX pass 3: new-reward cues, pressed states, loading placeholders ---- */
+nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7px;left:calc(50% + 7px);width:10px;height:10px;border-radius:50%;background:#e5484d;border:2px solid var(--card)}
+.bklk button.nw{position:relative}.bklk button.nw b::after{top:10px;left:auto;right:12px;position:absolute}
+.rwnew{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:#e5484d;border-radius:99px;padding:2px 7px;vertical-align:middle;margin-left:4px}
+.hw,.item,.dist,.col,.hgsr,.bklk button,.stsec>summary,.exflt>summary,.btn{transition:transform .12s var(--ease),box-shadow .2s,background-color .2s}
+.hw:active,.item:active,.dist:active,.col:active,.hgsr:active,.bklk button:active,.stsec>summary:active,.exflt>summary:active{transform:scale(.985)}.btn:active{transform:scale(.97)}
+.sk{display:grid;gap:12px}.sk i{display:block;border-radius:10px;background:linear-gradient(90deg,var(--line) 25%,color-mix(in srgb,var(--line) 55%,var(--card)) 50%,var(--line) 75%);background-size:200% 100%;animation:skm 1.3s linear infinite}
+@keyframes skm{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.sk i{animation:none}}
+.hleg b small{opacity:.85}.hleg span{opacity:.92}
 </style>
 </head>
 <body data-tab="mapV">
@@ -1048,7 +1059,7 @@ nav button{touch-action:manipulation}
   <p class="sub" id="sub">Loading boundaries…</p>
 </header>
 <main>
-  <section class="view" id="homeV"><div class="pad"></div></section>
+  <section class="view" id="homeV"><div class="pad"><div class="sk" aria-hidden="true"><i style="height:16px;width:34%"></i><i style="height:34px;width:62%"></i><i style="height:200px;border-radius:20px"></i><i style="height:150px;border-radius:20px"></i><i style="height:96px;border-radius:20px"></i></div></div></section>
   <section class="view" id="foodV"><div class="pad"></div></section>
   <section class="view on" id="mapV">
     <svg id="map" xmlns="http://www.w3.org/2000/svg"><defs><filter id="softB" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="softBv" stdDeviation="0"/></filter><filter id="fogBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="fogB" stdDeviation="3"/></filter><clipPath id="elClip"></clipPath><filter id="elBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4"/></filter><pattern id="fogTex" width="256" height="256" patternUnits="userSpaceOnUse"><image id="fogTexI" width="256" height="256"/></pattern><mask id="fogM" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><rect x="-3000" y="-3000" width="6000" height="6000" fill="#fff"/><g id="fogH" fill="#000" filter="url(#fogBlur)"></g></mask></defs><g id="gT"></g><g id="gSh"></g><g id="gEr"></g><g id="gEl"></g><g id="gMt"></g><g id="gV"></g><g id="gFo"></g><g id="gRd"></g><g id="gB"></g><g id="gG"></g><g id="gH"></g><g id="gW"></g><g id="gKW"></g><g id="gTO"></g><g id="gD"></g><g id="gRx" style="pointer-events:none"></g><g id="gSt"></g><g id="gMask"></g><g id="gFog"><rect x="-3000" y="-3000" width="6000" height="6000" mask="url(#fogM)"/><rect class="ft" x="-3000" y="-3000" width="6000" height="6000" mask="url(#fogM)"/></g><g id="gPk"></g><g id="gTw"></g><g id="gPl"></g><g id="gNr"></g><g id="gEm"></g><g id="gTn"></g><g id="gRm" style="pointer-events:none"></g><g id="gTr"></g><g id="gL"></g><g id="gM"></g></svg>
@@ -5109,7 +5120,10 @@ var LVU={2:'water',3:'hills',4:'wildlife',5:'coast',6:'coffee',7:'heritage',8:'t
 var LVK='explored-ka-lvl';
 function thLvl(id){return +(Object.keys(LVU).find(k=>LVU[k]===id)||1)}
 function thName(id){return (KT.T.find(t=>t.id===id)||{n:id}).n}
-var PCM=null,PCT=0;function ptsCalc(fresh){if(!fresh&&PCM&&Date.now()-PCT<600)return PCM;PCM=ptsCalc0();PCT=Date.now();return PCM}
+var PCM=null,PCT=0;function ptsCalc(fresh){if(!fresh&&PCM&&Date.now()-PCT<600)return PCM;PCM=ptsCalc0();PCT=Date.now();try{rwDot(PCM.lv)}catch(e){}return PCM}
+// rewards you have unlocked but not looked at yet: a dot on the Rewards tab and a New chip in the list
+var RWSK='explored-ka-rwseen';function rwSeen(lv){if(!RWSK)return lv;let s=null;try{s=localStorage.getItem(RWSK)}catch(e){}if(s===null||isNaN(+s)){try{localStorage.setItem(RWSK,String(lv))}catch(e){}return lv}return +s}
+function rwDot(lv){const n=lv>rwSeen(lv)&&rewList().some(r=>r.lv>1&&r.lv>rwSeen(lv)&&r.lv<=lv);document.querySelectorAll('nav [data-tab=badgeV],.bklk [data-gl=rw]').forEach(b=>b.classList.toggle('nw',n))}
 function ptsCalc0(){
   let s;try{s=stats()}catch(e){s={vv:[],vw:[],vk:[],vt:new Set(),dists:new Set()}}
   let notes=0,photos=0;for(const k in V){const e=V[k];if(e&&e.note)notes++;if(e&&(e.ph||(e.g&&e.g.length)))photos++}
@@ -5192,12 +5206,12 @@ function rewDraw(tab){RTAB=tab||RTAB;const P=ptsCalc(),all=rewList(),got=all.fil
   $('rwTabs').innerHTML=Object.entries(RW_KIND).map(([k,l])=>{const t=all.filter(r=>r.k===k);return`<button data-rt="${k}" class="${k===RTAB?'on':''}">${l} <small>${t.filter(r=>P.lv>=r.lv).length}/${t.length}</small></button>`}).join('');
   const cur=RTAB==='theme'?KT.id():rewCur(RTAB),hint={theme:'Recolours the whole app.',stamp:'Changes the ink on your Passport stamps.',frame:'Draws a frame on the progress card you share. Open Share my map on Visited or Badges to see it.',fog:'Changes the colour of the fog on the map. Turn on Fog in the map layers to see it.'}[RTAB];
   $('rwB').innerHTML=`<p class="muted">${hint}</p>`+all.filter(r=>r.k===RTAB).map(r=>{const ok=P.lv>=r.lv||(r.k==='theme'&&r.id===KT.id()),on=r.id===cur,need=LVL[r.lv-1][0],have=Math.min(P.total,need);
-    return`<div class="rwi ${ok?'':'lk'} ${on?'on':''}">${rewPrev(r)}<span class="rwt"><b>${esc(r.n)}</b><small>${esc(r.d)}</small><small class="rwr">${ok?(r.lv<=1?'Free from the start':'Unlocked at level '+r.lv):`Level ${r.lv} · ${LVL[r.lv-1][1]} · ${need.toLocaleString()} pts`}</small>${ok?'':`<div class="pb"><i style="width:${(have/need*100).toFixed(1)}%"></i></div><small class="rwr">${(need-P.total).toLocaleString()} pts to go</small>`}</span>${ok?(on?'<span class="rwon">In use</span>':`<button class="btn vi sm" data-rw="${r.k}:${r.id}">Use</button>`):'<span class="rwlk" aria-label="Locked">Locked</span>'}</div>`}).join('')}
+    return`<div class="rwi ${ok?'':'lk'} ${on?'on':''}">${rewPrev(r)}<span class="rwt"><b>${esc(r.n)}${ok&&r.lv>1&&r.lv>rwSeen(P.lv)?' <em class="rwnew">New</em>':''}</b><small>${esc(r.d)}</small><small class="rwr">${ok?(r.lv<=1?'Free from the start':'Unlocked at level '+r.lv):`Level ${r.lv} · ${LVL[r.lv-1][1]} · ${need.toLocaleString()} pts`}</small>${ok?'':`<div class="pb"><i style="width:${(have/need*100).toFixed(1)}%"></i></div><small class="rwr">${(need-P.total).toLocaleString()} pts to go</small>`}</span>${ok?(on?'<span class="rwon">In use</span>':`<button class="btn vi sm" data-rw="${r.k}:${r.id}">Use</button>`):'<span class="rwlk" aria-label="Locked">Locked</span>'}</div>`}).join('')}
 function rewUse(k,id){const r=rewList().find(x=>x.k===k&&x.id===id);if(!r)return;if(!(ptsCalc().lv>=r.lv||(k==='theme'&&id===KT.id()))){toast('Reach level '+r.lv+' to unlock '+r.n);return}
   if(k==='theme'){KT.set(id);try{thDraw();homeDraw()}catch(e){}}else{RSEL[k]=id;rewSave();if(k==='fog')rewFog()}
   rewDraw();toast(r.n+' in use')}
 function rewOpen(t){if(!D.length){toast('The map is still loading');return}if($('rw').hidden)navOpen('rw',()=>rewClose(true));$('rw').hidden=false;rewDraw(t)}
-function rewClose(fp){if(!$('rw').hidden)navClose('rw',fp===true);$('rw').hidden=true}
+function rewClose(fp){if(!$('rw').hidden){navClose('rw',fp===true);try{localStorage.setItem(RWSK,String(ptsCalc().lv));rwDot(ptsCalc().lv)}catch(e){}}$('rw').hidden=true}
 $('rwX').onclick=()=>rewClose();
 $('rwTabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(b)rewDraw(b.dataset.rt)});
 $('rwB').addEventListener('click',e=>{const b=e.target.closest('[data-rw]');if(b){const[k,id]=b.dataset.rw.split(':');rewUse(k,id)}});
