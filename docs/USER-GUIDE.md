@@ -146,6 +146,7 @@ The **User guide** (a row at the bottom of Home, and **Settings > Help**) opens 
 - Finished tutorials show a tick, so you can see what is left. Your progress is saved and included in backups.
 - Each Explorer tool (Plan, Wallet, Pack and so on) has a **?** button in its top bar that starts the tutorial for that tool.
 - The first time you open the app with no places marked, it offers the **Welcome tour** once.
+- Every tutorial has its own small illustration, on its step card and in the Tutorials list.
 - Tutorials are part of the app itself, so they work with no internet.
 
 There are 26 tutorials in six groups:
@@ -345,6 +346,8 @@ Everything you do earns points. The card under the ring on Home shows your **lev
 | Dish tried (Taste of Karnataka) | 5 each, plus 50 for finishing a district |
 | Puzzle solved | 5 each, plus 10 for each day of your best daily streak |
 | Tutorial finished | 20 each |
+
+Each rank has its own emblem, a round badge that gets richer as you climb (one ring at the start, three rings and a ring of dots from level 9, and a glowing gold edge at level 12). It shows on the level card, in the points sheet, in Rewards and in the level-up celebration.
 
 There are twelve ranks: Newcomer (level 1), Wanderer (100 points), Trailfinder (300), Pathfinder (700), Ranger (1,300), Voyager (2,200), Trailblazer (3,500), Pioneer (5,500), Explorer (8,000), Cartographer (11,500), Karnataka scholar (16,000) and Legend (22,000). Reaching a new level gets a full-screen celebration.
 

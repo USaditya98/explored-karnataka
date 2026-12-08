@@ -952,6 +952,19 @@ nav button{touch-action:manipulation}
 .ptsh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 10px}.ptsl{font:800 12px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--vi)}.ptsh b{font:800 24px Outfit}.ptsh span{color:var(--mute)}
 .ptsr{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:9px 2px}.ptsr span{flex:1}.ptsr b{display:block;font-size:14px}.ptsr small{color:var(--mute);font-size:12px}.ptsr em{font-style:normal;font-weight:700}.ptsr.ok b{color:var(--vi)}
 .thgrid .lk{opacity:.5}
+/* illustrations */
+.ill{flex:none;display:block}.ill .bg{fill:color-mix(in srgb,var(--g1) 14%,transparent)}.ill .a{fill:light-dark(var(--g1),var(--g2))}.ill .b{fill:light-dark(var(--g2),color-mix(in srgb,var(--g2),#fff 32%))}.ill .c{fill:var(--gl)}.ill .w{fill:#fff}.ill .ws{stroke:light-dark(var(--g1),var(--g2));stroke-width:2}.ill .n{fill:color-mix(in srgb,var(--g1) 22%,#fff)}
+.ill .kb,.emb .kb{fill:none;stroke:light-dark(var(--g2),color-mix(in srgb,var(--g2),#fff 32%));stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.ill .kw,.emb .kw{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ill .kc{fill:none;stroke:color-mix(in srgb,var(--gl) 72%,#a86a00);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.emb .kc{fill:none;stroke:var(--gl);stroke-linecap:round}
+.emb{flex:none;display:block}.emb .ea{fill:var(--g1)}.emb .c{fill:var(--gl)}.emb .w{fill:#fff}.emb .a{fill:var(--g1)}.emg{filter:drop-shadow(0 0 5px rgba(246,214,117,.9))}
+.emp{display:flex;align-items:center;gap:14px;padding:8px 0}.emp>div{flex:1;min-width:0}.emp p{margin:0}
+.hlvr{display:flex;align-items:center;gap:12px}.hlvm{flex:1;min-width:0}
+.ptsh{display:flex!important;align-items:center;gap:14px;margin:8px 0 10px}.ptsh>div{display:flex;flex-direction:column}.ptsh>div b{font:800 24px Outfit}
+.ptsr .emb{margin-right:2px}.ptsr:not(.ok) .emb{filter:grayscale(1);opacity:.4}
+.rwsvg{display:block;border-radius:12px;flex:none}.rwth{position:relative;display:block;width:64px;height:64px;border-radius:12px;overflow:hidden;flex:none}
+.rwi.lk .rwth,.rwi.lk .rwsvg{filter:grayscale(.85);opacity:.55}
+.tuc{display:flex;gap:12px;align-items:flex-start}.tuc .tut{flex:1;min-width:0}#tuI{flex:none}#tuI:empty{display:none}
+.tuk2{position:relative;flex:none;width:40px;height:40px}.tudn{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:var(--vi);color:#fff;font:700 10px/16px Inter;text-align:center;font-style:normal}
 /* rewards */
 #rwSum{padding:4px 14px 0;width:100%;max-width:560px}.rwsm{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.rwsm small{display:block;margin-top:7px;color:var(--mute);font-size:12px}
 #rwTabs{display:grid!important;grid-template-columns:repeat(4,1fr)!important;margin:10px 14px 0}#rwTabs button small{opacity:.7;font-size:10.5px}
@@ -1202,7 +1215,7 @@ nav button{touch-action:manipulation}
 </div>
 <div class="pp kx" id="gd" hidden role="dialog" aria-label="User guide"><div class="pph"><button class="gmb" id="gdX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>User guide</b><span></span></div><iframe id="gdF" title="User guide"></iframe></div>
 <div class="pp kx" id="rw" hidden role="dialog" aria-label="Rewards"><div class="pph"><button class="gmb" id="rwX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Rewards</b><span></span></div><div id="rwSum"></div><div class="seg ppseg" id="rwTabs"></div><div class="kxb" id="rwB"></div></div>
-<div id="tu" hidden role="dialog" aria-label="Tutorial"><div id="tuRing"></div><div id="tuCard"><div class="tuc"><small id="tuT"></small><b id="tuH"></b><p id="tuB"></p></div><div class="tub"><button id="tuSkip" class="btn ghost">Skip</button><span id="tuN"></span><button id="tuPrev" class="btn ghost">Back</button><button id="tuNext" class="btn vi">Next</button></div></div></div>
+<div id="tu" hidden role="dialog" aria-label="Tutorial"><div id="tuRing"></div><div id="tuCard"><div class="tuc"><div id="tuI"></div><div class="tut"><small id="tuT"></small><b id="tuH"></b><p id="tuB"></p></div></div><div class="tub"><button id="tuSkip" class="btn ghost">Skip</button><span id="tuN"></span><button id="tuPrev" class="btn ghost">Back</button><button id="tuNext" class="btn vi">Next</button></div></div></div>
 <button class="trchip" id="trChip" hidden></button>
 <div class="toast" id="toast"></div>
 <div class="updbar" id="updBar" role="status" hidden><span>A new version of the app is ready.</span><button class="btn vi sm" id="updGo">Update</button><button class="btn ghost sm" id="updNo" aria-label="Not now">Later</button></div>
@@ -1211,6 +1224,68 @@ nav button{touch-action:manipulation}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
+function ilStar(cx,cy,R,r,n){let d='';for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,q=i%2?r:R;d+=(i?'L':'M')+(cx+Math.cos(a)*q).toFixed(1)+' '+(cy+Math.sin(a)*q).toFixed(1)}return d+'Z'}
+var ILL={
+ welcome:'<path class="a" d="M10 44 22 39 34 44 46 39 54 43V55L46 51 34 56 22 51 10 56Z"/><path class="kw" d="M22 39V51M34 44V56M46 39V51"/><path class="kb" d="M32 40V12"/><path class="c" d="M32 12h15l-4 5.5 4 5.5H32z"/>',
+ around:'<rect class="a" x="22" y="10" width="20" height="42" rx="6"/><rect class="w" x="25" y="16" width="14" height="28" rx="2"/><circle class="c" cx="32" cy="48" r="2"/><path class="kb" d="M8 30h9M12 25l-5 5 5 5M56 30h-9M52 25l5 5-5 5"/>',
+ map:'<path class="a" d="M32 12 54 23 32 34 10 23Z"/><path class="kb" d="M10 31 32 42 54 31"/><path class="kc" d="M10 39 32 50 54 39"/>',
+ mark:'<path class="a" d="M32 8c-9 0-15 6-15 14 0 11 15 27 15 27s15-16 15-27C47 14 41 8 32 8z"/><circle class="w" cx="32" cy="22" r="8"/><path class="kb" d="M28 22l3 3 5-6"/><ellipse class="n" cx="32" cy="55" rx="12" ry="3"/>',
+ fog:'<circle class="c" cx="44" cy="22" r="9"/><path class="n" d="M12 48a9 9 0 0 1 3-17 13 13 0 0 1 25-3 10 10 0 0 1 4 20z"/><path class="kb" d="M14 54h38M20 59h26"/>',
+ explore:'<rect class="b" x="30" y="10" width="4" height="46" rx="2"/><path class="a" d="M34 14h15l5 5-5 5H34z"/><path class="c" d="M30 29H15l-5 5 5 5h15z"/><ellipse class="n" cx="32" cy="57" rx="13" ry="2.5"/>',
+ collections:'<rect class="b" x="11" y="17" width="26" height="34" rx="4" transform="rotate(-10 24 34)"/><rect class="c" x="27" y="17" width="26" height="34" rx="4" transform="rotate(10 40 34)"/><rect class="a" x="19" y="13" width="26" height="36" rx="4"/><circle class="w" cx="32" cy="26" r="5"/><path class="kw" d="M24 38h16M26 43h12"/>',
+ game:'<path class="a" d="M14 20H26A5 5 0 1 1 36 20H50V32A5 5 0 1 1 50 42V54H36A5 5 0 1 0 26 54H14V42A5 5 0 1 0 14 32Z"/><circle class="c" cx="32" cy="37" r="4"/>',
+ visited:'<ellipse class="a" cx="23" cy="40" rx="7" ry="11" transform="rotate(-10 23 40)"/><circle class="a" cx="17" cy="26" r="2.6"/><circle class="a" cx="23" cy="24" r="2.6"/><circle class="a" cx="29" cy="25" r="2.6"/><ellipse class="b" cx="42" cy="30" rx="7" ry="11" transform="rotate(10 42 30)"/><circle class="b" cx="36" cy="16" r="2.6"/><circle class="b" cx="42" cy="14" r="2.6"/><circle class="b" cx="48" cy="16" r="2.6"/>',
+ passport:'<rect class="a" x="15" y="8" width="34" height="46" rx="4"/><circle class="kc" cx="32" cy="27" r="10"/><path class="kc" d="M24 27h16M32 18v18"/><rect class="c" x="23" y="43" width="18" height="3.5" rx="1.75"/>',
+ badges:'<path class="b" d="M21 6h9l5 16h-9zM43 6h-9l-5 16h9z"/><circle class="c" cx="32" cy="39" r="16"/><circle class="a" cx="32" cy="39" r="11"/><path class="w" d="'+ilStar(32,39,7.5,3.2,5)+'"/>',
+ points:'<rect class="b" x="13" y="38" width="10" height="16" rx="2.5"/><rect class="a" x="27" y="30" width="10" height="24" rx="2.5"/><rect class="c" x="41" y="20" width="10" height="34" rx="2.5"/><path class="kb" d="M12 22 24 14 32 18 46 8M40 8h6v6"/>',
+ rewards:'<rect class="a" x="12" y="30" width="40" height="24" rx="3"/><rect class="b" x="9" y="23" width="46" height="10" rx="3"/><rect class="c" x="29" y="23" width="6" height="31"/><path class="kc" d="M32 22C23 21 21 12 26 11c5-1 6 7 6 11ZM32 22c9-1 11-10 6-11-5-1-6 7-6 11Z"/>',
+ taste:'<path class="kc" d="M23 26c-3-4 3-6 0-11M32 26c-3-4 3-6 0-11M41 26c-3-4 3-6 0-11"/><path class="a" d="M10 31H54A22 22 0 0 1 10 31Z"/><rect class="b" x="22" y="52" width="20" height="5" rx="2.5"/>',
+ plan:'<path class="kb" stroke-dasharray="2 5" d="M14 49C27 49 19 31 32 31S37 15 50 15"/><circle class="a" cx="14" cy="49" r="6.5"/><circle class="b" cx="32" cy="31" r="4.5"/><circle class="c" cx="50" cy="15" r="6.5"/>',
+ wallet:'<path class="kc" d="M16 22 42 14"/><rect class="a" x="10" y="21" width="44" height="31" rx="7"/><rect class="b" x="37" y="31" width="17" height="12" rx="5"/><circle class="w" cx="45" cy="37" r="2.6"/>',
+ pack:'<path class="kb" d="M25 17V12a7 7 0 0 1 14 0v5"/><rect class="a" x="15" y="16" width="34" height="38" rx="11"/><rect class="b" x="20" y="34" width="24" height="15" rx="5"/><path class="kc" d="M22 26h20"/>',
+ print:'<rect class="w ws" x="19" y="8" width="26" height="22" rx="2"/><path class="kb" d="M24 15h16M24 20h10"/><rect class="a" x="9" y="27" width="46" height="21" rx="6"/><rect class="w ws" x="19" y="40" width="26" height="16" rx="2"/><circle class="c" cx="47" cy="34" r="2.6"/>',
+ here:'<path class="kc" d="M14 23a26 26 0 0 1 36 0M20 29a17 17 0 0 1 24 0"/><path class="a" d="M32 24c-6 0-10 4-10 9 0 8 10 19 10 19s10-11 10-19c0-5-4-9-10-9z"/><circle class="w" cx="32" cy="33" r="4"/>',
+ trail:'<path class="b" d="M5 53 24 21l11 19 8-12 16 25z"/><path class="w" d="M24 21l5 8-5-2-4 3z"/><path class="kc" d="M30 54c0-7 9-6 9-14"/>',
+ offline:'<path class="kb" d="M10 27a31 31 0 0 1 44 0M17 35a21 21 0 0 1 30 0M24 43a11 11 0 0 1 16 0"/><circle class="a" cx="32" cy="50" r="3.5"/><path class="kc" d="M12 12 52 56" style="stroke-width:4.5"/>',
+ compass:'<circle class="a" cx="32" cy="32" r="23"/><circle class="kw" cx="32" cy="32" r="18"/><path class="c" d="M32 15l6 17H26z"/><path class="w" d="M32 49l-6-17h12z"/><circle class="b" cx="32" cy="32" r="3"/>',
+ type:'<circle class="a" cx="30" cy="22" r="10"/><path class="b" d="M10 56c0-12 9-19 20-19s20 7 20 19z"/><path class="c" d="'+ilStar(48,14,9,4,5)+'"/>',
+ speak:'<path class="a" d="M10 12h32a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H27l-9 8v-8h-8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z"/><circle class="w" cx="16" cy="23" r="2.2"/><circle class="w" cx="26" cy="23" r="2.2"/><circle class="w" cx="36" cy="23" r="2.2"/><path class="c" d="M34 32h18a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-3v7l-8-7H34a4 4 0 0 1-4-4V36a4 4 0 0 1 4-4z" style="opacity:.95"/>',
+ backup:'<path class="a" d="M17 47a10 10 0 0 1 0-20 14 14 0 0 1 27-3 11 11 0 0 1-1 23z"/><path class="kw" d="M32 43V30M26 35l6-6 6 6"/><path class="kc" d="M20 55h24"/>',
+ themes:'<path class="a" d="M32 9C18 9 8 19 8 32s10 23 23 23c4 0 6-3 4-6-2-3 0-6 4-6h8c6 0 10-4 10-10C57 19 47 9 32 9z"/><circle class="c" cx="20" cy="29" r="4"/><circle class="w" cx="30" cy="19" r="4"/><circle class="b" cx="43" cy="22" r="4"/><circle class="n" cx="19" cy="41" r="3.4"/>',
+ star:'<path class="c" d="'+ilStar(32,33,23,10,5)+'"/><path class="kb" d="'+ilStar(32,33,23,10,5)+'" style="stroke-width:2"/>',
+ book:'<path class="a" d="M8 15c9-2 17-1 24 5v34c-7-6-15-7-24-5z"/><path class="b" d="M56 15c-9-2-17-1-24 5v34c7-6 15-7 24-5z"/><path class="kw" d="M14 26c4-1 9-1 13 1M14 34c4-1 9-1 13 1M37 27c4-2 9-2 13-1M37 35c4-2 9-2 13-1"/>',
+ trip:'<path class="kb" stroke-dasharray="2 5" d="M12 50C25 50 17 32 30 32S35 16 52 14"/><circle class="a" cx="12" cy="50" r="6"/><path class="c" d="M52 6c-5 0-8 3-8 7 0 6 8 14 8 14s8-8 8-14c0-4-3-7-8-7z"/><circle class="w" cx="52" cy="13" r="2.6"/>'
+};
+// the same set, drawn in white for the rank emblems
+var EMB={
+ 1:'<path class="kw" d="M32 45V30"/><path class="w" d="M32 33c-9 0-11-8-11-11 9 0 11 4 11 11zM32 31c0-7 5-11 12-11 0 8-5 11-12 11z"/>',
+ 2:'<ellipse class="w" cx="26" cy="37" rx="5" ry="8" transform="rotate(-10 26 37)"/><ellipse class="w" cx="38" cy="28" rx="5" ry="8" transform="rotate(10 38 28)"/>',
+ 3:'<rect class="w" x="30.5" y="17" width="3" height="28"/><path class="w" d="M33.5 19h11l3 3.5-3 3.5h-11z"/><path class="w" d="M30.5 29h-11l-3 3.5 3 3.5h11z"/>',
+ 4:'<circle class="kw" cx="32" cy="32" r="12"/><path class="c" d="M32 22l4 10-4 2-4-2z"/><path class="w" d="M32 42l-4-10 4-2 4 2z"/>',
+ 5:'<path class="w" d="M15 45 32 19 49 45z"/><path class="a" d="M32 30l-6 15h12z"/>',
+ 6:'<path class="w" d="M13 45 26 23l6 10 7-9 12 21z"/><path class="c" d="M26 23l3.5 6-3.5-1.5-3.5 2.5z"/>',
+ 7:'<path class="kw" d="M25 46V18"/><path class="c" d="M25 18h20l-5.5 7 5.5 7H25z"/>',
+ 8:'<path class="w" d="'+ilStar(32,32,15,6.5,5)+'"/>',
+ 9:'<path class="w" d="M16 22 26 18 38 22 48 18V43L38 47 26 43 16 47Z"/><path class="kb" d="M26 18V43M38 22V47"/>',
+ 10:'<circle class="kw" cx="32" cy="32" r="13"/><path class="kw" d="M19 32h26M32 19c-7 7-7 19 0 26M32 19c7 7 7 19 0 26"/>',
+ 11:'<path class="w" d="M16 22c6-1 11-1 16 3v21c-5-3-10-4-16-3zM48 22c-6-1-11-1-16 3v21c5-3 10-4 16-3z"/>',
+ 12:'<path class="c" d="M15 44 18 22l9 9 5-13 5 13 9-9 3 22z"/><rect class="c" x="15" y="46" width="34" height="4.5" rx="2.2"/>'
+};
+function ill(n,s){return`<svg class="ill" viewBox="0 0 64 64" width="${s||56}" height="${s||56}" aria-hidden="true" focusable="false"><circle class="bg" cx="32" cy="32" r="30"/>${ILL[n]||''}</svg>`}
+function emblem(lv,s){lv=Math.max(1,Math.min(12,lv||1));const rings=lv<4?1:lv<8?2:3,dots=lv>=9?Array.from({length:8},(_,k)=>{const a=k*Math.PI/4;return`<circle class="c" cx="${(32+Math.cos(a)*29).toFixed(1)}" cy="${(32+Math.sin(a)*29).toFixed(1)}" r="2.2"/>`}).join(''):'';
+  return`<svg class="emb${lv>=12?' emg':''}" viewBox="0 0 64 64" width="${s||48}" height="${s||48}" aria-hidden="true" focusable="false"><circle class="ea" cx="32" cy="32" r="29"/><circle class="kc" cx="32" cy="32" r="26.5" style="stroke-width:2"/>${rings>1?'<circle class="kc" cx="32" cy="32" r="23" style="stroke-width:1.2;opacity:.7"/>':''}${rings>2?'<circle class="kc" cx="32" cy="32" r="20" style="stroke-width:1;opacity:.5"/>':''}${dots}${EMB[lv]||''}</svg>`}
+function emp(n,html){return`<div class="emp">${ill(n,92)}<div>${html}</div></div>`}
+// reward previews
+function stampPrev(ink){const c=ink[0],c2=ink[1]||ink[0];return`<svg class="rwsvg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f7f0dd"/><g transform="rotate(-12 32 32)"><circle cx="32" cy="32" r="22" fill="none" stroke="${c}" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="none" stroke="${c2}" stroke-width="1.4" stroke-dasharray="2 2.5"/><path d="${ilStar(32,32,9,4,5)}" fill="${c}"/><path d="M19 48h26" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/></g></svg>`}
+function framePrev(id){const g='#b8860b',col={line:'var(--g1)',double:'var(--g1)',gold:g,corners:'var(--g1)',royal:g,legend:g}[id],hd='<rect x="8" y="6" width="48" height="14" rx="2" fill="var(--g1)"/><rect x="12" y="10" width="20" height="3" rx="1.5" fill="#fff"/>',mp='<path d="M20 28 36 25 46 33 42 47 28 50 18 40z" fill="#d9d2e4" stroke="#9a90ab" stroke-width="1.2"/>';
+  let f='';if(id==='line')f=`<rect x="4" y="3" width="56" height="58" fill="none" stroke="${col}" stroke-width="2"/>`;
+  else if(id==='double')f=`<rect x="3" y="2" width="58" height="60" fill="none" stroke="${col}" stroke-width="2"/><rect x="7" y="6" width="50" height="52" fill="none" stroke="var(--g2)" stroke-width="1"/>`;
+  else if(id==='gold')f=`<rect x="4" y="3" width="56" height="58" fill="none" stroke="${g}" stroke-width="3.5"/><rect x="8" y="7" width="48" height="50" fill="none" stroke="${g}" stroke-width="1"/>`;
+  else if(id==='corners')f=`<rect x="6" y="5" width="52" height="54" fill="none" stroke="var(--g2)" stroke-width="1"/><path d="M3 18V3h15M61 18V3H46M3 46v15h15M61 46v15H46" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;
+  else if(id==='royal'||id==='legend')f=`<rect x="4" y="3" width="56" height="58" fill="none" stroke="${g}" stroke-width="3"/><rect x="8" y="7" width="48" height="50" fill="none" stroke="${g}" stroke-width="1"/><path d="M3 18V3h15M61 18V3H46M3 46v15h15M61 46v15H46" fill="none" stroke="${g}" stroke-width="4" stroke-linecap="round"/>${[[4,3],[60,3],[4,61],[60,61]].map(([a,b])=>`<path d="M${a} ${b-4}l4 4-4 4-4-4z" fill="#fff7d6" stroke="${g}"/>`).join('')}`;
+  return`<svg class="rwsvg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f4f8f6"/>${hd}${mp}${f}${id==='legend'?`<path d="${ilStar(32,56,5,2.2,5)}" fill="${g}"/>`:''}</svg>`}
+function fogPrev(c,id){return`<svg class="rwsvg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><defs><radialGradient id="fg-${id}"><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="fm-${id}"><rect width="64" height="64" fill="#fff"/><circle cx="26" cy="30" r="16" fill="url(#fg-${id})"/></mask></defs><rect width="64" height="64" rx="12" fill="#e9e4f1"/><path d="M14 20 30 12 48 18 52 36 44 52 26 54 12 40z" fill="#cfc6dd" stroke="#9a90ab" stroke-width="1.5"/><rect width="64" height="64" rx="12" fill="${c}" mask="url(#fm-${id})" opacity=".92"/></svg>`}
 let LANG='en';try{LANG=localStorage.getItem('explored-ka-lang')||'en'}catch(e){}
 const nm=u=>!u?'':LANG==='kn'&&u.k?u.k:u.n;
 const alt=u=>!u?'':LANG==='kn'?u.n:(u.k||'');
@@ -1334,7 +1409,7 @@ function paint(){
   $('sA').textContent=ak;$('sD').textContent=s.dists.size+'/31';$('sT').textContent=s.vt.size+'/234';$('sW').textContent=s.vw.length+'/243';$('sV').textContent=s.vv.length+'/30,416';$('sPop').textContent=s.pop.toLocaleString();try{ppCardDraw()}catch(e){}
   const rows=s.ids.map(i=>i[0]==='v'?{id:i,n:V[i].n,a:V[i].a,vil:1}:i[0]==='k'?{id:i,n:V[i].n,a:V[i].a,kw:1,town:V[i].town}:byId[i]).sort((x,y)=>V[y.id].t-V[x.id].t);
   let lastD='';
-  const listHtml=rows.length?rows.map(u=>{const dd=new Date(V[u.id].t).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'long',year:'numeric'}),hd=dd!==lastD?`<h4 class="day">${esc(dd)}</h4>`:'';lastD=dd;return hd+`<button class="item" data-id="${u.id}">${V[u.id].ph?`<img class="sw" data-ph="${u.id}" alt="">`:'<span class="sw"></span>'}<span class="m"><b>${esc(u.vil?(LANG==='kn'&&V[u.id].k?V[u.id].k:u.n):nm(u))}${V[u.id].src==='gps'?'<span class="gps">GPS</span>':''}</b><small>${u.kw?'Ward '+esc(V[u.id].no||'')+' · '+esc(u.town||'')+' town':u.vil?'Village · '+esc(nm(byId[V[u.id].tk]))+' taluk':isW(u)?'Bengaluru ward':'Taluk · '+esc(u.dt)}${V[u.id].note?' · '+esc(V[u.id].note.slice(0,40)):''}</small></span><span class="a">${fa(u.a)}</span></button>`}).join(''):'<p class="muted">Nothing yet. Search a taluk like “Mysuru”, an area like “HSR”, or tap “I was here”.</p>';
+  const listHtml=rows.length?rows.map(u=>{const dd=new Date(V[u.id].t).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'long',year:'numeric'}),hd=dd!==lastD?`<h4 class="day">${esc(dd)}</h4>`:'';lastD=dd;return hd+`<button class="item" data-id="${u.id}">${V[u.id].ph?`<img class="sw" data-ph="${u.id}" alt="">`:'<span class="sw"></span>'}<span class="m"><b>${esc(u.vil?(LANG==='kn'&&V[u.id].k?V[u.id].k:u.n):nm(u))}${V[u.id].src==='gps'?'<span class="gps">GPS</span>':''}</b><small>${u.kw?'Ward '+esc(V[u.id].no||'')+' · '+esc(u.town||'')+' town':u.vil?'Village · '+esc(nm(byId[V[u.id].tk]))+' taluk':isW(u)?'Bengaluru ward':'Taluk · '+esc(u.dt)}${V[u.id].note?' · '+esc(V[u.id].note.slice(0,40)):''}</small></span><span class="a">${fa(u.a)}</span></button>`}).join(''):emp('visited','<p class="muted">Nothing yet. Search a taluk like “Mysuru”, an area like “HSR”, or tap “I was here”.</p>');
   if(listHtml!==paint.lh){paint.lh=listHtml;   // redraw the Visited list only when it really changed (paint runs often)
     $('list').innerHTML=listHtml;
     document.querySelectorAll('#list img[data-ph]').forEach(i=>PH.get(i.dataset.ph).then(s=>{if(s)i.src=s}).catch(()=>{}))}
@@ -3237,7 +3312,7 @@ function kxDrawPlan(){const B=$('kxB'),plan=tpPlan(),towns=TWN.filter(t=>t.rank>
   ${plan.days.map((d,di)=>`<div class="kxc"><b>Day ${di+1}</b><small class="kxm">about ${tpH(d.drive)} driving${d.drive>TP.maxH?' · longer than your limit, so consider a stop on the way':''}</small><ul class="kxl tpd">${d.legs.map(l=>{const it=l.to.it,ix=it?TP.stops.indexOf(pid(it)):-1,ok=it?tpOk(it,TP.month):null;return`<li><div><b>${l.to.back?'Back to ':''}${esc(l.to.n)}</b><small>${it?esc(placeWhere(it))+' · ':''}about ${Math.round(l.km)} km, ${tpH(l.h)}${ok===false?' · <span class="tpbad">not ideal in '+TMN[TP.month]+'</span>':ok===true?' · good in '+TMN[TP.month]:''}</small></div>${it?`<span class="tpc"><button data-up="${ix}" aria-label="Move up"${ix<=0?' disabled':''}>▲</button><button data-dn="${ix}" aria-label="Move down"${ix>=TP.stops.length-1?' disabled':''}>▼</button><button data-rm="${ix}" aria-label="Remove">✕</button></span>`:''}</li>`}).join('')}</ul></div>`).join('')}
   <div class="kxrow"><button class="btn vi" id="tpOrd">Order for the shortest route</button><button class="btn" id="tpShare">Share plan</button></div>
   <div class="kxrow"><button class="btn" id="tpPack">Packing list</button><button class="btn" id="tpClr">Clear trip</button></div>
-  <div class="kxrow"><button class="btn vi" id="tpPrint">Printable route map</button><button class="btn" id="tpOff">Offline check</button></div>`:'<p class="kxfn">No stops yet. Search above, or tap "Unexplored, near the start".</p>'}
+  <div class="kxrow"><button class="btn vi" id="tpPrint">Printable route map</button><button class="btn" id="tpOff">Offline check</button></div>`:emp('plan','<p class="kxfn">No stops yet. Search above, or tap "Unexplored, near the start".</p>')}
   <p class="kxfn">Estimates only. Road distance is guessed at 1.35 times the straight line, and real time depends on traffic, road works, ghats and weather. Check opening hours, permits and the route before you leave. Stops marked "not ideal" are outside the best months in the app's notes.</p>`;
   const set=(id,fn)=>{$(id).onchange=()=>{fn();tpSave();kxDrawPlan()}};
   $('tpName').oninput=()=>{TP.name=$('tpName').value.slice(0,30)||'My trip';tpSave()};
@@ -3555,7 +3630,7 @@ function tlMap(t){const p=t.p,k=Math.cos(p.reduce((a,q)=>a+q[1],0)/p.length*Math
 function tlGpx(t){return'<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Explored Karnataka" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(t.n)+'</name>'+(t.t0?'<time>'+new Date(t.t0).toISOString()+'</time>':'')+'</metadata><trk><name>'+esc(t.n)+'</name>'+(t.note?'<desc>'+esc(t.note)+'</desc>':'')+'<trkseg>'+t.p.map(q=>'<trkpt lat="'+q[1]+'" lon="'+q[0]+'"/>').join('')+'</trkseg></trk></gpx>'}
 function tlStats(t){const km=trLen(t.p),ms=Math.max(0,t.t1-t.t0),h=ms/36e5;return{km,ms,sp:h>.02?km/h:0}}
 function tlCard(){const rows=TRL.map(t=>{const s=tlStats(t);return`<li data-tl="${esc(t.id)}"><div><b>${esc(t.n)}</b><small>${kxDist(s.km)} · ${trHM(s.ms)} · ${esc(tlName(t.t0))}</small></div><button class="btn sm" aria-label="Open ${esc(t.n)}">Open</button></li>`}).join('');
-  return`<div class="kxc"><b>Saved trails</b>${TRL.length?`<ul class="kxl tlist">${rows}</ul>`:'<p>When you stop recording, the trail is saved here, so you still have it after the next walk.</p>'}${!TR.on&&TR.pts.length>1&&!TR.lid?'<div class="kxrow"><button class="btn vi" id="trSv">Save the current trail</button></div>':''}${TRL.length?'<div class="kxrow"><button class="btn" id="tlAll">Delete all saved trails</button></div>':''}<p class="kxfn">Kept on this phone only (the latest 20), and included in your backup file and cloud sync.</p></div>`}
+  return`<div class="kxc"><b>Saved trails</b>${TRL.length?`<ul class="kxl tlist">${rows}</ul>`:emp('trail','<p>When you stop recording, the trail is saved here, so you still have it after the next walk.</p>')}${!TR.on&&TR.pts.length>1&&!TR.lid?'<div class="kxrow"><button class="btn vi" id="trSv">Save the current trail</button></div>':''}${TRL.length?'<div class="kxrow"><button class="btn" id="tlAll">Delete all saved trails</button></div>':''}<p class="kxfn">Kept on this phone only (the latest 20), and included in your backup file and cloud sync.</p></div>`}
 function tlBind(){const B=$('kxB');B.querySelectorAll('[data-tl]').forEach(li=>li.onclick=()=>tlView(li.dataset.tl));
   if($('trSv'))$('trSv').onclick=()=>{const e=trLog();trMetaSave();toast(e?'Trail saved':'Nothing to save');trDrawMain()};
   if($('tlAll'))$('tlAll').onclick=()=>{if(!confirm('Delete all '+TRL.length+' saved trails? This cannot be undone.'))return;TRL=[];tlSave();if(!TR.on){TR.lid=null;trMetaSave()}trDrawMain()}}
@@ -3613,7 +3688,7 @@ function kxDrawWallet(){const B=$('kxB'),m=WAL.me,bl=['','A+','A-','B+','B-','AB
   <div class="wlc"><input id="wlC1N" class="kxin" maxlength="30" placeholder="Contact 1 name" value="${esc(m.c1n)}" aria-label="Contact 1 name"><input id="wlC1P" class="kxin" type="tel" inputmode="tel" maxlength="16" placeholder="Phone" value="${esc(m.c1p)}" aria-label="Contact 1 phone"></div>
   <div class="wlc"><input id="wlC2N" class="kxin" maxlength="30" placeholder="Contact 2 name" value="${esc(m.c2n)}" aria-label="Contact 2 name"><input id="wlC2P" class="kxin" type="tel" inputmode="tel" maxlength="16" placeholder="Phone" value="${esc(m.c2p)}" aria-label="Contact 2 phone"></div></div>
   <label class="trck"><input type="checkbox" id="wlR"${m.rescue?' checked':''}><span>Add this to my rescue text</span></label><div class="kxrow" id="wlCall"></div></div>
-  <div class="kxc"><b>Documents and bookings</b>${items.length?`<ul class="kxl wll">${items.map(t=>`<li data-wl="${esc(t.id)}"><div><b>${esc(t.t||wlTy(t.k))}</b><small>${esc(wlTy(t.k))}${t.d?' · '+esc(wlDate(t.d)):''}${t.img?' · photo':''}</small></div>${t.ph?`<a class="btn sm" href="tel:${esc(t.ph)}" aria-label="Call ${esc(t.t||'')}">Call</a>`:''}<button class="btn sm">Open</button></li>`).join('')}</ul>`:'<p>Add bookings, tickets, permits and the number of your host, with a photo if you have one. All of it opens with no signal.</p>'}<div class="kxrow"><button class="btn vi" id="wlAdd">Add</button></div></div>
+  <div class="kxc"><b>Documents and bookings</b>${items.length?`<ul class="kxl wll">${items.map(t=>`<li data-wl="${esc(t.id)}"><div><b>${esc(t.t||wlTy(t.k))}</b><small>${esc(wlTy(t.k))}${t.d?' · '+esc(wlDate(t.d)):''}${t.img?' · photo':''}</small></div>${t.ph?`<a class="btn sm" href="tel:${esc(t.ph)}" aria-label="Call ${esc(t.t||'')}">Call</a>`:''}<button class="btn sm">Open</button></li>`).join('')}</ul>`:emp('wallet','<p>Add bookings, tickets, permits and the number of your host, with a photo if you have one. All of it opens with no signal.</p>')}<div class="kxrow"><button class="btn vi" id="wlAdd">Add</button></div></div>
   <p class="kxfn">Kept on this phone only. It is also in your backup file and in cloud sync if you use them, so keep those private. Photos of IDs are not locked inside the app, so use your phone's screen lock.</p>`;
   const call=()=>{const c=[[WAL.me.c1n,WAL.me.c1p],[WAL.me.c2n,WAL.me.c2p]].filter(x=>x[1]);$('wlCall').innerHTML=c.map(x=>`<a class="btn" href="tel:${esc(x[1])}">Call ${esc(x[0]||x[1])}</a>`).join('')};call();
   const f=(id,k,fn)=>{$(id).onchange=$(id).oninput=()=>{WAL.me[k]=fn?fn($(id).value):$(id).value;wlSave();if(k==='c1p'||k==='c2p'||k==='c1n'||k==='c2n')call()}};
@@ -4306,7 +4381,7 @@ function tripBounds(p){let b=[1e9,1e9,-1e9,-1e9];p.forEach(([lo,la])=>{b=[Math.m
 function tripsDraw(){
   const el=$('tripList');if(!el)return;
   el.innerHTML=TRK.length?TRK.map((t,i)=>({t,i})).reverse().map(({t,i})=>`<div class="trip"><span class="m"><b>${esc(t.n)}</b><small>${new Date(t.d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})} · ${tripKm(t.p).toFixed(1)} km</small></span><button class="btn ghost" data-trip="show" data-i="${i}">Show</button><button class="btn vi" data-trip="play" data-i="${i}">Replay</button><button class="btn ghost" data-trip="del" data-i="${i}" aria-label="Delete this trip">Delete</button></div>`).join('')
-    :'<p class="muted">No trips yet. Start a “GPS trip” on the map, or import a GPS track, and it will be listed here.</p>';
+    :emp('trip','<p class="muted">No trips yet. Start a “GPS trip” on the map, or import a GPS track, and it will be listed here.</p>');
 }
 let REPLAY=null;
 async function tripReplay(i){
@@ -4362,7 +4437,7 @@ function drawWish(){
   const o=nearOrigin(),l=allPlaces(true).filter(p=>wished(p.k,p.it)).map(p=>({...p,km:dkm(o.ll,p.it.ll)})).sort((a,b)=>itemDone(a.it)-itemDone(b.it)||a.km-b.km);
   const done=l.filter(p=>itemDone(p.it)).length;
   $('wlSub').textContent=l.length?`${done} of ${l.length} done. Unvisited first, then nearest. Straight-line distance from ${o.name}.`:'Places you want to see.';
-  const wl=l.filter(p=>!itemDone(p.it));$('wlList').innerHTML=(wl.length>1?`<button class="btn vi sm" data-trip="wish" style="margin-bottom:10px">Plan a trip from my unvisited places (${wl.length})</button>`:'')+l.map(p=>placeRow(p,Math.round(p.km)+' km',itemDone(p.it)?'Visited · '+placeWhere(p.it):p.it.s||placeWhere(p.it))).join('')||'<p class="muted">Nothing yet. Tap ★ on any place in Collections or Near me, or on a place you open from the map.</p>';
+  const wl=l.filter(p=>!itemDone(p.it));$('wlList').innerHTML=(wl.length>1?`<button class="btn vi sm" data-trip="wish" style="margin-bottom:10px">Plan a trip from my unvisited places (${wl.length})</button>`:'')+l.map(p=>placeRow(p,Math.round(p.km)+' km',itemDone(p.it)?'Visited · '+placeWhere(p.it):p.it.s||placeWhere(p.it))).join('')||emp('star','<p class="muted">Nothing yet. Tap ★ on any place in Collections or Near me, or on a place you open from the map.</p>');
 }
 
 // ---------- collections: curated themes, your own collections, and select-to-mark ----------
@@ -4819,7 +4894,7 @@ function drawJournal(){
   const sub=id=>{const u=byId[id]||{id};return placesOf(u).map(x=>exName(x.it)).join(', ')};
   const day=t=>new Date(t).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'long',year:'numeric'});
   const html=(full.length?`<div class="jlist">${full.slice(0,100).map(id=>{const ks=photoKeys(id),s=sub(id);return`<button class="jcard" data-jgo="${id}"><small>${esc(day(V[id].t))}</small><b>${esc(visitName(id))}</b>${s?`<small>${esc(s)}</small>`:''}${ks.length?`<span class="thumbs">${ks.slice(0,4).map(k=>`<img data-th="${esc(k)}" alt="">`).join('')}</span>`:''}${V[id].note?`<p>${esc(V[id].note)}</p>`:''}</button>`}).join('')}</div>`
-    :`<p class="muted">${ids.length?'Add a note or photos to a place you visited and it appears here.':'Mark a place as visited, then add your notes and photos to it.'}</p>`)
+    :emp('book',`<p class="muted">${ids.length?'Add a note or photos to a place you visited and it appears here.':'Mark a place as visited, then add your notes and photos to it.'}</p>`))
     +(bare.length?`<h3 class="sh">Waiting for a story</h3>${bare.slice(0,6).map(id=>`<button class="item" data-jgo="${id}"><span class="sw"></span><span class="m"><b>${esc(visitName(id))}</b><small>${esc(day(V[id].t))}</small></span><span class="a">Add</span></button>`).join('')}`:'');
   const box=$('vJournal');if(box.lh===html)return;box.lh=html;box.innerHTML=html;
   box.querySelectorAll('img[data-th]').forEach(i=>PH.get(i.dataset.th).then(s=>{if(s)i.src=s}).catch(()=>{}));
@@ -4979,13 +5054,13 @@ const TU=[
 ];
 const TUHELP={tp:'plan',wl:'wallet',pk:'pack',pm:'print',he:'here',tr:'trail',of:'offline',co:'compass',hi:'compass',ty:'type',ma:'type',di:'speak'};
 function tuList(){const gs=[];TU.forEach(t=>{let g=gs.find(x=>x[0]===t.g);if(!g)gs.push(g=[t.g,[]]);g[1].push(t)});
-  openS(`<h3>Tutorials</h3><p class="muted">Short guided walkthroughs that point at the real buttons. They work with no internet. ${TUD.length} of ${TU.length} done.</p>`+gs.map(([g,ts])=>`<h4 class="tuh4">${esc(g)}</h4>`+ts.map(t=>`<button class="tur" data-tu="${t.id}"><span class="tuk ${TUD.includes(t.id)?'ok':''}" aria-hidden="true">${TUD.includes(t.id)?'✓':'▶'}</span><span><b>${esc(t.t)}</b><small>${esc(t.d)} · ${t.s.length} steps</small></span></button>`).join('')).join(''))}
+  openS(`<h3>Tutorials</h3><p class="muted">Short guided walkthroughs that point at the real buttons. They work with no internet. ${TUD.length} of ${TU.length} done.</p>`+gs.map(([g,ts])=>`<h4 class="tuh4">${esc(g)}</h4>`+ts.map(t=>`<button class="tur" data-tu="${t.id}"><span class="tuk2" aria-hidden="true">${ill(t.id,40)}${TUD.includes(t.id)?'<i class="tudn">✓</i>':''}</span><span><b>${esc(t.t)}</b><small>${esc(t.d)} · ${t.s.length} steps</small></span></button>`).join('')).join(''))}
 function tuStart(id){const t=TU.find(x=>x.id===id);if(!t)return;try{if($('ov').classList.contains('open'))closeS()}catch(e){}TUR={t,i:0};$('tu').hidden=false;tuShow()}
 async function tuShow(){const R=TUR;if(!R)return;const{t,i}=R,s=t.s[i],n=t.s.length,ring=$('tuRing'),card=$('tuCard');
   if(s[0]){TUIGN=Date.now();try{await s[0]()}catch(e){}TUIGN=Date.now()}
   let el=null;if(s[1]){for(let k=0;k<18&&TUR===R;k++){for(const sel of s[1].split(/,\s*(?=[#.\[a-z])/)){let c=document.querySelector(sel);if(c&&c.type==='file')c=c.parentElement;if(c&&(c.offsetParent!==null||getComputedStyle(c).position==='fixed')&&c.getBoundingClientRect().width>0){el=c;break}}if(el)break;await tuWait(100)}}
   if(TUR!==R)return;
-  $('tuT').textContent=t.t;$('tuH').textContent=s[2];$('tuB').textContent=s[3];$('tuN').textContent=(i+1)+' of '+n;$('tuPrev').hidden=!i;$('tuNext').textContent=i===n-1?'Done':'Next';
+  $('tuI').innerHTML=ill(t.id,54);$('tuT').textContent=t.t;$('tuH').textContent=s[2];$('tuB').textContent=s[3];$('tuN').textContent=(i+1)+' of '+n;$('tuPrev').hidden=!i;$('tuNext').textContent=i===n-1?'Done':'Next';
   $('tu').classList.toggle('nt',!el);$('tu').dataset.exp=s[1]?1:0;
   if(el){const vh=innerHeight,tall=el.getBoundingClientRect().height>vh*.42;try{el.scrollIntoView({block:tall?'start':'center',behavior:'instant'})}catch(e){}await tuWait(120);const r=el.getBoundingClientRect(),p=6;let top=r.top,hh=r.height;if(tall){hh=vh*.36;top=Math.max(top,72)}
     ring.style.cssText=`left:${Math.max(4,r.left-p)}px;top:${top-p}px;width:${Math.min(r.width+p*2,innerWidth-8)}px;height:${hh+p*2}px`;
@@ -5034,22 +5109,22 @@ function ptsCalc0(){
   const nxt=LVL[lv]||null,base=LVL[lv-1][0];
   return{rows,total,lv,rank:LVL[lv-1][1],base,next:nxt?nxt[0]:null,nextRank:nxt?nxt[1]:'',pct:nxt?Math.min(100,(total-base)/(nxt[0]-base)*100):100}}
 function lvStrip(){try{rewFog()}catch(e){}const P=ptsCalc();
-  return`<button class="hw hlv${P.lv>=12?' hlvg':''}" data-h="points" aria-label="Level ${P.lv}, ${esc(P.rank)}, ${P.total} points. Open points and levels"><div class="hlvh"><b>Level ${P.lv} · ${esc(P.rank)}</b><span>${P.total.toLocaleString()} pts</span></div><div class="pb"><i style="width:${P.pct.toFixed(1)}%"></i></div><small>${P.next!=null?(P.next-P.total).toLocaleString()+' pts to '+esc(P.nextRank)+' · unlocks '+esc(rewAtTxt(P.lv+1)):'Top level reached'}</small></button>`}
+  return`<button class="hw hlv${P.lv>=12?' hlvg':''}" data-h="points" aria-label="Level ${P.lv}, ${esc(P.rank)}, ${P.total} points. Open points and levels"><div class="hlvr">${emblem(P.lv,48)}<div class="hlvm"><div class="hlvh"><b>Level ${P.lv} · ${esc(P.rank)}</b><span>${P.total.toLocaleString()} pts</span></div><div class="pb"><i style="width:${P.pct.toFixed(1)}%"></i></div><small>${P.next!=null?(P.next-P.total).toLocaleString()+' pts to '+esc(P.nextRank)+' · unlocks '+esc(rewAtTxt(P.lv+1)):'Top level reached'}</small></div></div></button>`}
 function ptsSheet(){const P=ptsCalc(true);
   openS(`<h3>Points and levels</h3>
-  <div class="ptsh"><div class="ptsl">Level ${P.lv}</div><b>${esc(P.rank)}</b><span>${P.total.toLocaleString()} points</span></div>
+  <div class="ptsh">${emblem(P.lv,68)}<div><div class="ptsl">Level ${P.lv}</div><b>${esc(P.rank)}</b><span>${P.total.toLocaleString()} points</span></div></div>
   <div class="pb" id="ptsBar"><i style="width:${P.pct.toFixed(1)}%"></i></div>
   <p class="muted">${P.next!=null?(P.next-P.total).toLocaleString()+' more points to level '+(P.lv+1)+', '+esc(P.nextRank)+'. It unlocks '+esc(rewAtTxt(P.lv+1))+'.':'You have reached the top level. Well done.'}</p>
   <div class="tools"><button class="btn vi" id="ptsRw">See all rewards</button></div>
   <h4 class="tuh4">Where your points come from</h4><div id="ptsBrk">${P.rows.map(r=>`<div class="ptsr"><span><b>${r[0]}</b><small>${r[1]} · ${r[3]}</small></span><em>${r[2].toLocaleString()}</em></div>`).join('')}</div>
-  <h4 class="tuh4">Levels</h4><div id="ptsLad">${LVL.map((l,i)=>`<div class="ptsr ${i+1<=P.lv?'ok':''}"><span><b>${i+1}. ${esc(l[1])}</b><small>${l[0].toLocaleString()} points${i?' · unlocks '+esc(rewAtTxt(i+1)):''}</small></span><em>${i+1<=P.lv?'✓':''}</em></div>`).join('')}</div>
+  <h4 class="tuh4">Levels</h4><div id="ptsLad">${LVL.map((l,i)=>`<div class="ptsr ${i+1<=P.lv?'ok':''}">${emblem(i+1,34)}<span><b>${i+1}. ${esc(l[1])}</b><small>${l[0].toLocaleString()} points${i?' · unlocks '+esc(rewAtTxt(i+1)):''}</small></span><em>${i+1<=P.lv?'✓':''}</em></div>`).join('')}</div>
   <p class="muted">Points are worked out from what is on your phone, so removing a place also removes its points, and a backup restores them. Your current theme always stays, even if it is not unlocked yet.</p>`);
   $('ptsRw').onclick=()=>{closeS();setTimeout(()=>rewOpen(),120)}}
 // level-up celebration (a full-screen card, like a badge)
 function lvParty(to){const el=document.createElement('div');el.className='bpop';el.setAttribute('role','dialog');el.setAttribute('aria-label','Level up: level '+to);
   const cf=Array.from({length:44},(_,k)=>'<i class="cf" style="left:'+(k*2.3+Math.random()*2).toFixed(1)+'%;background:hsl('+((k*53)%360)+' 85% 60%);animation-delay:'+(Math.random()*.8).toFixed(2)+'s"></i>').join('');
   const sp=Array.from({length:8},(_,k)=>'<i class="sp" style="--a:'+(k*45)+'deg;animation-delay:'+(.7+k*.09).toFixed(2)+'s">✦</i>').join('');
-  el.innerHTML='<div class="rays"></div>'+cf+'<div class="bc"><div class="med"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" style="fill:var(--g1)"/><circle cx="26" cy="26" r="20" style="fill:none;stroke:var(--gl);stroke-width:2.5"/><text x="26" y="34" text-anchor="middle" style="font:800 24px Outfit,sans-serif;fill:#fff">'+to+'</text></svg>'+sp+'</div><small class="k">Level up</small><h3>'+esc(LVL[to-1][1])+'</h3><p>'+(rewList().some(r=>r.lv===to)?'You unlocked '+esc(rewAtTxt(to))+'. Open Rewards to use '+(rewList().filter(r=>r.lv===to).length>1?'them':'it')+'.':'You reached level '+to+'.')+'</p><small class="tap">Tap to continue</small></div>';
+  el.innerHTML='<div class="rays"></div>'+cf+'<div class="bc"><div class="med">'+emblem(to,160)+''+sp+'</div><small class="k">Level up</small><h3>'+esc(LVL[to-1][1])+'</h3><p>'+(rewList().some(r=>r.lv===to)?'You unlocked '+esc(rewAtTxt(to))+'. Open Rewards to use '+(rewList().filter(r=>r.lv===to).length>1?'them':'it')+'.':'You reached level '+to+'.')+'</p><small class="tap">Tap to continue</small></div>';
   document.body.appendChild(el);try{navigator.vibrate&&navigator.vibrate([30,60,30,60,90])}catch(e){}
   let done=false;const close=()=>{if(done)return;done=true;clearTimeout(t);el.classList.add('out');setTimeout(()=>el.remove(),300)};const t=setTimeout(close,5000);el.addEventListener('click',close)}
 function lvCheck(){try{if(!D.length||!T.length)return;try{rewFog()}catch(e){}const L=ptsCalc(true).lv;let seen=null;try{seen=localStorage.getItem(LVK)}catch(e){}
@@ -5087,11 +5162,10 @@ function rewFrame(x,W,H,TH){const id=rewCur('frame');if(id==='none')return;
   else if(id==='corners'){rr(22,2,TH.g2);cor(14,110,TH.g1,12)}
   else if(id==='royal'||id==='legend'){rr(16,8,g);rr(32,2,g);cor(10,130,g,14);[[16,16],[W-16,16],[16,H-16],[W-16,H-16]].forEach(([a,b])=>gem(a,b,20,'#fff7d6'));[[16,16],[W-16,16],[16,H-16],[W-16,H-16]].forEach(([a,b])=>gem(a,b,12,'#b8860b'))}
   if(id==='legend'){const cx=W/2,cy=H-44;x.fillStyle=g;x.beginPath();for(let i=0;i<10;i++){const r=i%2?14:30,a=-Math.PI/2+i*Math.PI/5;x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}x.closePath();x.fill()}}
-function rewPrev(r){if(r.frame){const c=ptsCalc();const col={none:'transparent',line:'var(--g1)',double:'var(--g1)',gold:'#b8860b',corners:'var(--g1)',royal:'#b8860b',legend:'#b8860b'}[r.id];const w={line:2,double:3,gold:4,corners:3,royal:4,legend:4}[r.id]||0;return`<i class="rwsw rwfr"><b style="border:${w}px ${r.id==='double'?'double':'solid'} ${col}"></b></i>`}
-  if(r.dots)return`<i class="rwsw rwdots">${r.sw.map(c=>`<b style="background:${c}"></b>`).join('')}</i>`;
-  return`<i class="rwsw" style="background:linear-gradient(135deg,${r.sw[0]},${r.sw[1]})"></i>`}
+function rewPrev(r){if(r.k==='theme'){const t=KT.T.find(x=>x.id===r.id);return`<i class="thp rwth" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${kiSvg(t.id,kiCol(t,kiDark()))}</i>`}
+  if(r.k==='stamp')return stampPrev(r.sw);if(r.k==='frame')return framePrev(r.id);return fogPrev(r.sw[0],r.id)}
 function rewDraw(tab){RTAB=tab||RTAB;const P=ptsCalc(),all=rewList(),got=all.filter(r=>P.lv>=r.lv).length,nx=all.filter(r=>P.lv<r.lv)[0];
-  $('rwSum').innerHTML=`<div class="rwsm"><div class="hlvh"><b>Level ${P.lv} · ${esc(P.rank)}</b><span>${P.total.toLocaleString()} pts</span></div><div class="pb"><i style="width:${P.pct.toFixed(1)}%"></i></div><small>${got} of ${all.length} rewards unlocked${nx?` · next: ${esc(nx.n)} at level ${nx.lv}, ${(LVL[nx.lv-1][0]-P.total).toLocaleString()} pts to go`:' · all unlocked'}</small></div>`;
+  $('rwSum').innerHTML=`<div class="rwsm"><div class="hlvr">${emblem(P.lv,46)}<div class="hlvm"><div class="hlvh"><b>Level ${P.lv} · ${esc(P.rank)}</b><span>${P.total.toLocaleString()} pts</span></div><div class="pb"><i style="width:${P.pct.toFixed(1)}%"></i></div><small>${got} of ${all.length} rewards unlocked${nx?` · next: ${esc(nx.n)} at level ${nx.lv}, ${(LVL[nx.lv-1][0]-P.total).toLocaleString()} pts to go`:' · all unlocked'}</small></div></div></div>`;
   $('rwTabs').innerHTML=Object.entries(RW_KIND).map(([k,l])=>{const t=all.filter(r=>r.k===k);return`<button data-rt="${k}" class="${k===RTAB?'on':''}">${l} <small>${t.filter(r=>P.lv>=r.lv).length}/${t.length}</small></button>`}).join('');
   const cur=RTAB==='theme'?KT.id():rewCur(RTAB),hint={theme:'Recolours the whole app.',stamp:'Changes the ink on your Passport stamps.',frame:'Draws a frame on the progress card you share. Open Share my map on Visited or Badges to see it.',fog:'Changes the colour of the fog on the map. Turn on Fog in the map layers to see it.'}[RTAB];
   $('rwB').innerHTML=`<p class="muted">${hint}</p>`+all.filter(r=>r.k===RTAB).map(r=>{const ok=P.lv>=r.lv||(r.k==='theme'&&r.id===KT.id()),on=r.id===cur,need=LVL[r.lv-1][0],have=Math.min(P.total,need);
