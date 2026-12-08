@@ -1035,9 +1035,8 @@ nav button{touch-action:manipulation}
 .bklk b{display:block;font:800 15px Outfit,Inter,sans-serif}.bklk small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 @media(max-width:959px){
   nav{align-items:flex-end;overflow:visible}
-  nav button[data-tab=mapV]{margin-top:-24px;min-height:80px;justify-content:flex-end;padding-bottom:7px}
-  :root nav button[data-tab=mapV]::before{display:block!important;top:0;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:var(--act)!important;opacity:1!important;transform:none!important;box-shadow:0 6px 16px color-mix(in srgb,var(--act) 45%,transparent);border:4px solid var(--card)}
-  nav button[data-tab=mapV] svg{position:absolute!important;top:15px;left:50%;margin-left:-13px;width:26px;height:26px;stroke:#fff;opacity:1!important}
+  :root nav button[data-tab=mapV]::before{display:block!important;box-sizing:border-box;top:-28px;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:var(--act)!important;opacity:1!important;transform:none!important;box-shadow:0 6px 16px color-mix(in srgb,var(--act) 45%,transparent);border:4px solid var(--card)}
+  nav button[data-tab=mapV] svg{position:relative;top:-21px;stroke:#fff;opacity:1!important}
   nav button[data-tab=mapV].on svg{transform:scale(1.05)}
 }
 </style>
