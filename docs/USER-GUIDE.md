@@ -138,7 +138,7 @@ The **User guide** (a row at the bottom of Home, and **Settings > Help**) opens 
 
 ### Tutorials: learn by doing
 
-**Tutorials** (Home, in the More group, and **Settings > Help**) are short guided walkthroughs. Each one switches to the right screen, dims everything else and draws a ring around the real button it is talking about, with a short card of instructions. Nothing is changed on your phone while you watch.
+**Tutorials** (a row in the More group on Home, a wide tile in the Full layout, and **Settings > Help**) are short guided walkthroughs. Each one switches to the right screen, dims everything else and draws a ring around the real button it is talking about, with a short card of instructions. Nothing is changed on your phone while you watch.
 
 - **Next** and **Back** move through the steps. **Skip** (or the phone's Back button) closes the tutorial. You can also use the arrow keys on a keyboard.
 - Finished tutorials show a tick, so you can see what is left. Your progress is saved and included in backups.
