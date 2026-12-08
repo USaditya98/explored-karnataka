@@ -970,7 +970,7 @@ nav button{touch-action:manipulation}
 .tuk2{position:relative;flex:none;width:40px;height:40px}.tudn{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:var(--vi);color:#fff;font:700 10px/16px Inter;text-align:center;font-style:normal}
 /* rewards */
 #rwSum{padding:4px 14px 0;width:100%;max-width:560px}.rwsm{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.rwsm small{display:block;margin-top:7px;color:var(--mute);font-size:12px}
-#rwTabs{display:grid!important;grid-template-columns:repeat(4,1fr)!important;margin:10px 14px 0}#rwTabs button small{opacity:.7;font-size:10.5px}
+#rwTabs{display:grid!important;grid-template-columns:repeat(5,1fr)!important;margin:10px 14px 0}#rwTabs button{padding:6px 2px;font-size:13px;line-height:1.2}#rwTabs button small{display:block}#rwTabs button small{opacity:.7;font-size:10.5px}
 #rwB{padding-bottom:40px}.rwi{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:0 0 10px}.rwi.on{border-color:var(--vi)}
 .rwi .rwt{flex:1;min-width:0}.rwi b{display:block;font-size:15px}.rwi small{display:block;color:var(--mute);font-size:12px}.rwi .rwr{margin-top:2px}.rwi .pb{margin:6px 0 2px}
 .rwi.lk .rwsw{filter:grayscale(.85);opacity:.55}.rwi.lk b{opacity:.75}.rwon{font-weight:700;font-size:13px;color:var(--vi)}.rwlk{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
@@ -1050,11 +1050,32 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
 @keyframes skm{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.sk i{animation:none}}
 .hleg b small{opacity:.85}.hleg span{opacity:.92}
+
+/* ---- profile ---- */
+.pfav{display:inline-grid;place-items:center;border-radius:50%;color:#fff;font-family:Outfit,Inter,sans-serif;font-weight:800;overflow:hidden;flex:none;box-shadow:0 0 0 3px var(--card),0 2px 8px var(--shc)}.pfav img{width:100%;height:100%;object-fit:cover;display:block}
+.hgreet{display:flex;align-items:center;justify-content:space-between;gap:12px}.hgreet .hh{margin-bottom:6px}.pfb{background:none;border:0;padding:0;cursor:pointer;border-radius:50%;min-width:52px;min-height:52px;display:grid;place-items:center}.pfb:active{transform:scale(.94)}
+.stprof{display:flex;align-items:center;gap:12px;width:100%;cursor:pointer;margin:0 0 14px;padding:12px 14px}.stprof>span:not(.pfav){flex:1;min-width:0}.stprof b{display:block;font:700 16px Outfit,Inter,sans-serif}.stprof small{display:block;color:var(--mute);font-size:13px}.stprof i{font-style:normal;font-size:22px;color:var(--mute)}
+#pfB{padding:14px 16px 24px}.pfh{display:flex;align-items:center;gap:16px;padding:4px 0 14px}.pfm{min-width:0}.pfm h2{margin:0;font-size:24px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pfm b{display:block;color:var(--act);font-size:15px;margin-top:2px}.pfm small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.pflv{padding:12px 14px}.pflv .hlv{display:block;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.pfgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.pfgrid div{background:var(--card);border-radius:14px;padding:12px;box-shadow:var(--sh1)}.pfgrid b{display:block;font:800 22px Outfit,Inter,sans-serif;color:var(--act)}.pfgrid span{font-size:12px;color:var(--mute)}
+.pfe label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}.pfe input.f{width:100%}.pfh3{margin:0 0 2px;font:800 17px Outfit,Inter,sans-serif}
+.pfcol{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 8px}.pfcol button{width:40px;height:40px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer}.pfcol button.on{box-shadow:0 0 0 3px var(--act)}
+
+/* profile picture in the header; Install lives on Home on phones */
+.hdav{background:none;border:0;padding:0;margin:0 0 0 -4px;border-radius:50%;min-width:44px;min-height:44px;display:grid;place-items:center;cursor:pointer;flex:none}.hdav:active{transform:scale(.94)}
+.hdav .pfav{box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+#hInst .hic{color:var(--act)}
+@media(max-width:959px){#instBtn{display:none!important}}
+@media(min-width:960px){.hdav{min-width:40px;min-height:40px}}
+
+/* header keeps just the picture, title and the map percentage; settings and language moved into the profile */
+.lang[hidden]{display:none!important}
+.pfq{padding:2px 14px 8px}.pfrow{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-height:56px}.pfrow span{flex:1}.pfrow b{display:block;font-size:15px}.pfrow small{display:block;color:var(--mute);font-size:12px}.pfrow i{font-style:normal;font-size:22px;color:var(--mute)}.pflg{padding:12px 0 6px}.pflg b{display:block;margin-bottom:8px;font-size:15px}
 </style>
 </head>
 <body data-tab="mapV">
 <header>
-  <div class="top"><h1 id="appT">Explored Karnataka</h1><span class="pct" id="pct">0%</span><button class="lang" id="instBtn" hidden>Install</button><button class="lang" id="langBtn" aria-label="Switch place names between English and Kannada">ಕ</button><button class="lang" id="setBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"/><circle cx="16" cy="6" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="17.5" cy="18" r="2.2"/></svg></button></div>
+  <div class="top"><button class="hdav" id="hdAv" aria-label="Your profile"></button><h1 id="appT">Explored Karnataka</h1><span class="pct" id="pct">0%</span><button class="lang" id="instBtn" hidden>Install</button><button class="lang" id="langBtn" hidden aria-label="Switch place names between English and Kannada">ಕ</button><button class="lang" id="setBtn" hidden aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"/><circle cx="16" cy="6" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="17.5" cy="18" r="2.2"/></svg></button></div>
   <div class="bar"><i id="barI" style="width:0"></i></div>
   <p class="sub" id="sub">Loading boundaries…</p>
 </header>
@@ -1183,6 +1204,7 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
   </div></section>
   <section class="view" id="setV"><div class="pad">
     <div class="sth"><button class="bk" id="setBack" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Settings</h2></div>
+    <button class="hw stprof" id="pfOpenS"></button>
     <div class="inst" id="instCard" hidden></div>
     <details class="stsec" open><summary>Appearance</summary>
     <h3 class="sh">Theme</h3>
@@ -1194,6 +1216,8 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
     <h3 class="sh">Layout</h3>
     <div class="seg" id="stLay" role="radiogroup" aria-label="Layout"><button data-ly="min">Minimal</button><button data-ly="full">Full</button></div>
     <p class="thn">Minimal is a calm Home with short lists, flat cards and no decoration. Full brings back the big tiles, gradients and the theme picture.</p>
+    <h3 class="sh">Place names</h3>
+    <div class="seg" id="stLang" role="group" aria-label="Place names"><button data-lg="en">English</button><button data-lg="kn">ಕನ್ನಡ</button></div>
     <h3 class="sh">Start screen</h3>
     <div class="seg" id="stStart"><button data-v="home">Home</button><button data-v="map">Map</button></div>
     </details>
@@ -1276,6 +1300,7 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
 <div class="pp kx" id="gd" hidden role="dialog" aria-label="User guide"><div class="pph"><button class="gmb" id="gdX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>User guide</b><span></span></div><iframe id="gdF" title="User guide"></iframe></div>
 <div id="forceU" hidden role="alertdialog" aria-modal="true" aria-labelledby="fuH"><div class="fuc"><div id="fuI"></div><h3 id="fuH">Update required</h3><p>This is a big update and the old version can no longer be used. Your places, photos, trips and settings stay safe on this phone.</p><p class="muted" id="fuN" hidden></p><button class="btn vi" id="fuGo">Update now</button><small id="fuOff" role="status"></small></div></div>
 <div class="pp kx" id="rw" hidden role="dialog" aria-label="Rewards"><div class="pph"><button class="gmb" id="rwX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Rewards</b><span></span></div><div id="rwSum"></div><div class="seg ppseg" id="rwTabs"></div><div class="kxb" id="rwB"></div></div>
+<div class="pp kx" id="pf" hidden role="dialog" aria-label="Profile"><div class="pph"><button class="gmb" id="pfX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Profile</b><span></span></div><div class="kxb" id="pfB"></div></div>
 <div id="tu" hidden role="dialog" aria-label="Tutorial"><div id="tuRing"></div><div id="tuCard"><div class="tuc"><div id="tuI"></div><div class="tut"><small id="tuT"></small><b id="tuH"></b><p id="tuB"></p></div></div><div class="tub"><button id="tuSkip" class="btn ghost">Skip</button><span id="tuN"></span><button id="tuPrev" class="btn ghost">Back</button><button id="tuNext" class="btn vi">Next</button></div></div></div>
 <button class="trchip" id="trChip" hidden></button>
 <div class="toast" id="toast"></div>
@@ -1300,6 +1325,7 @@ var ILL={
  passport:'<rect class="a" x="15" y="8" width="34" height="46" rx="4"/><circle class="kc" cx="32" cy="27" r="10"/><path class="kc" d="M24 27h16M32 18v18"/><rect class="c" x="23" y="43" width="18" height="3.5" rx="1.75"/>',
  badges:'<path class="b" d="M21 6h9l5 16h-9zM43 6h-9l-5 16h9z"/><circle class="c" cx="32" cy="39" r="16"/><circle class="a" cx="32" cy="39" r="11"/><path class="w" d="'+ilStar(32,39,7.5,3.2,5)+'"/>',
  points:'<rect class="b" x="13" y="38" width="10" height="16" rx="2.5"/><rect class="a" x="27" y="30" width="10" height="24" rx="2.5"/><rect class="c" x="41" y="20" width="10" height="34" rx="2.5"/><path class="kb" d="M12 22 24 14 32 18 46 8M40 8h6v6"/>',
+ profile:'<circle class="a" cx="32" cy="24" r="9"/><path class="b" d="M13 52c2-11 10-15 19-15s17 4 19 15z"/><circle class="c" cx="32" cy="24" r="4"/>',
  rewards:'<rect class="a" x="12" y="30" width="40" height="24" rx="3"/><rect class="b" x="9" y="23" width="46" height="10" rx="3"/><rect class="c" x="29" y="23" width="6" height="31"/><path class="kc" d="M32 22C23 21 21 12 26 11c5-1 6 7 6 11ZM32 22c9-1 11-10 6-11-5-1-6 7-6 11Z"/>',
  taste:'<path class="kc" d="M23 26c-3-4 3-6 0-11M32 26c-3-4 3-6 0-11M41 26c-3-4 3-6 0-11"/><path class="a" d="M10 31H54A22 22 0 0 1 10 31Z"/><rect class="b" x="22" y="52" width="20" height="5" rx="2.5"/>',
  plan:'<path class="kb" stroke-dasharray="2 5" d="M14 49C27 49 19 31 32 31S37 15 50 15"/><circle class="a" cx="14" cy="49" r="6.5"/><circle class="b" cx="32" cy="31" r="4.5"/><circle class="c" cx="50" cy="15" r="6.5"/>',
@@ -1340,6 +1366,8 @@ function fuArt(){return ill('backup',110)}
 function emp(n,html){return`<div class="emp">${ill(n,92)}<div>${html}</div></div>`}
 // reward previews
 function stampPrev(ink){const c=ink[0],c2=ink[1]||ink[0];return`<svg class="rwsvg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f7f0dd"/><g transform="rotate(-12 32 32)"><circle cx="32" cy="32" r="22" fill="none" stroke="${c}" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="none" stroke="${c2}" stroke-width="1.4" stroke-dasharray="2 2.5"/><path d="${ilStar(32,32,9,4,5)}" fill="${c}"/><path d="M19 48h26" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/></g></svg>`}
+function designPrev(id){const pal={classic:['#f4f8f6','var(--g1)','#d9d2e4','#9a90ab','#9a6bd6'],poster:['#0c3b30','#fff','rgba(255,255,255,.14)','rgba(255,255,255,.45)','#ffd24d'],noir:['#17130a','#f6d675','rgba(246,214,117,.12)','rgba(246,214,117,.4)','#f6d675']}[id],mp='<path d="M38 22 52 20 58 30 54 46 42 52 34 42z" fill="'+pal[2]+'" stroke="'+pal[3]+'" stroke-width="1"/>';
+  return`<svg class="rwsvg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="${pal[0]}"/>${id==='classic'?'<rect x="0" y="0" width="64" height="16" fill="var(--g1)"/><rect x="8" y="6" width="22" height="4" rx="2" fill="#fff"/>':'<circle cx="11" cy="10" r="3.5" fill="none" stroke="'+pal[4]+'" stroke-width="1.5"/><rect x="18" y="8" width="22" height="4" rx="2" fill="'+pal[1]+'" opacity=".85"/>'}<text x="8" y="38" font-size="15" font-weight="800" font-family="Outfit,sans-serif" fill="${id==='classic'?'var(--g1)':pal[1]}">12%</text>${mp}<g fill="${pal[4]}"><circle cx="46" cy="34" r="2.5"/><circle cx="50" cy="27" r="2"/><circle cx="43" cy="43" r="2"/></g><rect x="8" y="48" width="18" height="3" rx="1.5" fill="${pal[1]}" opacity=".6"/><rect x="8" y="54" width="12" height="3" rx="1.5" fill="${pal[1]}" opacity=".4"/></svg>`}
 function framePrev(id){const g='#b8860b',col={line:'var(--g1)',double:'var(--g1)',gold:g,corners:'var(--g1)',royal:g,legend:g}[id],hd='<rect x="8" y="6" width="48" height="14" rx="2" fill="var(--g1)"/><rect x="12" y="10" width="20" height="3" rx="1.5" fill="#fff"/>',mp='<path d="M20 28 36 25 46 33 42 47 28 50 18 40z" fill="#d9d2e4" stroke="#9a90ab" stroke-width="1.2"/>';
   let f='';if(id==='line')f=`<rect x="4" y="3" width="56" height="58" fill="none" stroke="${col}" stroke-width="2"/>`;
   else if(id==='double')f=`<rect x="3" y="2" width="58" height="60" fill="none" stroke="${col}" stroke-width="2"/><rect x="7" y="6" width="50" height="52" fill="none" stroke="var(--g2)" stroke-width="1"/>`;
@@ -1969,6 +1997,21 @@ $('exFrom').onchange=()=>{
   navigator.geolocation.getCurrentPosition(p=>{EX.gps=[p.coords.longitude,p.coords.latitude];EX.from='gps';exSave();exRender()},()=>{toast('Could not get your location. Pick a city instead.');exRender()},{timeout:15000,maximumAge:60000});
 };
 
+// ---------- shared drawing kit for the share cards ----------
+function cardKit(x){
+  const nc=document.createElement('canvas').getContext('2d'),hx=col=>{try{nc.fillStyle='#000';nc.fillStyle=col}catch(e){}const v=nc.fillStyle;return/^#[0-9a-f]{6}$/i.test(v)?v:'#0f5a47'};
+  const rgb=col=>{const n=parseInt(hx(col).slice(1),16);return[n>>16,n>>8&255,n&255]};
+  const mixc=(col,k,to)=>{const m=to==='w'?255:0;return'rgb('+rgb(col).map(v=>Math.round(v+(m-v)*k)).join(',')+')'};
+  const al=(col,a)=>'rgba('+rgb(col).join(',')+','+a+')',WH=a=>'rgba(255,255,255,'+a+')';
+  const tx=(s,X,Y,font,fill,al2,sp,mw)=>{x.save();x.font=font;x.fillStyle=fill;x.textAlign=al2||'left';if('letterSpacing' in x)x.letterSpacing=(sp||0)+'px';mw?x.fillText(s,X,Y,mw):x.fillText(s,X,Y);x.restore()};
+  const tw=(s,font,sp)=>{x.save();x.font=font;if('letterSpacing' in x)x.letterSpacing=(sp||0)+'px';const w=x.measureText(s).width;x.restore();return w};
+  const box=(X,Y,w,h,r,fill,line,lw)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);if(fill){x.fillStyle=fill;x.fill()}if(line){x.strokeStyle=line;x.lineWidth=lw||2;x.stroke()}};
+  return{hx,rgb,mixc,al,WH,tx,tw,box}}
+// deep theme gradient, a soft glow behind the map and a fine dot grid
+function cardBg(x,W,H,TH,gx,gy){const{mixc,al,WH}=cardKit(x);
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,mixc(TH.g1,.42,'b'));g.addColorStop(1,mixc(TH.g1,.8,'b'));x.fillStyle=g;x.fillRect(0,0,W,H);
+  const r=x.createRadialGradient(gx,gy,30,gx,gy,700);r.addColorStop(0,al(TH.g2,.5));r.addColorStop(.55,al(TH.g2,.14));r.addColorStop(1,al(TH.g2,0));x.fillStyle=r;x.fillRect(0,0,W,H);
+  x.fillStyle=WH(.055);for(let X=30;X<W;X+=48)for(let Y=30;Y<H;Y+=48)x.fillRect(X,Y,2,2)}
 // ---------- shareable progress card ----------
 let CARD='post';try{CARD=localStorage.getItem('explored-ka-card')==='story'?'story':'post'}catch(e){}
 async function shareCard(){
@@ -1978,44 +2021,88 @@ async function shareCard(){
   try{await Promise.all([...new Set(s.vv.map(i=>V[i].tk))].map(t=>loadTile(t)));}catch(e){}
   try{await document.fonts.ready}catch(e){}
   const W=1080,H=story?1920:1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  const TH=KT.cur(),VI=TH.mvs[0],VI2=TH.vi2[0],VI3=TH.mv3[0],INK='#0f1f1a',MUTE='#5b6d66';
-  const box=(X,Y,w,h,r,fill)=>{x.fillStyle=fill;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);x.fill()};
-  x.fillStyle='#f4f8f6';x.fillRect(0,0,W,H);
-  {const hg=x.createLinearGradient(0,0,W,300);hg.addColorStop(0,TH.g1);hg.addColorStop(1,TH.g2);x.fillStyle=hg;x.fillRect(0,0,W,300)}
+  const dsg=rewCur('design');let TH=KT.cur();
   const pc=TOTAL?s.a/TOTAL*100:0,pcs=pc>0&&pc<.1?pc.toFixed(3):pc<1?pc.toFixed(2):pc.toFixed(1);
-  x.fillStyle='#fff';x.font='600 40px Inter, sans-serif';x.fillText("I've explored",64,96);
-  {const pl=ptsCalc(true);x.save();x.textAlign='right';x.globalAlpha=.9;x.font='700 32px Inter, sans-serif';x.fillText('Level '+pl.lv+' · '+pl.rank,W-64,96);x.restore()}
-  x.font='800 130px Outfit, sans-serif';x.fillText(pcs+'%',58,222);
-  x.font='600 40px Inter, sans-serif';x.fillText('of Karnataka',64,272);
-  // map
-  const bx=[74.0,11.55,78.6,18.5],top=330,bot=1060,[ax,ay]=P(bx[0],bx[3]),[cx2,cy2]=P(bx[2],bx[1]);
-  const k=Math.min((W-120)/(cx2-ax),(bot-top)/(cy2-ay)),ox=(W-(cx2-ax)*k)/2,oy=top;
-  const tr=(lo,la)=>{const[px,py]=P(lo,la);return[ox+(px-ax)*k,oy+(py-ay)*k]};
-  const path=rs=>{x.beginPath();for(const r of rs){r.forEach(([lo,la],i)=>{const[a,b]=tr(lo,la);i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath()}};
-  for(const t of T){path(t.r);x.fillStyle=s.vt.has(t.id)?VI2:s.pv.has(t.id)?VI3:'#efecf3';x.fill();x.strokeStyle='#d6d0df';x.lineWidth=1;x.stroke()}
-  x.fillStyle=VI;
-  for(const i of[...s.vv,...s.vw]){const u=byId[i];if(u){path(u.r);x.fill()}}
-  // make tiny visits visible
-  for(const i of[...s.vv,...s.vw]){const u=byId[i];if(!u)continue;const[a,b]=tr(u.l[0],u.l[1]);x.beginPath();x.arc(a,b,7,0,7);x.fill()}
-  for(const d of D){path(d.r);x.strokeStyle='#8c839a';x.lineWidth=2;x.stroke()}
-  // stats
-  const st=[[s.vv.length.toLocaleString(),'villages'],[s.tt.size+'/234','taluks'],[s.dists.size+'/31','districts'],[s.a<100?s.a.toFixed(1):Math.round(s.a).toLocaleString(),'km²']];
-  const bw=(W-64*2-3*16)/4;
-  st.forEach(([v,l],i)=>{const X=64+i*(bw+16),Y=1090;box(X,Y,bw,140,22,'#fff');x.strokeStyle='#e6e2ec';x.lineWidth=2;x.stroke();
-    x.fillStyle=INK;x.font='800 50px Outfit, sans-serif';x.textAlign='center';x.fillText(v,X+bw/2,Y+72,bw-20);x.fillStyle=MUTE;x.font='500 28px Inter, sans-serif';x.fillText(l,X+bw/2,Y+112);x.textAlign='left'});
   const sets=Object.values(COLS).map(c=>({t:c.title,n:c.items.filter(itemDone).length,of:c.items.length}));
   const seen=UNIQ.filter(p=>itemDone(p.it)).length,all=UNIQ.length;
-  if(story){
-    x.fillStyle=INK;x.font='800 46px Outfit, sans-serif';x.fillText(`Collections · ${seen} of ${all} places`,64,1322);
-    sets.sort((a,b)=>b.n/b.of-a.n/a.of||b.n-a.n).slice(0,6).forEach((c,i)=>{const Y=1390+i*62;
-      x.fillStyle=INK;x.font='600 30px Inter, sans-serif';x.fillText(c.t,64,Y,430);
-      box(520,Y-20,380,18,9,'#e6e2ec');if(c.n)box(520,Y-20,Math.max(18,380*c.n/c.of),18,9,VI);
-      x.fillStyle=MUTE;x.textAlign='right';x.fillText(`${c.n}/${c.of}`,W-64,Y);x.textAlign='left'});
-    const last=Object.keys(V).sort((a,b)=>V[b].t-V[a].t).slice(0,3).map(visitName);
-    if(last.length){x.fillStyle=MUTE;x.font='600 28px Inter, sans-serif';x.fillText('Latest visits',64,1782);x.fillStyle=INK;x.font="600 34px Inter, 'Noto Sans Kannada', sans-serif";x.fillText(last.join(' · '),64,1828,W-128)}
+  if(dsg==='classic'){
+    TH=KT.cur();const VI=TH.mvs[0],VI2=TH.vi2[0],VI3=TH.mv3[0],INK='#0f1f1a',MUTE='#5b6d66';
+    const box=(X,Y,w,h,r,fill)=>{x.fillStyle=fill;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);x.fill()};
+    x.fillStyle='#f4f8f6';x.fillRect(0,0,W,H);
+    {const hg=x.createLinearGradient(0,0,W,300);hg.addColorStop(0,TH.g1);hg.addColorStop(1,TH.g2);x.fillStyle=hg;x.fillRect(0,0,W,300)}
+    x.fillStyle='#fff';x.font='600 40px Inter, sans-serif';x.fillText("I've explored",64,96);
+    {const pl=ptsCalc(true);x.save();x.textAlign='right';x.globalAlpha=.9;x.font='700 32px Inter, sans-serif';x.fillText('Level '+pl.lv+' · '+pl.rank,W-64,96);x.restore()}
+    x.font='800 130px Outfit, sans-serif';x.fillText(pcs+'%',58,222);
+    x.font='600 40px Inter, sans-serif';x.fillText('of Karnataka',64,272);
+    // map
+    const bx=[74.0,11.55,78.6,18.5],top=330,bot=1060,[ax,ay]=P(bx[0],bx[3]),[cx2,cy2]=P(bx[2],bx[1]);
+    const k=Math.min((W-120)/(cx2-ax),(bot-top)/(cy2-ay)),ox=(W-(cx2-ax)*k)/2,oy=top;
+    const tr=(lo,la)=>{const[px,py]=P(lo,la);return[ox+(px-ax)*k,oy+(py-ay)*k]};
+    const path=rs=>{x.beginPath();for(const r of rs){r.forEach(([lo,la],i)=>{const[a,b]=tr(lo,la);i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath()}};
+    for(const t of T){path(t.r);x.fillStyle=s.vt.has(t.id)?VI2:s.pv.has(t.id)?VI3:'#efecf3';x.fill();x.strokeStyle='#d6d0df';x.lineWidth=1;x.stroke()}
+    x.fillStyle=VI;
+    for(const i of[...s.vv,...s.vw]){const u=byId[i];if(u){path(u.r);x.fill()}}
+    // make tiny visits visible
+    for(const i of[...s.vv,...s.vw]){const u=byId[i];if(!u)continue;const[a,b]=tr(u.l[0],u.l[1]);x.beginPath();x.arc(a,b,7,0,7);x.fill()}
+    for(const d of D){path(d.r);x.strokeStyle='#8c839a';x.lineWidth=2;x.stroke()}
+    // stats
+    const st=[[s.vv.length.toLocaleString(),'villages'],[s.tt.size+'/234','taluks'],[s.dists.size+'/31','districts'],[s.a<100?s.a.toFixed(1):Math.round(s.a).toLocaleString(),'km²']];
+    const bw=(W-64*2-3*16)/4;
+    st.forEach(([v,l],i)=>{const X=64+i*(bw+16),Y=1090;box(X,Y,bw,140,22,'#fff');x.strokeStyle='#e6e2ec';x.lineWidth=2;x.stroke();
+      x.fillStyle=INK;x.font='800 50px Outfit, sans-serif';x.textAlign='center';x.fillText(v,X+bw/2,Y+72,bw-20);x.fillStyle=MUTE;x.font='500 28px Inter, sans-serif';x.fillText(l,X+bw/2,Y+112);x.textAlign='left'});
+    if(story){
+      x.fillStyle=INK;x.font='800 46px Outfit, sans-serif';x.fillText(`Collections · ${seen} of ${all} places`,64,1322);
+      sets.sort((a,b)=>b.n/b.of-a.n/a.of||b.n-a.n).slice(0,6).forEach((c,i)=>{const Y=1390+i*62;
+        x.fillStyle=INK;x.font='600 30px Inter, sans-serif';x.fillText(c.t,64,Y,430);
+        box(520,Y-20,380,18,9,'#e6e2ec');if(c.n)box(520,Y-20,Math.max(18,380*c.n/c.of),18,9,VI);
+        x.fillStyle=MUTE;x.textAlign='right';x.fillText(`${c.n}/${c.of}`,W-64,Y);x.textAlign='left'});
+      const last=Object.keys(V).sort((a,b)=>V[b].t-V[a].t).slice(0,3).map(visitName);
+      if(last.length){x.fillStyle=MUTE;x.font='600 28px Inter, sans-serif';x.fillText('Latest visits',64,1782);x.fillStyle=INK;x.font="600 34px Inter, 'Noto Sans Kannada', sans-serif";x.fillText(last.join(' · '),64,1828,W-128)}
+    }
+    x.fillStyle=MUTE;x.font='500 30px Inter, sans-serif';
+    x.fillText(`${PF.n?PF.n+' · ':''}${story?'':`${seen} of ${all} tourist places · `}${B} badge${B===1?'':'s'} · Explored Karnataka`,64,H-(story?36:50),W-128);
+  }else{
+    const TH0=KT.cur(),NO=dsg==='noir';TH=NO?{...TH0,g1:'#241d0c',g2:'#7a5c10',gl:'#f6d675'}:TH0;const GL=TH.gl;
+    const{mixc,al,WH,tx,tw,box}=cardKit(x);
+    // layout: story leaves room for the app's own buttons at the top and bottom
+    const T0=story?170:0,brandY=100+T0,heroY=330+T0,subY=385+T0,mapTop=story?640:450,mapBot=story?1290:1170,statTop=story?660:470,bh=story?150:178,footY=story?1800:1262;
+    cardBg(x,W,H,TH,740,(mapTop+mapBot)/2);
+    // brand and level
+    x.beginPath();x.arc(96,brandY-9,23,0,7);x.strokeStyle=GL;x.lineWidth=3.5;x.stroke();x.beginPath();x.arc(96,brandY-9,7,0,7);x.fillStyle=GL;x.fill();
+    tx('EXPLORED KARNATAKA',140,brandY,'700 26px Inter, sans-serif',WH(.95),'left',5);
+    {const pl=ptsCalc(true),lab='LEVEL '+pl.lv+' · '+pl.rank.toUpperCase(),f='700 21px Inter, sans-serif',w=tw(lab,f,3)+44;box(W-72-w,brandY-38,w,46,23,al(GL,.16),al(GL,.75),2);tx(lab,W-72-w/2+1.5,brandY-6,f,'#fff','center',3)}
+    // headline figure
+    {const f='800 200px Outfit, sans-serif',w=tw(pcs,f,-4);tx(pcs,66,heroY,f,'#fff','left',-4);tx('%',66+w+8,heroY,'800 96px Outfit, sans-serif',GL,'left',0)}
+    tx('of Karnataka explored',72,subY,'500 36px Inter, sans-serif',WH(.78));
+    // map
+    const bx=[74.0,11.55,78.6,18.5],[ax,ay]=P(bx[0],bx[3]),[cx2,cy2]=P(bx[2],bx[1]),mx0=470,mx1=W-64,
+      k=Math.min((mx1-mx0)/(cx2-ax),(mapBot-mapTop)/(cy2-ay)),ox=mx0+((mx1-mx0)-(cx2-ax)*k)/2,oy=mapTop+((mapBot-mapTop)-(cy2-ay)*k)/2;
+    const tr=(lo,la)=>{const[px,py]=P(lo,la);return[ox+(px-ax)*k,oy+(py-ay)*k]};
+    const path=(g,rs)=>{g.beginPath();for(const r of rs){r.forEach(([lo,la],i)=>{const[a,b]=tr(lo,la);i?g.lineTo(a,b):g.moveTo(a,b)});g.closePath()}};
+    for(const t of T){path(x,t.r);x.fillStyle=s.vt.has(t.id)?al(GL,.5):s.pv.has(t.id)?al(GL,.2):WH(.075);x.fill();x.strokeStyle=WH(.12);x.lineWidth=1;x.stroke()}
+    for(const d of D){path(x,d.r);x.strokeStyle=WH(.4);x.lineWidth=2;x.lineJoin='round';x.stroke()}
+    {const oc=document.createElement('canvas');oc.width=W;oc.height=H;const o=oc.getContext('2d');o.fillStyle=GL;
+     for(const i of[...s.vv,...s.vw]){const u=byId[i];if(!u)continue;path(o,u.r);o.fill();const[a,b]=tr(u.l[0],u.l[1]);o.beginPath();o.arc(a,b,6,0,7);o.fill()}
+     x.save();x.shadowColor=GL;x.shadowBlur=30;x.drawImage(oc,0,0);x.restore();x.drawImage(oc,0,0)}
+    // figures, stacked on the left
+    const st=[[s.vv.length.toLocaleString(),'','VILLAGES'],[String(s.tt.size),'/234','TALUKS'],[String(s.dists.size),'/31','DISTRICTS'],[s.a<100?s.a.toFixed(1):Math.round(s.a).toLocaleString(),'','KM² EXPLORED']];
+    st.forEach(([v,of,l],i)=>{const Y=statTop+i*bh,f='800 80px Outfit, sans-serif',w=tw(v,f,-1);tx(v,72,Y+72,f,'#fff','left',-1);if(of)tx(of,72+w+8,Y+72,'600 34px Inter, sans-serif',WH(.55));
+      tx(l,74,Y+112,'600 22px Inter, sans-serif',al(GL,1),'left',4);if(i<st.length-1){x.fillStyle=WH(.13);x.fillRect(72,Y+bh-18,350,2)}});
+    if(story){
+      box(72,1340,W-144,250,28,WH(.07),WH(.14),2);
+      tx('COLLECTIONS',108,1394,'700 22px Inter, sans-serif',al(GL,1),'left',4);tx(`${seen} of ${all} places`,W-108,1394,'600 26px Inter, sans-serif',WH(.75),'right');
+      sets.sort((a,b)=>b.n/b.of-a.n/a.of||b.n-a.n).slice(0,3).forEach((c,i)=>{const Y=1446+i*54;
+        tx(c.t,108,Y+8,'600 28px Inter, sans-serif','#fff','left',0,330);
+        box(470,Y-8,380,16,8,WH(.16));if(c.n)box(470,Y-8,Math.max(16,380*c.n/c.of),16,8,GL);
+        tx(`${c.n}/${c.of}`,W-108,Y+8,'600 26px Inter, sans-serif',WH(.75),'right')});
+      const last=Object.keys(V).sort((a,b)=>V[b].t-V[a].t).slice(0,3).map(visitName);
+      if(last.length){tx('LATEST VISITS',72,1640,'700 20px Inter, sans-serif',WH(.55),'left',4);tx(last.join(' · '),72,1682,"600 32px Inter, 'Noto Sans Kannada', sans-serif",'#fff','left',0,W-144)}
+    }
+    // footer
+    x.fillStyle=WH(.16);x.fillRect(72,footY-50,W-144,2);
+    tx(`${story?'':`${seen} of ${all} tourist places · `}${B} badge${B===1?'':'s'}`,72,footY,'600 28px Inter, sans-serif',WH(.85));
+    tx((PF.n?PF.n+' · ':'')+new Date().toLocaleDateString(undefined,{month:'long',year:'numeric'}),W-72,footY,'500 26px Inter, sans-serif',WH(.55),'right',0,560);
   }
-  x.fillStyle=MUTE;x.font='500 30px Inter, sans-serif';
-  x.fillText(`${story?'':`${seen} of ${all} tourist places · `}${B} badge${B===1?'':'s'} · Explored Karnataka`,64,H-(story?36:50),W-128);
   rewFrame(x,W,H,TH);
   const url=c.toDataURL('image/png');
   const txt=`I've explored ${pcs}% of Karnataka: ${s.vv.length} villages, ${s.tt.size} taluks, ${s.dists.size} of 31 districts and ${seen} of ${all} tourist places.`;
@@ -2043,30 +2130,66 @@ async function distCard(dn){
   const nv=tk.reduce((a,t)=>a+(t.nv||0),0),tv=tk.filter(t=>V[t.id]||s.pv.has(t.id)).length,area=tk.reduce((a,t)=>a+t.a,0);
   const its=allPlaces().filter(p=>byId[p.it.t]?.dt===dn),pd=its.filter(p=>itemDone(p.it)).length;
   const W=1080,H=story?1920:1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  const TH=KT.cur(),VI=TH.mvs[0],VI2=TH.vi2[0],VI3=TH.mv3[0],INK='#0f1f1a',MUTE='#5b6d66';
-  const box=(X,Y,w,h,r,fill)=>{x.fillStyle=fill;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);x.fill()};
-  x.fillStyle='#f4f8f6';x.fillRect(0,0,W,H);{const hg=x.createLinearGradient(0,0,W,300);hg.addColorStop(0,TH.g1);hg.addColorStop(1,TH.g2);x.fillStyle=hg;x.fillRect(0,0,W,300)}
-  x.fillStyle='#fff';x.font='600 36px Inter, sans-serif';x.fillText("I've been exploring",64,84);
-  x.font='800 112px Outfit, sans-serif';x.fillText(d.n,58,196,W-120);
-  x.font="600 44px Inter, 'Noto Sans Kannada', sans-serif";x.fillText((d.k?d.k+'  ·  ':'')+'Karnataka',64,262,W-128);
-  const bx=d.b,top=330,bot=1060,[ax,ay]=P(bx[0],bx[3]),[cx2,cy2]=P(bx[2],bx[1]);
-  const k=Math.min((W-140)/(cx2-ax),(bot-top)/(cy2-ay)),ox=(W-(cx2-ax)*k)/2,oy=top+((bot-top)-(cy2-ay)*k)/2;
-  const tr=(lo,la)=>{const[px,py]=P(lo,la);return[ox+(px-ax)*k,oy+(py-ay)*k]};
-  const path=rs=>{x.beginPath();for(const r of rs){r.forEach(([lo,la],i)=>{const[a,b]=tr(lo,la);i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath()}};
-  for(const t of tk){path(t.r);x.fillStyle=(V[t.id])?VI2:s.pv.has(t.id)?VI3:'#efecf3';x.fill();x.strokeStyle='#d6d0df';x.lineWidth=2;x.stroke()}
-  x.fillStyle=VI;for(const i of vv){const u=byId[i];if(u&&u.r){path(u.r);x.fill();const[a,b]=tr(u.l[0],u.l[1]);x.beginPath();x.arc(a,b,8,0,7);x.fill()}}
-  path(d.r);x.strokeStyle='#8c839a';x.lineWidth=4;x.stroke();
-  const st=[[vv.length.toLocaleString()+'/'+nv.toLocaleString(),'villages'],[tv+'/'+tk.length,'taluks'],[pd+'/'+its.length,'places'],[Math.round(area).toLocaleString(),'km²']];
-  const bw=(W-64*2-3*16)/4;
-  st.forEach(([v,l],i)=>{const X=64+i*(bw+16),Y=1090;box(X,Y,bw,140,22,'#fff');x.strokeStyle='#e6e2ec';x.lineWidth=2;x.stroke();
-    x.fillStyle=INK;x.font='800 44px Outfit, sans-serif';x.textAlign='center';x.fillText(v,X+bw/2,Y+72,bw-20);x.fillStyle=MUTE;x.font='500 28px Inter, sans-serif';x.fillText(l,X+bw/2,Y+112);x.textAlign='left'});
-  if(story){
-    x.fillStyle=INK;x.font='800 46px Outfit, sans-serif';x.fillText('Taluks',64,1322);
-    tk.map(t=>({n:nm(t),a:vInTaluk(t.id),of:t.nv||0})).sort((a,b)=>b.a/(b.of||1)-a.a/(a.of||1)||b.a-a.a).slice(0,7).forEach((t,i)=>{const Y=1392+i*62;
-      x.fillStyle=INK;x.font="600 30px Inter, 'Noto Sans Kannada', sans-serif";x.fillText(t.n,64,Y,430);
-      box(520,Y-20,380,18,9,'#e6e2ec');if(t.a)box(520,Y-20,Math.max(18,380*t.a/(t.of||1)),18,9,VI);
-      x.fillStyle=MUTE;x.textAlign='right';x.fillText(t.a+'/'+t.of,W-64,Y);x.textAlign='left'})}
-  x.fillStyle=MUTE;x.font='500 30px Inter, sans-serif';x.fillText(B+' badge'+(B===1?'':'s')+' · Explored Karnataka',64,H-(story?36:50),W-128);
+  const dsg=rewCur('design');let TH=KT.cur();
+  if(dsg==='classic'){
+    TH=KT.cur();const VI=TH.mvs[0],VI2=TH.vi2[0],VI3=TH.mv3[0],INK='#0f1f1a',MUTE='#5b6d66';
+    const box=(X,Y,w,h,r,fill)=>{x.fillStyle=fill;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);x.fill()};
+    x.fillStyle='#f4f8f6';x.fillRect(0,0,W,H);{const hg=x.createLinearGradient(0,0,W,300);hg.addColorStop(0,TH.g1);hg.addColorStop(1,TH.g2);x.fillStyle=hg;x.fillRect(0,0,W,300)}
+    x.fillStyle='#fff';x.font='600 36px Inter, sans-serif';x.fillText("I've been exploring",64,84);
+    x.font='800 112px Outfit, sans-serif';x.fillText(d.n,58,196,W-120);
+    x.font="600 44px Inter, 'Noto Sans Kannada', sans-serif";x.fillText((d.k?d.k+'  ·  ':'')+'Karnataka',64,262,W-128);
+    const bx=d.b,top=330,bot=1060,[ax,ay]=P(bx[0],bx[3]),[cx2,cy2]=P(bx[2],bx[1]);
+    const k=Math.min((W-140)/(cx2-ax),(bot-top)/(cy2-ay)),ox=(W-(cx2-ax)*k)/2,oy=top+((bot-top)-(cy2-ay)*k)/2;
+    const tr=(lo,la)=>{const[px,py]=P(lo,la);return[ox+(px-ax)*k,oy+(py-ay)*k]};
+    const path=rs=>{x.beginPath();for(const r of rs){r.forEach(([lo,la],i)=>{const[a,b]=tr(lo,la);i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath()}};
+    for(const t of tk){path(t.r);x.fillStyle=(V[t.id])?VI2:s.pv.has(t.id)?VI3:'#efecf3';x.fill();x.strokeStyle='#d6d0df';x.lineWidth=2;x.stroke()}
+    x.fillStyle=VI;for(const i of vv){const u=byId[i];if(u&&u.r){path(u.r);x.fill();const[a,b]=tr(u.l[0],u.l[1]);x.beginPath();x.arc(a,b,8,0,7);x.fill()}}
+    path(d.r);x.strokeStyle='#8c839a';x.lineWidth=4;x.stroke();
+    const st=[[vv.length.toLocaleString()+'/'+nv.toLocaleString(),'villages'],[tv+'/'+tk.length,'taluks'],[pd+'/'+its.length,'places'],[Math.round(area).toLocaleString(),'km²']];
+    const bw=(W-64*2-3*16)/4;
+    st.forEach(([v,l],i)=>{const X=64+i*(bw+16),Y=1090;box(X,Y,bw,140,22,'#fff');x.strokeStyle='#e6e2ec';x.lineWidth=2;x.stroke();
+      x.fillStyle=INK;x.font='800 44px Outfit, sans-serif';x.textAlign='center';x.fillText(v,X+bw/2,Y+72,bw-20);x.fillStyle=MUTE;x.font='500 28px Inter, sans-serif';x.fillText(l,X+bw/2,Y+112);x.textAlign='left'});
+    if(story){
+      x.fillStyle=INK;x.font='800 46px Outfit, sans-serif';x.fillText('Taluks',64,1322);
+      tk.map(t=>({n:nm(t),a:vInTaluk(t.id),of:t.nv||0})).sort((a,b)=>b.a/(b.of||1)-a.a/(a.of||1)||b.a-a.a).slice(0,7).forEach((t,i)=>{const Y=1392+i*62;
+        x.fillStyle=INK;x.font="600 30px Inter, 'Noto Sans Kannada', sans-serif";x.fillText(t.n,64,Y,430);
+        box(520,Y-20,380,18,9,'#e6e2ec');if(t.a)box(520,Y-20,Math.max(18,380*t.a/(t.of||1)),18,9,VI);
+        x.fillStyle=MUTE;x.textAlign='right';x.fillText(t.a+'/'+t.of,W-64,Y);x.textAlign='left'})}
+    x.fillStyle=MUTE;x.font='500 30px Inter, sans-serif';x.fillText(B+' badge'+(B===1?'':'s')+' · Explored Karnataka',64,H-(story?36:50),W-128);
+  }else{
+    const TH0=KT.cur(),NO=dsg==='noir';TH=NO?{...TH0,g1:'#241d0c',g2:'#7a5c10',gl:'#f6d675'}:TH0;const GL=TH.gl,{mixc,al,WH,tx,tw,box}=cardKit(x);
+    const T0=story?170:0,mapTop=story?640:460,mapBot=story?1170:1030,rowY=story?1200:1065,footY=story?1830:1295,brandY=100+T0;
+    cardBg(x,W,H,TH,540,(mapTop+mapBot)/2);
+    x.beginPath();x.arc(96,brandY-9,23,0,7);x.strokeStyle=GL;x.lineWidth=3.5;x.stroke();x.beginPath();x.arc(96,brandY-9,7,0,7);x.fillStyle=GL;x.fill();
+    tx('EXPLORED KARNATAKA',140,brandY,'700 26px Inter, sans-serif',WH(.95),'left',5);
+    {const lab='DISTRICT CARD',f='700 21px Inter, sans-serif',w=tw(lab,f,3)+44;box(W-72-w,brandY-38,w,46,23,al(GL,.16),al(GL,.75),2);tx(lab,W-72-w/2+1.5,brandY-6,f,'#fff','center',3)}
+    const pcv=nv?vv.length/nv*100:0,pcs=pcv>0&&pcv<1?pcv.toFixed(2):pcv.toFixed(1);
+    tx(d.n,68,brandY+150,'800 118px Outfit, sans-serif','#fff','left',-2,W-136);
+    tx((d.k?d.k+'  ·  ':'')+'Karnataka',72,brandY+210,"500 40px Inter, 'Noto Sans Kannada', sans-serif",WH(.75),'left',0,W-144);
+    {const f='800 76px Outfit, sans-serif',w=tw(pcs,f,-1);tx(pcs,72,brandY+300,f,'#fff','left',-1);tx('%',72+w+4,brandY+300,'800 46px Outfit, sans-serif',GL);tx('of villages explored',72+w+60,brandY+300,'500 34px Inter, sans-serif',WH(.75))}
+    const bx=d.b,[ax,ay]=P(bx[0],bx[3]),[cx2,cy2]=P(bx[2],bx[1]),mx0=72,mx1=W-72;
+    const k=Math.min((mx1-mx0)/(cx2-ax),(mapBot-mapTop)/(cy2-ay)),ox=mx0+((mx1-mx0)-(cx2-ax)*k)/2,oy=mapTop+((mapBot-mapTop)-(cy2-ay)*k)/2;
+    const tr=(lo,la)=>{const[px,py]=P(lo,la);return[ox+(px-ax)*k,oy+(py-ay)*k]};
+    const path=(g,rs)=>{g.beginPath();for(const r of rs){r.forEach(([lo,la],i)=>{const[a,b]=tr(lo,la);i?g.lineTo(a,b):g.moveTo(a,b)});g.closePath()}};
+    for(const t of tk){path(x,t.r);x.fillStyle=V[t.id]?al(GL,.5):s.pv.has(t.id)?al(GL,.2):WH(.075);x.fill();x.strokeStyle=WH(.25);x.lineWidth=2;x.lineJoin='round';x.stroke()}
+    {const oc=document.createElement('canvas');oc.width=W;oc.height=H;const o=oc.getContext('2d');o.fillStyle=GL;
+     for(const i of vv){const u=byId[i];if(u&&u.r){path(o,u.r);o.fill();const[a,b]=tr(u.l[0],u.l[1]);o.beginPath();o.arc(a,b,8,0,7);o.fill()}}
+     x.save();x.shadowColor=GL;x.shadowBlur=30;x.drawImage(oc,0,0);x.restore();x.drawImage(oc,0,0)}
+    path(x,d.r);x.strokeStyle=WH(.75);x.lineWidth=4;x.stroke();
+    const st=[[vv.length.toLocaleString()+'/'+nv.toLocaleString(),'VILLAGES'],[tv+'/'+tk.length,'TALUKS'],[pd+'/'+its.length,'PLACES'],[Math.round(area).toLocaleString(),'KM²']];
+    const bw=(W-144-3*16)/4;
+    st.forEach(([v,l],i)=>{const X=72+i*(bw+16);box(X,rowY,bw,150,22,WH(.07),WH(.14),2);tx(v,X+bw/2,rowY+78,'800 44px Outfit, sans-serif','#fff','center',-.5,bw-20);tx(l,X+bw/2+1.5,rowY+120,'700 20px Inter, sans-serif',al(GL,1),'center',3)});
+    if(story){
+      box(72,1390,W-144,352,28,WH(.07),WH(.14),2);tx('TALUKS',108,1444,'700 22px Inter, sans-serif',al(GL,1),'left',4);
+      tk.map(t=>({n:nm(t),a:vInTaluk(t.id),of:t.nv||0})).sort((a,b)=>b.a/(b.of||1)-a.a/(a.of||1)||b.a-a.a).slice(0,5).forEach((t,i)=>{const Y=1500+i*50;
+        tx(t.n,108,Y+8,"600 27px Inter, 'Noto Sans Kannada', sans-serif",'#fff','left',0,330);
+        box(470,Y-8,380,16,8,WH(.16));if(t.a)box(470,Y-8,Math.max(16,380*t.a/(t.of||1)),16,8,GL);
+        tx(t.a+'/'+t.of,W-108,Y+8,'600 26px Inter, sans-serif',WH(.75),'right')})}
+    x.fillStyle=WH(.16);x.fillRect(72,footY-50,W-144,2);
+    tx(B+' badge'+(B===1?'':'s'),72,footY,'600 28px Inter, sans-serif',WH(.85));
+    tx((PF.n?PF.n+' · ':'')+new Date().toLocaleDateString(undefined,{month:'long',year:'numeric'}),W-72,footY,'500 26px Inter, sans-serif',WH(.55),'right',0,560);
+  }
+  rewFrame(x,W,H,TH);
   const url=c.toDataURL('image/png'),pct=nv?(vv.length/nv*100).toFixed(1):'0';
   const txt='I\'ve explored '+vv.length+' of '+nv+' villages ('+pct+'%) and '+tv+' of '+tk.length+' taluks in '+d.n+' district, Karnataka.';
   const file=await new Promise(r=>c.toBlob(b=>r(b&&new File([b],'explored-'+dn.toLowerCase().replace(/[^a-z]+/g,'-')+'.png',{type:'image/png'})),'image/png'));
@@ -2835,17 +2958,20 @@ function homeDraw(){const el=$('homeV');if(!el||!D.length||!T.length)return;
     td=gmDay(Date.now()),dd=GM.daily&&GM.daily.d===td?GM.daily:null,lv=gmDailyLvl(),
     st=GM.lastDay===td||GM.lastDay===gmDay(Date.now()-864e5)?GM.streak||0:0,wk=gmWk(),near=homeNearest(),B=badges(),bo=B.filter(b=>b.ok).length;
   const C1=2*Math.PI*60,C2=2*Math.PI*44,f1=Math.min(1,nd/31),f2=Math.min(1,nt/Math.max(1,T.length));
-  el.querySelector('.pad').innerHTML=`<p class="hhi">${hi}</p><h2 class="hh">Where to next?</h2>
+  el.querySelector('.pad').innerHTML=`<p class="hhi">${hi}${pfFirst()?', '+esc(pfFirst()):''}</p><h2 class="hh">Where to next?</h2>
   <div class="hw hhero"><div class="hscene">${kiSvg(KT.id(),kiHero())}</div><div class="hring"><svg viewBox="0 0 140 140" role="img" aria-label="${nd} of 31 districts and ${nt} of ${T.length} taluks explored"><circle cx="70" cy="70" r="60" class="tr"/><circle cx="70" cy="70" r="60" class="a1" style="stroke-dasharray:${C1};stroke-dashoffset:${C1}" data-t="${C1*(1-f1)}"/><circle cx="70" cy="70" r="44" class="tr"/><circle cx="70" cy="70" r="44" class="a2" style="stroke-dasharray:${C2};stroke-dashoffset:${C2}" data-t="${C2*(1-f2)}"/></svg><div class="hpc"><b>${pcs}%</b><small>explored</small></div></div>
     <div class="hleg"><div><i style="background:var(--gl)"></i><b>${nd}<small> / 31</small></b><span>districts</span></div><div><i style="background:#fff"></i><b>${nt}<small> / ${T.length}</small></b><span>taluks</span></div>
     <button class="hstreak ${st?'on':''}" data-h="daily">${HFLAME}<span>${st?st+'-day streak':'Start a streak'}</span></button></div>${lvStrip()}</div>
   ${gsCard()}
+  ${instCard()}
   <div class="hw hslim"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>
   <div class="hw"><div class="hlab">Nearest place you have not been to</div>${near?`<div class="hrow"><div class="hm"><b>${esc(exName(near.p.it))}</b><small>${esc(placeWhere(near.p.it))} · ${near.km<10?near.km.toFixed(1):Math.round(near.km)} km from ${esc(near.from)}</small></div><button class="btn vi sm" data-h="place">See place</button></div><div class="hlinks"><button data-h="near">More near me</button></div>`:'<p class="muted">You have been to every place on the list. Wow.</p>'}</div>
-  <div class="htiles"><button class="hw tile wide" data-h="kxp"><b class="kxs">Trip planner</b><span>Pick places, get a route split into days with honest estimates</span></button><button class="hw tile wide" data-h="kxo"><b class="kxs">No signal or weak GPS</b><span>Check what is saved offline, and set your position by hand</span></button><button class="hw tile wide" data-h="kxw"><b class="kxs">Trip wallet</b><span>Bookings, permits, host numbers and an emergency card, all usable with no signal</span></button><button class="hw tile wide" data-h="kxr"><b class="kxs">Hiker's trail kit</b><span>Turn-back timer, a way back along your path, checklist and offline tips</span></button><button class="hw tile wide" data-h="kxh"><b class="kxs">Where am I</b><span>Your spot in words, and a rescue message that works with no signal</span></button><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass &amp; hills</b><span>Next place, and hills near you</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile wide" data-h="rewards"><b class="kxs">Rewards</b><span>Themes, stamp inks, card frames and fog looks you unlock as you level up</span></button><button class="hw tile wide" data-h="tutorials"><b class="kxs">Tutorials</b><span>Step-by-step walkthroughs of every feature</span></button><button class="hw tile wide" data-h="guide"><b class="kxs">User guide</b><span>How to use every feature, with screenshots</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
+  <div class="htiles"><button class="hw tile wide" data-h="kxp"><b class="kxs">Trip planner</b><span>Pick places, get a route split into days with honest estimates</span></button><button class="hw tile wide" data-h="kxo"><b class="kxs">No signal or weak GPS</b><span>Check what is saved offline, and set your position by hand</span></button><button class="hw tile wide" data-h="kxw"><b class="kxs">Trip wallet</b><span>Bookings, permits, host numbers and an emergency card, all usable with no signal</span></button><button class="hw tile wide" data-h="kxr"><b class="kxs">Hiker's trail kit</b><span>Turn-back timer, a way back along your path, checklist and offline tips</span></button><button class="hw tile wide" data-h="kxh"><b class="kxs">Where am I</b><span>Your spot in words, and a rescue message that works with no signal</span></button><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass &amp; hills</b><span>Next place, and hills near you</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile wide" data-h="rewards"><b class="kxs">Rewards</b><span>Themes, stamp inks, card frames and fog looks you unlock as you level up</span></button><button class="hw tile wide" data-h="settings"><b class="kxs">Settings</b><span>Theme, layout, backups, place names and help</span></button><button class="hw tile wide" data-h="tutorials"><b class="kxs">Tutorials</b><span>Step-by-step walkthroughs of every feature</span></button><button class="hw tile wide" data-h="guide"><b class="kxs">User guide</b><span>How to use every feature, with screenshots</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
   HOME_NEAR=near;if(layNow()==='min'){const ht=el.querySelector('.htiles');if(ht)ht.outerHTML=homeMin(bo,B.length,wk)}
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('circle[data-t]').forEach(c=>c.style.strokeDashoffset=c.dataset.t)))}
 let HOME_NEAR=null;
+function instCard(){try{if(!matchMedia('(max-width:959px)').matches||isInstalled()||$('instBtn').hidden||localStorage.getItem('explored-ka-inst-hide'))return'';
+  return`<div class="hw hslim" id="hInst"><div class="hrow"><span class="hic"><svg viewBox="0 0 24 24"><path d="M12 3v11m0 0-4-4m4 4 4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="hm"><b>Install the app</b><small>Its own icon, full screen, works offline</small></div><button class="btn vi sm" data-h="inst">Install</button><button class="hgsx" data-h="insthide" aria-label="Dismiss">✕</button></div></div>`}catch(e){return''}}
 // getting started: four first steps for a new user, with the points each is worth; hides itself when done or when dismissed
 var GSK='explored-ka-gs-hide';
 function gsSteps(){const P=ptsCalc(true),r=P.rows;let tu=0;try{tu=(JSON.parse(localStorage.getItem('explored-ka-tutorials'))||[]).length}catch(e){}
@@ -2858,6 +2984,9 @@ function gsCard(){try{if(localStorage.getItem(GSK))return'';const S=gsSteps(),n=
 const ICONS_G='<svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>';
 $('badgeV').addEventListener('click',e=>{const b=e.target.closest('[data-gl]');if(!b)return;if(b.dataset.gl==='game'){exShow('game');tab('exV');$('exV').scrollTop=0}else rewOpen()});
 $('homeV').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const a=b.dataset.h;
+  if(a==='settings'){$('setBtn').click();return}
+  if(a==='inst'){$('instBtn').click();return}
+  if(a==='insthide'){try{localStorage.setItem('explored-ka-inst-hide','1')}catch(x){}homeDraw();return}
   if(a==='daily'){const td=gmDay(Date.now()),dd=GM.daily&&GM.daily.d===td;if(dd){toast('Today\'s challenge is done. Come back tomorrow to keep your streak.');return}gmGo({mode:'jig',lvl:gmDailyLvl(),d:'',t:'',h:'',dif:1,daily:td})}
   else if(a==='gshide'){try{localStorage.setItem(GSK,'1')}catch(x){}homeDraw();toast('Hidden. Tutorials are still under Home.')}
   else if(a==='gs-map')tab('mapV');else if(a==='gs-visited')tab('listV');else if(a==='gs-tutorials')tuList();
@@ -3610,7 +3739,7 @@ async function kxDrawPm(){const B=$('kxB'),plan=tpPlan();
 
 // ----- 12. settings and preferences inside backup files -----
 try{localStorage.removeItem('explored-ka-sync');localStorage.removeItem('explored-ka-gcid')}catch(e){}   // leftovers from the removed Google Drive auto-sync
-const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-pinthemes','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew',SK];
+const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-pinthemes','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew','explored-ka-profile',SK];
 const PRP=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-start','explored-ka-sosnum','explored-ka-nick'];   // plain text, the rest is JSON
 const STSYNC=['proof','dbl','trips','fog','fogR','pin','bkAuto','bkRemind','bkEvery'];   // the settings that are about taste, not about this phone's backups
 function bkPrefs(){const p={};for(const k of PRK){let v=null;try{v=localStorage.getItem(k)}catch(e){}
@@ -3745,7 +3874,7 @@ function homeMin(bo,nb,wk){const r=(h,t,d,v)=>`<button class="hrw" data-h="${h}"
   return'<div class="hmin">'+g('Plan a trip',[r('kxp','Trip planner','Stops, days and distances'),r('kxw','Trip wallet','Bookings, permits, emergency card'),r('kxk','Packing list',''),r('kxn','Printable route map','')])
   +g('On the trail',[r('kxh','Where am I','Your spot in words, and a rescue text'),r('kxr','Trail kit','Turn-back time, trail recording, tips'),r('kxo','No signal check','What is saved offline, weak GPS'),r('kxc','Compass and hills','')])
   +g('Your progress',[r('pp','Passport',"",Object.keys(ppData()).length+' / 31'),r('rewards','Rewards','Themes, stamps, card frames, fog',(()=>{const a=rewList(),l=ptsCalc().lv;return a.filter(x=>l>=x.lv).length+' / '+a.length})()),r('badges','Badges','',bo+' / '+nb),r('food','Taste of Karnataka','',fdStats().ate+' / '+(fdStats().tot||74)),r('fog','Fog of war','',(FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT))+'%'),r('week','Weekly challenge','',wk.plays?wk.best+' / 1000':'New')])
-  +g('More',[r('kxt','Explorer type','',kxTop()),r('kxm','Map match',''),r('kxd','Dialects',''),r('tutorials','Tutorials','Step by step, point at the real buttons',(TUD.length)+' / '+TU.length),r('guide','User guide','How to use every feature, works with no signal')])+'</div>'}
+  +g('More',[r('kxt','Explorer type','',kxTop()),r('kxm','Map match',''),r('kxd','Dialects',''),r('settings','Settings','Theme, layout, backups, place names'),r('tutorials','Tutorials','Step by step, point at the real buttons',(TUD.length)+' / '+TU.length),r('guide','User guide','How to use every feature, works with no signal')])+'</div>'}
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
 var DSORT='x';
@@ -4311,10 +4440,10 @@ document.addEventListener('click',e=>{
   const sg=e.target.closest('.instseg [data-p]');if(sg){INPLAT=sg.dataset.p;instDraw();const so=document.querySelector('#sheet .inst');if(so)so.innerHTML=instHTML();return}
   if(e.target.closest('.inow')){instNow();return}
   if(e.target.closest('.instclose'))closeS()});
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;if(!isInstalled())$('instBtn').hidden=false;instDraw()});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;if(!isInstalled())$('instBtn').hidden=false;instDraw();try{homeDraw()}catch(x){}});
 $('instBtn').onclick=async()=>{if(DEFER){await instNow();return}openS('<div class="inst">'+instHTML()+'</div><button class="btn ghost instclose" style="width:100%;margin-top:12px">Close</button>')};
 if(IS_IOS&&!isInstalled())$('instBtn').hidden=false;
-window.addEventListener('appinstalled',()=>{$('instBtn').hidden=true;instDraw();toast('Installed! Open Explored Karnataka from your home screen')});
+window.addEventListener('appinstalled',()=>{$('instBtn').hidden=true;instDraw();try{homeDraw()}catch(x){}toast('Installed! Open Explored Karnataka from your home screen')});
 window.addEventListener('offline',()=>toast('You are offline · saved maps still work'));
 window.addEventListener('online',()=>toast('Back online'));
 // offline districts
@@ -4436,7 +4565,7 @@ $('tripList').addEventListener('click',e=>{const b=e.target.closest('[data-trip]
   if(b.dataset.trip==='del'){TRK.splice(i,1);saveTrk();drawTracks();tripsDraw()}});
 function thDraw(){const cur=KT.id();$('thGrid').innerHTML=KT.T.map(t=>`<button role="radio" aria-checked="${t.id===cur}" data-th="${t.id}" class="${t.id===cur?'on':''}${thLocked(t.id)?' lk':''}"><i class="thp" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${kiSvg(t.id,kiCol(t,kiDark()))}</i><b>${t.n}</b><small>${thLocked(t.id)?'Reach level '+thLvl(t.id)+' ('+LVL[thLvl(t.id)-1][1]+')':t.d}</small></button>`).join('')}
 $('thGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;if(thLocked(b.dataset.th)){toast('Reach level '+thLvl(b.dataset.th)+' ('+LVL[thLvl(b.dataset.th)-1][1]+') to unlock the '+thName(b.dataset.th)+' theme');return}KT.set(b.dataset.th);thDraw();try{homeDraw()}catch(e){}toast(KT.cur().n+' theme')});
-function stDraw(){thDraw();stModeDraw();stLayDraw();instDraw();stStartDraw();
+function stDraw(){try{pfRow();lgDraw()}catch(e){}thDraw();stModeDraw();stLayDraw();instDraw();stStartDraw();
   $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkAuto').checked=ST.bkAuto;$('stBkN').value=String(ST.bkEvery);bkPersist(false);
   for(const[id,key]of[['stFog','fog'],['stFogR','fogR'],['stPin','pin']])document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-ST[key])<.01));
   svg.style.setProperty('--fogo',ST.fog);bkStat();tripsDraw();
@@ -4952,7 +5081,7 @@ load();
 const TUK='explored-ka-tutorials';let TUD=[];try{TUD=JSON.parse(localStorage.getItem(TUK))||[]}catch(e){}
 const tuSave=()=>{try{localStorage.setItem(TUK,JSON.stringify(TUD))}catch(e){svFail()}lvSoon()};
 let TUR=null,TUIGN=0;const tuWait=ms=>new Promise(r=>setTimeout(r,ms));
-function tuReset(keep){TUIGN=Date.now();try{if(keep!=='kx'&&!$('kx').hidden)kxClose()}catch(e){}try{if(!$('pp').hidden)ppClose()}catch(e){}try{if(!$('gm').hidden)gmClose()}catch(e){}try{if(!$('gd').hidden)gdClose()}catch(e){}try{if(!$('rw').hidden)rewClose()}catch(e){}try{if($('ov').classList.contains('open'))closeS()}catch(e){}$('lyr').classList.remove('open')}
+function tuReset(keep){TUIGN=Date.now();try{if(keep!=='kx'&&!$('kx').hidden)kxClose()}catch(e){}try{if(!$('pp').hidden)ppClose()}catch(e){}try{if(!$('gm').hidden)gmClose()}catch(e){}try{if(!$('gd').hidden)gdClose()}catch(e){}try{if(!$('rw').hidden)rewClose()}catch(e){}try{if(!$('pf').hidden)pfClose()}catch(e){}try{if($('ov').classList.contains('open'))closeS()}catch(e){}$('lyr').classList.remove('open')}
 const tuNv=id=>()=>{tuReset();if(id==='game'){exShow('game');tab('exV');return}const b=document.querySelector('nav [data-tab="'+id+'"]');if(b)b.click();else tab(id)};
 const tuKx=t=>()=>{tuReset('kx');if($('kx').hidden)kxOpen(t);else kxTab(t)};
 const tuLy=on=>()=>{$('lyr').classList.toggle('open',on)};
@@ -4962,17 +5091,17 @@ const TU=[
 {id:'welcome',g:'Start here',t:'Welcome tour',d:'The whole app in one minute',s:[
  [tuNv('homeV'),null,'Welcome to Explored Karnataka','This app colours in every district, taluk, village and ward of Karnataka that you visit. Your data stays on your phone and the app works with no internet.'],
  [tuNv('homeV'),'.hhero','Your progress','The ring shows how much of Karnataka you have explored. It grows every time you mark a place as visited.'],
- [null,'nav','The bottom bar','Home, Map, Explore, Game, Visited and Badges. Swipe left or right to move between tabs. Tap the tab you are on to scroll back to the top.'],
+ [null,'nav','The bottom bar','Home, Explore, Map (the round button in the middle), Visited and Rewards. Swipe left or right to move between tabs. Tap the tab you are on to scroll back to the top.'],
  [tuNv('mapV'),'#lyrBtn','The map starts empty','Open Layers to choose what to see: districts, taluks, villages, rivers, history and more.'],
  [tuNv('homeV'),'.hmin, .htiles','Every tool is on Home','Trip planner, wallet, trail kit, offline check and more. Tap a row to open it. Each tool has a ? button that shows how it works.'],
- [null,'#setBtn','Settings','Themes, light or dark, layout, backups and this user guide live here.'],
+ [()=>{tuReset();pfOpen()},'#pfQuick','Settings','Tap your picture at the top left, then Settings. Themes, light or dark, layout, backups and this user guide live there.'],
  [tuNv('homeV'),null,'You are ready','Find every tutorial again under Home, Tutorials, or in Settings under Help. Take a backup now and then.']]},
 {id:'around',g:'Start here',t:'Getting around',d:'Back, swipe and Home',s:[
  [tuNv('homeV'),'nav','Six tabs','Tap a tab to switch. Home is always the first one, so you are never lost.'],
- [null,null,'Swipe between tabs','Swipe left or right on Home, Explore, Game, Visited or Badges to go to the next or previous tab. Swiping is off on the map so it does not fight with panning.'],
+ [null,null,'Swipe between tabs','Swipe left or right on Home, Explore, Visited or Rewards to go to the next or previous tab. Swiping is off on the map so it does not fight with panning.'],
  [null,null,'The Back button','Your phone\'s Back button or swipe-back goes back one screen at a time: it closes a sheet, a tool or the passport first, then goes back through the tabs you visited.'],
- [tuNv('homeV'),'#setBtn','Settings and back arrows','Open Settings here. Screens like Settings, Explorer tools and the Passport have a back arrow at the top left.'],
- [null,'#langBtn','English or Kannada','This button switches place names between English and Kannada.']]},
+ [tuNv('homeV'),'#hdAv','Profile and Settings','Your picture opens your profile, and Settings is inside it. Screens like Settings, Explorer tools and the Passport have a back arrow at the top left.'],
+ [()=>{tuReset();pfOpen()},'#pfLang','English or Kannada','Switch place names between English and Kannada here, or in Settings.']]},
 {id:'map',g:'The map',t:'The map and layers',d:'Search, layers, zoom',s:[
  [tuNv('mapV'),'#q','Search','Type a town, village or place. Tap a result to zoom there and open its details.'],
  [tuSeq(tuNv('mapV'),tuLy(false)),'#lyrBtn','Layers','This opens the layers panel.'],
@@ -5029,7 +5158,7 @@ const TU=[
 {id:'rewards',g:'Explore and play',t:'Rewards',d:'Unlock themes, stamps, frames and fog',s:[
  [tuNv('homeV'),'.hlv','Rewards come with levels','Each level you reach unlocks something new. The card tells you what the next level unlocks.'],
  [()=>{tuReset();rewOpen('theme')},'#rwSum','Your progress','Your level and points, and the next reward with how many points you still need.'],
- [null,'#rwTabs','Four kinds of reward','Themes recolour the app, Stamps change passport ink, Cards add frames to your share card, Fog changes the map fog.'],
+ [null,'#rwTabs','Five kinds of reward','Themes recolour the app, Stamps change passport ink, Cards change the look of your share card, Frames add a border to it, Fog changes the map fog.'],
  [null,'#rwB','Locked and unlocked','Each reward shows its level and the points it needs. Unlocked ones have a Use button. Locked ones show a bar with the points to go.']]},
 {id:'taste',g:'Explore and play',t:'Taste of Karnataka',d:'74 dishes, one stamp per district',s:[
  [tuNv('foodV'),'#foodV .fdh','Taste of Karnataka','Every district has its signature sweets, snacks, dishes and drinks.'],
@@ -5073,6 +5202,12 @@ const TU=[
  [tuKx('ma'),'#kxNick','Match with a friend','Make a Share link holding only a tick list of your places and your first name. Open a friend\'s link to compare maps. Nothing is uploaded.']]},
 {id:'speak',g:'More',t:'Dialects',d:'Hear how regions speak',s:[
  [tuKx('di'),'#kxB','Speak','Phrases for four regions in Kannada script and Latin spelling. Tap the speaker to hear them (needs a Kannada voice in your phone\'s text-to-speech settings).']]},
+{id:'profile',g:'More',t:'Your profile',d:'Name, picture and your numbers',s:[
+ [tuNv('homeV'),'#hdAv','Your picture','Tap your picture at the top left, on any screen, to open your profile.'],
+ [()=>{tuReset();pfOpen()},'#pfHead','Who you are','Your name, level and the month you started exploring.'],
+ [null,'#pfStats','Your numbers','Points, villages, taluks, districts, badges and dishes at a glance.'],
+ [null,'#pfQuick','Settings and language','Settings now open from here, and so does the English or Kannada switch for place names.'],
+ [null,'#pfEdit','Make it yours','Type your name and home town, pick a colour or choose a photo. It stays on your phone and appears on the cards you share.']]},
 {id:'backup',g:'More',t:'Backup and restore',d:'Keep your data safe',s:[
  [tuSeq(tuNv('setV')),'#bkStat','Your data lives on this phone','Clearing browser data or switching phones would lose it, so take a backup now and then.'],
  [null,'#bkFile','Download backup file','Saves a file to Downloads with your visits, photos, trips, wallet and settings.'],
@@ -5171,21 +5306,23 @@ function lvCheck(){try{if(!D.length||!T.length)return;try{rewFog()}catch(e){}con
 var lvT=0;function lvSoon(){clearTimeout(lvT);lvT=setTimeout(lvCheck,1500)}
 
 // rewards: what each level unlocks (themes, passport ink, share-card frames, fog looks)
-var RWK='explored-ka-rew',RSEL={stamp:'theme',frame:'none',fog:'night'},RTAB='theme';
+var RWK='explored-ka-rew',RSEL={stamp:'theme',frame:'none',fog:'night',design:'classic'},RTAB='theme';
 try{const o=JSON.parse(localStorage.getItem(RWK));if(o&&typeof o==='object')RSEL={...RSEL,...o}}catch(e){}
 var RW_INKS={gold:['#9a6b00','#b8860b','#7a5200','#c79a1c','#8c6a10'],ink:['#1c2733','#2f3d4d','#111a22','#3d4c5e','#25313f'],sunset:['#c2410c','#be185d','#b45309','#9a3412','#a21caf'],midnight:['#1e3a8a','#3730a3','#0f4c81','#4338ca','#155e75'],purple:['#6b21a8','#86198f','#581c87','#7e22ce','#a21caf']};
 var RW_FOG={night:['#0d1512','Night','The default dark fog',1],mist:['#8fa0aa','Mist','Pale grey-blue fog',3],parchment:['#b9a578','Parchment','Old map paper',6],storm:['#3b2f55','Storm','Deep purple dusk',9]};
-var RW_KIND={theme:'Themes',stamp:'Stamps',frame:'Cards',fog:'Fog'};
+var RW_KIND={theme:'Themes',stamp:'Stamps',design:'Cards',frame:'Frames',fog:'Fog'};
 function rewList(){const o=[];
   KT.T.forEach(t=>o.push({k:'theme',id:t.id,n:t.n+' theme',d:t.d,lv:thLvl(t.id),sw:[t.g1,t.g2]}));
   [['theme','Theme colours','Stamps use your theme colours',1],['gold','Gold ink','Warm gold stamps',3],['ink','Ink black','Classic black ink stamps',5],['sunset','Sunset ink','Orange, pink and magenta stamps',7],['midnight','Midnight ink','Deep blue stamps',9],['purple','Royal purple ink','Purple stamps for the very best explorers',11]]
     .forEach(([id,n,d,lv])=>o.push({k:'stamp',id,n,d,lv,sw:id==='theme'?(()=>{const t=KT.cur();return[t.g1,t.act[0],t.mvs[0],t.cD[0]]})():RW_INKS[id].slice(0,4),dots:1}));
   [['none','No frame','A plain card',1],['line','Line frame','A thin line in your theme colour',2],['double','Double frame','Two lines in your theme colours',4],['gold','Gold frame','A gold border',6],['corners','Corner frame','Bold corners with a thin line',8],['royal','Royal frame','Gold border with corner jewels',10],['legend','Legend frame','Royal frame and a crest. Level 12 only',12]]
     .forEach(([id,n,d,lv])=>o.push({k:'frame',id,n,d,lv,frame:1}));
+  [['classic','Classic card','The light card with a coloured header',1],['poster','Poster card','Dark poster in your theme colours, with a glowing map',3],['noir','Noir gold card','Black and gold poster, the same on every theme',6]]
+    .forEach(([id,n,d,lv])=>o.push({k:'design',id,n,d,lv,dsg:1}));
   Object.entries(RW_FOG).forEach(([id,[c,n,d,lv]])=>o.push({k:'fog',id,n:n+' fog',d,lv,sw:[c,c]}));
   return o.sort((a,b)=>a.lv-b.lv)}
 var rewAtTxt=lv=>{const n=rewList().filter(r=>r.lv===lv).map(r=>r.n);return n.length?n.slice(0,3).join(', ')+(n.length>3?' and more':''):'a new rank'};
-function rewCur(k){const id=RSEL[k],r=rewList().find(x=>x.k===k&&x.id===id),def={stamp:'theme',frame:'none',fog:'night'}[k];if(!r)return def;return ptsCalc().lv>=r.lv?id:def}
+function rewCur(k){const id=RSEL[k],r=rewList().find(x=>x.k===k&&x.id===id),def={stamp:'theme',frame:'none',fog:'night',design:'classic'}[k];if(!r)return def;return ptsCalc().lv>=r.lv?id:def}
 function rewSave(){try{localStorage.setItem(RWK,JSON.stringify(RSEL))}catch(e){svFail()}}
 function rewFog(){document.documentElement.dataset.fog=rewCur('fog')}
 function rewFrame(x,W,H,TH){const id=rewCur('frame');if(id==='none')return;
@@ -5200,12 +5337,12 @@ function rewFrame(x,W,H,TH){const id=rewCur('frame');if(id==='none')return;
   else if(id==='royal'||id==='legend'){rr(16,8,g);rr(32,2,g);cor(10,130,g,14);[[16,16],[W-16,16],[16,H-16],[W-16,H-16]].forEach(([a,b])=>gem(a,b,20,'#fff7d6'));[[16,16],[W-16,16],[16,H-16],[W-16,H-16]].forEach(([a,b])=>gem(a,b,12,'#b8860b'))}
   if(id==='legend'){const cx=W/2,cy=H-44;x.fillStyle=g;x.beginPath();for(let i=0;i<10;i++){const r=i%2?14:30,a=-Math.PI/2+i*Math.PI/5;x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}x.closePath();x.fill()}}
 function rewPrev(r){if(r.k==='theme'){const t=KT.T.find(x=>x.id===r.id);return`<i class="thp rwth" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${kiSvg(t.id,kiCol(t,kiDark()))}</i>`}
-  if(r.k==='stamp')return stampPrev(r.sw);if(r.k==='frame')return framePrev(r.id);return fogPrev(r.sw[0],r.id)}
+  if(r.k==='design')return designPrev(r.id);if(r.k==='stamp')return stampPrev(r.sw);if(r.k==='frame')return framePrev(r.id);return fogPrev(r.sw[0],r.id)}
 function rewDraw(tab){RTAB=tab||RTAB;const P=ptsCalc(),all=rewList(),got=all.filter(r=>P.lv>=r.lv).length,nx=all.filter(r=>P.lv<r.lv)[0];
   $('rwSum').innerHTML=`<div class="rwsm"><div class="hlvr">${emblem(P.lv,46)}<div class="hlvm"><div class="hlvh"><b>Level ${P.lv} · ${esc(P.rank)}</b><span>${P.total.toLocaleString()} pts</span></div><div class="pb"><i style="width:${P.pct.toFixed(1)}%"></i></div><small>${got} of ${all.length} rewards unlocked${nx?` · next: ${esc(nx.n)} at level ${nx.lv}, ${(LVL[nx.lv-1][0]-P.total).toLocaleString()} pts to go`:' · all unlocked'}</small></div></div></div>`;
   $('rwTabs').innerHTML=Object.entries(RW_KIND).map(([k,l])=>{const t=all.filter(r=>r.k===k);return`<button data-rt="${k}" class="${k===RTAB?'on':''}">${l} <small>${t.filter(r=>P.lv>=r.lv).length}/${t.length}</small></button>`}).join('');
-  const cur=RTAB==='theme'?KT.id():rewCur(RTAB),hint={theme:'Recolours the whole app.',stamp:'Changes the ink on your Passport stamps.',frame:'Draws a frame on the progress card you share. Open Share my map on Visited or Badges to see it.',fog:'Changes the colour of the fog on the map. Turn on Fog in the map layers to see it.'}[RTAB];
-  $('rwB').innerHTML=`<p class="muted">${hint}</p>`+all.filter(r=>r.k===RTAB).map(r=>{const ok=P.lv>=r.lv||(r.k==='theme'&&r.id===KT.id()),on=r.id===cur,need=LVL[r.lv-1][0],have=Math.min(P.total,need);
+  const cur=RTAB==='theme'?KT.id():rewCur(RTAB),hint={theme:'Recolours the whole app.',stamp:'Changes the ink on your Passport stamps.',design:'The look of the progress card you share, for your whole map and for each district.',frame:'Draws a frame on the progress card you share.',fog:'Changes the colour of the fog on the map. Turn on Fog in the map layers to see it.'}[RTAB];
+  $('rwB').innerHTML=`<p class="muted">${hint}</p>`+(RTAB==='design'||RTAB==='frame'?'<button class="btn vi" id="rwShare" style="width:100%;margin:0 0 12px">Share my map with these</button>':'')+all.filter(r=>r.k===RTAB).map(r=>{const ok=P.lv>=r.lv||(r.k==='theme'&&r.id===KT.id()),on=r.id===cur,need=LVL[r.lv-1][0],have=Math.min(P.total,need);
     return`<div class="rwi ${ok?'':'lk'} ${on?'on':''}">${rewPrev(r)}<span class="rwt"><b>${esc(r.n)}${ok&&r.lv>1&&r.lv>rwSeen(P.lv)?' <em class="rwnew">New</em>':''}</b><small>${esc(r.d)}</small><small class="rwr">${ok?(r.lv<=1?'Free from the start':'Unlocked at level '+r.lv):`Level ${r.lv} · ${LVL[r.lv-1][1]} · ${need.toLocaleString()} pts`}</small>${ok?'':`<div class="pb"><i style="width:${(have/need*100).toFixed(1)}%"></i></div><small class="rwr">${(need-P.total).toLocaleString()} pts to go</small>`}</span>${ok?(on?'<span class="rwon">In use</span>':`<button class="btn vi sm" data-rw="${r.k}:${r.id}">Use</button>`):'<span class="rwlk" aria-label="Locked">Locked</span>'}</div>`}).join('')}
 function rewUse(k,id){const r=rewList().find(x=>x.k===k&&x.id===id);if(!r)return;if(!(ptsCalc().lv>=r.lv||(k==='theme'&&id===KT.id()))){toast('Reach level '+r.lv+' to unlock '+r.n);return}
   if(k==='theme'){KT.set(id);try{thDraw();homeDraw()}catch(e){}}else{RSEL[k]=id;rewSave();if(k==='fog')rewFog()}
@@ -5214,13 +5351,62 @@ function rewOpen(t){if(!D.length){toast('The map is still loading');return}if($(
 function rewClose(fp){if(!$('rw').hidden){navClose('rw',fp===true);try{localStorage.setItem(RWSK,String(ptsCalc().lv));rwDot(ptsCalc().lv)}catch(e){}}$('rw').hidden=true}
 $('rwX').onclick=()=>rewClose();
 $('rwTabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(b)rewDraw(b.dataset.rt)});
-$('rwB').addEventListener('click',e=>{const b=e.target.closest('[data-rw]');if(b){const[k,id]=b.dataset.rw.split(':');rewUse(k,id)}});
+$('rwB').addEventListener('click',e=>{if(e.target.closest('#rwShare')){rewClose();setTimeout(()=>{const s=document.querySelector('[data-share]');if(s)s.click()},150);return}const b=e.target.closest('[data-rw]');if(b){const[k,id]=b.dataset.rw.split(':');rewUse(k,id)}});
 $('homeV').addEventListener('click',e=>{if(e.target.closest('[data-h="rewards"]'))rewOpen()});
 rewFog();
 // theme locks: a theme is free once you reach its level; the one you are using always stays
 function thLocked(id){try{return ptsCalc().lv<thLvl(id)&&id!==KT.id()}catch(e){return false}}
 $('homeV').addEventListener('click',e=>{if(e.target.closest('[data-h="points"]'))ptsSheet()});
 setTimeout(lvCheck,4000);
+// ----- 18. profile: name, picture and your numbers, kept on this phone -----
+var PFK='explored-ka-profile',PF={n:'',h:'',c:0,ph:'',t:0},PFT=0;
+try{const o=JSON.parse(localStorage.getItem(PFK));if(o&&typeof o==='object')PF={...PF,...o}}catch(e){}
+var PFC=[['#0f766e','#14b8a6'],['#b45309','#f59e0b'],['#be123c','#fb7185'],['#4338ca','#818cf8'],['#15803d','#4ade80'],['#7e22ce','#c084fc'],['#0369a1','#38bdf8'],['#334155','#94a3b8']];
+function pfSave(){try{localStorage.setItem(PFK,JSON.stringify(PF))}catch(e){toast('Could not save your profile. Storage is full.')}}
+if(!PF.t){PF.t=Date.now();pfSave()}
+function pfFirst(){return String(PF.n||'').trim().split(/\s+/)[0]||''}
+function pfAv(size){const c=PFC[PF.c]||PFC[0],ini=String(PF.n||'').trim().charAt(0).toUpperCase(),g=Math.round(size*.55);
+  return'<span class="pfav" style="width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*.44)+'px;background:linear-gradient(135deg,'+c[0]+','+c[1]+')">'+(PF.ph?'<img alt="" src="'+esc(PF.ph)+'">':ini?esc(ini):'<svg viewBox="0 0 24 24" width="'+g+'" height="'+g+'" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-4 4.1-5.5 7.5-5.5s6.3 1.5 7.5 5.5"/></svg>')+'</span>'}
+function pfSince(){let t=PF.t||Date.now();for(const k in V){const x=V[k]&&V[k].t;if(x&&x<t)t=x}return new Date(t).toLocaleDateString(undefined,{month:'long',year:'numeric'})}
+function pfHeadHTML(){const P=ptsCalc();return pfAv(88)+'<div class="pfm"><h2>'+esc(PF.n||'Explorer')+'</h2><b>Level '+P.lv+' · '+esc(P.rank)+'</b><small>'+(PF.h?'From '+esc(PF.h)+' · ':'')+'Exploring since '+esc(pfSince())+'</small></div>'}
+function pfDraw(){const P=ptsCalc(true),s=stats(),B=badges(),bo=B.filter(b=>b.ok).length;let fd={ate:0};try{fd=fdStats()}catch(e){}
+  const st=[[P.total.toLocaleString(),'points'],[s.vv.length.toLocaleString(),'villages'],[String(s.tt.size),'taluks'],[s.dists.size+'/31','districts'],[bo+'/'+B.length,'badges'],[String(fd.ate),'dishes']];
+  setTimeout(lgDraw,0);
+  $('pfB').innerHTML='<div class="pfh" id="pfHead">'+pfHeadHTML()+'</div>'+
+  '<div class="hw pflv">'+lvStrip()+'</div>'+
+  '<div class="pfgrid" id="pfStats">'+st.map(([v,l])=>'<div><b>'+esc(v)+'</b><span>'+l+'</span></div>').join('')+'</div>'+
+  '<div class="hw pfq" id="pfQuick"><button class="pfrow" data-p="settings"><span><b>Settings</b><small>Theme, layout, backups and help</small></span><i aria-hidden="true">›</i></button><div class="pflg"><b>Place names</b><div class="seg" id="pfLang"><button data-lg="en">English</button><button data-lg="kn">ಕನ್ನಡ</button></div></div></div>'+
+  '<div class="hw pfe" id="pfEdit"><h3 class="pfh3">Edit profile</h3>'+
+  '<label for="pfName">Name</label><input class="f" id="pfName" maxlength="24" autocomplete="off" placeholder="Your name" value="'+esc(PF.n)+'">'+
+  '<label for="pfHome">Home town</label><input class="f" id="pfHome" maxlength="30" autocomplete="off" placeholder="Optional" value="'+esc(PF.h)+'">'+
+  '<label>Picture colour</label><div class="pfcol" id="pfCol">'+PFC.map((c,i)=>'<button data-c="'+i+'" class="'+(i===(PF.c|0)?'on':'')+'" aria-label="Colour '+(i+1)+'" style="background:linear-gradient(135deg,'+c[0]+','+c[1]+')"></button>').join('')+'</div>'+
+  '<div class="tools"><label class="btn ghost" style="display:grid;place-items:center">Choose a photo<input type="file" accept="image/*" id="pfPh" hidden></label>'+(PF.ph?'<button class="btn ghost" id="pfPhX">Remove photo</button>':'')+'</div>'+
+  '<p class="muted">Your name and photo stay on this phone. They show on Home and on the cards you share, and they are included in backups.</p></div>'+
+  '<div class="tools"><button class="btn vi" data-p="share">Share my map</button><button class="btn ghost" data-p="rewards">Rewards</button><button class="btn ghost" data-p="passport">Passport</button></div>'}
+function pfRow(){const a=$('hdAv');if(a)a.innerHTML=pfAv(34);const b=$('pfOpenS');if(b)b.innerHTML=pfAv(44)+'<span><b>'+esc(PF.n||'Your profile')+'</b><small>Name, picture and your numbers</small></span><i aria-hidden="true">›</i>'}
+function pfOpen(){if($('pf').hidden)navOpen('pf',()=>pfClose(true));$('pf').hidden=false;pfDraw();$('pfB').scrollTop=0}
+function pfClose(fp){if(!$('pf').hidden)navClose('pf',fp===true);$('pf').hidden=true;try{pfRow();if($('homeV').classList.contains('on'))homeDraw()}catch(e){}}
+$('pfX').onclick=()=>pfClose();
+$('pfOpenS').onclick=()=>pfOpen();
+$('hdAv').onclick=()=>pfOpen();
+$('pfB').addEventListener('input',e=>{const t=e.target;if(t.id!=='pfName'&&t.id!=='pfHome')return;if(t.id==='pfName')PF.n=t.value.slice(0,24);else PF.h=t.value.slice(0,30);
+  clearTimeout(PFT);PFT=setTimeout(pfSave,400);const h=$('pfHead');if(h)h.innerHTML=pfHeadHTML()});
+$('pfB').addEventListener('click',e=>{
+  const lg=e.target.closest('[data-lg]');if(lg){lgSet(lg.dataset.lg);return}
+  const c=e.target.closest('[data-c]');if(c){PF.c=+c.dataset.c;pfSave();pfDraw();return}
+  if(e.target.closest('#pfPhX')){PF.ph='';pfSave();pfDraw();return}
+  const p=e.target.closest('[data-p]');if(p){const a=p.dataset.p;pfClose();
+    if(a==='share')setTimeout(()=>{const s=document.querySelector('[data-share]');if(s)s.click()},150);else if(a==='rewards')setTimeout(()=>rewOpen(),150);else if(a==='passport')setTimeout(()=>ppOpen(0),150);else if(a==='settings')setTimeout(()=>$('setBtn').click(),150);return}
+  if(e.target.closest('[data-h=points]')){pfClose();setTimeout(ptsSheet,150)}});
+$('pfB').addEventListener('change',async e=>{if(e.target.id!=='pfPh')return;const f=e.target.files[0];if(!f)return;
+  try{PF.ph=await shrink(f,240);pfSave();pfDraw()}catch(x){toast('Could not read that photo')}});
+pfRow();
+// place names: English or Kannada, from the profile or from Settings (the old header button is hidden but still does the work)
+function lgSet(x){if(LANG!==x)$('langBtn').click();lgDraw()}
+function lgDraw(){document.querySelectorAll('#pfLang button,#stLang button').forEach(b=>{const on=b.dataset.lg===LANG;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+$('stLang').addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(b)lgSet(b.dataset.lg)});
+lgDraw();
+
 }
 
 </script>

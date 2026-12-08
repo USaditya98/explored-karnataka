@@ -87,11 +87,11 @@ Five buttons, left to right. **Map** is the raised round button in the middle.
 
 ### The header
 
+- **Profile picture** (top left): opens your profile.
 - **App title**: tap to go back to Home.
 - **Percentage** and thin bar: how much of Karnataka's area you have explored. They show on the Map screen only on a phone.
-- **Language button**: switches place names between English and Kannada.
-- **Install**: appears on Home on iPhone (and where installing is possible). Settings has the same, with steps tucked under **Other ways to install**.
-- **Settings** (sliders icon): opens Settings. Tap it again to go back to where you were.
+- **Install**: on a phone it is a slim **Install the app** card on Home (dismiss it with the cross); on a computer it stays in the header. Settings has the same, with steps tucked under **Other ways to install**.
+- **Settings and language** are no longer in the header. Tap your picture, then **Settings**, or switch **Place names** between English and Kannada right there. Home also has a **Settings** row.
 
 ### The Back button
 
@@ -148,7 +148,7 @@ The **User guide** (a row at the bottom of Home, and **Settings > Help**) opens 
 - Every tutorial has its own small illustration, on its step card and in the Tutorials list.
 - Tutorials are part of the app itself, so they work with no internet.
 
-There are 26 tutorials in six groups:
+There are 27 tutorials in six groups:
 
 | Group | Tutorials |
 |---|---|
@@ -157,9 +157,19 @@ There are 26 tutorials in six groups:
 | **Explore and play** | Explore, Collections and My list, Map puzzle, Visited and Journal, Passport, Badges, Points and levels, Rewards, Taste of Karnataka |
 | **Trip tools** | Trip planner, Trip wallet, Packing list, Printable route map |
 | **On the trail** | Where am I and rescue text, Trail kit and recording, Work with no internet, Compass and hills |
-| **More** | Explorer type and Match, Dialects, Backup and restore, Themes and settings |
+| **More** | Explorer type and Match, Dialects, Your profile, Backup and restore, Themes and settings |
 
 ---
+
+### Your profile
+
+Tap your **picture** at the top left of any screen to open your profile. It is also the home of **Settings** and the **Place names** switch.
+
+- It shows your name, level and rank, the month you started exploring, and your numbers: points, villages, taluks, districts, badges and dishes.
+- **Edit profile** lets you set a **name** (up to 24 characters), a **home town** (optional), a **picture colour**, and a **photo** from your phone. With no photo, your picture shows the first letter of your name.
+- Home greets you by first name. Your name also appears next to the date on the poster share cards.
+- **Share my map**, **Rewards** and **Passport** are one tap away at the bottom.
+- Everything stays on your phone. There is no account and no sign-in. The profile is included in backup files, so restoring a backup brings it back.
 
 ## 6. The map
 
@@ -354,16 +364,16 @@ There are twelve ranks: Newcomer (level 1), Wanderer (100 points), Trailfinder (
 
 When you unlock something new, a red dot appears on the **Rewards** tab and the new items carry a **New** chip. Both go away once you have opened the Rewards list.
 
-**Rewards** (a row on Home, a tile in the Full layout, and the **See all rewards** button in the points sheet) lists everything you unlock, in four tabs. Each reward shows the level it needs and the points for it. Unlocked rewards have a **Use** button; locked ones show a bar with how many points you still need. The top of the screen shows the next reward.
+**Rewards** (a row on Home, a tile in the Full layout, and the **See all rewards** button in the points sheet) lists everything you unlock, in five tabs. Each reward shows the level it needs and the points for it. Unlocked rewards have a **Use** button; locked ones show a bar with how many points you still need. The top of the screen shows the next reward.
 
 | Level | Points | Unlocks |
 |---|---|---|
 | 1 Newcomer | 0 | Forest and Karnataka themes, theme-colour stamps, no frame, Night fog |
 | 2 Wanderer | 100 | Water theme, Line frame |
-| 3 Trailfinder | 300 | Hills theme, Gold ink, Mist fog |
+| 3 Trailfinder | 300 | Hills theme, Gold ink, Mist fog, Poster card |
 | 4 Pathfinder | 700 | Wildlife theme, Double frame |
 | 5 Ranger | 1,300 | Coast theme, Ink black stamps |
-| 6 Voyager | 2,200 | Coffee theme, Gold frame, Parchment fog |
+| 6 Voyager | 2,200 | Coffee theme, Gold frame, Parchment fog, Noir gold card |
 | 7 Trailblazer | 3,500 | Heritage theme, Sunset ink |
 | 8 Pioneer | 5,500 | Temple theme, Corner frame |
 | 9 Explorer | 8,000 | Midnight ink, Storm fog |
@@ -373,7 +383,9 @@ When you unlock something new, a red dot appears on the **Rewards** tab and the 
 
 - **Themes** recolour the whole app.
 - **Stamps** change the ink on your Passport stamps.
-- **Cards** are frames drawn on the progress card from **Share my map** (Visited or Badges). Your level and rank are printed at the top of every card.
+- **Cards** are the look of the picture you share. **Classic** is the light card with a coloured header (free). **Poster** (level 3) is a dark card in your theme colours with a glowing map. **Noir gold** (level 6) is black and gold on every theme. The design is used for **Share my map** and for each district card. Your level and rank are printed on every card.
+- **Frames** are borders drawn around the card.
+- The **Share my map with these** button on the Cards and Frames tabs opens the card straight away.
 - **Fog** changes the colour of the fog on the map (switch on **Fog** in the map layers).
 
 A reward you are using stays selected. If points drop because you removed places and you fall below a reward's level, stamps, frames and fog go back to the default, and your current theme stays.
@@ -544,7 +556,7 @@ Phrases (how are you, thank you, where is the bus stand) for Bengaluru and Old M
 
 ## 16. Settings reference
 
-Open Settings with the sliders icon in the header (tap it again to go back).
+Open Settings from your **profile** (tap your picture at the top left, then **Settings**) or from the **Settings** row on Home. The back arrow returns you to where you were. **Place names** (English or Kannada) is in Settings under Appearance and also in your profile.
 
 | Setting | Choices | What it does |
 | --- | --- | --- |
