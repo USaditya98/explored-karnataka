@@ -364,22 +364,22 @@ There are twelve ranks: Newcomer (level 1), Wanderer (100 points), Trailfinder (
 
 When you unlock something new, a red dot appears on the **Rewards** tab and the new items carry a **New** chip. Both go away once you have opened the Rewards list.
 
-**Rewards** (a row on Home, a tile in the Full layout, and the **See all rewards** button in the points sheet) lists everything you unlock, in five tabs. Each reward shows the level it needs and the points for it. Unlocked rewards have a **Use** button; locked ones show a bar with how many points you still need. The top of the screen shows the next reward.
+**Rewards** (a row on Home, a tile in the Full layout, and the **See all rewards** button in the points sheet) opens on a **Roadmap**: a ring that fills as you climb, the next reward, and every level with what it unlocks. Tap a reward name on the roadmap to jump to its list. The tabs along the top (Themes, Cards, Frames, Stamps, Fog, Rings, Titles and Confetti) hold the rewards themselves. Tap an unlocked reward to use it. A locked one shows a bar with how many points you still need, and shakes if you tap it.
 
 | Level | Points | Unlocks |
 |---|---|---|
 | 1 Newcomer | 0 | Forest and Karnataka themes, theme-colour stamps, no frame, Night fog |
 | 2 Wanderer | 100 | Water theme, Line frame |
-| 3 Trailfinder | 300 | Hills theme, Gold ink, Mist fog, Poster card |
-| 4 Pathfinder | 700 | Wildlife theme, Double frame |
-| 5 Ranger | 1,300 | Coast theme, Ink black stamps |
-| 6 Voyager | 2,200 | Coffee theme, Gold frame, Parchment fog, Noir gold card |
-| 7 Trailblazer | 3,500 | Heritage theme, Sunset ink |
-| 8 Pioneer | 5,500 | Temple theme, Corner frame |
-| 9 Explorer | 8,000 | Midnight ink, Storm fog |
-| 10 Cartographer | 11,500 | Royal frame |
-| 11 Karnataka scholar | 16,000 | Royal purple ink |
-| 12 Legend | 22,000 | Legend frame (royal frame with a crest) and a gold edge on the Home level card |
+| 3 Trailfinder | 300 | Hills theme, Gold ink, Mist fog, Poster card, Gold ring, Trail scout title |
+| 4 Pathfinder | 700 | Wildlife theme, Double frame, Village hopper title, Gold dust confetti |
+| 5 Ranger | 1,300 | Coast theme, Ink black stamps, Double ring, Ghat walker title |
+| 6 Voyager | 2,200 | Coffee theme, Gold frame, Parchment fog, Noir gold card, Coffee-trail regular title |
+| 7 Trailblazer | 3,500 | Heritage theme, Sunset ink, Rainbow ring, Heritage hunter title, Karnataka flag confetti |
+| 8 Pioneer | 5,500 | Temple theme, Corner frame, Temple trekker title |
+| 9 Explorer | 8,000 | Midnight ink, Storm fog, Glow ring, Map keeper title |
+| 10 Cartographer | 11,500 | Royal frame, Karnataka cartographer title, Theme colours confetti |
+| 11 Karnataka scholar | 16,000 | Royal purple ink, Taluk scholar title |
+| 12 Legend | 22,000 | Legend frame (royal frame with a crest), Legend ring, Legend of Karnataka title and a gold edge on the Home level card |
 
 - **Themes** recolour the whole app.
 - **Stamps** change the ink on your Passport stamps.
@@ -387,8 +387,11 @@ When you unlock something new, a red dot appears on the **Rewards** tab and the 
 - **Frames** are borders drawn around the card.
 - The **Share my map with these** button on the Cards and Frames tabs opens the card straight away.
 - **Fog** changes the colour of the fog on the map (switch on **Fog** in the map layers).
+- **Rings** go around your profile picture in the header and on your profile: Gold (level 3), Double (5), Rainbow (7), Glow (9, it softly pulses) and Legend (12, a slow gold shine).
+- **Titles** are the line under your name on your profile and on your share cards. **Your rank** is the default and updates as you level up. Pick a title such as Trail scout or Heritage hunter to replace it.
+- **Confetti** sets the colours of the celebration when you level up or earn a badge: Rainbow (free), Gold dust (level 4), Karnataka flag (7) and Theme colours (10).
 
-A reward you are using stays selected. If points drop because you removed places and you fall below a reward's level, stamps, frames and fog go back to the default, and your current theme stays.
+A reward you are using stays selected. If points drop because you removed places and you fall below a reward's level, stamps, frames, fog, rings, titles and confetti go back to the default, and your current theme stays.
 
 > **Note:** Points are worked out from what is on your phone, not counted as you go. If you remove a place, its points go too. A backup restore brings every point back. Level progress is saved in backups.
 
