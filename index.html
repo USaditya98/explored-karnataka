@@ -952,6 +952,9 @@ nav button{touch-action:manipulation}
 .ptsh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 10px}.ptsl{font:800 12px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--vi)}.ptsh b{font:800 24px Outfit}.ptsh span{color:var(--mute)}
 .ptsr{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:9px 2px}.ptsr span{flex:1}.ptsr b{display:block;font-size:14px}.ptsr small{color:var(--mute);font-size:12px}.ptsr em{font-style:normal;font-weight:700}.ptsr.ok b{color:var(--vi)}
 .thgrid .lk{opacity:.5}
+/* forced update */
+#forceU{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--bg);color:var(--ink);padding:24px;text-align:center;overflow:auto}#forceU[hidden]{display:none}
+#forceU .fuc{max-width:360px}#fuI{display:grid;place-items:center;margin-bottom:8px}#forceU h3{font:800 26px/1.1 Outfit;margin:4px 0 10px}#forceU p{margin:0 0 12px;line-height:1.45}#forceU .btn{width:100%;margin-top:6px}#forceU small{display:block;margin-top:10px;color:var(--mute);min-height:1.2em}
 /* illustrations */
 .ill{flex:none;display:block}.ill .bg{fill:color-mix(in srgb,var(--g1) 14%,transparent)}.ill .a{fill:light-dark(var(--g1),var(--g2))}.ill .b{fill:light-dark(var(--g2),color-mix(in srgb,var(--g2),#fff 32%))}.ill .c{fill:var(--gl)}.ill .w{fill:#fff}.ill .ws{stroke:light-dark(var(--g1),var(--g2));stroke-width:2}.ill .n{fill:color-mix(in srgb,var(--g1) 22%,#fff)}
 .ill .kb,.emb .kb{fill:none;stroke:light-dark(var(--g2),color-mix(in srgb,var(--g2),#fff 32%));stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.ill .kw,.emb .kw{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -1214,6 +1217,7 @@ nav button{touch-action:manipulation}
   <div class="kxb" id="kxB"></div>
 </div>
 <div class="pp kx" id="gd" hidden role="dialog" aria-label="User guide"><div class="pph"><button class="gmb" id="gdX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>User guide</b><span></span></div><iframe id="gdF" title="User guide"></iframe></div>
+<div id="forceU" hidden role="alertdialog" aria-modal="true" aria-labelledby="fuH"><div class="fuc"><div id="fuI"></div><h3 id="fuH">Update required</h3><p>This is a big update and the old version can no longer be used. Your places, photos, trips and settings stay safe on this phone.</p><p class="muted" id="fuN" hidden></p><button class="btn vi" id="fuGo">Update now</button><small id="fuOff" role="status"></small></div></div>
 <div class="pp kx" id="rw" hidden role="dialog" aria-label="Rewards"><div class="pph"><button class="gmb" id="rwX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Rewards</b><span></span></div><div id="rwSum"></div><div class="seg ppseg" id="rwTabs"></div><div class="kxb" id="rwB"></div></div>
 <div id="tu" hidden role="dialog" aria-label="Tutorial"><div id="tuRing"></div><div id="tuCard"><div class="tuc"><div id="tuI"></div><div class="tut"><small id="tuT"></small><b id="tuH"></b><p id="tuB"></p></div></div><div class="tub"><button id="tuSkip" class="btn ghost">Skip</button><span id="tuN"></span><button id="tuPrev" class="btn ghost">Back</button><button id="tuNext" class="btn vi">Next</button></div></div></div>
 <button class="trchip" id="trChip" hidden></button>
@@ -1275,6 +1279,7 @@ var EMB={
 function ill(n,s){return`<svg class="ill" viewBox="0 0 64 64" width="${s||56}" height="${s||56}" aria-hidden="true" focusable="false"><circle class="bg" cx="32" cy="32" r="30"/>${ILL[n]||''}</svg>`}
 function emblem(lv,s){lv=Math.max(1,Math.min(12,lv||1));const rings=lv<4?1:lv<8?2:3,dots=lv>=9?Array.from({length:8},(_,k)=>{const a=k*Math.PI/4;return`<circle class="c" cx="${(32+Math.cos(a)*29).toFixed(1)}" cy="${(32+Math.sin(a)*29).toFixed(1)}" r="2.2"/>`}).join(''):'';
   return`<svg class="emb${lv>=12?' emg':''}" viewBox="0 0 64 64" width="${s||48}" height="${s||48}" aria-hidden="true" focusable="false"><circle class="ea" cx="32" cy="32" r="29"/><circle class="kc" cx="32" cy="32" r="26.5" style="stroke-width:2"/>${rings>1?'<circle class="kc" cx="32" cy="32" r="23" style="stroke-width:1.2;opacity:.7"/>':''}${rings>2?'<circle class="kc" cx="32" cy="32" r="20" style="stroke-width:1;opacity:.5"/>':''}${dots}${EMB[lv]||''}</svg>`}
+function fuArt(){return ill('backup',110)}
 function emp(n,html){return`<div class="emp">${ill(n,92)}<div>${html}</div></div>`}
 // reward previews
 function stampPrev(ink){const c=ink[0],c2=ink[1]||ink[0];return`<svg class="rwsvg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f7f0dd"/><g transform="rotate(-12 32 32)"><circle cx="32" cy="32" r="22" fill="none" stroke="${c}" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="none" stroke="${c2}" stroke-width="1.4" stroke-dasharray="2 2.5"/><path d="${ilStar(32,32,9,4,5)}" fill="${c}"/><path d="M19 48h26" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/></g></svg>`}
@@ -4244,16 +4249,22 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator
 addEventListener('offline',()=>toast('You are offline. Everything saved on this phone still works.'));addEventListener('online',()=>toast('Back online'));
 // "A new version is ready": the app is network-first when opened, but a copy left open in the background never reloads itself.
 // sw.js carries a release number (SHELL), so we compare the one we started with against what the server has now.
+// FORCE (in sw.js) is raised together with APPF (here) for a major update: apps older than that must update before they can be used.
+var APPF=1;
 let updSeen=null,updAt=0,updHide=false;
-const shellOf=async()=>{try{const r=await fetch('sw.js',{cache:'no-store'});if(!r.ok)return null;const m=(await r.text()).match(/SHELL\s*=\s*'([^']+)'/);return m&&m[1]}catch(e){return null}};
+const shellOf=async()=>{try{const r=await fetch('sw.js',{cache:'no-store'});if(!r.ok)return null;const t=await r.text(),m=t.match(/SHELL\s*=\s*'([^']+)'/),f=t.match(/FORCE\s*=\s*(\d+)/),n=t.match(/WHATSNEW\s*=\s*'([^']*)'/);return m&&{v:m[1],f:f?+f[1]:0,n:n?n[1]:''}}catch(e){return null}};
+async function appReload(){try{await Promise.all(['./','./index.html'].map(u=>fetch(u,{cache:'reload'})));const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}catch(e){}location.reload()}
+function showForce(s){const o=$('forceU');if(!o.hidden)return;$('fuI').innerHTML=fuArt();$('fuN').textContent=s.n||'';$('fuN').hidden=!s.n;o.hidden=false;document.querySelectorAll('header,main,nav').forEach(e=>{e.inert=true});try{$('fuGo').focus()}catch(e){}}
 function showUpd(){if(!updHide)$('updBar').hidden=false}
 async function chkUpd(){
   if(!location.protocol.startsWith('http')||!navigator.onLine||Date.now()-updAt<10*60*1000)return;updAt=Date.now();
-  const v=await shellOf();if(!v)return;if(updSeen===null){updSeen=v;return}if(v!==updSeen)showUpd()}
+  const s=await shellOf();if(!s)return;if(s.f>APPF){showForce(s);return}if(updSeen===null){updSeen=s.v;return}if(s.v!==updSeen)showUpd()}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){chkUpd();
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chkUpd()});
   window.addEventListener('online',chkUpd);setInterval(chkUpd,30*60*1000)}
-$('updGo').onclick=()=>{$('updGo').disabled=true;$('updGo').textContent='Updating…';location.reload()};
+$('updGo').onclick=()=>{$('updGo').disabled=true;$('updGo').textContent='Updating…';appReload()};
+$('fuGo').onclick=()=>{if(!navigator.onLine){$('fuOff').textContent='You are offline. Connect to the internet, then tap Update now.';return}$('fuOff').textContent='';$('fuGo').disabled=true;$('fuGo').textContent='Updating…';appReload()};
+addEventListener('online',()=>{if(!$('forceU').hidden)$('fuOff').textContent=''});
 $('updNo').onclick=()=>{updHide=true;$('updBar').hidden=true};
 let DEFER=null;
 const UA=navigator.userAgent,IS_IOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),IS_AND=/Android/.test(UA);

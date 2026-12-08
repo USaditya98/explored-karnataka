@@ -92,6 +92,8 @@ Pages rebuilds in about a minute. The service worker (`sw.js`) shows saved data 
 the background; when a data file has changed, the app tells the user to reload. To force every phone to drop its
 saved copy, change the cache names at the top of `sw.js` (`ka-shell-v3`, `ka-data-v2`).
 
+**Major updates (forced).** A normal release shows a dismissible "new version" bar. For a release that every phone must install before it can be used, raise `FORCE` at the top of `sw.js` and `APPF` in `index.html` by one, together, and optionally put a one-line note in `WHATSNEW`. Apps older than `FORCE` then show a full-screen "Update required" page with only an **Update now** button (it needs internet and keeps all saved data). Apps that already have the new `APPF` are not affected.
+
 ## Files
 
 | File | What it is |

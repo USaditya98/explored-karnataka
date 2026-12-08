@@ -1,6 +1,9 @@
 // Explored Karnataka service worker: app shell offline + map data cached as you use it.
 // Bump these names whenever you want every phone to throw away what it cached before.
-const SHELL = 'ka-shell-v78', DATA = 'ka-data-v2', FONTS = 'ka-fonts-v1', DOCS = 'ka-docs-v1';
+// Major update: raise FORCE here AND APPF in index.html together. Apps older than FORCE show an "Update required" screen that cannot be dismissed.
+// WHATSNEW is an optional one-line note shown on that screen.
+const FORCE = 1, WHATSNEW = '';
+const SHELL = 'ka-shell-v79', DATA = 'ka-data-v2', FONTS = 'ka-fonts-v1', DOCS = 'ka-docs-v1';
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './ka.json', './base.json', './rivers.json', './mountains.json'];
 const SHELL_PATHS = new Set(SHELL_FILES.map(f => new URL(f, self.location).pathname));

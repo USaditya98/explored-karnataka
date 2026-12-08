@@ -636,6 +636,10 @@ Settings shows whether the browser has marked the app's storage as protected, wh
 
 **I lost everything.** If you have a backup, use Restore. Without a backup the data cannot be recovered, because it never left the phone.
 
+**"A new version of the app is ready" appears at the bottom.** Tap **Update** to get it, or **Later** to keep going. It is a small update and nothing is lost either way.
+
+**"Update required" fills the screen and has no Later button.** That is a major update: the old version can no longer be used. Tap **Update now** while you are online. Your places, photos, trips and settings stay on the phone. If you are offline the app tells you to connect first.
+
 **The app shows old content after an update.** Reload the page once. The app refreshes saved data in the background and tells you when a data file has changed.
 
 **Photos or tracks are not imported.** Photos need location stored in them; many apps strip it. For tracks, use GPX, KML, GeoJSON or Google Timeline JSON.
