@@ -1,15 +1,25 @@
 // Explored Karnataka service worker: app shell offline + map data cached as you use it.
 // Bump these names whenever you want every phone to throw away what it cached before.
-const SHELL = 'ka-shell-v69', DATA = 'ka-data-v2', FONTS = 'ka-fonts-v1';
+const SHELL = 'ka-shell-v70', DATA = 'ka-data-v2', FONTS = 'ka-fonts-v1', DOCS = 'ka-docs-v1';
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './ka.json', './base.json', './rivers.json', './mountains.json'];
 const SHELL_PATHS = new Set(SHELL_FILES.map(f => new URL(f, self.location).pathname));
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(SHELL).then(c => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(Promise.all([caches.open(SHELL).then(c => c.addAll(SHELL_FILES)), docsPrecache()]).then(() => self.skipWaiting()));
 });
+// The user guide (docs/) is saved too, so it opens with no signal. docs/files.json lists its files.
+const docsKey = u => { const p = new URL(u).pathname; return new URL(p.endsWith('/') ? p + 'index.html' : p, self.location).href; };
+async function docsPrecache() {
+  try {
+    const list = await (await fetch('./docs/files.json', { cache: 'no-cache' })).json();
+    const c = await caches.open(DOCS);
+    await Promise.all(list.concat(['files.json']).map(f => fetch(new URL('./docs/' + f, self.location).href, { cache: 'no-cache' })
+      .then(r => r.ok && c.put(docsKey(new URL('./docs/' + f, self.location).href), r)).catch(() => {})));
+  } catch (e) { /* the guide is saved the first time it is opened instead */ }
+}
 self.addEventListener('activate', e => {
-  const keep = [SHELL, DATA, FONTS];
+  const keep = [SHELL, DATA, FONTS, DOCS];
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => !keep.includes(k)).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
@@ -47,6 +57,17 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
   // The page asks the server for this file to learn whether a newer version exists, so never answer it from a saved copy
   if (url.pathname.endsWith('/sw.js')) return;
+
+  // The user guide: show the saved copy at once (works offline) and refresh it in the background
+  if (url.pathname.includes('/docs/')) {
+    e.respondWith(caches.open(DOCS).then(async c => {
+      const key = docsKey(req.url), hit = await c.match(key);
+      const net = fetch(url.origin + url.pathname.replace(/\/$/, '/index.html'), { cache: 'no-cache' }).then(r => { if (r.ok) c.put(key, r.clone()); return r; }).catch(() => null);
+      if (hit) { e.waitUntil(net); return hit; }
+      return (await net) || Response.error();
+    }));
+    return;
+  }
 
   // The page itself: network first so updates arrive, cache when offline
   if (req.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/')) {

@@ -174,4 +174,7 @@ footer a{margin-right:16px}
   .brand b{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* inside the app: no website chrome, links stay in the app */
+html.embed .openapp,html.embed .hero .cta,html.embed .hero .pills,html.embed .hphones,html.embed footer,html.embed .brand small{display:none}
+html.embed .hw{grid-template-columns:1fr;padding:30px 20px 34px}html.embed .hero h1{font-size:clamp(28px,7vw,40px)}html.embed .hero p.lead{margin:0}
 @media print{.bar,nav.side,.hero,.feats,#top,footer,.scrim{display:none!important}.wrap{display:block;padding:0}.gal{flex-wrap:wrap;overflow:visible}body{background:#fff;color:#000}}

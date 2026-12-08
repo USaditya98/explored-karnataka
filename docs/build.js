@@ -185,4 +185,6 @@ const out = tpl
   .replace(/\{\{REPO\}\}/g, REPO)
   .replace('{{DATE}}', new Date().toISOString().slice(0, 10));
 fs.writeFileSync(path.join(D, 'index.html'), out);
+const walk = (d, p = '') => fs.readdirSync(path.join(D, d)).flatMap(f => fs.statSync(path.join(D, d, f)).isDirectory() ? walk(path.join(d, f), p + f + '/') : [p + f]);
+fs.writeFileSync(path.join(D, 'files.json'), JSON.stringify(['index.html'].concat(walk('assets', 'assets/'), walk('img', 'img/'))));
 console.log('built docs/index.html: ' + secs.length + ' sections, ' + index.length + ' search entries, ' + Math.round(out.length / 1024) + ' KB');

@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="assets/docs.css">
-<script>try{var t=localStorage.getItem('kd-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-t',t)}catch(e){}</script>
+<script>var EMB=/[?&]embed=1/.test(location.search);if(EMB)document.documentElement.classList.add('embed');try{var t=EMB?(({light:'light',dark:'dark'})[localStorage.getItem('ka-mode')]||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')):localStorage.getItem('kd-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-t',t)}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to the guide</a>

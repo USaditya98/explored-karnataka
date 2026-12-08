@@ -9,7 +9,7 @@ It is plain HTML, CSS and JavaScript with static data files: no build step and n
 
 ## Using the app
 
-For a complete step-by-step guide to every feature, see the [user guide](docs/USER-GUIDE.md). In the app it is one tap away: a **User guide** row on Home (in both layouts) and a button in **Settings > Help**. The list below is the short version.
+For a complete step-by-step guide to every feature, see the [user guide](docs/USER-GUIDE.md). In the app it opens inside the app itself, with no internet needed: a **User guide** row on Home (in both layouts) and a button in **Settings > Help**. The service worker saves it (list in `docs/files.json`, written by `node docs/build.js`). The list below is the short version.
 
 
 - **Home.** The app opens on a Home screen: a progress ring (districts and taluks explored, with the percentage of Karnataka in the middle), your daily-puzzle streak, today's challenge, the nearest tourist place you have not been to (measured from your location, map spot or last visit), and tiles for passport stamps, badges, the weekly challenge and the map. Tap the app title any time to come back. **Settings > Start screen** switches the app to open on the map instead.

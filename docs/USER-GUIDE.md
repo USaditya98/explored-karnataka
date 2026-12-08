@@ -123,6 +123,8 @@ Home gathers everything in one place.
 
 **Settings > Start screen** switches the app to open on the Map instead of Home.
 
+The **User guide** (a row at the bottom of Home, and **Settings > Help**) opens this guide inside the app. It is saved on your phone, so it works with no signal. Use its search box to find anything.
+
 ---
 
 ## 6. The map
@@ -472,6 +474,7 @@ Open Settings with the sliders icon in the header (tap it again to go back).
 | **Automatic backup** | On / off, every 10, 25 or 50 places | Saves a backup file to Downloads by itself. |
 | **Backup reminder** | On / off | If automatic backup is off, reminds you instead. |
 | **Backup & restore** | buttons | See [section 17](#17-backup-restore-and-moving-phones). |
+| **Help** | Open the user guide | Opens this guide inside the app. Works offline. |
 | **Clear all data** | button | Removes every visit, note, photo and trip from the phone. Badges reset too. Undo is available until you reload. |
 
 **Every setting is saved automatically** on the phone and is still there after you close and reopen the app. If the phone's storage is full or blocked you will see a "Could not save your settings" message. Settings are also included in the backup file and in the automatic sync.

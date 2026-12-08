@@ -41,6 +41,11 @@
   addEventListener('scroll', function () { topb.classList.toggle('on', scrollY > 900); }, { passive: true });
   topb.addEventListener('click', function () { scrollTo({ top: 0 }); });
 
+  /* inside the app, jumping to a heading must not add Back-button steps */
+  var EMB = root.classList.contains('embed');
+  function go(h) { var id = decodeURIComponent((h || '').replace(/^#/, '')), t = id && document.getElementById(id); if (!t) return; if (EMB) { t.scrollIntoView(); try { history.replaceState(null, '', '#' + id); } catch (e) {} } else { location.hash = '#' + id; } }
+  if (EMB) document.addEventListener('click', function (e) { var a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); go(a.getAttribute('href')); } });
+
   /* search */
   var idx = window.KD_INDEX || [], inp = $('#q'), box = $('#sres'), sel = -1;
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -76,7 +81,7 @@
       e.preventDefault(); if (!as.length) return;
       sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + as.length) % as.length;
       as.forEach(function (a, i) { a.classList.toggle('sel', i === sel); });
-    } else if (e.key === 'Enter') { var t = as[sel < 0 ? 0 : sel]; if (t) { location.hash = t.getAttribute('href'); inp.blur(); box.classList.remove('on'); } }
+    } else if (e.key === 'Enter') { var t = as[sel < 0 ? 0 : sel]; if (t) { go(t.getAttribute('href')); inp.blur(); box.classList.remove('on'); } }
     else if (e.key === 'Escape') { inp.value = ''; box.classList.remove('on'); inp.blur(); }
   });
   box.addEventListener('click', function (e) { if (e.target.closest('a')) { box.classList.remove('on'); inp.blur(); drawer(false); } });
