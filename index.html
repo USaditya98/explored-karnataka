@@ -972,6 +972,7 @@ nav button{touch-action:manipulation}
 #m3W{position:relative;flex:1;min-height:0;width:100%;touch-action:none;overflow:hidden;background:linear-gradient(135deg,#2b9bd6,#7fd0f2)}
 #m3c,#m3l{position:absolute;inset:0;width:100%;height:100%;display:block}#m3l{pointer-events:none}
 .m3n{position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.42);color:#fff;font:600 12.5px Inter,sans-serif;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.m3p{top:52px;background:rgba(0,0,0,.55)}
 .m3b{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:center}
 .m3r,.m3t{display:flex;align-items:center;gap:6px;padding:6px;border-radius:16px;background:rgba(0,0,0,.46);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;max-width:100%}
 .m3r button,.m3k{border:0;background:none;color:#fff;font:600 13px Inter,sans-serif;padding:8px 14px;border-radius:12px;cursor:pointer;min-height:36px}.m3r button.on{background:rgba(255,255,255,.22)}.m3k:disabled{opacity:.45}
@@ -1377,7 +1378,7 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
 </div>
 <div class="pp kx" id="gd" hidden role="dialog" aria-label="User guide"><div class="pph"><button class="gmb" id="gdX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>User guide</b><span></span></div><iframe id="gdF" title="User guide"></iframe></div>
 <div id="forceU" hidden role="alertdialog" aria-modal="true" aria-labelledby="fuH"><div class="fuc"><div id="fuI"></div><h3 id="fuH">Update required</h3><p>This is a big update and the old version can no longer be used. Your places, photos, trips and settings stay safe on this phone.</p><p class="muted" id="fuN" hidden></p><button class="btn vi" id="fuGo">Update now</button><small id="fuOff" role="status"></small></div></div>
-<div class="pp kx" id="m3" hidden role="dialog" aria-label="3D terrain"><div class="pph"><button class="gmb" id="m3X" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>3D terrain</b><span></span></div><div id="m3W"><canvas id="m3c" role="img" aria-label="3D terrain of Karnataka. Drag to turn it, pinch to zoom."></canvas><canvas id="m3l" aria-hidden="true"></canvas><div class="m3n" id="m3N"></div><div class="m3b"><div class="m3r" id="m3Ex"><button data-ex="4">Flat</button><button data-ex="9" class="on">Relief</button><button data-ex="15">Dramatic</button></div><div class="m3t"><span id="m3T"></span><input type="range" id="m3S" min="0" max="1430" step="10" aria-label="Time of day"><button id="m3Live" class="m3k">Live</button></div></div></div></div>
+<div class="pp kx" id="m3" hidden role="dialog" aria-label="3D terrain"><div class="pph"><button class="gmb" id="m3X" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>3D terrain</b><span></span></div><div id="m3W"><canvas id="m3c" role="img" aria-label="3D terrain of Karnataka. Drag to turn it, pinch to zoom."></canvas><canvas id="m3l" aria-hidden="true"></canvas><div class="m3n" id="m3N"></div><div class="m3n m3p" id="m3P" hidden></div><div class="m3b"><div class="m3r" id="m3Ex"><button data-ex="5">Flat</button><button data-ex="11" class="on">Relief</button><button data-ex="18">Dramatic</button><button id="m3Tilt" aria-pressed="false">Tilt</button></div><div class="m3t"><span id="m3T"></span><input type="range" id="m3S" min="0" max="1430" step="10" aria-label="Time of day"><button id="m3Live" class="m3k">Live</button></div></div></div></div>
 <div class="pp kx" id="rw" hidden role="dialog" aria-label="Rewards"><div class="pph"><button class="gmb" id="rwX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Rewards</b><span></span></div><div class="kxb" id="rwS"><div id="rwSum"></div><div class="seg ppseg" id="rwTabs"></div><div id="rwB"></div></div></div>
 <div class="pp kx" id="pf" hidden role="dialog" aria-label="Profile"><div class="pph"><button class="gmb" id="pfX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Profile</b><span></span></div><div class="kxb" id="pfB"></div></div>
 <div id="tu" hidden role="dialog" aria-label="Tutorial"><div id="tuRing"></div><div id="tuCard"><div class="tuc"><div id="tuI"></div><div class="tut"><small id="tuT"></small><b id="tuH"></b><p id="tuB"></p></div></div><div class="tub"><button id="tuSkip" class="btn ghost">Skip</button><span id="tuN"></span><button id="tuPrev" class="btn ghost">Back</button><button id="tuNext" class="btn vi">Next</button></div></div></div>
@@ -5677,7 +5678,7 @@ function skyPrev(id){const rain=id==='rain'||id==='monsoon'||id==='living',dk=id
 // Karnataka cut out as a floating slab, from a real elevation model (terrain.png, about 900 m cells), with the rivers drawn on it. It is
 // drawn with WebGL and no libraries, lit by the real sun for the chosen time of day with cast shadows and shaded valleys, with your
 // visited taluks painted on it. Works offline.
-const M3={on:false,gl:null,P:null,W:null,yaw:0,pitch:.72,dist:1300,ex:9,dirty:false,ptrs:new Map(),peaks:[],busy:false,sway:false,t0:0,shDirty:false,shAt:0,tex:{},GX:200,GY:300,rivL:[]};
+const M3={on:false,gl:null,P:null,W:null,yaw:0,pitch:.6,dist:1130,ex:11,exA:11,tiltY:0,tiltP:0,tY:0,tP:0,tiltOn:false,pin:null,dirty:false,ptrs:new Map(),peaks:[],busy:false,sway:false,t0:0,shDirty:false,shAt:0,tex:{},GX:200,GY:300,rivL:[]};
 const M3_LON=[74,78.7],M3_LAT=[11.5,18.5],M3_CL=76.35,M3_CT=15.0,M3_KX=107.5,M3_KY=110.6,M3_SX=200,M3_SY=300;
 function sunDir(ms,la,lo){const d=sDays(ms),s=sSolar(d),H=SR*(280.16+360.9856235*d)+SR*lo-s.ra,phi=SR*la,
     alt=Math.asin(Math.sin(phi)*Math.sin(s.dec)+Math.cos(phi)*Math.cos(s.dec)*Math.cos(H)),az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(phi)-Math.tan(s.dec)*Math.cos(phi));
@@ -5711,12 +5712,12 @@ function m3Walls(E){const R=STATE[0],N=R.length,pts=R.map(p=>[(p[0]-M3_CL)*M3_KX
     ib[q++]=v0;ib[q++]=v0+2;ib[q++]=v0+1;ib[q++]=v0+1;ib[q++]=v0+2;ib[q++]=v0+3}
   return{vb,ib}}
 const M3_VS=['attribute vec3 aP;','attribute vec2 aS;','attribute vec2 aUV;','uniform mat4 uM;','uniform float uEx;','uniform float uFN;','uniform float uFR;',
-  'varying vec2 vUV;','varying float vH;','varying vec3 vN;','varying float vD;',
-  'void main(){vec3 p=vec3(aP.x,aP.y/1000.*uEx,aP.z);gl_Position=uM*vec4(p,1.);vUV=aUV;vH=aP.y;vN=normalize(vec3(-uEx*aS.x/1000.,1.,-uEx*aS.y/1000.));vD=clamp((gl_Position.w-uFN)/uFR,0.,1.);}'].join(' ');
-const M3_FS=['precision mediump float;','varying vec2 vUV;','varying float vH;','varying vec3 vN;','varying float vD;',
+  'varying vec2 vUV;','varying float vH;','varying vec3 vN;','varying float vD;','varying float vSl;','varying float vW;',
+  'void main(){vec3 p=vec3(aP.x,aP.y/1000.*uEx,aP.z);gl_Position=uM*vec4(p,1.);vUV=aUV;vH=aP.y;vSl=length(aS);vW=gl_Position.w;vN=normalize(vec3(-uEx*aS.x/1000.,1.,-uEx*aS.y/1000.));vD=clamp((gl_Position.w-uFN)/uFR,0.,1.);}'].join(' ');
+const M3_FS=['precision mediump float;','varying vec2 vUV;','varying float vH;','varying vec3 vN;','varying float vD;','varying float vSl;','varying float vW;','uniform float uPx;',
   'uniform sampler2D uOv;','uniform sampler2D uMk;','uniform sampler2D uSh;','uniform vec3 uSun;','uniform vec3 uSC;','uniform vec3 uAm;','uniform vec3 uFog;',
   'vec3 hy(float h){vec3 c=mix(vec3(.30,.50,.31),vec3(.55,.60,.34),smoothstep(0.,300.,h));c=mix(c,vec3(.68,.60,.40),smoothstep(300.,800.,h));c=mix(c,vec3(.56,.47,.38),smoothstep(800.,1400.,h));c=mix(c,vec3(.88,.86,.82),smoothstep(1500.,2300.,h));return c;}',
-  'void main(){float m=texture2D(uMk,vUV).r;if(m<.45)discard;vec4 ov=texture2D(uOv,vUV);vec2 sa=texture2D(uSh,vUV).rg;vec3 b=hy(vH);b=mix(b,ov.rgb,ov.a);',
+  'void main(){float m=texture2D(uMk,vUV).r;if(m<.45)discard;vec4 ov=texture2D(uOv,vUV);vec2 sa=texture2D(uSh,vUV).rg;vec3 b=hy(vH);b=mix(b,ov.rgb,ov.a);float bw=max(vSl,2.)*vW*uPx*1.1;float c1=1.-smoothstep(bw*.5,bw*1.3,abs(fract(vH/100.+.5)-.5)*100.);float c5=1.-smoothstep(bw*.7,bw*1.9,abs(fract(vH/500.+.5)-.5)*500.);b*=1.-clamp(c1*.13+c5*.2,0.,.32)*step(5.,vH)*(1.-smoothstep(25.,60.,bw))*(1.-vD);',
   'float l=max(dot(normalize(vN),uSun),0.)*sa.r;vec3 col=b*(uAm*sa.g+uSC*l);col=mix(col,uFog,vD*.92);gl_FragColor=vec4(col,1.);}'].join(' ');
 const M3_WV=['attribute vec3 aW;','attribute float aT;','attribute vec2 aNm;','uniform mat4 uM;','uniform float uEx;','uniform float uBase;','uniform float uFN;','uniform float uFR;',
   'varying float vT;','varying vec3 vN;','varying float vD;','varying float vTop;',
@@ -5724,15 +5725,17 @@ const M3_WV=['attribute vec3 aW;','attribute float aT;','attribute vec2 aNm;','u
 const M3_WF=['precision mediump float;','varying float vT;','varying vec3 vN;','varying float vD;','varying float vTop;','uniform vec3 uSun;','uniform vec3 uSC;','uniform vec3 uAm;','uniform vec3 uFog;',
   'void main(){float band=floor(vT*9.+vTop*.35);float a=mod(band,2.);vec3 c=mix(vec3(.62,.46,.32),vec3(.47,.35,.25),a);c=mix(c,vec3(.36,.28,.22),smoothstep(.55,1.,vT));if(vT<.02)c=vec3(.34,.52,.32);',
   'float l=max(dot(normalize(vN),uSun),0.);vec3 col=c*(uAm*.9+uSC*l);col=mix(col,uFog,vD*.92);gl_FragColor=vec4(col,1.);}'].join(' ');
+const M3_QV='attribute vec2 aQ;uniform mat4 uM;uniform float uY;varying vec2 vQ;void main(){vQ=aQ;gl_Position=uM*vec4(aQ.x,uY,aQ.y,1.);}';
+const M3_QF='precision mediump float;varying vec2 vQ;void main(){vec2 q=vQ/vec2(300.,430.);float a=smoothstep(1.,.15,length(q))*.4;gl_FragColor=vec4(0.,0.,0.,a);}';
 function m3Mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o}
 function m3Persp(fov,asp,n,f){const t=1/Math.tan(fov/2),o=new Float32Array(16);o[0]=t/asp;o[5]=t;o[10]=(f+n)/(n-f);o[11]=-1;o[14]=2*f*n/(n-f);return o}
 function m3Look(e,c,u){let z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]],l=Math.hypot(...z);z=z.map(v=>v/l);let x=[u[1]*z[2]-u[2]*z[1],u[2]*z[0]-u[0]*z[2],u[0]*z[1]-u[1]*z[0]];l=Math.hypot(...x);x=x.map(v=>v/l);
   const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]],o=new Float32Array(16);
   o[0]=x[0];o[1]=y[0];o[2]=z[0];o[4]=x[1];o[5]=y[1];o[6]=z[1];o[8]=x[2];o[9]=y[2];o[10]=z[2];o[12]=-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]);o[13]=-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]);o[14]=-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]);o[15]=1;return o}
-const m3Base=()=>-(2.5+M3.ex*.45);
-function m3Cam(yaw){const cv=M3.cv,asp=cv.width/Math.max(1,cv.height),cp=Math.cos(M3.pitch),ty=M3.ex*.2,
-    e=[Math.sin(yaw)*cp*M3.dist,Math.sin(M3.pitch)*M3.dist+ty,Math.cos(yaw)*cp*M3.dist];
-  return m3Mul(m3Persp(.8,asp,8,4000),m3Look(e,[0,ty,0],[0,1,0]))}
+const m3Base=()=>-(2.5+M3.exA*.45);
+function m3Cam(yaw,pitch){const cv=M3.cv,asp=cv.width/Math.max(1,cv.height),cp=Math.cos(pitch),ty=M3.exA*.2,
+    e=[Math.sin(yaw)*cp*M3.dist,Math.sin(pitch)*M3.dist+ty,Math.cos(yaw)*cp*M3.dist];M3.eye=e;M3.tgt=[0,ty,0];M3.asp=asp;
+  return m3Mul(m3Persp(.9,asp,8,4000),m3Look(e,M3.tgt,[0,1,0]))}
 function m3Prog(gl,vs,fs,attrs){const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o},p=gl.createProgram();
   gl.attachShader(p,mk(gl.VERTEX_SHADER,vs));gl.attachShader(p,mk(gl.FRAGMENT_SHADER,fs));attrs.forEach((n,i)=>gl.bindAttribLocation(p,i,n));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error('link');return p}
 function m3Tex(gl,src,w,h){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);if(w)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,src);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
@@ -5780,19 +5783,23 @@ function m3Light(){const lc=sunLoc(),ms=sunNow(),S=sunPhase(ms,lc.la,lc.lo),d=su
 function m3Size(){const cv=M3.cv,w=$('m3W'),dpr=Math.min(2,window.devicePixelRatio||1),W=Math.max(2,Math.round(w.clientWidth*dpr)),H=Math.max(2,Math.round(w.clientHeight*dpr));
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;M3.lb.width=W;M3.lb.height=H;if(M3.gl)M3.gl.viewport(0,0,W,H)}}
 function m3Bind(gl,buf,spec,stride){gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(const[loc,sz,off]of spec){gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,sz,gl.FLOAT,false,stride,off*4)}}
-function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl;
+function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl;let anim=false;
+  if(Math.abs(M3.exA-M3.ex)>.02){M3.exA+=(M3.ex-M3.exA)*.13;anim=true}else M3.exA=M3.ex;
+  if(Math.abs(M3.tY-M3.tiltY)>.002||Math.abs(M3.tP-M3.tiltP)>.002){M3.tiltY+=(M3.tY-M3.tiltY)*.18;M3.tiltP+=(M3.tP-M3.tiltP)*.18;anim=true}
   if(M3.shDirty){if(performance.now()-M3.shAt>110)m3Shadow();else setTimeout(m3Kick,120)}
   let yaw=M3.yaw,swaying=false;if(M3.sway){const t=performance.now()-M3.t0;if(t<9000){yaw+=Math.sin(t/1500)*.2*Math.exp(-t/4200);swaying=true}else M3.sway=false}
-  const mat=m3Cam(yaw),base=m3Base();
+  const mat=m3Cam(yaw+M3.tiltY,Math.max(.2,Math.min(1.45,M3.pitch+M3.tiltP))),base=m3Base(),EX=M3.exA;
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(M3.Q);gl.enableVertexAttribArray(0);gl.disableVertexAttribArray(1);gl.disableVertexAttribArray(2);m3Bind(gl,M3.qb,[[0,2,0]],8);gl.uniformMatrix4fv(M3.uQ.uM,false,mat);gl.uniform1f(M3.uQ.uY,base-9);
+  gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disable(gl.BLEND);
   gl.useProgram(M3.P);for(let i=0;i<3;i++)gl.enableVertexAttribArray(i);m3Bind(gl,M3.vbT,[[0,3,0],[1,2,3],[2,2,5]],28);
-  gl.uniformMatrix4fv(M3.uT.uM,false,mat);gl.uniform1f(M3.uT.uEx,M3.ex);gl.uniform1f(M3.uT.uFN,M3.dist*.9);gl.uniform1f(M3.uT.uFR,M3.dist*1.5);
+  gl.uniformMatrix4fv(M3.uT.uM,false,mat);gl.uniform1f(M3.uT.uEx,EX);gl.uniform1f(M3.uT.uPx,2*Math.tan(.45)/M3.cv.height);gl.uniform1f(M3.uT.uFN,M3.dist*.9);gl.uniform1f(M3.uT.uFR,M3.dist*1.5);
   gl.uniform3fv(M3.uT.uSun,M3.sun);gl.uniform3fv(M3.uT.uSC,M3.sc);gl.uniform3fv(M3.uT.uAm,M3.am);gl.uniform3fv(M3.uT.uFog,M3.fog);
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,M3.tex.ov);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,M3.tex.mk);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,M3.tex.sh);
   gl.uniform1i(M3.uT.uOv,0);gl.uniform1i(M3.uT.uMk,1);gl.uniform1i(M3.uT.uSh,2);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M3.ibT);gl.drawElements(gl.TRIANGLES,M3.nT,M3.big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0);
   gl.useProgram(M3.W);gl.disableVertexAttribArray(2);gl.enableVertexAttribArray(2);m3Bind(gl,M3.vbW,[[0,3,0],[1,1,3],[2,2,4]],24);
-  gl.uniformMatrix4fv(M3.uW.uM,false,mat);gl.uniform1f(M3.uW.uEx,M3.ex);gl.uniform1f(M3.uW.uBase,base);gl.uniform1f(M3.uW.uFN,M3.dist*.9);gl.uniform1f(M3.uW.uFR,M3.dist*1.5);
+  gl.uniformMatrix4fv(M3.uW.uM,false,mat);gl.uniform1f(M3.uW.uEx,EX);gl.uniform1f(M3.uW.uBase,base);gl.uniform1f(M3.uW.uFN,M3.dist*.9);gl.uniform1f(M3.uW.uFR,M3.dist*1.5);
   gl.uniform3fv(M3.uW.uSun,M3.sun);gl.uniform3fv(M3.uW.uSC,M3.sc);gl.uniform3fv(M3.uW.uAm,M3.am);gl.uniform3fv(M3.uW.uFog,M3.fog);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M3.ibW);gl.drawElements(gl.TRIANGLES,M3.nW,gl.UNSIGNED_SHORT,0);
   // peak pins, river names
@@ -5800,25 +5807,26 @@ function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl;
   const pr=(x,y,z)=>{const cx=mat[0]*x+mat[4]*y+mat[8]*z+mat[12],cy=mat[1]*x+mat[5]*y+mat[9]*z+mat[13],cw=mat[3]*x+mat[7]*y+mat[11]*z+mat[15];return cw<=0?null:[(cx/cw*.5+.5)*W,(1-(cy/cw*.5+.5))*H]};
   const ok=(sx,sy,t)=>{const bw=c.measureText(t).width+14*dpr;if(sx<0||sx>W||sy<0||sy>H||used.some(u=>Math.abs(u[0]-sx)<(u[2]+bw)/2&&Math.abs(u[1]-sy)<15*dpr))return false;used.push([sx,sy,bw]);return true};
   c.font='600 '+(11.5*dpr)+'px Inter,sans-serif';
-  for(const p of M3.peaks){const y=p.y/1000*M3.ex,a=pr(p.x,y,p.z),b=pr(p.x,y+16+M3.ex*.4,p.z);if(!a||!b||!ok(b[0],b[1],p.n))continue;
+  for(const p of M3.peaks){const y=p.y/1000*EX,a=pr(p.x,y,p.z),b=pr(p.x,y+16+EX*.4,p.z);if(!a||!b||!ok(b[0],b[1],p.n))continue;
     c.strokeStyle=dark?'rgba(255,255,255,.6)':'rgba(20,35,30,.65)';c.lineWidth=1.2*dpr;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();
     c.fillStyle=dark?'#fff':'#1b2b25';c.beginPath();c.arc(b[0],b[1],2.6*dpr,0,7);c.fill();c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.75)':'rgba(255,255,255,.88)';c.strokeText(p.n,b[0]+6*dpr,b[1]+4*dpr);c.fillText(p.n,b[0]+6*dpr,b[1]+4*dpr)}
   c.font='italic 600 '+(11*dpr)+'px Inter,sans-serif';c.textAlign='center';
-  for(const r of M3.rivL){const a=pr(r.x,r.y/1000*M3.ex+.6,r.z);if(!a||!ok(a[0],a[1],r.n))continue;c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.8)':'rgba(255,255,255,.9)';c.strokeText(r.n,a[0],a[1]);c.fillStyle=dark?'#8fd0ff':'#1d6fb3';c.fillText(r.n,a[0],a[1])}
-  if(swaying||M3.shDirty)m3Kick()}
+  for(const r of M3.rivL){const a=pr(r.x,r.y/1000*EX+.6,r.z);if(!a||!ok(a[0],a[1],r.n))continue;c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.8)':'rgba(255,255,255,.9)';c.strokeText(r.n,a[0],a[1]);c.fillStyle=dark?'#8fd0ff':'#1d6fb3';c.fillText(r.n,a[0],a[1])}
+  if(M3.pin){const q=M3.pin,a=pr(q.x,q.y/1000*EX,q.z),b=pr(q.x,q.y/1000*EX+14+EX*.3,q.z);if(a&&b){c.strokeStyle='#fff';c.lineWidth=1.6*dpr;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.fillStyle='#ef4444';c.strokeStyle='#fff';c.lineWidth=2*dpr;c.beginPath();c.arc(b[0],b[1],5*dpr,0,7);c.fill();c.stroke()}}
+  if(swaying||M3.shDirty||anim)m3Kick()}
 const m3Kick=()=>{if(M3.q)return;M3.q=true;requestAnimationFrame(t=>{M3.q=false;m3Draw(t)})};   // at most one draw queued per frame
 async function m3Init(){
   const E=await m3Terrain();if(!E||!E.z)throw new Error('no elevation');
   const cv=M3.cv=$('m3c');M3.lb=$('m3l');
   const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false})||cv.getContext('experimental-webgl');if(!gl)throw new Error('no webgl');
   if(gl.getExtension('OES_element_index_uint')&&E.step<.05){M3.GX=330;M3.GY=490}   // a finer mesh where 32-bit indices are available
-  M3.P=m3Prog(gl,M3_VS,M3_FS,['aP','aS','aUV']);M3.W=m3Prog(gl,M3_WV,M3_WF,['aW','aT','aNm']);
+  M3.P=m3Prog(gl,M3_VS,M3_FS,['aP','aS','aUV']);M3.Q=m3Prog(gl,M3_QV,M3_QF,['aQ']);M3.uQ={uM:gl.getUniformLocation(M3.Q,'uM'),uY:gl.getUniformLocation(M3.Q,'uY')};M3.qb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,M3.qb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-340,-470,340,-470,-340,470,340,470]),gl.STATIC_DRAW);M3.W=m3Prog(gl,M3_WV,M3_WF,['aW','aT','aNm']);
   const me=m3Mesh(E,M3.GX,M3.GY),wl=m3Walls(E),mkb=(t,d)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b};
   M3.vbT=mkb(gl.ARRAY_BUFFER,me.vb);M3.ibT=mkb(gl.ELEMENT_ARRAY_BUFFER,me.ib);M3.nT=me.ib.length;M3.big=me.big;
   M3.vbW=mkb(gl.ARRAY_BUFFER,wl.vb);M3.ibW=mkb(gl.ELEMENT_ARRAY_BUFFER,wl.ib);M3.nW=wl.ib.length;
   m3Grid(E);gl.activeTexture(gl.TEXTURE2);M3.tex.sh=m3Tex(gl,null,M3_SX,M3_SY);
   const loc=(P,names)=>{const o={};for(const n of names)o[n]=gl.getUniformLocation(P,n);return o};
-  M3.uT=loc(M3.P,['uM','uEx','uFN','uFR','uSun','uSC','uAm','uFog','uOv','uMk','uSh']);M3.uW=loc(M3.W,['uM','uEx','uBase','uFN','uFR','uSun','uSC','uAm','uFog']);
+  M3.uT=loc(M3.P,['uM','uEx','uFN','uFR','uSun','uSC','uAm','uFog','uOv','uMk','uSh','uPx']);M3.uW=loc(M3.W,['uM','uEx','uBase','uFN','uFR','uSun','uSC','uAm','uFog']);
   gl.enable(gl.DEPTH_TEST);M3.gl=gl;M3.E=E;
   try{const mt=await getJSON('mountains.json');window.__m3p=mt.p||[]}catch(e){window.__m3p=[]}
   try{M3.riv=await getJSON('rivers.json');M3.rivL=m3RiverLabels(E,M3.riv)}catch(e){M3.riv=[]}
@@ -5826,10 +5834,10 @@ async function m3Init(){
 function m3Textures(){const gl=M3.gl,p=m3Paint();gl.activeTexture(gl.TEXTURE0);if(M3.tex.ov)gl.deleteTexture(M3.tex.ov);M3.tex.ov=m3Tex(gl,p.ov);gl.activeTexture(gl.TEXTURE1);if(M3.tex.mk)gl.deleteTexture(M3.tex.mk);M3.tex.mk=m3Tex(gl,p.mk)}
 async function m3Open(){if(M3.busy)return;if(!D.length){toast('The map is still loading');return}M3.busy=true;
   try{$('m3').hidden=false;if(!M3.on)navOpen('m3',()=>m3Close(true));M3.on=true;if(!M3.gl){$('m3N').textContent='Building the terrain…';await m3Init()}
-    m3Size();m3Textures();m3Light();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height);M3.sway=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);M3.t0=performance.now();m3Kick()}
+    M3.exA=Math.max(.4,M3.ex*.08);M3.pin=null;$('m3P').hidden=true;m3Size();m3Textures();m3Light();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height);M3.sway=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);M3.t0=performance.now();m3Kick()}
   catch(e){M3.on=false;$('m3').hidden=true;try{navClose('m3',false)}catch(err){}toast('3D needs WebGL, which this browser does not offer')}
   M3.busy=false}
-function m3Close(fp){if(!M3.on)return;navClose('m3',fp===true);M3.on=false;$('m3').hidden=true}
+function m3Close(fp){if(!M3.on)return;if(M3.tiltOn&&M3.tiltOff)M3.tiltOff();navClose('m3',fp===true);M3.on=false;$('m3').hidden=true}
 $('m3Btn').addEventListener('click',m3Open);$('m3X').onclick=()=>m3Close();
 $('m3Ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;M3.ex=+b.dataset.ex;$('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));M3.shDirty=true;m3Kick()});
 $('m3S').oninput=e=>{SUN.over=+e.target.value;sunApply();m3Light();m3Kick()};
@@ -5842,8 +5850,42 @@ $('m3Live').onclick=()=>{SUN.over=null;sunApply();m3Light();m3Kick()};
     M3.ptrs.set(e.pointerId,n);m3Kick()});
   const up=e=>{M3.ptrs.delete(e.pointerId)};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
   w.addEventListener('wheel',e=>{e.preventDefault();M3.sway=false;M3.dist=Math.max(160,Math.min(1700,M3.dist*Math.exp(e.deltaY*.0012)));m3Kick()},{passive:false});
-  w.addEventListener('dblclick',()=>{M3.yaw=0;M3.pitch=.72;M3.dist=1300;m3Kick()});
+  w.addEventListener('dblclick',()=>{M3.yaw=0;M3.pitch=.6;M3.dist=1130;m3Kick()});
   window.addEventListener('resize',()=>{if(M3.on)m3Kick()})}
+
+// tap the terrain to read its height: cast a ray from the camera and find where it meets the ground
+function m3Pick(cx,cy){const r=$('m3W').getBoundingClientRect(),nx=(cx-r.left)/r.width*2-1,ny=1-(cy-r.top)/r.height*2,e=M3.eye,t=M3.tgt,th=Math.tan(.45);
+  let f=[t[0]-e[0],t[1]-e[1],t[2]-e[2]],l=Math.hypot(...f);f=f.map(v=>v/l);let rt=[-f[2],0,f[0]];l=Math.hypot(...rt);rt=rt.map(v=>v/l);
+  const up=[rt[1]*f[2]-rt[2]*f[1],rt[2]*f[0]-rt[0]*f[2],rt[0]*f[1]-rt[1]*f[0]];
+  let d=[f[0]+rt[0]*nx*th*M3.asp+up[0]*ny*th,f[1]+rt[1]*nx*th*M3.asp+up[1]*ny*th,f[2]+rt[2]*nx*th*M3.asp+up[2]*ny*th];l=Math.hypot(...d);d=d.map(v=>v/l);
+  const gh=(x,z)=>{const gi=(x-M3.gx0)/M3.gdx,gj=(z-M3.gz0)/M3.gdz;if(gi<0||gj<0||gi>=M3_SX-1||gj>=M3_SY-1)return null;const i0=gi|0,j0=gj|0,fx=gi-i0,fy=gj-j0,H=M3.gH,a=H[j0*M3_SX+i0],b=H[j0*M3_SX+i0+1],c=H[(j0+1)*M3_SX+i0],q=H[(j0+1)*M3_SX+i0+1];return((a+(b-a)*fx)*(1-fy)+(c+(q-c)*fx)*fy)*M3.exA/1000};
+  const at=s=>[e[0]+d[0]*s,e[1]+d[1]*s,e[2]+d[2]*s];let prev=null;
+  for(let s=60;s<3600;s+=3){const p=at(s),g=gh(p[0],p[2]);if(g==null){prev=null;continue}
+    if(p[1]<=g){let lo=prev==null?s-3:prev,hi=s;for(let i=0;i<14;i++){const m=(lo+hi)/2,q=at(m),gg=gh(q[0],q[2]);if(gg!=null&&q[1]<=gg)hi=m;else lo=m}const q=at(hi);return{lon:M3_CL+q[0]/M3_KX,lat:M3_CT-q[2]/M3_KY,x:q[0],z:q[2]}}
+    prev=s}
+  return null}
+function m3Tap(cx,cy){const p=m3Pick(cx,cy);if(!p){M3.pin=null;$('m3P').hidden=true;m3Kick();return}
+  const u=hit(T,p.lon,p.lat);if(!u){M3.pin=null;$('m3P').hidden=true;m3Kick();return}
+  const hm=Math.round(m3H(M3.E,p.lon,p.lat)),dt=u.dt?', '+(LANG==='kn'?u.dt:u.dt)+' district':'';M3.pin={x:p.x,z:p.z,y:hm};
+  const el=$('m3P');el.textContent=hm.toLocaleString()+' m · '+nm(u)+' taluk'+dt;el.hidden=false;m3Kick()}
+{const w=$('m3W');let d0=null;
+  w.addEventListener('pointerdown',e=>{if(!e.target.closest('.m3b'))d0={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId}});
+  w.addEventListener('pointerup',e=>{if(d0&&d0.id===e.pointerId&&Math.hypot(e.clientX-d0.x,e.clientY-d0.y)<7&&performance.now()-d0.t<450&&M3.ptrs.size<=1)m3Tap(e.clientX,e.clientY);d0=null})}
+// look around the model: tilt the phone (it asks permission first on an iPhone), or on a computer move the pointer over it
+{let base=null,got=0,tm=0;
+  const sens=e=>{if(e.gamma==null||e.beta==null)return;got++;if(!base)base=[e.gamma,e.beta];
+    M3.tY=Math.max(-.7,Math.min(.7,(e.gamma-base[0])/38));M3.tP=Math.max(-.38,Math.min(.38,(e.beta-base[1])/70));M3.sway=false;m3Kick()};
+  const hover=e=>{if(!M3.tiltOn||(e.pointerType&&e.pointerType!=='mouse')||M3.ptrs.size)return;const r=$('m3W').getBoundingClientRect();
+    M3.tY=((e.clientX-r.left)/r.width-.5)*.9;M3.tP=(.5-(e.clientY-r.top)/r.height)*.45;M3.sway=false;m3Kick()};
+  $('m3W').addEventListener('pointermove',hover);
+  const off=()=>{M3.tiltOn=false;window.removeEventListener('deviceorientation',sens);window.removeEventListener('deviceorientationabsolute',sens);M3.tY=M3.tP=0;base=null;got=0;clearTimeout(tm);const b=$('m3Tilt');b.classList.remove('on');b.setAttribute('aria-pressed','false');m3Kick()};
+  $('m3Tilt').onclick=async()=>{const b=$('m3Tilt');if(M3.tiltOn){off();return}
+    try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){toast('Tilt needs motion access. You can allow it in the browser settings');return}}}catch(err){toast('Tilt needs motion access');return}
+    M3.tiltOn=true;base=null;got=0;b.classList.add('on');b.setAttribute('aria-pressed','true');
+    window.addEventListener('deviceorientation',sens);window.addEventListener('deviceorientationabsolute',sens);
+    toast(matchMedia('(pointer:coarse)').matches?'Tilt your phone to look around':'Move your pointer over the model to look around');
+    tm=setTimeout(()=>{if(M3.tiltOn&&!got&&matchMedia('(pointer:coarse)').matches)toast('No motion sensor found on this device')},2500)};
+  M3.tiltOff=off}
 }
 
 </script>
