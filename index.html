@@ -968,6 +968,15 @@ nav button{touch-action:manipulation}
 .rwi.lk .rwth,.rwi.lk .rwsvg{filter:grayscale(.85);opacity:.55}
 .tuc{display:flex;gap:12px;align-items:flex-start}.tuc .tut{flex:1;min-width:0}#tuI{flex:none}#tuI:empty{display:none}
 .tuk2{position:relative;flex:none;width:40px;height:40px}.tudn{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:var(--vi);color:#fff;font:700 10px/16px Inter;text-align:center;font-style:normal}
+/* 3D terrain */
+#m3W{position:relative;flex:1;min-height:0;width:100%;touch-action:none;overflow:hidden;background:linear-gradient(135deg,#2b9bd6,#7fd0f2)}
+#m3c,#m3l{position:absolute;inset:0;width:100%;height:100%;display:block}#m3l{pointer-events:none}
+.m3n{position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.42);color:#fff;font:600 12.5px Inter,sans-serif;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.m3b{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:center}
+.m3r,.m3t{display:flex;align-items:center;gap:6px;padding:6px;border-radius:16px;background:rgba(0,0,0,.46);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;max-width:100%}
+.m3r button,.m3k{border:0;background:none;color:#fff;font:600 13px Inter,sans-serif;padding:8px 14px;border-radius:12px;cursor:pointer;min-height:36px}.m3r button.on{background:rgba(255,255,255,.22)}.m3k:disabled{opacity:.45}
+.m3t{width:min(420px,100%);padding:6px 10px}.m3t span{flex:none;min-width:62px;font:600 13px Inter,sans-serif;font-variant-numeric:tabular-nums}.m3t input{flex:1;min-width:0;accent-color:#fff}
+#m3Btn svg{width:24px;height:24px}
 /* weather over the map: mist, haze and rain */
 #skyfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;--mc:196,212,224;--hz:255,236,200;--oc:92,106,126}
 #skyfx[data-ph=morning]{--mc:200,216,224;--hz:255,226,170}#skyfx[data-ph=golden]{--mc:255,232,200;--hz:255,170,90}#skyfx[data-ph=dawn]{--mc:236,200,214;--hz:255,170,170}#skyfx[data-ph=dusk]{--mc:226,200,240;--hz:190,110,200}#skyfx[data-ph=night]{--mc:150,170,215;--hz:70,90,160;--oc:20,30,56}
@@ -1154,7 +1163,7 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
     <div id="sky" aria-hidden="true"></div><div id="skyfx" aria-hidden="true"></div><canvas id="wxc" aria-hidden="true"></canvas><button class="sunchip" id="sunChip" hidden></button>
     <div class="load" id="load">Loading Karnataka boundaries…</div>
     <div class="search"><input type="text" id="q" placeholder="Search a place or village" autocomplete="off"><div class="res" id="res"></div></div>
-    <div class="ctl"><button id="lyrBtn" aria-label="Map layers and jump to a place" title="Layers"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg></button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="sunBtn" aria-label="Sun and moon: sunrise, sunset and the time of day on the map" title="Sun and moon"></button><button id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
+    <div class="ctl"><button id="lyrBtn" aria-label="Map layers and jump to a place" title="Layers"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg></button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="m3Btn" aria-label="3D terrain view" title="3D terrain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 8v8L12 21l8.5-5V8z"/><path d="M3.5 8 12 13l8.5-5M12 13v8"/></svg></button><button id="sunBtn" aria-label="Sun and moon: sunrise, sunset and the time of day on the map" title="Sun and moon"></button><button id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
     <div class="tip" id="tip" hidden role="status"><span id="tipT"></span><button id="tipGo">See place</button><button class="x" id="tipX" aria-label="Dismiss">✕</button></div>
     <div class="lyr" id="lyr"><h4>Map view</h4>
       <div class="filt" id="filt"></div>
@@ -1368,6 +1377,7 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
 </div>
 <div class="pp kx" id="gd" hidden role="dialog" aria-label="User guide"><div class="pph"><button class="gmb" id="gdX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>User guide</b><span></span></div><iframe id="gdF" title="User guide"></iframe></div>
 <div id="forceU" hidden role="alertdialog" aria-modal="true" aria-labelledby="fuH"><div class="fuc"><div id="fuI"></div><h3 id="fuH">Update required</h3><p>This is a big update and the old version can no longer be used. Your places, photos, trips and settings stay safe on this phone.</p><p class="muted" id="fuN" hidden></p><button class="btn vi" id="fuGo">Update now</button><small id="fuOff" role="status"></small></div></div>
+<div class="pp kx" id="m3" hidden role="dialog" aria-label="3D terrain"><div class="pph"><button class="gmb" id="m3X" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>3D terrain</b><span></span></div><div id="m3W"><canvas id="m3c" role="img" aria-label="3D terrain of Karnataka. Drag to turn it, pinch to zoom."></canvas><canvas id="m3l" aria-hidden="true"></canvas><div class="m3n" id="m3N"></div><div class="m3b"><div class="m3r" id="m3Ex"><button data-ex="3">Flat</button><button data-ex="6" class="on">Relief</button><button data-ex="11">Dramatic</button></div><div class="m3t"><span id="m3T"></span><input type="range" id="m3S" min="0" max="1430" step="10" aria-label="Time of day"><button id="m3Live" class="m3k">Live</button></div></div></div></div>
 <div class="pp kx" id="rw" hidden role="dialog" aria-label="Rewards"><div class="pph"><button class="gmb" id="rwX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Rewards</b><span></span></div><div class="kxb" id="rwS"><div id="rwSum"></div><div class="seg ppseg" id="rwTabs"></div><div id="rwB"></div></div></div>
 <div class="pp kx" id="pf" hidden role="dialog" aria-label="Profile"><div class="pph"><button class="gmb" id="pfX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Profile</b><span></span></div><div class="kxb" id="pfB"></div></div>
 <div id="tu" hidden role="dialog" aria-label="Tutorial"><div id="tuRing"></div><div id="tuCard"><div class="tuc"><div id="tuI"></div><div class="tut"><small id="tuT"></small><b id="tuH"></b><p id="tuB"></p></div></div><div class="tub"><button id="tuSkip" class="btn ghost">Skip</button><span id="tuN"></span><button id="tuPrev" class="btn ghost">Back</button><button id="tuNext" class="btn vi">Next</button></div></div></div>
@@ -5662,6 +5672,112 @@ function skyPrev(id){const rain=id==='rain'||id==='monsoon'||id==='living',dk=id
     b='<rect width="64" height="64" fill="#000" opacity="'+(dk?.18:.05)+'"/><g stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".75">'+l+'</g>'}
   if(id==='living')b=b+'<path d="M0 64L64 0V64z" fill="#f4d2b0" opacity=".55"/><ellipse cx="20" cy="54" rx="22" ry="6" fill="#fff" opacity=".6"/>';
   return'<svg class="rwsvg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><defs><clipPath id="sk'+id+'"><rect width="64" height="64" rx="12"/></clipPath></defs><g clip-path="url(#sk'+id+')"><rect width="64" height="64" fill="'+bg+'"/>'+b+'</g></svg>'}
+
+// ---------- 20. 3D terrain ----------
+// A relief of Karnataka from the elevation grid (0.1 degree, so a soft, low-poly look), drawn with WebGL and no libraries,
+// lit by the real sun for the chosen time of day, with your visited taluks painted on it. Works offline.
+const M3={on:false,gl:null,prog:null,E:null,yaw:0,pitch:1.0,dist:1120,ex:6,dirty:false,ptrs:new Map(),tex:{},peaks:[],busy:false};
+const M3_LON=[74,78.7],M3_LAT=[11.5,18.5],M3_CL=76.35,M3_CT=15.0,M3_KX=107.5,M3_KY=110.6,M3_GX=150,M3_GY=220;
+function sunDir(ms,la,lo){const d=sDays(ms),s=sSolar(d),H=SR*(280.16+360.9856235*d)+SR*lo-s.ra,phi=SR*la,
+    alt=Math.asin(Math.sin(phi)*Math.sin(s.dec)+Math.cos(phi)*Math.cos(s.dec)*Math.cos(H)),az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(phi)-Math.tan(s.dec)*Math.cos(phi));
+  return[-Math.cos(alt)*Math.sin(az),Math.sin(alt),Math.cos(alt)*Math.cos(az)]}   // east, up, south (south is +z in the 3D world)
+const m3cr=(a,b,c,d,t)=>b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));
+function m3H(E,lon,lat){const gx=(lon-E.lon0)/E.step,gy=(lat-E.lat0)/E.step,ix=Math.floor(gx),iy=Math.floor(gy),tx=gx-ix,ty=gy-iy,g=(x,y)=>E.z[Math.max(0,Math.min(E.ny-1,y))*E.nx+Math.max(0,Math.min(E.nx-1,x))],r=[];
+  for(let j=-1;j<=2;j++)r.push(m3cr(g(ix-1,iy+j),g(ix,iy+j),g(ix+1,iy+j),g(ix+2,iy+j),tx));return Math.max(0,m3cr(r[0],r[1],r[2],r[3],ty))}
+function m3Mesh(E){const nv=M3_GX*M3_GY,vb=new Float32Array(nv*7),dl=.02;let k=0;
+  for(let j=0;j<M3_GY;j++){const lat=M3_LAT[1]-(M3_LAT[1]-M3_LAT[0])*j/(M3_GY-1);
+    for(let i=0;i<M3_GX;i++){const lon=M3_LON[0]+(M3_LON[1]-M3_LON[0])*i/(M3_GX-1),h=m3H(E,lon,lat),
+        sx=(m3H(E,lon+dl,lat)-m3H(E,lon-dl,lat))/(2*dl*M3_KX),sn=(m3H(E,lon,lat+dl)-m3H(E,lon,lat-dl))/(2*dl*M3_KY);
+      vb[k++]=(lon-M3_CL)*M3_KX;vb[k++]=h;vb[k++]=-(lat-M3_CT)*M3_KY;vb[k++]=sx;vb[k++]=-sn;vb[k++]=(lon-M3_LON[0])/(M3_LON[1]-M3_LON[0]);vb[k++]=(M3_LAT[1]-lat)/(M3_LAT[1]-M3_LAT[0])}}
+  const ib=new Uint16Array((M3_GX-1)*(M3_GY-1)*6);let q=0;
+  for(let j=0;j<M3_GY-1;j++)for(let i=0;i<M3_GX-1;i++){const a=j*M3_GX+i,b=a+1,c=a+M3_GX,d=c+1;ib[q++]=a;ib[q++]=c;ib[q++]=b;ib[q++]=b;ib[q++]=c;ib[q++]=d}
+  return{vb,ib}}
+const M3_VS=['attribute vec3 aP;','attribute vec2 aS;','attribute vec2 aUV;','uniform mat4 uM;','uniform float uEx;','uniform float uFN;','uniform float uFR;',
+  'varying vec2 vUV;','varying float vH;','varying vec3 vN;','varying float vD;',
+  'void main(){vec3 p=vec3(aP.x,aP.y/1000.*uEx,aP.z);gl_Position=uM*vec4(p,1.);vUV=aUV;vH=aP.y;vN=normalize(vec3(-uEx*aS.x/1000.,1.,-uEx*aS.y/1000.));vD=clamp((gl_Position.w-uFN)/uFR,0.,1.);}'].join(' ');
+const M3_FS=['precision mediump float;','varying vec2 vUV;','varying float vH;','varying vec3 vN;','varying float vD;',
+  'uniform sampler2D uOv;','uniform sampler2D uMk;','uniform vec3 uSun;','uniform vec3 uSC;','uniform vec3 uAm;','uniform vec3 uFog;',
+  'vec3 hy(float h){vec3 c=mix(vec3(.30,.50,.31),vec3(.55,.60,.34),smoothstep(0.,300.,h));c=mix(c,vec3(.68,.60,.40),smoothstep(300.,800.,h));c=mix(c,vec3(.56,.47,.38),smoothstep(800.,1400.,h));c=mix(c,vec3(.88,.86,.82),smoothstep(1500.,2300.,h));return c;}',
+  'void main(){float m=texture2D(uMk,vUV).r;vec4 ov=texture2D(uOv,vUV);vec3 b=hy(vH);if(vH<1.5)b=vec3(.33,.52,.64);b=mix(b*vec3(.6,.64,.68),b,m);b=mix(b,ov.rgb,ov.a);',
+  'float l=max(dot(normalize(vN),uSun),0.);vec3 col=b*(uAm+uSC*l);col=mix(col,uFog,vD*.92);float ed=min(min(vUV.x,1.-vUV.x),min(vUV.y,1.-vUV.y));gl_FragColor=vec4(col,smoothstep(0.,.07,ed)*mix(.5,1.,m));}'].join(' ');
+function m3Mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o}
+function m3Persp(fov,asp,n,f){const t=1/Math.tan(fov/2),o=new Float32Array(16);o[0]=t/asp;o[5]=t;o[10]=(f+n)/(n-f);o[11]=-1;o[14]=2*f*n/(n-f);return o}
+function m3Look(e,c,u){let z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]],l=Math.hypot(...z);z=z.map(v=>v/l);let x=[u[1]*z[2]-u[2]*z[1],u[2]*z[0]-u[0]*z[2],u[0]*z[1]-u[1]*z[0]];l=Math.hypot(...x);x=x.map(v=>v/l);
+  const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]],o=new Float32Array(16);
+  o[0]=x[0];o[1]=y[0];o[2]=z[0];o[4]=x[1];o[5]=y[1];o[6]=z[1];o[8]=x[2];o[9]=y[2];o[10]=z[2];o[12]=-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]);o[13]=-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]);o[14]=-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]);o[15]=1;return o}
+function m3Cam(){const cv=M3.cv,asp=cv.width/Math.max(1,cv.height),cp=Math.cos(M3.pitch),ty=M3.ex*.25,
+    e=[Math.sin(M3.yaw)*cp*M3.dist,Math.sin(M3.pitch)*M3.dist+ty,Math.cos(M3.yaw)*cp*M3.dist];
+  return m3Mul(m3Persp(.8,asp,8,4000),m3Look(e,[0,ty,0],[0,1,0]))}
+function m3Shader(gl,t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}
+function m3Tex(gl,cv){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t}
+// the flat map becomes two textures: your visited taluks and the boundary lines, and a mask of Karnataka itself
+function m3Paint(){const W=1024,H=Math.round(W*(M3_LAT[1]-M3_LAT[0])/(M3_LON[1]-M3_LON[0])*(M3_KY/M3_KX)),
+    px=(lo,la)=>[(lo-M3_LON[0])/(M3_LON[1]-M3_LON[0])*W,(M3_LAT[1]-la)/(M3_LAT[1]-M3_LAT[0])*H],
+    path=(c,rs)=>{c.beginPath();for(const r of rs){r.forEach((p,i)=>{const q=px(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.closePath()}},
+    ov=document.createElement('canvas'),mk=document.createElement('canvas');ov.width=mk.width=W;ov.height=mk.height=H;
+  const c=ov.getContext('2d'),m=mk.getContext('2d');m.fillStyle='#000';m.fillRect(0,0,W,H);m.fillStyle='#fff';
+  const tc={};for(const id in V){const e=V[id];if(id[0]==='v'&&e.tk)tc[e.tk]=(tc[e.tk]||0)+1}
+  let col='#14b8a6';try{col=KT.cur().g2||col}catch(e){}
+  for(const t of T){path(m,t.r);m.fill('evenodd');const f=V[t.id]?1:t.nv?Math.min(1,(tc[t.id]||0)/t.nv*6):0;if(f>0){path(c,t.r);c.globalAlpha=Math.min(.9,.35+f*.55);c.fillStyle=col;c.fill('evenodd');c.globalAlpha=1}}
+  c.lineJoin='round';c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=.8;for(const t of T){path(c,t.r);c.stroke()}
+  c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1.8;for(const d of D){path(c,d.r);c.stroke()}
+  return{ov,mk}}
+function m3Peaks(E){return(window.__m3p||[]).map(p=>({n:p.n,x:(p.l[0]-M3_CL)*M3_KX,y:m3H(E,p.l[0],p.l[1]),z:-(p.l[1]-M3_CT)*M3_KY}))}
+function m3Light(){const lc=sunLoc(),ms=sunNow(),S=sunPhase(ms,lc.la,lc.lo),d=sunDir(ms,lc.la,lc.lo),nt=S.ph==='night',p=S.ph;
+  const sc=nt?[.2,.24,.4]:p==='golden'?[1,.68,.4]:p==='dawn'?[.95,.6,.6]:p==='dusk'?[.85,.45,.6]:p==='morning'?[1,.88,.7]:[1,.95,.88],
+    am=nt?[.3,.34,.5]:p==='day'?[.42,.46,.52]:[.36,.36,.42],
+    fog={day:[.78,.87,.93],morning:[.96,.88,.74],golden:[.97,.74,.5],dawn:[.93,.74,.8],dusk:[.58,.42,.64],night:[.04,.07,.15]}[p];
+  const up=Math.max(.0,d[1]),k=nt?1:Math.min(1,.25+up*2.2);{const L=nt?[-.4,.8,-.3]:[d[0],Math.max(d[1],.4),d[2]],n=Math.hypot(L[0],L[1],L[2]);M3.sun=L.map(v=>v/n)}   // keep the light high enough that hills always read
+  M3.sc=sc.map(v=>v*k*.95);M3.am=am;M3.fog=fog;M3.S=S;
+  $('m3W').style.background=SKYG[p];$('m3N').textContent=SKYN[p]+' · '+sunFmt(ms)+(SUN.over!=null?' (preview)':'');
+  const mins=SUN.over!=null?SUN.over:Math.round((ms-istStart(ms))/6e4);$('m3S').value=mins;$('m3T').textContent=sunFmt(istStart(ms)+mins*6e4);$('m3Live').disabled=SUN.over==null;M3.dirty=true}
+function m3Size(){const cv=M3.cv,w=$('m3W'),dpr=Math.min(2,window.devicePixelRatio||1),W=Math.max(2,Math.round(w.clientWidth*dpr)),H=Math.max(2,Math.round(w.clientHeight*dpr));
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;M3.lb.width=W;M3.lb.height=H;if(M3.gl)M3.gl.viewport(0,0,W,H)}}
+function m3Draw(){M3.dirty=false;if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl,P=M3.prog,mat=m3Cam();
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(P);
+  gl.uniformMatrix4fv(M3.u.uM,false,mat);gl.uniform1f(M3.u.uEx,M3.ex);gl.uniform1f(M3.u.uFN,M3.dist*.9);gl.uniform1f(M3.u.uFR,M3.dist*1.5);
+  gl.uniform3fv(M3.u.uSun,M3.sun);gl.uniform3fv(M3.u.uSC,M3.sc);gl.uniform3fv(M3.u.uAm,M3.am);gl.uniform3fv(M3.u.uFog,M3.fog);
+  gl.drawElements(gl.TRIANGLES,M3.n,gl.UNSIGNED_SHORT,0);
+  const c=M3.lb.getContext('2d'),W=M3.lb.width,H=M3.lb.height,dpr=W/$('m3W').clientWidth;c.clearRect(0,0,W,H);c.font='600 '+(11.5*dpr)+'px Inter,sans-serif';c.textAlign='left';c.lineJoin='round';
+  const dark=M3.S&&M3.S.ph==='night';
+  const used=[];
+  for(const p of M3.peaks){const y=p.y/1000*M3.ex,cx=mat[0]*p.x+mat[4]*y+mat[8]*p.z+mat[12],cy=mat[1]*p.x+mat[5]*y+mat[9]*p.z+mat[13],cw=mat[3]*p.x+mat[7]*y+mat[11]*p.z+mat[15];
+    if(cw<=0)continue;const sx=(cx/cw*.5+.5)*W,sy=(1-(cy/cw*.5+.5))*H;if(sx<0||sx>W||sy<0||sy>H)continue;const bw=c.measureText(p.n).width+14*dpr;if(used.some(u=>Math.abs(u[0]-sx)<(u[2]+bw)/2&&Math.abs(u[1]-sy)<16*dpr))continue;used.push([sx,sy,bw]);
+    c.fillStyle=dark?'#fff':'#1b2b25';c.beginPath();c.arc(sx,sy,2.4*dpr,0,7);c.fill();c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.75)':'rgba(255,255,255,.85)';c.strokeText(p.n,sx+6*dpr,sy+4*dpr);c.fillText(p.n,sx+6*dpr,sy+4*dpr)}}
+const m3Kick=()=>{if(!M3.dirty)M3.dirty=true;requestAnimationFrame(m3Draw)};
+async function m3Init(){
+  const E=await loadElev();if(!E||!E.z)throw new Error('no elevation');
+  const cv=M3.cv=$('m3c');M3.lb=$('m3l');
+  const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false})||cv.getContext('experimental-webgl');if(!gl)throw new Error('no webgl');
+  const pr=gl.createProgram();gl.attachShader(pr,m3Shader(gl,gl.VERTEX_SHADER,M3_VS));gl.attachShader(pr,m3Shader(gl,gl.FRAGMENT_SHADER,M3_FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('link');
+  const me=m3Mesh(E),vb=gl.createBuffer(),ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,me.vb,gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,me.ib,gl.STATIC_DRAW);
+  gl.useProgram(pr);const at=(n,sz,off)=>{const l=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,28,off*4)};at('aP',3,0);at('aS',2,3);at('aUV',2,5);
+  M3.u={};for(const n of['uM','uEx','uFN','uFR','uSun','uSC','uAm','uFog','uOv','uMk'])M3.u[n]=gl.getUniformLocation(pr,n);
+  gl.enable(gl.DEPTH_TEST);gl.uniform1i(M3.u.uOv,0);gl.uniform1i(M3.u.uMk,1);
+  M3.gl=gl;M3.prog=pr;M3.E=E;M3.n=me.ib.length;
+  try{const mt=await getJSON('mountains.json');window.__m3p=mt.p||[]}catch(e){window.__m3p=[]}
+  M3.peaks=m3Peaks(E)}
+function m3Textures(){const gl=M3.gl,p=m3Paint();gl.activeTexture(gl.TEXTURE0);if(M3.tex.ov)gl.deleteTexture(M3.tex.ov);M3.tex.ov=m3Tex(gl,p.ov);gl.activeTexture(gl.TEXTURE1);if(M3.tex.mk)gl.deleteTexture(M3.tex.mk);M3.tex.mk=m3Tex(gl,p.mk);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,M3.tex.ov)}
+async function m3Open(){if(M3.busy)return;if(!D.length){toast('The map is still loading');return}M3.busy=true;
+  try{if(!M3.gl)await m3Init();$('m3').hidden=false;if(!M3.on)navOpen('m3',()=>m3Close(true));M3.on=true;m3Size();m3Textures();m3Light();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height);m3Kick()}
+  catch(e){$('m3').hidden=true;M3.on=false;toast('3D needs WebGL, which this browser does not offer')}
+  M3.busy=false}
+function m3Close(fp){if(!M3.on)return;navClose('m3',fp===true);M3.on=false;$('m3').hidden=true}
+$('m3Btn').addEventListener('click',m3Open);$('m3X').onclick=()=>m3Close();
+$('m3Ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;M3.ex=+b.dataset.ex;$('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));m3Kick()});
+$('m3S').oninput=e=>{SUN.over=+e.target.value;sunApply();m3Light();m3Kick()};
+$('m3Live').onclick=()=>{SUN.over=null;sunApply();m3Light();m3Kick()};
+{const w=$('m3W');let pd=0;
+  w.addEventListener('pointerdown',e=>{if(e.target.closest('.m3b'))return;try{w.setPointerCapture(e.pointerId)}catch(err){}M3.ptrs.set(e.pointerId,[e.clientX,e.clientY]);pd=0});
+  w.addEventListener('pointermove',e=>{const p=M3.ptrs.get(e.pointerId);if(!p)return;const n=[e.clientX,e.clientY];
+    if(M3.ptrs.size===1){M3.yaw-=(n[0]-p[0])*.006;M3.pitch=Math.max(.25,Math.min(1.45,M3.pitch+(n[1]-p[1])*.005))}
+    else if(M3.ptrs.size===2){const o=[...M3.ptrs.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(n[0]-o[0],n[1]-o[1]);if(d0>8&&d1>8)M3.dist=Math.max(160,Math.min(1700,M3.dist*d0/d1))}
+    M3.ptrs.set(e.pointerId,n);m3Kick()});
+  const up=e=>{M3.ptrs.delete(e.pointerId)};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
+  w.addEventListener('wheel',e=>{e.preventDefault();M3.dist=Math.max(160,Math.min(1700,M3.dist*Math.exp(e.deltaY*.0012)));m3Kick()},{passive:false});
+  w.addEventListener('dblclick',()=>{M3.yaw=0;M3.pitch=1.0;M3.dist=1120;m3Kick()});
+  window.addEventListener('resize',()=>{if(M3.on)m3Kick()})}
 }
 
 </script>

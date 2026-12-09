@@ -201,6 +201,13 @@ Your choices are remembered.
 - **I was here** (pin): tap the map where you were. See [section 7](#7-marking-places-as-visited).
 - **GPS trip** (arrow): track a trip live, import a GPS track, or run a simulated trip.
 - **Sun and moon** (a sun, a sunrise or a moon, depending on the time): opens the day's sun and moon. See below.
+- **3D terrain** (a cube): opens a 3D relief of Karnataka. See below.
+
+### 3D terrain
+
+The cube button opens Karnataka as a 3D relief. The Western Ghats rise from the coast, the plateau spreads east, and 15 named peaks are labelled. **Drag** to turn it and tilt it, **pinch** or use the mouse wheel to zoom, and **double-tap** to reset the view. **Flat**, **Relief** and **Dramatic** change how steep the hills look. Taluks you have visited are painted in your theme colour, and district boundaries are drawn on top.
+
+It is lit by the real sun for the time on your phone, with the sky and haze changing from dawn to night. Use the slider at the bottom to move through the day and see the shadows change; **Live** returns to now. It works with no signal. The hills come from a 0.1 degree (about 11 km) elevation grid, so the relief is soft rather than a detailed survey, and it is for a feel of the land, not for navigation.
 
 ### The map follows the time of day
 
