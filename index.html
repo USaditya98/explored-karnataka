@@ -977,7 +977,7 @@ nav button{touch-action:manipulation}
 #mapV[data-sun=night] #sky::after{opacity:.6}
 @keyframes twk{to{filter:brightness(.6)}}
 #mapV[data-sd="1"]{color-scheme:dark;background:var(--bg);color:var(--ink)}#mapV[data-sd="0"]{color-scheme:light;background:var(--bg);color:var(--ink)}
-#sunBtn svg{width:24px;height:24px}
+#sunBtn svg{width:24px;height:24px}.sunchip{position:absolute;left:12px;bottom:128px;z-index:4;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 13px Inter,sans-serif;padding:9px 14px;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer}.sunchip:active{transform:scale(.96)}.sunchip[hidden]{display:none}
 .sunh{display:flex;align-items:center;gap:12px;margin:2px 0 12px}.sunh .sico{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff}.sunh b{display:block;font:800 20px Outfit,Inter,sans-serif}.sunh small{display:block;color:var(--mute);font-size:13px}
 .sunr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:14px;margin:8px 0 12px}.sunr span{padding:6px 0;border-bottom:1px solid var(--line)}.sunr span:nth-child(even){text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .sunm{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;margin:6px 0 12px}.sunm b{display:block}.sunm small{display:block;color:var(--mute);font-size:12.5px}
@@ -1136,7 +1136,7 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
   <section class="view" id="foodV"><div class="pad"></div></section>
   <section class="view on" id="mapV">
     <svg id="map" xmlns="http://www.w3.org/2000/svg"><defs><filter id="softB" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="softBv" stdDeviation="0"/></filter><filter id="fogBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="fogB" stdDeviation="3"/></filter><clipPath id="elClip"></clipPath><filter id="elBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4"/></filter><pattern id="fogTex" width="256" height="256" patternUnits="userSpaceOnUse"><image id="fogTexI" width="256" height="256"/></pattern><mask id="fogM" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><rect x="-3000" y="-3000" width="6000" height="6000" fill="#fff"/><g id="fogH" fill="#000" filter="url(#fogBlur)"></g></mask></defs><g id="gT"></g><g id="gSh"></g><g id="gEr"></g><g id="gEl"></g><g id="gMt"></g><g id="gV"></g><g id="gFo"></g><g id="gRd"></g><g id="gB"></g><g id="gG"></g><g id="gH"></g><g id="gW"></g><g id="gKW"></g><g id="gTO"></g><g id="gD"></g><g id="gRx" style="pointer-events:none"></g><g id="gSt"></g><g id="gMask"></g><g id="gFog"><rect x="-3000" y="-3000" width="6000" height="6000" mask="url(#fogM)"/><rect class="ft" x="-3000" y="-3000" width="6000" height="6000" mask="url(#fogM)"/></g><g id="gPk"></g><g id="gTw"></g><g id="gPl"></g><g id="gNr"></g><g id="gEm"></g><g id="gTn"></g><g id="gRm" style="pointer-events:none"></g><g id="gTr"></g><g id="gL"></g><g id="gM"></g></svg>
-    <div id="sky" aria-hidden="true"></div>
+    <div id="sky" aria-hidden="true"></div><button class="sunchip" id="sunChip" hidden></button>
     <div class="load" id="load">Loading Karnataka boundaries…</div>
     <div class="search"><input type="text" id="q" placeholder="Search a place or village" autocomplete="off"><div class="res" id="res"></div></div>
     <div class="ctl"><button id="lyrBtn" aria-label="Map layers and jump to a place" title="Layers"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg></button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="sunBtn" aria-label="Sun and moon: sunrise, sunset and the time of day on the map" title="Sun and moon"></button><button id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
@@ -5554,6 +5554,7 @@ function sunApply(){const mv=$('mapV'),sk=$('sky'),b=$('sunBtn');if(!mv||!sk)ret
   const lc=sunLoc(),S=sunPhase(sunNow(),lc.la,lc.lo);
   if(ST.sun){mv.dataset.sun=S.ph;mv.dataset.sd=S.dark?'1':'0';sk.style.setProperty('--s1',SKY[S.ph][0]);sk.style.setProperty('--s2',SKY[S.ph][1])}
   else{delete mv.dataset.sun;delete mv.dataset.sd;sk.style.setProperty('--s1','transparent');sk.style.setProperty('--s2','transparent')}
+  const ch=$('sunChip');if(ch){ch.hidden=SUN.over==null;if(SUN.over!=null)ch.textContent='Previewing '+sunFmt(sunNow())+' · tap for live'}
   if(b){const k=sunIco(S.ph);if(SUN.last!==k){SUN.last=k;b.innerHTML=svgI(k)}b.title=SKYN[S.ph]+' · sun and moon'}
   return S}
 // moon: phase from the 29.53 day cycle (good to about half a day)
@@ -5580,7 +5581,7 @@ function sunOpen(){openS(sunHTML());const sh=$('sheet'),sl=sh.querySelector('#su
   sh.querySelector('#sunLive').onclick=()=>{SUN.over=null;sunApply();sunOpen()};
   sh.querySelector('#sunOn').onchange=e=>{ST.sun=e.target.checked;stSave();$('stSun').checked=ST.sun;sunApply()}}
 $('sunBtn').addEventListener('click',sunOpen);
-new MutationObserver(()=>{if(SUN.over!=null&&!$('ov').classList.contains('open')){SUN.over=null;sunApply()}}).observe($('ov'),{attributes:true,attributeFilter:['class']});
+$('sunChip').addEventListener('click',()=>{SUN.over=null;sunApply();toast('Back to the real time')});   // a preview stays until you tap this, or the app is reopened
 setInterval(()=>{if(SUN.over==null)sunApply()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SUN.over==null)sunApply()});
 sunApply();

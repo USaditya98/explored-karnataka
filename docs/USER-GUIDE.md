@@ -206,7 +206,7 @@ Your choices are remembered.
 
 The map changes with the sun. It is tinted rosy at dawn, warm in the morning, clear at midday, amber in the golden hour and purple at dusk, and it switches to its dark colours, with a few stars, once the sun is well down. This follows the real time on your phone, whatever light or dark mode the rest of the app uses.
 
-Tap the **sun button** on the map to see, for the centre of your map (or your last known location): first light, sunrise, the end of the morning golden hour, solar noon, the start of the evening golden hour, sunset, last light and the length of the day. It also tells you when to be off the trail (45 minutes before sunset) and shows the moon's phase, how much of it is lit, and the next full and new moon. Move **See the map at another time** to preview the map at any hour; tap **Live** to go back.
+Tap the **sun button** on the map to see, for the centre of your map (or your last known location): first light, sunrise, the end of the morning golden hour, solar noon, the start of the evening golden hour, sunset, last light and the length of the day. It also tells you when to be off the trail (45 minutes before sunset) and shows the moon's phase, how much of it is lit, and the next full and new moon. Move **See the map at another time** to preview the map at any hour. The preview stays on the map after you close the sheet, with a **Previewing** pill you tap to go back to the real time (it also resets when you reopen the app).
 
 Everything is worked out on your phone, so it works with no signal. Times are in India time. The moon phase is good to about half a day. Turn the effect off with **Map follows the time of day** in Settings.
 
