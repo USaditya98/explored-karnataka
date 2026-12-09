@@ -581,6 +581,8 @@ Phrases (how are you, thank you, where is the bus stand) for Bengaluru and Old M
 
 Open Settings from your **profile** (tap your picture at the top left, then **Settings**) or from the **Settings** row on Home. The back arrow returns you to where you were. **Place names** (English or Kannada) is in Settings under Appearance and also in your profile.
 
+Settings are in six groups, each with a short line about what is inside: **Appearance**, **Marking visits**, **Map and sky**, **Trips and alerts**, **Backup and your data**, and **Help and about**. Tap a group to open it. The **search box at the top** filters every setting as you type: try "fog", "dark", "backup" or "sun". Only the matching rows stay, groups with no match hide and the matching ones open. Clear the box to see everything again.
+
 | Setting | Choices | What it does |
 | --- | --- | --- |
 | **Theme** | Forest, Karnataka, Water, Hills, Wildlife, Heritage, Coffee, Coast, Temple | Water to Temple unlock at levels 2 to 8, see [Rewards](#rewards). Recolours the header, buttons, bar, map, game, badges and share cards. Each has an illustrated scene. Default: Forest. |

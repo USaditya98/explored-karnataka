@@ -1118,10 +1118,13 @@ nav button{touch-action:manipulation}
   body:not([data-tab=homeV]) #instBtn{display:none}
   header .lang{min-width:44px;min-height:44px}
 }
+.stsrch{margin:0 0 12px}.stsrch input{width:100%;box-sizing:border-box}.stnone{padding:14px 4px;line-height:1.45}.stx{display:none!important}
+.stt{display:flex;flex-direction:column;gap:1px;min-width:0}.stt b{font:800 17px Outfit,Inter,sans-serif}.stt small{font:500 12.5px Inter,sans-serif;color:var(--mute)}
+.stsec>summary{min-height:60px}
 .stsec{margin:0 0 10px}.stsec>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:0 16px;background:var(--card);border-radius:16px;cursor:pointer;font:800 17px Outfit,Inter,sans-serif;box-shadow:0 1px 3px var(--shc)}
 .stsec>summary::-webkit-details-marker{display:none}.stsec>summary::after{content:'›';font-size:24px;color:var(--mute);transform:rotate(90deg);transition:transform .2s var(--ease)}
 .stsec[open]>summary::after{transform:rotate(-90deg)}.stsec[open]>summary{margin-bottom:4px}
-.stsec>.sh:first-of-type{margin-top:14px}
+.stsec>.sh:first-of-type{margin-top:14px}.stsec>.sset:first-of-type{margin-top:6px}
 .inst details>summary{cursor:pointer;color:var(--act);font-weight:700;font-size:14px;padding:10px 0;min-height:44px;display:flex;align-items:center}
 .inst details[open]>summary{margin-bottom:6px}
 
@@ -1313,9 +1316,11 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
   </div></section>
   <section class="view" id="setV"><div class="pad">
     <div class="sth"><button class="bk" id="setBack" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Settings</h2></div>
+    <div class="stsrch"><input id="stQ" class="f" type="search" placeholder="Search settings: dark mode, fog, backup…" autocomplete="off" aria-label="Search settings"></div>
+    <p class="muted stnone" id="stNone" hidden>No setting matches that. Try fewer words, such as “fog” or “backup”.</p>
     <button class="hw stprof" id="pfOpenS"></button>
     <div class="inst" id="instCard" hidden></div>
-    <details class="stsec" open><summary>Appearance</summary>
+    <details class="stsec"><summary><span class="stt"><b>Appearance</b><small>Theme, dark mode, layout, language</small></span></summary>
     <h3 class="sh">Theme</h3>
     <p class="thn">Changes the header, buttons, tab bar, map colours, game and celebrations everywhere.</p>
     <div class="thgrid" id="thGrid" role="radiogroup" aria-label="Theme"></div>
@@ -1330,22 +1335,22 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
     <h3 class="sh">Start screen</h3>
     <div class="seg" id="stStart"><button data-v="home">Home</button><button data-v="map">Map</button></div>
     </details>
-    <details class="stsec"><summary>Visits and map</summary>
-    <h3 class="sh">Visits</h3>
+    <details class="stsec"><summary><span class="stt"><b>Marking visits</b><small>Double-tap and photo proof</small></span></summary>
     <div class="sset">
       <label class="row2"><span><b>Double-tap to mark</b><small>Double-tap a village or ward on the map to mark it visited. A single tap still opens the place.</small></span><input type="checkbox" class="sw2" id="stDbl"></label>
-      <label class="row2"><span><b>Map follows the time of day</b><small>Tints the map for dawn, morning, golden hour and dusk, and uses dark map colours at night. Tap the sun button on the map for sunrise, sunset and the moon.</small></span><input type="checkbox" class="sw2" id="stSun"></label>
       <label class="row2"><span><b>Require a photo</b><small>Marking a place asks for a photo taken there, checked against its location when the photo has one.</small></span><input type="checkbox" class="sw2" id="stProof"></label>
     </div>
-    <h3 class="sh">Map</h3>
+    </details>
+    <details class="stsec"><summary><span class="stt"><b>Map and sky</b><small>Time of day, GPS trips, fog, pins</small></span></summary>
     <div class="sset">
+      <label class="row2"><span><b>Map follows the time of day</b><small>Tints the map for dawn, morning, golden hour and dusk, and uses dark map colours at night. Tap the sun button on the map for sunrise, sunset and the moon.</small></span><input type="checkbox" class="sw2" id="stSun"></label>
       <label class="row2"><span><b>Show my GPS trips</b><small>Draw recorded trips as lines on the map.</small></span><input type="checkbox" class="sw2" id="stTrips"></label>
       <div class="row2 stack"><b>Fog darkness</b><div class="seg" id="stFog"><button data-v="0.7">Light</button><button data-v="0.9">Medium</button><button data-v="0.97">Dark</button></div></div>
       <div class="row2 stack"><b>Fog clears</b><div class="seg" id="stFogR"><button data-v="0.7">A little</button><button data-v="1">Normal</button><button data-v="1.8">A lot</button></div></div>
       <div class="row2 stack"><b>Pin size</b><div class="seg" id="stPin"><button data-v="0.8">Small</button><button data-v="1">Medium</button><button data-v="1.4">Large</button></div></div>
     </div>
     </details>
-    <details class="stsec"><summary>Trips and alerts</summary>
+    <details class="stsec"><summary><span class="stt"><b>Trips and alerts</b><small>Saved trips and notifications</small></span></summary>
     <h3 class="sh">My trips</h3>
     <div id="tripList"></div>
     <h3 class="sh">Notifications</h3>
@@ -1355,7 +1360,7 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
     </div>
     <p class="muted" id="nfSt"></p>
     </details>
-    <details class="stsec"><summary>Backup and your data</summary>
+    <details class="stsec"><summary><span class="stt"><b>Backup and your data</b><small>Backups, restore and clearing data</small></span></summary>
     <h3 class="sh">Backup &amp; restore</h3>
     <div class="sset">
       <div class="row2 stack"><span><b>Your data stays on this device</b><small id="bkStat"></small></span></div>
@@ -1368,7 +1373,7 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
     <h3 class="sh">Clear data</h3><p class="muted">Removes every visit, note, photo and trip from this phone. Badges reset too.</p>
     <div class="tools"><button class="btn" id="clrAll" style="background:var(--co);color:#fff">Clear all data</button></div>
     </details>
-    <details class="stsec"><summary>Help and about</summary>
+    <details class="stsec"><summary><span class="stt"><b>Help and about</b><small>Tutorials, user guide and credits</small></span></summary>
     <div class="tools" style="margin-top:12px"><button class="btn ghost" id="tuOpenS">Tutorials: learn each feature step by step</button><button class="btn ghost" id="gdOpenS">Open the user guide</button></div>
     <p class="muted">Boundaries: Government of India LGD / Bharat Maps (2023 data, with districts renamed to 2025 names), shared openly by ramSeraph and DataMeet. Bengaluru wards: the 369 final wards of the Greater Bengaluru Authority (notified November 2025), from OpenCity under CC0. Population: 2011 census, where it matches the village. Terrain heights for the 3D view: AWS Terrain Tiles (Terrarium), built from NASA SRTM and other open elevation sources. Roads: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), simplified for this app.</p>
     </details>
@@ -6058,6 +6063,34 @@ $('gsB').addEventListener('click',e=>{const c=e.target.closest('[data-q]');if(c)
 addEventListener('keydown',e=>{if((e.key==='/'&&!/input|textarea|select/i.test((e.target.tagName||'')))||((e.ctrlKey||e.metaKey)&&e.key==='k')){e.preventDefault();gsOpen()}else if(e.key==='Escape'&&!$('gs').hidden)gsClose()});
 // the offline pack downloads in the background once the app is idle, and not on data saver or a slow connection
 setTimeout(()=>{try{const c=navigator.connection;if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))return;const k=navigator.serviceWorker&&navigator.serviceWorker.controller;if(k)k.postMessage({type:'precache'})}catch(e){}},7000);
+
+// ---------- 22. search inside Settings ----------
+// Typing filters the settings: rows that match stay, sections with no match hide, and matching sections open. Clearing the box
+// puts every section back as it was.
+const STKW={stDbl:'double tap mark visit village ward',stSun:'sun moon sky weather dark night tint time of day dawn dusk',stProof:'photo proof camera exif location',stTrips:'gps trip track line recorded drive',stFog:'fog dark darkness thick',stFogR:'fog clear clears reveal circle radius',stPin:'pin marker size small large',nfTrip:'notification alert trip background',nfTip:'notification season tip daily suggest',stBkN:'backup automatic downloads',stBk:'backup reminder remind',thGrid:'theme colour color palette look',stMode:'dark light night day mode auto appearance',stLay:'layout minimal full home cards',stLang:'language kannada english names',stStart:'start screen home map first open',bkFile:'backup file download export save',bkDrive:'backup google drive share',clrAll:'clear delete erase reset data remove wipe',tuOpenS:'tutorials learn help walkthrough',gdOpenS:'user guide help manual docs',pfOpenS:'profile name picture'};
+let STX=null;
+function stIndex(){const items=[];
+  document.querySelectorAll('#setV details.stsec').forEach(sec=>{let cur=null;const title=((sec.querySelector('summary b')||{}).textContent||'').toLowerCase();
+    for(const c of sec.children){if(c.tagName==='SUMMARY')continue;
+      if(c.classList.contains('sset')){[...c.children].forEach(r=>items.push({sec,els:[r],box:c,title}));cur=null}
+      else if(c.tagName==='H3'||!cur){cur={sec,els:[c],title};items.push(cur)}
+      else cur.els.push(c)}});
+  for(const it of items){let t=it.els.map(e=>e.textContent).join(' ');const ids=new Set();it.els.forEach(e=>{if(e.id)ids.add(e.id);e.querySelectorAll('[id]').forEach(x=>ids.add(x.id))});ids.forEach(i=>{if(STKW[i])t+=' '+STKW[i]});it.text=t.toLowerCase()}
+  return items}
+function stFilter(raw){if(!STX)STX=stIndex();const q=raw.trim().toLowerCase(),tk=q.split(/\s+/).filter(Boolean),secs=[...document.querySelectorAll('#setV details.stsec')];
+  const top=['pfOpenS','instCard'].map(i=>$(i)).filter(Boolean);
+  if(!tk.length){STX.forEach(it=>it.els.forEach(e=>e.classList.remove('stx')));document.querySelectorAll('#setV .sset').forEach(b=>b.classList.remove('stx'));
+    secs.forEach(s=>{s.classList.remove('stx');if(s.dataset.o!=null){s.open=s.dataset.o==='1';delete s.dataset.o}});top.forEach(e=>e.classList.remove('stx'));$('stNone').hidden=true;return}
+  secs.forEach(s=>{if(s.dataset.o==null)s.dataset.o=s.open?'1':'0'});
+  const shown=new Set();
+  for(const it of STX){const hit=tk.every(t=>it.text.includes(t)||it.title.includes(t));it.els.forEach(e=>e.classList.toggle('stx',!hit));if(hit)shown.add(it.sec)}
+  document.querySelectorAll('#setV .sset').forEach(b=>b.classList.toggle('stx',![...b.children].some(r=>!r.classList.contains('stx'))));
+  secs.forEach(s=>{const on=shown.has(s);s.classList.toggle('stx',!on);if(on)s.open=true});
+  top.forEach(e=>e.classList.add('stx'));$('stNone').hidden=shown.size>0}
+{let t=0;$('stQ').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>stFilter($('stQ').value),90)});
+  $('stQ').addEventListener('search',()=>stFilter($('stQ').value))}
+// opening Settings starts with a clean box
+{const sb=$('setBtn');if(sb)sb.addEventListener('click',()=>{if($('stQ').value){$('stQ').value='';stFilter('')}})}
 }
 
 </script>
