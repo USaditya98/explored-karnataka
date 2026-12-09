@@ -968,6 +968,21 @@ nav button{touch-action:manipulation}
 .rwi.lk .rwth,.rwi.lk .rwsvg{filter:grayscale(.85);opacity:.55}
 .tuc{display:flex;gap:12px;align-items:flex-start}.tuc .tut{flex:1;min-width:0}#tuI{flex:none}#tuI:empty{display:none}
 .tuk2{position:relative;flex:none;width:40px;height:40px}.tudn{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:var(--vi);color:#fff;font:700 10px/16px Inter;text-align:center;font-style:normal}
+/* sun and moon: the map follows the time of day */
+@property --s1{syntax:'<color>';inherits:false;initial-value:transparent}
+@property --s2{syntax:'<color>';inherits:false;initial-value:transparent}
+#sky{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--s1),var(--s2));transition:--s1 1.6s,--s2 1.6s}
+#sky::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity 1.6s;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%);
+  background-image:radial-gradient(1.4px 1.4px at 22px 34px,#fff,transparent),radial-gradient(1px 1px at 78px 90px,#fff,transparent),radial-gradient(1.6px 1.6px at 140px 28px,#fff,transparent),radial-gradient(1px 1px at 180px 120px,#fff,transparent),radial-gradient(1.2px 1.2px at 60px 150px,#fff,transparent),radial-gradient(1px 1px at 120px 176px,#fff,transparent);background-size:200px 200px;animation:twk 5s ease-in-out infinite alternate}
+#mapV[data-sun=night] #sky::after{opacity:.6}
+@keyframes twk{to{filter:brightness(.6)}}
+#mapV[data-sd="1"]{color-scheme:dark;background:var(--bg);color:var(--ink)}#mapV[data-sd="0"]{color-scheme:light;background:var(--bg);color:var(--ink)}
+#sunBtn svg{width:24px;height:24px}
+.sunh{display:flex;align-items:center;gap:12px;margin:2px 0 12px}.sunh .sico{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff}.sunh b{display:block;font:800 20px Outfit,Inter,sans-serif}.sunh small{display:block;color:var(--mute);font-size:13px}
+.sunr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:14px;margin:8px 0 12px}.sunr span{padding:6px 0;border-bottom:1px solid var(--line)}.sunr span:nth-child(even){text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.sunm{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;margin:6px 0 12px}.sunm b{display:block}.sunm small{display:block;color:var(--mute);font-size:12.5px}
+.sunp{margin:6px 0 4px}.sunp input[type=range]{width:100%}.sunp .rg{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+@media(prefers-reduced-motion:reduce){#sky::after{animation:none}#sky{transition:none}}
 /* rewards */
 #rwS{padding-top:0}#rwSum{width:100%;padding-top:12px}
 .rwhero{display:flex;align-items:center;gap:16px;padding:14px;border-radius:18px;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 8px 22px var(--shc);position:relative;overflow:hidden}
@@ -1121,9 +1136,10 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
   <section class="view" id="foodV"><div class="pad"></div></section>
   <section class="view on" id="mapV">
     <svg id="map" xmlns="http://www.w3.org/2000/svg"><defs><filter id="softB" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="softBv" stdDeviation="0"/></filter><filter id="fogBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="fogB" stdDeviation="3"/></filter><clipPath id="elClip"></clipPath><filter id="elBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4"/></filter><pattern id="fogTex" width="256" height="256" patternUnits="userSpaceOnUse"><image id="fogTexI" width="256" height="256"/></pattern><mask id="fogM" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><rect x="-3000" y="-3000" width="6000" height="6000" fill="#fff"/><g id="fogH" fill="#000" filter="url(#fogBlur)"></g></mask></defs><g id="gT"></g><g id="gSh"></g><g id="gEr"></g><g id="gEl"></g><g id="gMt"></g><g id="gV"></g><g id="gFo"></g><g id="gRd"></g><g id="gB"></g><g id="gG"></g><g id="gH"></g><g id="gW"></g><g id="gKW"></g><g id="gTO"></g><g id="gD"></g><g id="gRx" style="pointer-events:none"></g><g id="gSt"></g><g id="gMask"></g><g id="gFog"><rect x="-3000" y="-3000" width="6000" height="6000" mask="url(#fogM)"/><rect class="ft" x="-3000" y="-3000" width="6000" height="6000" mask="url(#fogM)"/></g><g id="gPk"></g><g id="gTw"></g><g id="gPl"></g><g id="gNr"></g><g id="gEm"></g><g id="gTn"></g><g id="gRm" style="pointer-events:none"></g><g id="gTr"></g><g id="gL"></g><g id="gM"></g></svg>
+    <div id="sky" aria-hidden="true"></div>
     <div class="load" id="load">Loading Karnataka boundaries…</div>
     <div class="search"><input type="text" id="q" placeholder="Search a place or village" autocomplete="off"><div class="res" id="res"></div></div>
-    <div class="ctl"><button id="lyrBtn" aria-label="Map layers and jump to a place" title="Layers"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg></button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
+    <div class="ctl"><button id="lyrBtn" aria-label="Map layers and jump to a place" title="Layers"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg></button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="sunBtn" aria-label="Sun and moon: sunrise, sunset and the time of day on the map" title="Sun and moon"></button><button id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
     <div class="tip" id="tip" hidden role="status"><span id="tipT"></span><button id="tipGo">See place</button><button class="x" id="tipX" aria-label="Dismiss">✕</button></div>
     <div class="lyr" id="lyr"><h4>Map view</h4>
       <div class="filt" id="filt"></div>
@@ -1262,6 +1278,7 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
     <h3 class="sh">Visits</h3>
     <div class="sset">
       <label class="row2"><span><b>Double-tap to mark</b><small>Double-tap a village or ward on the map to mark it visited. A single tap still opens the place.</small></span><input type="checkbox" class="sw2" id="stDbl"></label>
+      <label class="row2"><span><b>Map follows the time of day</b><small>Tints the map for dawn, morning, golden hour and dusk, and uses dark map colours at night. Tap the sun button on the map for sunrise, sunset and the moon.</small></span><input type="checkbox" class="sw2" id="stSun"></label>
       <label class="row2"><span><b>Require a photo</b><small>Marking a place asks for a photo taken there, checked against its location when the photo has one.</small></span><input type="checkbox" class="sw2" id="stProof"></label>
     </div>
     <h3 class="sh">Map</h3>
@@ -1442,7 +1459,7 @@ let LBL={};try{LBL=JSON.parse(localStorage.getItem('explored-ka-labels'))||{}}ca
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}lvSoon()};
 // Settings (the gear in the header). Everything below reads these, so changing one takes effect straight away.
 const SK='explored-ka-settings';
-let ST={proof:false,dbl:true,trips:true,fog:.9,fogR:1,pin:1,bkAuto:true,bkRemind:true,bkEvery:10,bkAt:0,bkDate:0,bkAsk:0};
+let ST={proof:false,dbl:true,sun:true,trips:true,fog:.9,fogR:1,pin:1,bkAuto:true,bkRemind:true,bkEvery:10,bkAt:0,bkDate:0,bkAsk:0};
 try{ST={...ST,...JSON.parse(localStorage.getItem(SK))}}catch(e){}
 let SVERR=0;const svFail=()=>{if(SVERR++)return;try{toast('Could not save your settings: phone storage is full or blocked')}catch(e){}};
 const stSave=()=>{try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){svFail()}};
@@ -4628,13 +4645,14 @@ $('tripList').addEventListener('click',e=>{const b=e.target.closest('[data-trip]
 function thDraw(){const cur=KT.id();$('thGrid').innerHTML=KT.T.map(t=>`<button role="radio" aria-checked="${t.id===cur}" data-th="${t.id}" class="${t.id===cur?'on':''}${thLocked(t.id)?' lk':''}"><i class="thp" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${kiSvg(t.id,kiCol(t,kiDark()))}</i><b>${t.n}</b><small>${thLocked(t.id)?'Reach level '+thLvl(t.id)+' ('+LVL[thLvl(t.id)-1][1]+')':t.d}</small></button>`).join('')}
 $('thGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;if(thLocked(b.dataset.th)){toast('Reach level '+thLvl(b.dataset.th)+' ('+LVL[thLvl(b.dataset.th)-1][1]+') to unlock the '+thName(b.dataset.th)+' theme');return}KT.set(b.dataset.th);thDraw();try{homeDraw()}catch(e){}toast(KT.cur().n+' theme')});
 function stDraw(){try{pfRow();lgDraw()}catch(e){}thDraw();stModeDraw();stLayDraw();instDraw();stStartDraw();
-  $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkAuto').checked=ST.bkAuto;$('stBkN').value=String(ST.bkEvery);bkPersist(false);
+  $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stSun').checked=ST.sun;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkAuto').checked=ST.bkAuto;$('stBkN').value=String(ST.bkEvery);bkPersist(false);
   for(const[id,key]of[['stFog','fog'],['stFogR','fogR'],['stPin','pin']])document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-ST[key])<.01));
   svg.style.setProperty('--fogo',ST.fog);bkStat();tripsDraw();
 }
 $('setBack').onclick=()=>tab(PREVTAB);
 $('setBtn').onclick=()=>{if($('setV').classList.contains('on')){tab(PREVTAB);return}tab('setV');stDraw()};
 $('stProof').onchange=e=>{ST.proof=PROOF=e.target.checked;stSave();toast(PROOF?'A photo is now needed to mark a place visited':'Marking a place visited is one tap again')};
+$('stSun').onchange=e=>{ST.sun=e.target.checked;stSave();sunApply();toast(ST.sun?'The map now follows the time of day':'The map keeps one look all day')};
 $('stDbl').onchange=e=>{ST.dbl=e.target.checked;stSave();toast(ST.dbl?'Double-tap a village or ward to mark it':'Double-tap marking is off')};
 $('stTrips').onchange=e=>{ST.trips=e.target.checked;stSave();drawTracks()};
 $('stBk').onchange=e=>{ST.bkRemind=e.target.checked;stSave()};
@@ -5507,6 +5525,65 @@ function lgDraw(){document.querySelectorAll('#pfLang button,#stLang button').for
 $('stLang').addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(b)lgSet(b.dataset.lg)});
 lgDraw();
 
+
+// ---------- 19. sun and moon ----------
+// All the maths runs on the phone, so it works with no signal. The map is tinted for dawn, morning, daytime, golden hour and
+// dusk, and switches to its dark colours once the sun is well below the horizon. Times are shown in India time.
+const SUN={over:null,last:''},SR=Math.PI/180,DAYMS=864e5,IST=19800000;
+const sDays=ms=>ms/DAYMS-.5+2440588-2451545;
+const sSolar=d=>{const M=SR*(357.5291+.98560028*d),C=SR*(1.9148*Math.sin(M)+.02*Math.sin(2*M)+.0003*Math.sin(3*M)),L=M+C+SR*102.9372+Math.PI;return{M,L,dec:Math.asin(Math.sin(SR*23.4397)*Math.sin(L)),ra:Math.atan2(Math.sin(L)*Math.cos(SR*23.4397),Math.cos(L))}};
+function sunAlt(ms,la,lo){const d=sDays(ms),s=sSolar(d),H=SR*(280.16+360.9856235*d)+SR*lo-s.ra;return Math.asin(Math.sin(SR*la)*Math.sin(s.dec)+Math.cos(SR*la)*Math.cos(s.dec)*Math.cos(H))/SR}
+function sunTimes(ms,la,lo){const lw=SR*-lo,phi=SR*la,n=Math.round(sDays(ms)-.0009-lw/(2*Math.PI)),ds=.0009+lw/(2*Math.PI)+n,s=sSolar(ds),Jn=2451545+ds+.0053*Math.sin(s.M)-.0069*Math.sin(2*s.L),tm=j=>(j+.5-2440588)*DAYMS;
+  const at=a=>{const c=(Math.sin(SR*a)-Math.sin(phi)*Math.sin(s.dec))/(Math.cos(phi)*Math.cos(s.dec));if(c<-1||c>1)return[null,null];const w=Math.acos(c),Js=2451545+.0009+(w+lw)/(2*Math.PI)+n+.0053*Math.sin(s.M)-.0069*Math.sin(2*s.L);return[tm(Jn-(Js-Jn)),tm(Js)]};
+  const sr=at(-.833),cv=at(-6),gd=at(6);return{noon:tm(Jn),rise:sr[0],set:sr[1],dawn:cv[0],dusk:cv[1],goldAm:gd[0],goldPm:gd[1]}}
+const istStart=ms=>Math.floor((ms+IST)/DAYMS)*DAYMS-IST;   // midnight in India
+function sunPhase(ms,la,lo){const alt=sunAlt(ms,la,lo),T=sunTimes(istStart(ms)+12*36e5,la,lo),am=ms<T.noon;
+  return{alt,T,dark:alt<-3,ph:alt<-6?'night':alt>=25?'day':am?(alt>=6?'morning':'dawn'):(alt>=6?'golden':'dusk')}}
+const SKY={night:['rgba(6,14,46,.42)','rgba(14,26,58,.22)'],dawn:['rgba(112,96,190,.26)','rgba(255,160,140,.2)'],morning:['rgba(255,222,150,.2)','rgba(255,240,200,.07)'],day:['rgba(255,255,255,0)','rgba(255,255,255,0)'],golden:['rgba(255,176,64,.22)','rgba(255,120,52,.16)'],dusk:['rgba(118,58,150,.22)','rgba(250,108,98,.16)']};
+const SKYN={night:'Night',dawn:'Dawn',morning:'Morning',day:'Daytime',golden:'Golden hour',dusk:'Dusk'};
+const SKYG={night:'linear-gradient(135deg,#1e2a5a,#0b1230)',dawn:'linear-gradient(135deg,#8a78d0,#ff9c88)',morning:'linear-gradient(135deg,#f6c453,#ffe08a)',day:'linear-gradient(135deg,#2b9bd6,#7fd0f2)',golden:'linear-gradient(135deg,#ff9a3c,#ff6a3d)',dusk:'linear-gradient(135deg,#6a3a98,#f06a62)'};
+const SUNI={sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9"/>',moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',hor:'<path d="M5.5 17a6.5 6.5 0 0 1 13 0"/><path d="M2.5 17h19M12 5v2.6M4.8 9l1.8 1.8M19.2 9l-1.8 1.8"/>'};
+const sunIco=ph=>ph==='night'?'moon':ph==='day'||ph==='morning'?'sun':'hor';
+const svgI=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+SUNI[k]+'</svg>';
+function sunLoc(){const f=khLoadFix();if(f&&Date.now()-f.t<216e5)return{la:f.la,lo:f.lo,n:'your last known location'};
+  try{const[lo,la]=L(view.x+view.w/2,view.y+view.h/2);if(lo>73.5&&lo<79&&la>11.4&&la<18.6)return{la,lo,n:'the centre of your map'}}catch(e){}return{la:14.9,lo:75.7,n:'central Karnataka'}}
+const sunNow=()=>SUN.over!=null?istStart(Date.now())+SUN.over*6e4:Date.now();
+const sunFmt=t=>t?new Date(t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}):'—';
+const sunDur=ms=>{const m=Math.max(0,Math.round(ms/6e4));return m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'};
+function sunApply(){const mv=$('mapV'),sk=$('sky'),b=$('sunBtn');if(!mv||!sk)return;
+  const lc=sunLoc(),S=sunPhase(sunNow(),lc.la,lc.lo);
+  if(ST.sun){mv.dataset.sun=S.ph;mv.dataset.sd=S.dark?'1':'0';sk.style.setProperty('--s1',SKY[S.ph][0]);sk.style.setProperty('--s2',SKY[S.ph][1])}
+  else{delete mv.dataset.sun;delete mv.dataset.sd;sk.style.setProperty('--s1','transparent');sk.style.setProperty('--s2','transparent')}
+  if(b){const k=sunIco(S.ph);if(SUN.last!==k){SUN.last=k;b.innerHTML=svgI(k)}b.title=SKYN[S.ph]+' · sun and moon'}
+  return S}
+// moon: phase from the 29.53 day cycle (good to about half a day)
+const MSYN=29.530588853,MREF=Date.UTC(2000,0,6,18,14);
+const moonP=ms=>{const p=((ms-MREF)/DAYMS/MSYN)%1;return p<0?p+1:p};
+const moonName=p=>p<.03||p>.97?'New moon':p<.22?'Waxing crescent':p<.28?'First quarter':p<.47?'Waxing gibbous':p<.53?'Full moon':p<.72?'Waning gibbous':p<.78?'Last quarter':'Waning crescent';
+function moonSvg(p,sz){const k=Math.cos(2*Math.PI*p),rx=(Math.abs(k)*20).toFixed(2),lit=`M24 4A20 20 0 0 1 24 44A${rx} 20 0 0 ${k>0?0:1} 24 4z`;
+  return`<svg viewBox="0 0 48 48" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#26323f"/><path d="${lit}" fill="#f4efd8" transform="${p>.5?'translate(48 0) scale(-1 1)':''}"/><circle cx="24" cy="24" r="20" fill="none" stroke="#9fb0bf" stroke-opacity=".5"/></svg>`}
+const sunDay=ms=>new Date(ms).toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'});
+function sunHTML(){const lc=sunLoc(),ms=sunNow(),S=sunApply(),T=S.T,live=SUN.over==null,p=moonP(ms),il=Math.round((1-Math.cos(2*Math.PI*p))/2*100),
+    toFull=((.5-p+1)%1)*MSYN,toNew=((1-p)%1)*MSYN,mins=SUN.over!=null?SUN.over:Math.round((ms-istStart(ms))/6e4);
+  const nx=ms<T.rise?'Sunrise at '+sunFmt(T.rise):ms<T.set?'Sunset at '+sunFmt(T.set)+' · '+sunDur(T.set-ms)+' of daylight left':'Sunset was at '+sunFmt(T.set);
+  const rows=[['First light',T.dawn],['Sunrise',T.rise],['Morning golden hour ends',T.goldAm],['Solar noon',T.noon],['Evening golden hour starts',T.goldPm],['Sunset',T.set],['Last light',T.dusk]].map(([a,t])=>'<span>'+a+'</span><span>'+sunFmt(t)+'</span>').join('')+'<span>Daylight</span><span>'+(T.rise&&T.set?sunDur(T.set-T.rise):'—')+'</span>';
+  return `<button class="xb" data-close aria-label="Close">✕</button><h3>Sun and moon</h3><div class="muted">For ${lc.n}, in India time. All worked out on your phone, so it works with no signal.</div>
+  <div class="sunh" style="margin-top:12px"><span class="sico" style="background:${SKYG[S.ph]}">${svgI(sunIco(S.ph))}</span><div><b>${SKYN[S.ph]}${live?'':' (preview)'}</b><small id="sunNx">${live?nx:'Previewing the map at '+sunFmt(ms)}</small></div></div>
+  ${ms<T.set&&live?`<p class="muted" style="margin:0 0 6px">Plan to be off the trail by <b>${sunFmt(T.set-45*6e4)}</b>, 45 minutes before sunset.</p>`:''}
+  <div class="sunr">${rows}</div>
+  <div class="sunm">${moonSvg(p,52)}<div><b>${moonName(p)} · ${il}% lit</b><small>Next full moon ${sunDay(ms+toFull*DAYMS)} · next new moon ${sunDay(ms+toNew*DAYMS)}</small></div></div>
+  <div class="sunp"><div class="rg"><b>See the map at another time</b><button class="btn ghost" id="sunLive" style="min-height:36px;padding:0 14px"${live?' disabled':''}>Live</button></div><input type="range" id="sunSl" min="0" max="1430" step="10" value="${mins}" aria-label="Time of day"><div class="muted" id="sunSv">${sunFmt(istStart(ms)+mins*6e4)}</div></div>
+  <label class="row2" style="margin-top:8px"><span><b>Map follows the time of day</b></span><input type="checkbox" class="sw2" id="sunOn"${ST.sun?' checked':''}></label>`}
+function sunOpen(){openS(sunHTML());const sh=$('sheet'),sl=sh.querySelector('#sunSl');
+  sl.oninput=()=>{SUN.over=+sl.value;sh.querySelector('#sunSv').textContent=sunFmt(istStart(Date.now())+SUN.over*6e4);const S=sunApply();sh.querySelector('#sunLive').disabled=false;
+    const hd=sh.querySelector('.sunh');hd.querySelector('b').textContent=SKYN[S.ph]+' (preview)';hd.querySelector('.sico').style.background=SKYG[S.ph];hd.querySelector('.sico').innerHTML=svgI(sunIco(S.ph));sh.querySelector('#sunNx').textContent='Previewing the map at '+sunFmt(sunNow())};
+  sh.querySelector('#sunLive').onclick=()=>{SUN.over=null;sunApply();sunOpen()};
+  sh.querySelector('#sunOn').onchange=e=>{ST.sun=e.target.checked;stSave();$('stSun').checked=ST.sun;sunApply()}}
+$('sunBtn').addEventListener('click',sunOpen);
+new MutationObserver(()=>{if(SUN.over!=null&&!$('ov').classList.contains('open')){SUN.over=null;sunApply()}}).observe($('ov'),{attributes:true,attributeFilter:['class']});
+setInterval(()=>{if(SUN.over==null)sunApply()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SUN.over==null)sunApply()});
+sunApply();
 }
 
 </script>
