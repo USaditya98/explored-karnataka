@@ -968,13 +968,35 @@ nav button{touch-action:manipulation}
 .rwi.lk .rwth,.rwi.lk .rwsvg{filter:grayscale(.85);opacity:.55}
 .tuc{display:flex;gap:12px;align-items:flex-start}.tuc .tut{flex:1;min-width:0}#tuI{flex:none}#tuI:empty{display:none}
 .tuk2{position:relative;flex:none;width:40px;height:40px}.tudn{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:var(--vi);color:#fff;font:700 10px/16px Inter;text-align:center;font-style:normal}
+/* sky effects: a few quiet things that move across the map */
+#skyfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;--cl:255,255,255;--co:.5;--hz:255,236,200}
+#skyfx[data-ph=morning]{--cl:255,246,224;--hz:255,226,170}#skyfx[data-ph=golden]{--cl:255,222,176;--co:.55;--hz:255,170,90}#skyfx[data-ph=dawn]{--cl:255,214,224;--hz:255,170,170}#skyfx[data-ph=dusk]{--cl:226,190,240;--co:.45;--hz:190,110,200}#skyfx[data-ph=night]{--cl:150,170,215;--co:.14;--hz:60,80,150}
+#skyfx i{position:absolute;display:block;font-style:normal;will-change:transform}
+.fxo{width:150px;height:150px;margin:-75px 0 0 -75px;transition:left 90s linear,top 90s linear;background:radial-gradient(circle,rgba(255,244,205,.95) 0,rgba(255,222,140,.6) 7%,rgba(255,200,110,.2) 28%,transparent 62%)}
+#skyfx[data-ph=golden] .fxo,#skyfx[data-ph=dawn] .fxo{background:radial-gradient(circle,rgba(255,230,180,.95) 0,rgba(255,170,100,.6) 7%,rgba(255,140,80,.22) 28%,transparent 62%)}
+#skyfx[data-ph=dusk] .fxo{background:radial-gradient(circle,rgba(255,210,190,.9) 0,rgba(240,120,110,.55) 7%,rgba(220,100,120,.2) 28%,transparent 62%)}
+.fxm{width:120px;height:120px;margin:-60px 0 0 -60px;display:grid;place-items:center;background:radial-gradient(circle,rgba(200,215,255,.22) 0,rgba(200,215,255,.07) 40%,transparent 68%)}.fxm svg{display:block;opacity:.92}
+.fxc{left:0;width:240px;height:70px;opacity:var(--co);transform:translateX(-260px);animation:fxdrift var(--d) linear var(--dl) infinite;
+  background:radial-gradient(closest-side at 30% 58%,rgba(var(--cl),.9),rgba(var(--cl),0)),radial-gradient(closest-side at 62% 42%,rgba(var(--cl),.95),rgba(var(--cl),0)),radial-gradient(closest-side at 80% 62%,rgba(var(--cl),.8),rgba(var(--cl),0))}
+.fxst{inset:0;opacity:0;transition:opacity 2s;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%);
+  background-image:radial-gradient(1.2px 1.2px at 40px 50px,#fff,transparent),radial-gradient(1px 1px at 110px 20px,#fff,transparent),radial-gradient(1.4px 1.4px at 170px 90px,#fff,transparent),radial-gradient(1px 1px at 70px 130px,#fff,transparent),radial-gradient(1.2px 1.2px at 150px 170px,#fff,transparent);background-size:220px 200px}
+.fxst.a{animation:fxtw 6s ease-in-out infinite alternate}.fxst.b{background-position:90px 70px;animation:fxtw 8s ease-in-out -3s infinite alternate}
+#skyfx[data-ph=night] .fxst,#skyfx[data-ph=dusk] .fxst,#skyfx[data-ph=dawn] .fxst{opacity:.85}
+.fxss{left:12%;top:110px;width:120px;height:1.5px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95));opacity:0;transform-origin:100% 50%;animation:fxss 34s ease-out infinite}
+.fxh{left:-10%;right:-10%;top:-60px;height:300px;background:radial-gradient(ellipse 60% 100% at 50% 0,rgba(var(--hz),.38),transparent 72%);animation:fxbr 9s ease-in-out infinite alternate}
+#skyfx[data-ph=day] .fxh{opacity:.35}
+@keyframes fxdrift{to{transform:translateX(calc(100vw + 40px))}}
+@keyframes fxtw{from{opacity:.45}to{opacity:1}}
+@keyframes fxss{0%,92%{opacity:0;transform:translate(0,0) rotate(22deg)}93%{opacity:1}100%{opacity:0;transform:translate(150px,62px) rotate(22deg)}}
+@keyframes fxbr{from{opacity:.65}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#skyfx *{animation:none!important;transition:none!important}.fxc{left:var(--x);transform:none}.fxss{display:none}}
 /* sun and moon: the map follows the time of day */
 @property --s1{syntax:'<color>';inherits:false;initial-value:transparent}
 @property --s2{syntax:'<color>';inherits:false;initial-value:transparent}
 #sky{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--s1),var(--s2));transition:--s1 1.6s,--s2 1.6s}
 #sky::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity 1.6s;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%);
-  background-image:radial-gradient(1.4px 1.4px at 22px 34px,#fff,transparent),radial-gradient(1px 1px at 78px 90px,#fff,transparent),radial-gradient(1.6px 1.6px at 140px 28px,#fff,transparent),radial-gradient(1px 1px at 180px 120px,#fff,transparent),radial-gradient(1.2px 1.2px at 60px 150px,#fff,transparent),radial-gradient(1px 1px at 120px 176px,#fff,transparent);background-size:200px 200px;animation:twk 5s ease-in-out infinite alternate}
-#mapV[data-sun=night] #sky::after{opacity:.6}
+  background-image:radial-gradient(1.4px 1.4px at 22px 34px,#fff,transparent),radial-gradient(1px 1px at 78px 90px,#fff,transparent),radial-gradient(1.6px 1.6px at 140px 28px,#fff,transparent),radial-gradient(1px 1px at 180px 120px,#fff,transparent),radial-gradient(1.2px 1.2px at 60px 150px,#fff,transparent),radial-gradient(1px 1px at 120px 176px,#fff,transparent);background-size:200px 200px}
+#mapV[data-sun=night] #sky::after{opacity:.4}
 @keyframes twk{to{filter:brightness(.6)}}
 #mapV[data-sd="1"]{color-scheme:dark;background:var(--bg);color:var(--ink)}#mapV[data-sd="0"]{color-scheme:light;background:var(--bg);color:var(--ink)}
 #sunBtn svg{width:24px;height:24px}.sunchip{position:absolute;left:12px;bottom:128px;z-index:4;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 13px Inter,sans-serif;padding:9px 14px;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer}.sunchip:active{transform:scale(.96)}.sunchip[hidden]{display:none}
@@ -1136,7 +1158,7 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
   <section class="view" id="foodV"><div class="pad"></div></section>
   <section class="view on" id="mapV">
     <svg id="map" xmlns="http://www.w3.org/2000/svg"><defs><filter id="softB" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="softBv" stdDeviation="0"/></filter><filter id="fogBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="fogB" stdDeviation="3"/></filter><clipPath id="elClip"></clipPath><filter id="elBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4"/></filter><pattern id="fogTex" width="256" height="256" patternUnits="userSpaceOnUse"><image id="fogTexI" width="256" height="256"/></pattern><mask id="fogM" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><rect x="-3000" y="-3000" width="6000" height="6000" fill="#fff"/><g id="fogH" fill="#000" filter="url(#fogBlur)"></g></mask></defs><g id="gT"></g><g id="gSh"></g><g id="gEr"></g><g id="gEl"></g><g id="gMt"></g><g id="gV"></g><g id="gFo"></g><g id="gRd"></g><g id="gB"></g><g id="gG"></g><g id="gH"></g><g id="gW"></g><g id="gKW"></g><g id="gTO"></g><g id="gD"></g><g id="gRx" style="pointer-events:none"></g><g id="gSt"></g><g id="gMask"></g><g id="gFog"><rect x="-3000" y="-3000" width="6000" height="6000" mask="url(#fogM)"/><rect class="ft" x="-3000" y="-3000" width="6000" height="6000" mask="url(#fogM)"/></g><g id="gPk"></g><g id="gTw"></g><g id="gPl"></g><g id="gNr"></g><g id="gEm"></g><g id="gTn"></g><g id="gRm" style="pointer-events:none"></g><g id="gTr"></g><g id="gL"></g><g id="gM"></g></svg>
-    <div id="sky" aria-hidden="true"></div><button class="sunchip" id="sunChip" hidden></button>
+    <div id="sky" aria-hidden="true"></div><div id="skyfx" aria-hidden="true"></div><button class="sunchip" id="sunChip" hidden></button>
     <div class="load" id="load">Loading Karnataka boundaries…</div>
     <div class="search"><input type="text" id="q" placeholder="Search a place or village" autocomplete="off"><div class="res" id="res"></div></div>
     <div class="ctl"><button id="lyrBtn" aria-label="Map layers and jump to a place" title="Layers"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg></button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="sunBtn" aria-label="Sun and moon: sunrise, sunset and the time of day on the map" title="Sun and moon"></button><button id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
@@ -1530,6 +1552,7 @@ async function load(){
   try{const sv=JSON.parse(localStorage.getItem('explored-ka-view'));
     if(Array.isArray(sv)&&sv.length===3&&sv.every(Number.isFinite)&&sv[2]>=.6&&sv[2]<=900&&Math.abs(sv[0])<3000&&Math.abs(sv[1])<3000){view={x:sv[0],y:sv[1],w:sv[2],h:sv[2]*(svg.clientHeight||600)/(svg.clientWidth||360)};setVB()}}catch(e){}
   paint();drawFocus();applyLY();performance.mark('ka-drawn');
+  try{sunApply()}catch(e){}   // the level (and so the sky style you may use) is only known once the map data is in
   try{const f0=localStorage.getItem('explored-ka-filter');if(f0&&FL.some(f=>f[0]===f0))setFilter(f0,true)}catch(e){}
   Promise.resolve(loadBase()).then(()=>setTimeout(tipInit,600)).catch(()=>{});
 }
@@ -5238,7 +5261,7 @@ const TU=[
 {id:'rewards',g:'Explore and play',t:'Rewards',d:'Unlock themes, stamps, frames and fog',s:[
  [tuNv('homeV'),'.hlv','Rewards come with levels','Each level you reach unlocks something new. The card tells you what the next level unlocks.'],
  [()=>{tuReset();rewOpen('theme')},'#rwSum','Your progress','Your level and points, and the next reward with how many points you still need.'],
- [()=>{tuReset();rewOpen('road')},'#rwTabs','Lots to unlock','Roadmap shows every level. The other tabs hold Themes, share Cards and Frames, Stamps, Fog, picture Rings, profile Titles and Confetti.'],
+ [()=>{tuReset();rewOpen('road')},'#rwTabs','Lots to unlock','Roadmap shows every level. The other tabs hold Themes, share Cards and Frames, Stamps, Fog, picture Rings, profile Titles, Confetti and map Sky.'],
  [null,'#rwB','Locked and unlocked','Each reward shows its level and the points it needs. Tap an unlocked one to use it. Locked ones show a bar with the points to go.']]},
 {id:'taste',g:'Explore and play',t:'Taste of Karnataka',d:'74 dishes, one stamp per district',s:[
  [tuNv('foodV'),'#foodV .fdh','Taste of Karnataka','Every district has its signature sweets, snacks, dishes and drinks.'],
@@ -5386,11 +5409,11 @@ function lvCheck(){try{if(!D.length||!T.length)return;try{rewFog()}catch(e){}con
 var lvT=0;function lvSoon(){clearTimeout(lvT);lvT=setTimeout(lvCheck,1500)}
 
 // rewards: what each level unlocks (themes, passport ink, share-card frames, fog looks)
-var RWK='explored-ka-rew',RSEL={stamp:'theme',frame:'none',fog:'night',design:'classic',ring:'none',title:'auto',party:'rainbow'},RTAB='road';
+var RWK='explored-ka-rew',RSEL={stamp:'theme',frame:'none',fog:'night',design:'classic',ring:'none',title:'auto',party:'rainbow',sky:'tint'},RTAB='road';
 try{const o=JSON.parse(localStorage.getItem(RWK));if(o&&typeof o==='object')RSEL={...RSEL,...o}}catch(e){}
 var RW_INKS={gold:['#9a6b00','#b8860b','#7a5200','#c79a1c','#8c6a10'],ink:['#1c2733','#2f3d4d','#111a22','#3d4c5e','#25313f'],sunset:['#c2410c','#be185d','#b45309','#9a3412','#a21caf'],midnight:['#1e3a8a','#3730a3','#0f4c81','#4338ca','#155e75'],purple:['#6b21a8','#86198f','#581c87','#7e22ce','#a21caf']};
 var RW_FOG={night:['#0d1512','Night','The default dark fog',1],mist:['#8fa0aa','Mist','Pale grey-blue fog',3],parchment:['#b9a578','Parchment','Old map paper',6],storm:['#3b2f55','Storm','Deep purple dusk',9]};
-var RW_KIND={road:'Roadmap',theme:'Themes',design:'Cards',frame:'Frames',stamp:'Stamps',fog:'Fog',ring:'Rings',title:'Titles',party:'Confetti'};
+var RW_KIND={road:'Roadmap',theme:'Themes',design:'Cards',frame:'Frames',stamp:'Stamps',fog:'Fog',ring:'Rings',title:'Titles',party:'Confetti',sky:'Sky'};
 function rewList(){const o=[];
   KT.T.forEach(t=>o.push({k:'theme',id:t.id,n:t.n+' theme',d:t.d,lv:thLvl(t.id),sw:[t.g1,t.g2]}));
   [['theme','Theme colours','Stamps use your theme colours',1],['gold','Gold ink','Warm gold stamps',3],['ink','Ink black','Classic black ink stamps',5],['sunset','Sunset ink','Orange, pink and magenta stamps',7],['midnight','Midnight ink','Deep blue stamps',9],['purple','Royal purple ink','Purple stamps for the very best explorers',11]]
@@ -5405,10 +5428,12 @@ function rewList(){const o=[];
     .forEach(([id,n,d,lv])=>o.push({k:'title',id,n,d,lv,title:1}));
   [['rainbow','Rainbow','Multicoloured confetti',1],['gold','Gold dust','Gold and cream confetti',4],['flag','Karnataka flag','Red and yellow confetti',7],['theme','Theme colours','Confetti in your theme colours',10]]
     .forEach(([id,n,d,lv])=>o.push({k:'party',id,n,d,lv,party:1}));
+  [['tint','Soft sky','Just the time-of-day tint. Free',1],['orbs','Sun and moon','A soft sun crosses the map by day, and the moon, in its real phase, by night',3],['clouds','Soft clouds','Faint clouds drift slowly across, coloured by the hour',5],['stars','Starlight','Stars twinkle at night, with an occasional shooting star',7],['haze','Horizon glow','A gentle glow at the horizon through dawn, golden hour and dusk',9],['living','Living sky','All of them together. Level 12 only',12]]
+    .forEach(([id,n,d,lv])=>o.push({k:'sky',id,n,d,lv,sky:1}));
   Object.entries(RW_FOG).forEach(([id,[c,n,d,lv]])=>o.push({k:'fog',id,n:n+' fog',d,lv,sw:[c,c]}));
   return o.sort((a,b)=>a.lv-b.lv)}
 var rewAtTxt=lv=>{const n=rewList().filter(r=>r.lv===lv).map(r=>r.n);return n.length?n.slice(0,3).join(', ')+(n.length>3?' and more':''):'a new rank'};
-function rewCur(k){const id=RSEL[k],r=rewList().find(x=>x.k===k&&x.id===id),def={stamp:'theme',frame:'none',fog:'night',design:'classic',ring:'none',title:'auto',party:'rainbow'}[k];if(!r)return def;return ptsCalc().lv>=r.lv?id:def}
+function rewCur(k){const id=RSEL[k],r=rewList().find(x=>x.k===k&&x.id===id),def={stamp:'theme',frame:'none',fog:'night',design:'classic',ring:'none',title:'auto',party:'rainbow',sky:'tint'}[k];if(!r)return def;return ptsCalc().lv>=r.lv?id:def}
 function rewSave(){try{localStorage.setItem(RWK,JSON.stringify(RSEL))}catch(e){svFail()}}
 function rewFog(){document.documentElement.dataset.fog=rewCur('fog')}
 function rewFrame(x,W,H,TH){const id=rewCur('frame');if(id==='none')return;
@@ -5436,8 +5461,8 @@ function cfCol(k){const id=rewCur('party');
   if(id==='theme'){const t=KT.cur();return[t.g1,t.g2,t.gl,'#ffffff'][k%4]}
   return'hsl('+((k*53)%360)+' 85% 60%)'}
 function rewPrev(r){if(r.k==='theme'){const t=KT.T.find(x=>x.id===r.id);return`<i class="thp rwth" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${kiSvg(t.id,kiCol(t,kiDark()))}</i>`}
-  if(r.k==='design')return designPrev(r.id);if(r.k==='stamp')return stampPrev(r.sw);if(r.k==='frame')return framePrev(r.id);if(r.k==='ring')return ringPrev(r.id);if(r.k==='title')return titlePrev();if(r.k==='party')return partyPrev(r.id);return fogPrev(r.sw[0],r.id)}
-var RWHINT={road:'Every level and what it unlocks. Tap a reward name to jump to its list.',theme:'Recolours the whole app.',stamp:'Changes the ink on your Passport stamps.',design:'The look of the progress card you share, for your whole map and for each district.',frame:'Draws a frame on the progress card you share.',fog:'Changes the colour of the fog on the map. Turn on Fog in the map layers to see it.',ring:'The ring around your profile picture, in the header and on your profile.',title:'The line under your name on your profile and on your share cards.',party:'The colours of the confetti when you level up or earn a badge.'};
+  if(r.k==='design')return designPrev(r.id);if(r.k==='stamp')return stampPrev(r.sw);if(r.k==='frame')return framePrev(r.id);if(r.k==='ring')return ringPrev(r.id);if(r.k==='title')return titlePrev();if(r.k==='party')return partyPrev(r.id);if(r.k==='sky')return skyPrev(r.id);return fogPrev(r.sw[0],r.id)}
+var RWHINT={road:'Every level and what it unlocks. Tap a reward name to jump to its list.',theme:'Recolours the whole app.',stamp:'Changes the ink on your Passport stamps.',design:'The look of the progress card you share, for your whole map and for each district.',frame:'Draws a frame on the progress card you share.',fog:'Changes the colour of the fog on the map. Turn on Fog in the map layers to see it.',ring:'The ring around your profile picture, in the header and on your profile.',title:'The line under your name on your profile and on your share cards.',party:'The colours of the confetti when you level up or earn a badge.',sky:'A little movement in the map sky. The time-of-day tint and the sun button are free for everyone.'};
 var RWPOP='',RWCNT=0;
 function rwCount(el,to,anim){if(!anim||matchMedia('(prefers-reduced-motion:reduce)').matches||!to){el.textContent=to.toLocaleString();return}const t0=performance.now(),D0=900,id=++RWCNT;
   const f=t=>{if(id!==RWCNT)return;const p=Math.min(1,(t-t0)/D0),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString();if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
@@ -5460,7 +5485,7 @@ function rewDraw(tab,anim){const open=anim!==false;RTAB=tab||RTAB;const P=ptsCal
     if(open&&RTAB==='road'){const n=$('rwB').querySelector('.rwl.now');if(n)setTimeout(()=>{try{n.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},700)}}))}
 function rewUse(k,id){const r=rewList().find(x=>x.k===k&&x.id===id);if(!r)return;const t=document.querySelector('#rwB [data-rw="'+k+':'+id+'"]');
   if(!(ptsCalc().lv>=r.lv||(k==='theme'&&id===KT.id()))){if(t){t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}toast('Reach level '+r.lv+' ('+LVL[r.lv-1][1]+') to unlock '+r.n);return}
-  if(k==='theme'){KT.set(id);try{thDraw();homeDraw()}catch(e){}}else{RSEL[k]=id;rewSave();if(k==='fog')rewFog()}
+  if(k==='theme'){KT.set(id);try{thDraw();homeDraw()}catch(e){}}else{RSEL[k]=id;rewSave();if(k==='fog')rewFog();if(k==='sky')try{sunApply()}catch(e){}}
   try{pfRow()}catch(e){}
   RWPOP=k+':'+id;try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}rewDraw(null,false);toast(r.n+' in use')}
 function rewOpen(t){if(!D.length){toast('The map is still loading');return}if($('rw').hidden)navOpen('rw',()=>rewClose(true));$('rw').hidden=false;rewDraw(t||'road',true)}
@@ -5556,6 +5581,7 @@ function sunApply(){const mv=$('mapV'),sk=$('sky'),b=$('sunBtn');if(!mv||!sk)ret
   else{delete mv.dataset.sun;delete mv.dataset.sd;sk.style.setProperty('--s1','transparent');sk.style.setProperty('--s2','transparent')}
   const ch=$('sunChip');if(ch){ch.hidden=SUN.over==null;if(SUN.over!=null)ch.textContent='Previewing '+sunFmt(sunNow())+' · tap for live'}
   if(b){const k=sunIco(S.ph);if(SUN.last!==k){SUN.last=k;b.innerHTML=svgI(k)}b.title=SKYN[S.ph]+' · sun and moon'}
+  try{fxDraw(S,sunNow())}catch(e){}
   return S}
 // moon: phase from the 29.53 day cycle (good to about half a day)
 const MSYN=29.530588853,MREF=Date.UTC(2000,0,6,18,14);
@@ -5585,6 +5611,32 @@ $('sunChip').addEventListener('click',()=>{SUN.over=null;sunApply();toast('Back 
 setInterval(()=>{if(SUN.over==null)sunApply()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SUN.over==null)sunApply()});
 sunApply();
+
+// ---------- sky effects: a reward (Rewards > Sky) that adds a little movement to the time-of-day map ----------
+const SKFX={tint:[],orbs:['orb'],clouds:['orb','cloud'],stars:['orb','star'],haze:['orb','haze'],living:['orb','cloud','star','haze']};
+let FXKEY='';
+function fxDraw(S,ms){const el=$('skyfx');if(!el)return;
+  let st='tint';try{st=ST.sun?rewCur('sky'):'tint'}catch(e){}
+  const fx=SKFX[st]||[],T=S.T,up=ms>=T.rise&&ms<=T.set,ph=S.ph,key=st+'|'+(up?'s':'m')+'|'+ph;
+  if(!fx.length){if(FXKEY!==key){FXKEY=key;el.innerHTML=''}return}
+  let f;if(up)f=(ms-T.rise)/(T.set-T.rise);else{const a=ms<T.rise?T.set-DAYMS:T.set,b=ms<T.rise?T.rise:T.rise+DAYMS;f=(ms-a)/(b-a)}
+  f=Math.max(0,Math.min(1,f));const x=(f*86+7).toFixed(1),y=(236-86*Math.sin(Math.PI*f)).toFixed(0);
+  if(FXKEY!==key){FXKEY=key;el.dataset.ph=ph;let s='';
+    if(fx.includes('haze'))s+='<i class="fxh"></i>';
+    if(fx.includes('orb'))s+=up?'<i class="fxo"></i>':'<i class="fxm">'+moonSvg(moonP(ms),28)+'</i>';
+    if(fx.includes('cloud'))for(let i=0;i<3;i++)s+='<i class="fxc" style="top:'+(104+i*54)+'px;--x:'+(10+i*30)+'%;--d:'+(150+i*40)+'s;--dl:-'+(i*61+20)+'s"></i>';
+    if(fx.includes('star')){s+='<i class="fxst a"></i><i class="fxst b"></i>';if(ph==='night')s+='<i class="fxss"></i>'}
+    el.innerHTML=s}
+  const o=el.querySelector('.fxo,.fxm');
+  if(o){o.style.left=x+'%';o.style.top=y+'px'}}
+function skyPrev(id){const night=id==='stars',bg=night?'#16223f':id==='haze'?'#f2c9a6':id==='living'?'#9ec8e8':'#a9d8f2',
+  glow='<circle cx="44" cy="20" r="15" fill="#ffe29a" opacity=".35"/><circle cx="44" cy="20" r="6" fill="#fff1c2"/>',
+  cloud='<g fill="#fff" opacity=".8"><ellipse cx="22" cy="40" rx="13" ry="5.5"/><ellipse cx="31" cy="36" rx="9" ry="6"/></g>',
+  stars='<g fill="#fff"><circle cx="14" cy="14" r="1"/><circle cx="30" cy="24" r="1.2"/><circle cx="50" cy="12" r="1"/><circle cx="42" cy="34" r="1"/><circle cx="20" cy="40" r="1"/></g><path d="M36 8l14 6" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".9"/><path d="M48 44a7 7 0 1 0 6 11a6 6 0 0 1-6-11z" fill="#f4efd8"/>',
+  haze='<ellipse cx="32" cy="2" rx="40" ry="30" fill="#ff9a5a" opacity=".5"/>';
+  let b='';
+  if(id==='orbs')b=glow;else if(id==='clouds')b=glow+cloud;else if(id==='stars')b=stars;else if(id==='haze')b=haze+'<circle cx="32" cy="48" r="5" fill="#ffd9a0" opacity=".8"/>';else if(id==='living')b=haze+glow+cloud;
+  return'<svg class="rwsvg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><defs><clipPath id="sk'+id+'"><rect width="64" height="64" rx="12"/></clipPath></defs><g clip-path="url(#sk'+id+')"><rect width="64" height="64" fill="'+bg+'"/>'+b+'</g></svg>'}
 }
 
 </script>
