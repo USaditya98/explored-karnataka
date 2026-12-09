@@ -205,9 +205,9 @@ Your choices are remembered.
 
 ### 3D terrain
 
-The cube button opens Karnataka as a 3D relief. The Western Ghats rise from the coast, the plateau spreads east, and 15 named peaks are labelled. **Drag** to turn it and tilt it, **pinch** or use the mouse wheel to zoom, and **double-tap** to reset the view. **Flat**, **Relief** and **Dramatic** change how steep the hills look. Taluks you have visited are painted in your theme colour, and district boundaries are drawn on top.
+The cube button opens Karnataka as a 3D relief, cut out like a model with a layered earth edge around it. Hills cast real shadows that move with the sun, valleys are shaded darker, and each named peak has a pin standing above it. The Western Ghats rise from the coast, the plateau spreads east, and 15 named peaks are labelled. **Drag** to turn it and tilt it, **pinch** or use the mouse wheel to zoom, and **double-tap** to reset the view. **Flat**, **Relief** and **Dramatic** change how steep the hills look. Taluks you have visited are painted in your theme colour, and district boundaries are drawn on top.
 
-It is lit by the real sun for the time on your phone, with the sky and haze changing from dawn to night. Use the slider at the bottom to move through the day and see the shadows change; **Live** returns to now. It works with no signal. The hills come from a 0.1 degree (about 11 km) elevation grid, so the relief is soft rather than a detailed survey, and it is for a feel of the land, not for navigation.
+It is lit by the real sun for the time on your phone, with the sky and haze changing from dawn to night. Use the slider at the bottom to move through the day and see the shadows change; **Live** returns to now. It works with no signal. The hills come from a real elevation model with a point about every 900 m, so ridges, valleys and the Western Ghats escarpment are recognisable, but it is still a model for a feel of the land, not for navigation. The rivers are drawn on the terrain, thicker for the big ones, and the main ones are named (Krishna, Tungabhadra, Bhima and others). Terrain heights come from AWS Terrain Tiles (Terrarium), built from NASA SRTM and other open sources.
 
 ### The map follows the time of day
 

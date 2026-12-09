@@ -1338,7 +1338,7 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
     </details>
     <details class="stsec"><summary>Help and about</summary>
     <div class="tools" style="margin-top:12px"><button class="btn ghost" id="tuOpenS">Tutorials: learn each feature step by step</button><button class="btn ghost" id="gdOpenS">Open the user guide</button></div>
-    <p class="muted">Boundaries: Government of India LGD / Bharat Maps (2023 data, with districts renamed to 2025 names), shared openly by ramSeraph and DataMeet. Bengaluru wards: the 369 final wards of the Greater Bengaluru Authority (notified November 2025), from OpenCity under CC0. Population: 2011 census, where it matches the village. Roads: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), simplified for this app.</p>
+    <p class="muted">Boundaries: Government of India LGD / Bharat Maps (2023 data, with districts renamed to 2025 names), shared openly by ramSeraph and DataMeet. Bengaluru wards: the 369 final wards of the Greater Bengaluru Authority (notified November 2025), from OpenCity under CC0. Population: 2011 census, where it matches the village. Terrain heights for the 3D view: AWS Terrain Tiles (Terrarium), built from NASA SRTM and other open elevation sources. Roads: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), simplified for this app.</p>
     </details>
   </div></section>
   <section class="view" id="badgeV"><div class="pad">
@@ -1377,7 +1377,7 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
 </div>
 <div class="pp kx" id="gd" hidden role="dialog" aria-label="User guide"><div class="pph"><button class="gmb" id="gdX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>User guide</b><span></span></div><iframe id="gdF" title="User guide"></iframe></div>
 <div id="forceU" hidden role="alertdialog" aria-modal="true" aria-labelledby="fuH"><div class="fuc"><div id="fuI"></div><h3 id="fuH">Update required</h3><p>This is a big update and the old version can no longer be used. Your places, photos, trips and settings stay safe on this phone.</p><p class="muted" id="fuN" hidden></p><button class="btn vi" id="fuGo">Update now</button><small id="fuOff" role="status"></small></div></div>
-<div class="pp kx" id="m3" hidden role="dialog" aria-label="3D terrain"><div class="pph"><button class="gmb" id="m3X" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>3D terrain</b><span></span></div><div id="m3W"><canvas id="m3c" role="img" aria-label="3D terrain of Karnataka. Drag to turn it, pinch to zoom."></canvas><canvas id="m3l" aria-hidden="true"></canvas><div class="m3n" id="m3N"></div><div class="m3b"><div class="m3r" id="m3Ex"><button data-ex="3">Flat</button><button data-ex="6" class="on">Relief</button><button data-ex="11">Dramatic</button></div><div class="m3t"><span id="m3T"></span><input type="range" id="m3S" min="0" max="1430" step="10" aria-label="Time of day"><button id="m3Live" class="m3k">Live</button></div></div></div></div>
+<div class="pp kx" id="m3" hidden role="dialog" aria-label="3D terrain"><div class="pph"><button class="gmb" id="m3X" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>3D terrain</b><span></span></div><div id="m3W"><canvas id="m3c" role="img" aria-label="3D terrain of Karnataka. Drag to turn it, pinch to zoom."></canvas><canvas id="m3l" aria-hidden="true"></canvas><div class="m3n" id="m3N"></div><div class="m3b"><div class="m3r" id="m3Ex"><button data-ex="4">Flat</button><button data-ex="9" class="on">Relief</button><button data-ex="15">Dramatic</button></div><div class="m3t"><span id="m3T"></span><input type="range" id="m3S" min="0" max="1430" step="10" aria-label="Time of day"><button id="m3Live" class="m3k">Live</button></div></div></div></div>
 <div class="pp kx" id="rw" hidden role="dialog" aria-label="Rewards"><div class="pph"><button class="gmb" id="rwX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Rewards</b><span></span></div><div class="kxb" id="rwS"><div id="rwSum"></div><div class="seg ppseg" id="rwTabs"></div><div id="rwB"></div></div></div>
 <div class="pp kx" id="pf" hidden role="dialog" aria-label="Profile"><div class="pph"><button class="gmb" id="pfX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Profile</b><span></span></div><div class="kxb" id="pfB"></div></div>
 <div id="tu" hidden role="dialog" aria-label="Tutorial"><div id="tuRing"></div><div id="tuCard"><div class="tuc"><div id="tuI"></div><div class="tut"><small id="tuT"></small><b id="tuH"></b><p id="tuB"></p></div></div><div class="tub"><button id="tuSkip" class="btn ghost">Skip</button><span id="tuN"></span><button id="tuPrev" class="btn ghost">Back</button><button id="tuNext" class="btn vi">Next</button></div></div></div>
@@ -3657,7 +3657,7 @@ async function ofSave(dns,needV,say){const urls=new Set();dns.forEach(d=>ofUrls(
   for(const d of dns)if(!OFF.includes(d))OFF.push(d);try{localStorage.setItem('explored-ka-offline',JSON.stringify(OFF))}catch(e){}
   try{await ensureVI()}catch(e){}}
 // what each feature needs saved, so the Offline tab can say what will work with no signal
-const OFGRP=[['Map and boundaries',['ka.json','base.json']],['Village search and names',['vindex.json','gindex.json']],['Hoblis',['hobli.json']],['Rivers, roads, forests and parks',['rivers.json','roads.json','forests.json','protected.json','mountains.json']],['River explorer',['riverdb.json','riverfeat.json','rivervil.json']],['History eras',['eras.json']],['Taste of Karnataka',['food.json']],['Terrain and Hills',['elevation.json']],['Badges',['badgedata.json']],['District and taluk facts',['districts.json','taluks.json']],['This user guide',['docs/index.html']]];
+const OFGRP=[['Map and boundaries',['ka.json','base.json']],['Village search and names',['vindex.json','gindex.json']],['Hoblis',['hobli.json']],['Rivers, roads, forests and parks',['rivers.json','roads.json','forests.json','protected.json','mountains.json']],['River explorer',['riverdb.json','riverfeat.json','rivervil.json']],['History eras',['eras.json']],['Taste of Karnataka',['food.json']],['Terrain and Hills',['elevation.json','terrain.png']],['Badges',['badgedata.json']],['District and taluk facts',['districts.json','taluks.json']],['This user guide',['docs/index.html']]];
 async function ofCore(){const out=[];for(const[t,fs]of OFGRP){let ok=true;for(const f of fs)if(!(await ofCached(f))){ok=false;break}out.push([t,ok])}return out}
 let OFSTOP=false;
 async function ofAll(say){OFSTOP=false;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -5674,109 +5674,175 @@ function skyPrev(id){const rain=id==='rain'||id==='monsoon'||id==='living',dk=id
   return'<svg class="rwsvg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><defs><clipPath id="sk'+id+'"><rect width="64" height="64" rx="12"/></clipPath></defs><g clip-path="url(#sk'+id+')"><rect width="64" height="64" fill="'+bg+'"/>'+b+'</g></svg>'}
 
 // ---------- 20. 3D terrain ----------
-// A relief of Karnataka from the elevation grid (0.1 degree, so a soft, low-poly look), drawn with WebGL and no libraries,
-// lit by the real sun for the chosen time of day, with your visited taluks painted on it. Works offline.
-const M3={on:false,gl:null,prog:null,E:null,yaw:0,pitch:1.0,dist:1120,ex:6,dirty:false,ptrs:new Map(),tex:{},peaks:[],busy:false};
-const M3_LON=[74,78.7],M3_LAT=[11.5,18.5],M3_CL=76.35,M3_CT=15.0,M3_KX=107.5,M3_KY=110.6,M3_GX=150,M3_GY=220;
+// Karnataka cut out as a floating slab, from a real elevation model (terrain.png, about 900 m cells), with the rivers drawn on it. It is
+// drawn with WebGL and no libraries, lit by the real sun for the chosen time of day with cast shadows and shaded valleys, with your
+// visited taluks painted on it. Works offline.
+const M3={on:false,gl:null,P:null,W:null,yaw:0,pitch:.72,dist:1300,ex:9,dirty:false,ptrs:new Map(),peaks:[],busy:false,sway:false,t0:0,shDirty:false,shAt:0,tex:{},GX:200,GY:300,rivL:[]};
+const M3_LON=[74,78.7],M3_LAT=[11.5,18.5],M3_CL=76.35,M3_CT=15.0,M3_KX=107.5,M3_KY=110.6,M3_SX=200,M3_SY=300;
 function sunDir(ms,la,lo){const d=sDays(ms),s=sSolar(d),H=SR*(280.16+360.9856235*d)+SR*lo-s.ra,phi=SR*la,
     alt=Math.asin(Math.sin(phi)*Math.sin(s.dec)+Math.cos(phi)*Math.cos(s.dec)*Math.cos(H)),az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(phi)-Math.tan(s.dec)*Math.cos(phi));
   return[-Math.cos(alt)*Math.sin(az),Math.sin(alt),Math.cos(alt)*Math.cos(az)]}   // east, up, south (south is +z in the 3D world)
 const m3cr=(a,b,c,d,t)=>b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));
 function m3H(E,lon,lat){const gx=(lon-E.lon0)/E.step,gy=(lat-E.lat0)/E.step,ix=Math.floor(gx),iy=Math.floor(gy),tx=gx-ix,ty=gy-iy,g=(x,y)=>E.z[Math.max(0,Math.min(E.ny-1,y))*E.nx+Math.max(0,Math.min(E.nx-1,x))],r=[];
   for(let j=-1;j<=2;j++)r.push(m3cr(g(ix-1,iy+j),g(ix,iy+j),g(ix+1,iy+j),g(ix+2,iy+j),tx));return Math.max(0,m3cr(r[0],r[1],r[2],r[3],ty))}
-function m3Mesh(E){const nv=M3_GX*M3_GY,vb=new Float32Array(nv*7),dl=.02;let k=0;
-  for(let j=0;j<M3_GY;j++){const lat=M3_LAT[1]-(M3_LAT[1]-M3_LAT[0])*j/(M3_GY-1);
-    for(let i=0;i<M3_GX;i++){const lon=M3_LON[0]+(M3_LON[1]-M3_LON[0])*i/(M3_GX-1),h=m3H(E,lon,lat),
-        sx=(m3H(E,lon+dl,lat)-m3H(E,lon-dl,lat))/(2*dl*M3_KX),sn=(m3H(E,lon,lat+dl)-m3H(E,lon,lat-dl))/(2*dl*M3_KY);
-      vb[k++]=(lon-M3_CL)*M3_KX;vb[k++]=h;vb[k++]=-(lat-M3_CT)*M3_KY;vb[k++]=sx;vb[k++]=-sn;vb[k++]=(lon-M3_LON[0])/(M3_LON[1]-M3_LON[0]);vb[k++]=(M3_LAT[1]-lat)/(M3_LAT[1]-M3_LAT[0])}}
-  const ib=new Uint16Array((M3_GX-1)*(M3_GY-1)*6);let q=0;
-  for(let j=0;j<M3_GY-1;j++)for(let i=0;i<M3_GX-1;i++){const a=j*M3_GX+i,b=a+1,c=a+M3_GX,d=c+1;ib[q++]=a;ib[q++]=c;ib[q++]=b;ib[q++]=b;ib[q++]=c;ib[q++]=d}
+// the elevation model is a PNG: red = high byte, green = low byte of the height in metres; the top row is the north edge
+async function m3Terrain(){try{const im=new Image();im.src='terrain.png';await im.decode();const cv=document.createElement('canvas'),nx=cv.width=im.naturalWidth,ny=cv.height=im.naturalHeight,c=cv.getContext('2d',{willReadFrequently:true});c.drawImage(im,0,0);
+    const d=c.getImageData(0,0,nx,ny).data,z=new Float32Array(nx*ny);for(let r=0;r<ny;r++)for(let q=0;q<nx;q++){const o=(r*nx+q)*4;z[(ny-1-r)*nx+q]=d[o]*256+d[o+1]}
+    return{lon0:74,lat0:11.5,step:.008,nx,ny,z}}catch(e){return loadElev()}}   // the coarse 0.1 degree grid is the fallback
+function m3Mesh(E,GX,GY){const nv=GX*GY,vb=new Float32Array(nv*7),H=new Float32Array(nv),dx=(M3_LON[1]-M3_LON[0])*M3_KX/(GX-1),dz=(M3_LAT[1]-M3_LAT[0])*M3_KY/(GY-1);let k=0;
+  for(let j=0;j<GY;j++){const lat=M3_LAT[1]-(M3_LAT[1]-M3_LAT[0])*j/(GY-1);for(let i=0;i<GX;i++)H[j*GX+i]=m3H(E,M3_LON[0]+(M3_LON[1]-M3_LON[0])*i/(GX-1),lat)}
+  for(let j=0;j<GY;j++){const lat=M3_LAT[1]-(M3_LAT[1]-M3_LAT[0])*j/(GY-1);
+    for(let i=0;i<GX;i++){const lon=M3_LON[0]+(M3_LON[1]-M3_LON[0])*i/(GX-1),i0=Math.max(0,i-1),i1=Math.min(GX-1,i+1),j0=Math.max(0,j-1),j1=Math.min(GY-1,j+1);
+      vb[k++]=(lon-M3_CL)*M3_KX;vb[k++]=H[j*GX+i];vb[k++]=-(lat-M3_CT)*M3_KY;vb[k++]=(H[j*GX+i1]-H[j*GX+i0])/((i1-i0)*dx);vb[k++]=(H[j1*GX+i]-H[j0*GX+i])/((j1-j0)*dz);vb[k++]=(lon-M3_LON[0])/(M3_LON[1]-M3_LON[0]);vb[k++]=(M3_LAT[1]-lat)/(M3_LAT[1]-M3_LAT[0])}}
+  const big=nv>65000,ib=big?new Uint32Array((GX-1)*(GY-1)*6):new Uint16Array((GX-1)*(GY-1)*6);let q=0;
+  for(let j=0;j<GY-1;j++)for(let i=0;i<GX-1;i++){const a=j*GX+i,b=a+1,c=a+GX,d=c+1;ib[q++]=a;ib[q++]=c;ib[q++]=b;ib[q++]=b;ib[q++]=c;ib[q++]=d}
+  return{vb,ib,H,big}}
+// a coarser grid used for the sun: heights for the shadows, and how sunk-in each spot is for the valley shading
+function m3Grid(E){const nx=M3_SX,ny=M3_SY,H=new Float32Array(nx*ny),ao=new Uint8Array(nx*ny);
+  for(let j=0;j<ny;j++){const lat=M3_LAT[1]-(M3_LAT[1]-M3_LAT[0])*j/(ny-1);for(let i=0;i<nx;i++)H[j*nx+i]=m3H(E,M3_LON[0]+(M3_LON[1]-M3_LON[0])*i/(nx-1),lat)}
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let s=0,n=0;for(let b=-6;b<=6;b+=3)for(let a=-6;a<=6;a+=3){s+=H[Math.min(ny-1,Math.max(0,j+b))*nx+Math.min(nx-1,Math.max(0,i+a))];n++}
+    ao[j*nx+i]=Math.round(255*(1-Math.max(0,Math.min(1,(s/n-H[j*nx+i])/520))*.42))}
+  M3.gH=H;M3.gAO=ao;M3.gData=new Uint8Array(nx*ny*4);M3.gdx=(M3_LON[1]-M3_LON[0])*M3_KX/(nx-1);M3.gdz=(M3_LAT[1]-M3_LAT[0])*M3_KY/(ny-1);M3.gx0=(M3_LON[0]-M3_CL)*M3_KX;M3.gz0=-(M3_LAT[1]-M3_CT)*M3_KY}
+// the cut-out edge: a wall around the state outline, with earth-coloured layers, from the surface down to the base
+function m3Walls(E){const R=STATE[0],N=R.length,pts=R.map(p=>[(p[0]-M3_CL)*M3_KX,m3H(E,p[0],p[1]),-(p[1]-M3_CT)*M3_KY]);let A=0;
+  for(let i=0;i<N-1;i++)A+=pts[i][0]*pts[i+1][2]-pts[i+1][0]*pts[i][2];const sg=A>0?1:-1,vb=new Float32Array((N-1)*4*6),ib=new Uint16Array((N-1)*6);let k=0,q=0;
+  for(let i=0;i<N-1;i++){const a=pts[i],b=pts[i+1],ex=b[0]-a[0],ez=b[2]-a[2],l=Math.hypot(ex,ez)||1,nx=sg*ez/l,nz=-sg*ex/l,v0=i*4;
+    for(const[p,t]of[[a,0],[b,0],[a,1],[b,1]]){vb[k++]=p[0];vb[k++]=p[1];vb[k++]=p[2];vb[k++]=t;vb[k++]=nx;vb[k++]=nz}
+    ib[q++]=v0;ib[q++]=v0+2;ib[q++]=v0+1;ib[q++]=v0+1;ib[q++]=v0+2;ib[q++]=v0+3}
   return{vb,ib}}
 const M3_VS=['attribute vec3 aP;','attribute vec2 aS;','attribute vec2 aUV;','uniform mat4 uM;','uniform float uEx;','uniform float uFN;','uniform float uFR;',
   'varying vec2 vUV;','varying float vH;','varying vec3 vN;','varying float vD;',
   'void main(){vec3 p=vec3(aP.x,aP.y/1000.*uEx,aP.z);gl_Position=uM*vec4(p,1.);vUV=aUV;vH=aP.y;vN=normalize(vec3(-uEx*aS.x/1000.,1.,-uEx*aS.y/1000.));vD=clamp((gl_Position.w-uFN)/uFR,0.,1.);}'].join(' ');
 const M3_FS=['precision mediump float;','varying vec2 vUV;','varying float vH;','varying vec3 vN;','varying float vD;',
-  'uniform sampler2D uOv;','uniform sampler2D uMk;','uniform vec3 uSun;','uniform vec3 uSC;','uniform vec3 uAm;','uniform vec3 uFog;',
+  'uniform sampler2D uOv;','uniform sampler2D uMk;','uniform sampler2D uSh;','uniform vec3 uSun;','uniform vec3 uSC;','uniform vec3 uAm;','uniform vec3 uFog;',
   'vec3 hy(float h){vec3 c=mix(vec3(.30,.50,.31),vec3(.55,.60,.34),smoothstep(0.,300.,h));c=mix(c,vec3(.68,.60,.40),smoothstep(300.,800.,h));c=mix(c,vec3(.56,.47,.38),smoothstep(800.,1400.,h));c=mix(c,vec3(.88,.86,.82),smoothstep(1500.,2300.,h));return c;}',
-  'void main(){float m=texture2D(uMk,vUV).r;vec4 ov=texture2D(uOv,vUV);vec3 b=hy(vH);if(vH<1.5)b=vec3(.33,.52,.64);b=mix(b*vec3(.6,.64,.68),b,m);b=mix(b,ov.rgb,ov.a);',
-  'float l=max(dot(normalize(vN),uSun),0.);vec3 col=b*(uAm+uSC*l);col=mix(col,uFog,vD*.92);float ed=min(min(vUV.x,1.-vUV.x),min(vUV.y,1.-vUV.y));gl_FragColor=vec4(col,smoothstep(0.,.07,ed)*mix(.5,1.,m));}'].join(' ');
+  'void main(){float m=texture2D(uMk,vUV).r;if(m<.45)discard;vec4 ov=texture2D(uOv,vUV);vec2 sa=texture2D(uSh,vUV).rg;vec3 b=hy(vH);b=mix(b,ov.rgb,ov.a);',
+  'float l=max(dot(normalize(vN),uSun),0.)*sa.r;vec3 col=b*(uAm*sa.g+uSC*l);col=mix(col,uFog,vD*.92);gl_FragColor=vec4(col,1.);}'].join(' ');
+const M3_WV=['attribute vec3 aW;','attribute float aT;','attribute vec2 aNm;','uniform mat4 uM;','uniform float uEx;','uniform float uBase;','uniform float uFN;','uniform float uFR;',
+  'varying float vT;','varying vec3 vN;','varying float vD;','varying float vTop;',
+  'void main(){float top=aW.y/1000.*uEx;vec3 p=vec3(aW.x,mix(top,uBase,aT),aW.z);gl_Position=uM*vec4(p,1.);vT=aT;vTop=top;vN=vec3(aNm.x,0.,aNm.y);vD=clamp((gl_Position.w-uFN)/uFR,0.,1.);}'].join(' ');
+const M3_WF=['precision mediump float;','varying float vT;','varying vec3 vN;','varying float vD;','varying float vTop;','uniform vec3 uSun;','uniform vec3 uSC;','uniform vec3 uAm;','uniform vec3 uFog;',
+  'void main(){float band=floor(vT*9.+vTop*.35);float a=mod(band,2.);vec3 c=mix(vec3(.62,.46,.32),vec3(.47,.35,.25),a);c=mix(c,vec3(.36,.28,.22),smoothstep(.55,1.,vT));if(vT<.02)c=vec3(.34,.52,.32);',
+  'float l=max(dot(normalize(vN),uSun),0.);vec3 col=c*(uAm*.9+uSC*l);col=mix(col,uFog,vD*.92);gl_FragColor=vec4(col,1.);}'].join(' ');
 function m3Mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o}
 function m3Persp(fov,asp,n,f){const t=1/Math.tan(fov/2),o=new Float32Array(16);o[0]=t/asp;o[5]=t;o[10]=(f+n)/(n-f);o[11]=-1;o[14]=2*f*n/(n-f);return o}
 function m3Look(e,c,u){let z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]],l=Math.hypot(...z);z=z.map(v=>v/l);let x=[u[1]*z[2]-u[2]*z[1],u[2]*z[0]-u[0]*z[2],u[0]*z[1]-u[1]*z[0]];l=Math.hypot(...x);x=x.map(v=>v/l);
   const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]],o=new Float32Array(16);
   o[0]=x[0];o[1]=y[0];o[2]=z[0];o[4]=x[1];o[5]=y[1];o[6]=z[1];o[8]=x[2];o[9]=y[2];o[10]=z[2];o[12]=-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]);o[13]=-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]);o[14]=-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]);o[15]=1;return o}
-function m3Cam(){const cv=M3.cv,asp=cv.width/Math.max(1,cv.height),cp=Math.cos(M3.pitch),ty=M3.ex*.25,
-    e=[Math.sin(M3.yaw)*cp*M3.dist,Math.sin(M3.pitch)*M3.dist+ty,Math.cos(M3.yaw)*cp*M3.dist];
+const m3Base=()=>-(2.5+M3.ex*.45);
+function m3Cam(yaw){const cv=M3.cv,asp=cv.width/Math.max(1,cv.height),cp=Math.cos(M3.pitch),ty=M3.ex*.2,
+    e=[Math.sin(yaw)*cp*M3.dist,Math.sin(M3.pitch)*M3.dist+ty,Math.cos(yaw)*cp*M3.dist];
   return m3Mul(m3Persp(.8,asp,8,4000),m3Look(e,[0,ty,0],[0,1,0]))}
-function m3Shader(gl,t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}
-function m3Tex(gl,cv){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);
+function m3Prog(gl,vs,fs,attrs){const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o},p=gl.createProgram();
+  gl.attachShader(p,mk(gl.VERTEX_SHADER,vs));gl.attachShader(p,mk(gl.FRAGMENT_SHADER,fs));attrs.forEach((n,i)=>gl.bindAttribLocation(p,i,n));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error('link');return p}
+function m3Tex(gl,src,w,h){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);if(w)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,src);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t}
-// the flat map becomes two textures: your visited taluks and the boundary lines, and a mask of Karnataka itself
-function m3Paint(){const W=1024,H=Math.round(W*(M3_LAT[1]-M3_LAT[0])/(M3_LON[1]-M3_LON[0])*(M3_KY/M3_KX)),
+// the flat map becomes two textures: rivers, your visited taluks and the boundary lines; and a mask of the state outline
+function m3Paint(){const W=1280,H=Math.round(W*(M3_LAT[1]-M3_LAT[0])/(M3_LON[1]-M3_LON[0])*(M3_KY/M3_KX)),
     px=(lo,la)=>[(lo-M3_LON[0])/(M3_LON[1]-M3_LON[0])*W,(M3_LAT[1]-la)/(M3_LAT[1]-M3_LAT[0])*H],
     path=(c,rs)=>{c.beginPath();for(const r of rs){r.forEach((p,i)=>{const q=px(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.closePath()}},
-    ov=document.createElement('canvas'),mk=document.createElement('canvas');ov.width=mk.width=W;ov.height=mk.height=H;
-  const c=ov.getContext('2d'),m=mk.getContext('2d');m.fillStyle='#000';m.fillRect(0,0,W,H);m.fillStyle='#fff';
+    ov=document.createElement('canvas'),mk=document.createElement('canvas');ov.width=W;ov.height=H;mk.width=768;mk.height=Math.round(768*H/W);
+  const c=ov.getContext('2d'),m=mk.getContext('2d');m.fillStyle='#000';m.fillRect(0,0,mk.width,mk.height);m.save();m.scale(mk.width/W,mk.width/W);m.fillStyle='#fff';path(m,STATE);m.fill();m.restore();
   const tc={};for(const id in V){const e=V[id];if(id[0]==='v'&&e.tk)tc[e.tk]=(tc[e.tk]||0)+1}
   let col='#14b8a6';try{col=KT.cur().g2||col}catch(e){}
-  for(const t of T){path(m,t.r);m.fill('evenodd');const f=V[t.id]?1:t.nv?Math.min(1,(tc[t.id]||0)/t.nv*6):0;if(f>0){path(c,t.r);c.globalAlpha=Math.min(.9,.35+f*.55);c.fillStyle=col;c.fill('evenodd');c.globalAlpha=1}}
+  for(const t of T){const f=V[t.id]?1:t.nv?Math.min(1,(tc[t.id]||0)/t.nv*6):0;if(f>0){path(c,t.r);c.globalAlpha=Math.min(.9,.35+f*.55);c.fillStyle=col;c.fill('evenodd');c.globalAlpha=1}}
   c.lineJoin='round';c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=.8;for(const t of T){path(c,t.r);c.stroke()}
   c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1.8;for(const d of D){path(c,d.r);c.stroke()}
+  c.lineCap='round';c.lineJoin='round';
+  for(const r of M3.riv||[]){const w=r.km>=300?2.6:r.km>=120?1.9:r.km>=40?1.3:.85,a=r.km>=300?.95:r.km>=120?.9:r.km>=40?.75:.55;c.strokeStyle='rgba(88,178,248,'+a+')';c.lineWidth=w;
+    for(const l of r.l){c.beginPath();l.forEach((p,i)=>{const q=px(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke()}}
   return{ov,mk}}
+// cast shadows and soft penumbra: march from every point towards the sun and see how far it clears the terrain in between
+function m3Shadow(){const nx=M3_SX,ny=M3_SY,L=M3.sun,hh=Math.hypot(L[0],L[2]),D=M3.gData,AO=M3.gAO;M3.shDirty=false;M3.shAt=performance.now();
+  const dark=(M3.S&&M3.S.ph==='night')||L[1]<.05||hh<1e-3;
+  const ex=M3.ex/1000,ux=L[0]/hh,uz=L[2]/hh,rise=L[1]/hh,st=3.2,H=M3.gH,x0=M3.gx0,z0=M3.gz0,dx=M3.gdx,dz=M3.gdz;
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*nx+i;let s=255;
+    if(!dark){const x=x0+i*dx,z=z0+j*dz,y0=H[k]*ex+.15;let mc=9;
+      for(let q=1;q<=38;q++){const gi=(x+ux*q*st-x0)/dx,gj=(z+uz*q*st-z0)/dz;if(gi<0||gj<0||gi>=nx-1||gj>=ny-1)break;
+        const i0=gi|0,j0=gj|0,fx=gi-i0,fy=gj-j0,a=H[j0*nx+i0],b=H[j0*nx+i0+1],c=H[(j0+1)*nx+i0],d=H[(j0+1)*nx+i0+1],ty=((a+(b-a)*fx)*(1-fy)+(c+(d-c)*fx)*fy)*ex,cl=y0+rise*q*st-ty;
+        if(cl<mc)mc=cl;if(mc<-1.6)break}
+      const t=Math.max(0,Math.min(1,(mc+.5)/1.7));s=Math.round(255*t*t*(3-2*t))}
+    D[k*4]=s;D[k*4+1]=AO[k];D[k*4+2]=0;D[k*4+3]=255}
+  const gl=M3.gl;gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,M3.tex.sh);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,nx,ny,gl.RGBA,gl.UNSIGNED_BYTE,D)}
 function m3Peaks(E){return(window.__m3p||[]).map(p=>({n:p.n,x:(p.l[0]-M3_CL)*M3_KX,y:m3H(E,p.l[0],p.l[1]),z:-(p.l[1]-M3_CT)*M3_KY}))}
+// the big named rivers get a label, set where the longest stretch of the river is
+function m3RiverLabels(E,rv){const by={};for(const r of rv)if(typeof RIVER_NAMES!=='undefined'&&RIVER_NAMES.includes(r.n)&&r.km>=60)for(const l of r.l)if(l.length>6&&(!by[r.n]||l.length>by[r.n].length))by[r.n]=l;
+  return Object.entries(by).map(([n,l])=>{const p=l[l.length>>1];return{n,x:(p[0]-M3_CL)*M3_KX,y:m3H(E,p[0],p[1]),z:-(p[1]-M3_CT)*M3_KY}})}
 function m3Light(){const lc=sunLoc(),ms=sunNow(),S=sunPhase(ms,lc.la,lc.lo),d=sunDir(ms,lc.la,lc.lo),nt=S.ph==='night',p=S.ph;
   const sc=nt?[.2,.24,.4]:p==='golden'?[1,.68,.4]:p==='dawn'?[.95,.6,.6]:p==='dusk'?[.85,.45,.6]:p==='morning'?[1,.88,.7]:[1,.95,.88],
-    am=nt?[.3,.34,.5]:p==='day'?[.42,.46,.52]:[.36,.36,.42],
+    am=nt?[.3,.34,.5]:p==='day'?[.42,.46,.52]:p==='golden'?[.52,.46,.42]:[.46,.44,.48],
     fog={day:[.78,.87,.93],morning:[.96,.88,.74],golden:[.97,.74,.5],dawn:[.93,.74,.8],dusk:[.58,.42,.64],night:[.04,.07,.15]}[p];
-  const up=Math.max(.0,d[1]),k=nt?1:Math.min(1,.25+up*2.2);{const L=nt?[-.4,.8,-.3]:[d[0],Math.max(d[1],.4),d[2]],n=Math.hypot(L[0],L[1],L[2]);M3.sun=L.map(v=>v/n)}   // keep the light high enough that hills always read
-  M3.sc=sc.map(v=>v*k*.95);M3.am=am;M3.fog=fog;M3.S=S;
+  const up=Math.max(.0,d[1]),k=nt?1:Math.min(1,.25+up*2.2);
+  {const L=nt?[-.4,.8,-.3]:[d[0],Math.max(d[1],.3),d[2]],n=Math.hypot(L[0],L[1],L[2]);M3.sun=L.map(v=>v/n)}   // keep the light high enough that hills always read
+  M3.sc=sc.map(v=>v*Math.max(k,.62)*.95);M3.am=am;M3.fog=fog;M3.S=S;M3.shDirty=true;
   $('m3W').style.background=SKYG[p];$('m3N').textContent=SKYN[p]+' · '+sunFmt(ms)+(SUN.over!=null?' (preview)':'');
-  const mins=SUN.over!=null?SUN.over:Math.round((ms-istStart(ms))/6e4);$('m3S').value=mins;$('m3T').textContent=sunFmt(istStart(ms)+mins*6e4);$('m3Live').disabled=SUN.over==null;M3.dirty=true}
+  const mins=SUN.over!=null?SUN.over:Math.round((ms-istStart(ms))/6e4);$('m3S').value=mins;$('m3T').textContent=sunFmt(istStart(ms)+mins*6e4);$('m3Live').disabled=SUN.over==null}
 function m3Size(){const cv=M3.cv,w=$('m3W'),dpr=Math.min(2,window.devicePixelRatio||1),W=Math.max(2,Math.round(w.clientWidth*dpr)),H=Math.max(2,Math.round(w.clientHeight*dpr));
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;M3.lb.width=W;M3.lb.height=H;if(M3.gl)M3.gl.viewport(0,0,W,H)}}
-function m3Draw(){M3.dirty=false;if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl,P=M3.prog,mat=m3Cam();
-  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(P);
-  gl.uniformMatrix4fv(M3.u.uM,false,mat);gl.uniform1f(M3.u.uEx,M3.ex);gl.uniform1f(M3.u.uFN,M3.dist*.9);gl.uniform1f(M3.u.uFR,M3.dist*1.5);
-  gl.uniform3fv(M3.u.uSun,M3.sun);gl.uniform3fv(M3.u.uSC,M3.sc);gl.uniform3fv(M3.u.uAm,M3.am);gl.uniform3fv(M3.u.uFog,M3.fog);
-  gl.drawElements(gl.TRIANGLES,M3.n,gl.UNSIGNED_SHORT,0);
-  const c=M3.lb.getContext('2d'),W=M3.lb.width,H=M3.lb.height,dpr=W/$('m3W').clientWidth;c.clearRect(0,0,W,H);c.font='600 '+(11.5*dpr)+'px Inter,sans-serif';c.textAlign='left';c.lineJoin='round';
-  const dark=M3.S&&M3.S.ph==='night';
-  const used=[];
-  for(const p of M3.peaks){const y=p.y/1000*M3.ex,cx=mat[0]*p.x+mat[4]*y+mat[8]*p.z+mat[12],cy=mat[1]*p.x+mat[5]*y+mat[9]*p.z+mat[13],cw=mat[3]*p.x+mat[7]*y+mat[11]*p.z+mat[15];
-    if(cw<=0)continue;const sx=(cx/cw*.5+.5)*W,sy=(1-(cy/cw*.5+.5))*H;if(sx<0||sx>W||sy<0||sy>H)continue;const bw=c.measureText(p.n).width+14*dpr;if(used.some(u=>Math.abs(u[0]-sx)<(u[2]+bw)/2&&Math.abs(u[1]-sy)<16*dpr))continue;used.push([sx,sy,bw]);
-    c.fillStyle=dark?'#fff':'#1b2b25';c.beginPath();c.arc(sx,sy,2.4*dpr,0,7);c.fill();c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.75)':'rgba(255,255,255,.85)';c.strokeText(p.n,sx+6*dpr,sy+4*dpr);c.fillText(p.n,sx+6*dpr,sy+4*dpr)}}
-const m3Kick=()=>{if(!M3.dirty)M3.dirty=true;requestAnimationFrame(m3Draw)};
+function m3Bind(gl,buf,spec,stride){gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(const[loc,sz,off]of spec){gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,sz,gl.FLOAT,false,stride,off*4)}}
+function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl;
+  if(M3.shDirty){if(performance.now()-M3.shAt>110)m3Shadow();else setTimeout(m3Kick,120)}
+  let yaw=M3.yaw,swaying=false;if(M3.sway){const t=performance.now()-M3.t0;if(t<9000){yaw+=Math.sin(t/1500)*.2*Math.exp(-t/4200);swaying=true}else M3.sway=false}
+  const mat=m3Cam(yaw),base=m3Base();
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(M3.P);for(let i=0;i<3;i++)gl.enableVertexAttribArray(i);m3Bind(gl,M3.vbT,[[0,3,0],[1,2,3],[2,2,5]],28);
+  gl.uniformMatrix4fv(M3.uT.uM,false,mat);gl.uniform1f(M3.uT.uEx,M3.ex);gl.uniform1f(M3.uT.uFN,M3.dist*.9);gl.uniform1f(M3.uT.uFR,M3.dist*1.5);
+  gl.uniform3fv(M3.uT.uSun,M3.sun);gl.uniform3fv(M3.uT.uSC,M3.sc);gl.uniform3fv(M3.uT.uAm,M3.am);gl.uniform3fv(M3.uT.uFog,M3.fog);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,M3.tex.ov);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,M3.tex.mk);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,M3.tex.sh);
+  gl.uniform1i(M3.uT.uOv,0);gl.uniform1i(M3.uT.uMk,1);gl.uniform1i(M3.uT.uSh,2);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M3.ibT);gl.drawElements(gl.TRIANGLES,M3.nT,M3.big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0);
+  gl.useProgram(M3.W);gl.disableVertexAttribArray(2);gl.enableVertexAttribArray(2);m3Bind(gl,M3.vbW,[[0,3,0],[1,1,3],[2,2,4]],24);
+  gl.uniformMatrix4fv(M3.uW.uM,false,mat);gl.uniform1f(M3.uW.uEx,M3.ex);gl.uniform1f(M3.uW.uBase,base);gl.uniform1f(M3.uW.uFN,M3.dist*.9);gl.uniform1f(M3.uW.uFR,M3.dist*1.5);
+  gl.uniform3fv(M3.uW.uSun,M3.sun);gl.uniform3fv(M3.uW.uSC,M3.sc);gl.uniform3fv(M3.uW.uAm,M3.am);gl.uniform3fv(M3.uW.uFog,M3.fog);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M3.ibW);gl.drawElements(gl.TRIANGLES,M3.nW,gl.UNSIGNED_SHORT,0);
+  // peak pins, river names
+  const c=M3.lb.getContext('2d'),W=M3.lb.width,H=M3.lb.height,dpr=W/$('m3W').clientWidth,dark=M3.S&&M3.S.ph==='night',used=[];c.clearRect(0,0,W,H);c.lineJoin='round';c.textAlign='left';
+  const pr=(x,y,z)=>{const cx=mat[0]*x+mat[4]*y+mat[8]*z+mat[12],cy=mat[1]*x+mat[5]*y+mat[9]*z+mat[13],cw=mat[3]*x+mat[7]*y+mat[11]*z+mat[15];return cw<=0?null:[(cx/cw*.5+.5)*W,(1-(cy/cw*.5+.5))*H]};
+  const ok=(sx,sy,t)=>{const bw=c.measureText(t).width+14*dpr;if(sx<0||sx>W||sy<0||sy>H||used.some(u=>Math.abs(u[0]-sx)<(u[2]+bw)/2&&Math.abs(u[1]-sy)<15*dpr))return false;used.push([sx,sy,bw]);return true};
+  c.font='600 '+(11.5*dpr)+'px Inter,sans-serif';
+  for(const p of M3.peaks){const y=p.y/1000*M3.ex,a=pr(p.x,y,p.z),b=pr(p.x,y+16+M3.ex*.4,p.z);if(!a||!b||!ok(b[0],b[1],p.n))continue;
+    c.strokeStyle=dark?'rgba(255,255,255,.6)':'rgba(20,35,30,.65)';c.lineWidth=1.2*dpr;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();
+    c.fillStyle=dark?'#fff':'#1b2b25';c.beginPath();c.arc(b[0],b[1],2.6*dpr,0,7);c.fill();c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.75)':'rgba(255,255,255,.88)';c.strokeText(p.n,b[0]+6*dpr,b[1]+4*dpr);c.fillText(p.n,b[0]+6*dpr,b[1]+4*dpr)}
+  c.font='italic 600 '+(11*dpr)+'px Inter,sans-serif';c.textAlign='center';
+  for(const r of M3.rivL){const a=pr(r.x,r.y/1000*M3.ex+.6,r.z);if(!a||!ok(a[0],a[1],r.n))continue;c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.8)':'rgba(255,255,255,.9)';c.strokeText(r.n,a[0],a[1]);c.fillStyle=dark?'#8fd0ff':'#1d6fb3';c.fillText(r.n,a[0],a[1])}
+  if(swaying||M3.shDirty)m3Kick()}
+const m3Kick=()=>{if(M3.q)return;M3.q=true;requestAnimationFrame(t=>{M3.q=false;m3Draw(t)})};   // at most one draw queued per frame
 async function m3Init(){
-  const E=await loadElev();if(!E||!E.z)throw new Error('no elevation');
+  const E=await m3Terrain();if(!E||!E.z)throw new Error('no elevation');
   const cv=M3.cv=$('m3c');M3.lb=$('m3l');
   const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false})||cv.getContext('experimental-webgl');if(!gl)throw new Error('no webgl');
-  const pr=gl.createProgram();gl.attachShader(pr,m3Shader(gl,gl.VERTEX_SHADER,M3_VS));gl.attachShader(pr,m3Shader(gl,gl.FRAGMENT_SHADER,M3_FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('link');
-  const me=m3Mesh(E),vb=gl.createBuffer(),ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,me.vb,gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,me.ib,gl.STATIC_DRAW);
-  gl.useProgram(pr);const at=(n,sz,off)=>{const l=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,28,off*4)};at('aP',3,0);at('aS',2,3);at('aUV',2,5);
-  M3.u={};for(const n of['uM','uEx','uFN','uFR','uSun','uSC','uAm','uFog','uOv','uMk'])M3.u[n]=gl.getUniformLocation(pr,n);
-  gl.enable(gl.DEPTH_TEST);gl.uniform1i(M3.u.uOv,0);gl.uniform1i(M3.u.uMk,1);
-  M3.gl=gl;M3.prog=pr;M3.E=E;M3.n=me.ib.length;
+  if(gl.getExtension('OES_element_index_uint')&&E.step<.05){M3.GX=330;M3.GY=490}   // a finer mesh where 32-bit indices are available
+  M3.P=m3Prog(gl,M3_VS,M3_FS,['aP','aS','aUV']);M3.W=m3Prog(gl,M3_WV,M3_WF,['aW','aT','aNm']);
+  const me=m3Mesh(E,M3.GX,M3.GY),wl=m3Walls(E),mkb=(t,d)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b};
+  M3.vbT=mkb(gl.ARRAY_BUFFER,me.vb);M3.ibT=mkb(gl.ELEMENT_ARRAY_BUFFER,me.ib);M3.nT=me.ib.length;M3.big=me.big;
+  M3.vbW=mkb(gl.ARRAY_BUFFER,wl.vb);M3.ibW=mkb(gl.ELEMENT_ARRAY_BUFFER,wl.ib);M3.nW=wl.ib.length;
+  m3Grid(E);gl.activeTexture(gl.TEXTURE2);M3.tex.sh=m3Tex(gl,null,M3_SX,M3_SY);
+  const loc=(P,names)=>{const o={};for(const n of names)o[n]=gl.getUniformLocation(P,n);return o};
+  M3.uT=loc(M3.P,['uM','uEx','uFN','uFR','uSun','uSC','uAm','uFog','uOv','uMk','uSh']);M3.uW=loc(M3.W,['uM','uEx','uBase','uFN','uFR','uSun','uSC','uAm','uFog']);
+  gl.enable(gl.DEPTH_TEST);M3.gl=gl;M3.E=E;
   try{const mt=await getJSON('mountains.json');window.__m3p=mt.p||[]}catch(e){window.__m3p=[]}
+  try{M3.riv=await getJSON('rivers.json');M3.rivL=m3RiverLabels(E,M3.riv)}catch(e){M3.riv=[]}
   M3.peaks=m3Peaks(E)}
-function m3Textures(){const gl=M3.gl,p=m3Paint();gl.activeTexture(gl.TEXTURE0);if(M3.tex.ov)gl.deleteTexture(M3.tex.ov);M3.tex.ov=m3Tex(gl,p.ov);gl.activeTexture(gl.TEXTURE1);if(M3.tex.mk)gl.deleteTexture(M3.tex.mk);M3.tex.mk=m3Tex(gl,p.mk);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,M3.tex.ov)}
+function m3Textures(){const gl=M3.gl,p=m3Paint();gl.activeTexture(gl.TEXTURE0);if(M3.tex.ov)gl.deleteTexture(M3.tex.ov);M3.tex.ov=m3Tex(gl,p.ov);gl.activeTexture(gl.TEXTURE1);if(M3.tex.mk)gl.deleteTexture(M3.tex.mk);M3.tex.mk=m3Tex(gl,p.mk)}
 async function m3Open(){if(M3.busy)return;if(!D.length){toast('The map is still loading');return}M3.busy=true;
-  try{if(!M3.gl)await m3Init();$('m3').hidden=false;if(!M3.on)navOpen('m3',()=>m3Close(true));M3.on=true;m3Size();m3Textures();m3Light();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height);m3Kick()}
-  catch(e){$('m3').hidden=true;M3.on=false;toast('3D needs WebGL, which this browser does not offer')}
+  try{$('m3').hidden=false;if(!M3.on)navOpen('m3',()=>m3Close(true));M3.on=true;if(!M3.gl){$('m3N').textContent='Building the terrain…';await m3Init()}
+    m3Size();m3Textures();m3Light();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height);M3.sway=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);M3.t0=performance.now();m3Kick()}
+  catch(e){M3.on=false;$('m3').hidden=true;try{navClose('m3',false)}catch(err){}toast('3D needs WebGL, which this browser does not offer')}
   M3.busy=false}
 function m3Close(fp){if(!M3.on)return;navClose('m3',fp===true);M3.on=false;$('m3').hidden=true}
 $('m3Btn').addEventListener('click',m3Open);$('m3X').onclick=()=>m3Close();
-$('m3Ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;M3.ex=+b.dataset.ex;$('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));m3Kick()});
+$('m3Ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;M3.ex=+b.dataset.ex;$('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));M3.shDirty=true;m3Kick()});
 $('m3S').oninput=e=>{SUN.over=+e.target.value;sunApply();m3Light();m3Kick()};
 $('m3Live').onclick=()=>{SUN.over=null;sunApply();m3Light();m3Kick()};
-{const w=$('m3W');let pd=0;
-  w.addEventListener('pointerdown',e=>{if(e.target.closest('.m3b'))return;try{w.setPointerCapture(e.pointerId)}catch(err){}M3.ptrs.set(e.pointerId,[e.clientX,e.clientY]);pd=0});
+{const w=$('m3W');
+  w.addEventListener('pointerdown',e=>{if(e.target.closest('.m3b'))return;try{w.setPointerCapture(e.pointerId)}catch(err){}M3.ptrs.set(e.pointerId,[e.clientX,e.clientY]);M3.sway=false});
   w.addEventListener('pointermove',e=>{const p=M3.ptrs.get(e.pointerId);if(!p)return;const n=[e.clientX,e.clientY];
-    if(M3.ptrs.size===1){M3.yaw-=(n[0]-p[0])*.006;M3.pitch=Math.max(.25,Math.min(1.45,M3.pitch+(n[1]-p[1])*.005))}
+    if(M3.ptrs.size===1){M3.yaw-=(n[0]-p[0])*.006;M3.pitch=Math.max(.22,Math.min(1.45,M3.pitch+(n[1]-p[1])*.005))}
     else if(M3.ptrs.size===2){const o=[...M3.ptrs.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(n[0]-o[0],n[1]-o[1]);if(d0>8&&d1>8)M3.dist=Math.max(160,Math.min(1700,M3.dist*d0/d1))}
     M3.ptrs.set(e.pointerId,n);m3Kick()});
   const up=e=>{M3.ptrs.delete(e.pointerId)};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
-  w.addEventListener('wheel',e=>{e.preventDefault();M3.dist=Math.max(160,Math.min(1700,M3.dist*Math.exp(e.deltaY*.0012)));m3Kick()},{passive:false});
-  w.addEventListener('dblclick',()=>{M3.yaw=0;M3.pitch=1.0;M3.dist=1120;m3Kick()});
+  w.addEventListener('wheel',e=>{e.preventDefault();M3.sway=false;M3.dist=Math.max(160,Math.min(1700,M3.dist*Math.exp(e.deltaY*.0012)));m3Kick()},{passive:false});
+  w.addEventListener('dblclick',()=>{M3.yaw=0;M3.pitch=.72;M3.dist=1300;m3Kick()});
   window.addEventListener('resize',()=>{if(M3.on)m3Kick()})}
 }
 
