@@ -3,7 +3,7 @@
 // Major update: raise FORCE here AND APPF in index.html together. Apps older than FORCE show an "Update required" screen that cannot be dismissed.
 // WHATSNEW is an optional one-line note shown on that screen.
 const FORCE = 1, WHATSNEW = '';
-const SHELL = 'ka-shell-v105', DATA = 'ka-data-v2', FONTS = 'ka-fonts-v1', DOCS = 'ka-docs-v1';
+const SHELL = 'ka-shell-v110', DATA = 'ka-data-v2', FONTS = 'ka-fonts-v1', DOCS = 'ka-docs-v1';
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './ka.json', './ward_migrate.json', './base.json', './rivers.json', './mountains.json'];
 const SHELL_PATHS = new Set(SHELL_FILES.map(f => new URL(f, self.location).pathname));
@@ -24,8 +24,11 @@ async function docsPrecache() {
 self.addEventListener('activate', e => {
   const keep = [SHELL, DATA, FONTS, DOCS];
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => !keep.includes(k)).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()).then(() => corePrecache()));
+    .then(() => self.clients.claim()));
 });
+// The offline pack is fetched when the page asks for it, once the app is idle and the connection is not a slow or data-saving one,
+// so it never competes with the first load. It runs at every start, and skips what is already saved.
+self.addEventListener('message', e => { if (e.data && e.data.type === 'precache') e.waitUntil(corePrecache()); });
 
 // Everything except the village tiles is saved in the background after the first visit, so every feature
 // (search, rivers, history eras, Taste of Karnataka, terrain, hills, guide) works with no signal.

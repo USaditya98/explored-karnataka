@@ -175,6 +175,10 @@ Tap your **picture** at the top left of any screen to open your profile. It is a
 
 The map starts empty and shows only what you choose.
 
+### Main search
+
+The **magnifier in the top right** of every screen (or the **/** key, or Ctrl+K, on a computer) opens one search for the whole app. It looks through tools and features, hills and treks, tourist places, places (districts, taluks, Bengaluru wards, villages and gram panchayats), rivers, rewards and tutorials, and shows the matches in groups. Tap a result to go straight there: a place opens on the map, a hill opens its page, a tool or reward opens that screen, a tutorial starts. Your last searches are kept as chips. Everything except the village index is already on your phone, so it works with no signal once the app has been used.
+
 ### Search
 
 The box at the top finds any place, town or village by name. Tap a result to zoom there and open its details.
@@ -200,8 +204,7 @@ Your choices are remembered.
 - **Show my location** (target icon): centres the map on you.
 - **I was here** (pin): tap the map where you were. See [section 7](#7-marking-places-as-visited).
 - **GPS trip** (arrow): track a trip live, import a GPS track, or run a simulated trip.
-- **Sun and moon** (a sun, a sunrise or a moon, depending on the time): opens the day's sun and moon. See below.
-- **3D terrain** (a cube): opens a 3D relief of Karnataka. See below.
+- **Sun, moon and 3D** (a sun, a sunrise or a moon, depending on the time): opens a small menu with **Sun and moon** (the day's sunrise, sunset and moon, see below) and **3D terrain** (a 3D relief of Karnataka, see below).
 
 ### 3D terrain
 
@@ -378,7 +381,7 @@ There are twelve ranks: Newcomer (level 1), Wanderer (100 points), Trailfinder (
 
 ### Rewards
 
-**Red dots** tell you something is waiting. A red dot appears on the **Rewards** tab, on your level card on Home and on the Rewards row until you have claimed what you unlocked. Inside Rewards, new items have a **Tap to claim** chip and a dot on their tab; tap one to claim and use it, or press **Claim all** at the top. A red dot also shows next to **Tutorials** (in Settings and in the Explore list, and beside each tutorial you have not finished) until all of them are done, and next to **Today's challenge** until you have played it.
+**Red dots** tell you something is waiting. A red dot appears on the **Rewards** tab, on your level card on Home and on the Rewards row until you have claimed what you unlocked. Inside Rewards, new items have a **Tap to claim** chip and a dot on their tab; tap one to claim and use it, or press **Claim all** at the top. A red dot also shows next to **Tutorials** (in Settings and in the Explore list) until you have done the four starter tutorials. Inside the tutorial list only the next one to try is marked, with **Up next**. A dot also shows next to **Today's challenge** until you have played it.
 
 **Rewards** (a row on Home, a tile in the Full layout, and the **See all rewards** button in the points sheet) opens on a **Roadmap**: a ring that fills as you climb, the next reward, and every level with what it unlocks. Tap a reward name on the roadmap to jump to its list. The tabs along the top (Themes, Cards, Frames, Stamps, Fog, Rings, Titles, Confetti and Weather) hold the rewards themselves. Tap an unlocked reward to use it. A locked one shows a bar with how many points you still need, and shakes if you tap it.
 
@@ -523,7 +526,7 @@ A big arrow points at the nearest unexplored place using your phone's compass an
 
 ### Hills
 
-Lists known hills, peaks, treks and hill stations within 120 km (about 80 are in the app), with distance and direction. Each has an arrow that turns as you turn the phone, and the hill you are facing is highlighted and named. At the top, **Your elevation** gives your height above sea level, from your phone's GPS when it reports one (it can be off by 20 to 50 m) or otherwise from the app's elevation model (about, within 100 m). Each hill shows its **elevation** on the right (height above sea level, in metres, not a distance), and underneath its name how much **higher or lower than you** it is. The distance is the km figure beside the direction. A hill's elevation is the highest point found around it from an elevation model, so it can read a little under the published figure. It cannot tell whether a hill is hidden behind another, so it gives direction, distance and elevation, not an identification of a view.
+Lists **every** named hill, peak, trek and hill station in the app (about 80), each with its **elevation** on the right. Type in the search box to find one by name, and use **Nearest**, **Highest** or **A to Z** to sort. Tap a hill for its own page: elevation, distance, how it compares with you, and buttons to **Show on map** or **Show in 3D**. Without the compass the list still works, sorted by the highest first. Press **Start compass** to add the direction and distance of each hill, an arrow that turns as you turn the phone, and the hill you are facing highlighted and named. At the top, **Your elevation** gives your height above sea level, from your phone's GPS when it reports one (it can be off by 20 to 50 m) or otherwise from the app's elevation model (about, within 100 m). Each hill's elevation is the height above sea level in metres, not a distance, and underneath its name is how much **higher or lower than you** it is. The distance is the km figure beside the direction. A hill's elevation is the highest point found around it from an elevation model, so it can read a little under the published figure. It cannot tell whether a hill is hidden behind another, so it gives direction, distance and elevation, not an identification of a view. Works with no signal.
 
 ### Type: explorer type
 

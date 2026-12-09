@@ -63,8 +63,6 @@ window.KT=(function(){
 <link rel="icon" type="image/png" href="icon-192.png">
 <!-- start downloading the map data while the page is still being read -->
 <link rel="preload" href="ka.json" as="fetch" crossorigin>
-<link rel="preload" href="base.json" as="fetch" crossorigin>
-<link rel="preload" href="rivers.json" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- fonts load without blocking the first paint (the text shows in a system font, then swaps) -->
@@ -869,6 +867,8 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .khhero{text-align:left}.khhero small{display:block;opacity:.85;font-size:12.5px;letter-spacing:.04em}.khhero .khpl{display:block;font:800 22px Outfit,Inter,sans-serif!important;margin:4px 0 2px!important;color:#fff!important;line-height:1.2}.khhero span{display:block;font-size:14px;opacity:.95}.khhero code{display:block;margin:10px 0 2px;font:600 15px ui-monospace,Menlo,Consolas,monospace;color:var(--gl)}
 .khcall{display:grid;place-items:center;text-decoration:none;min-height:44px;border-radius:12px;font-weight:700}#khMsg{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
 .khlf{font-size:15px;line-height:1.4}.khlf b{color:var(--act)}
+.khlbar{display:flex;flex-direction:column;gap:8px;margin:0 0 8px}.khls{display:flex;gap:6px}.khls button{flex:1;min-height:36px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}.khls button.on{background:var(--vi);border-color:var(--vi);color:#fff}.khls button[hidden]{display:none}
+.khl li{cursor:pointer}.khl li.khn{cursor:default;color:var(--mute);justify-content:center}.khla.khm{fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linejoin:round;width:22px;height:22px;flex:none}
 .khh{margin-left:auto;flex:none;padding-left:8px;text-align:right;white-space:nowrap;color:var(--vi);font-variant-numeric:tabular-nums}.khh b{display:block;font:700 15px Outfit,Inter,sans-serif}.khh small{display:block;font:600 9.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .khc{font-style:normal}.khc.up{color:#c2410c}.khc.dn{color:#0369a1}
 .khlme{display:flex;flex-direction:column;gap:2px}.khlme small{font:700 10.5px Inter,sans-serif;letter-spacing:.12em;color:var(--mute)}.khlme b{font:800 24px Outfit,Inter,sans-serif}.khlme span{font-size:12.5px;color:var(--mute)}
@@ -975,12 +975,16 @@ nav button{touch-action:manipulation}
 #m3W{position:relative;flex:1;min-height:0;width:100%;touch-action:none;overflow:hidden;background:linear-gradient(135deg,#2b9bd6,#7fd0f2)}
 #m3c,#m3l{position:absolute;inset:0;width:100%;height:100%;display:block}#m3l{pointer-events:none}
 .m3n{position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.42);color:#fff;font:600 12.5px Inter,sans-serif;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.m3q{position:absolute;right:12px;top:12px;border:0;border-radius:999px;padding:7px 13px;background:rgba(0,0,0,.42);color:#fff;font:600 12.5px Inter,sans-serif;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.m3ld{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:rgba(10,18,16,.55);color:#fff;font:600 14px Inter,sans-serif;z-index:3}.m3ld[hidden]{display:none}.m3ld i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:m3sp .9s linear infinite}@keyframes m3sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.m3ld i{animation-duration:2.4s}}
 .m3p{top:52px;background:rgba(0,0,0,.55)}
 .m3b{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:center}
 .m3r,.m3t{display:flex;align-items:center;gap:6px;padding:6px;border-radius:16px;background:rgba(0,0,0,.46);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;max-width:100%}
 .m3r button,.m3k{border:0;background:none;color:#fff;font:600 13px Inter,sans-serif;padding:8px 14px;border-radius:12px;cursor:pointer;min-height:36px}.m3r button.on{background:rgba(255,255,255,.22)}.m3k:disabled{opacity:.45}
 .m3t{width:min(420px,100%);padding:6px 10px}.m3t span{flex:none;min-width:62px;font:600 13px Inter,sans-serif;font-variant-numeric:tabular-nums}.m3t input{flex:1;min-width:0;accent-color:#fff}
-#m3Btn svg{width:24px;height:24px}
+.skym{position:absolute;z-index:6;display:grid;gap:2px;padding:6px;border-radius:16px;background:var(--card);box-shadow:0 10px 28px rgba(0,0,0,.24)}.skym[hidden]{display:none}
+.skym button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:11px;background:none;color:var(--ink);font:600 14.5px Inter,sans-serif;white-space:nowrap;cursor:pointer}.skym button:active{background:var(--aci)}.skym svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* explorer tools: three groups, then the tools in the chosen group */
 .kxg{display:flex;gap:4px;padding:4px;margin:10px 14px 0;width:calc(100% - 28px);max-width:532px;box-sizing:border-box;background:var(--line);border-radius:15px}
 .kxg button{flex:1;min-height:38px;border:0;border-radius:11px;background:none;color:var(--mute);font:600 13.5px Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}.kxg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px var(--shc)}
@@ -989,6 +993,14 @@ nav button{touch-action:manipulation}
 .kxtl button:active{transform:scale(.96)}.kxtl button[hidden]{display:none}
 .kxtl button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
 .kxtl button.on{background:var(--vi);border-color:var(--vi);color:#fff}.kxtl button.on svg{opacity:1}
+/* main search */
+.gsq{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:0 14px;font:500 16px Inter,sans-serif;outline:none}.gsq:focus{border-color:var(--vi)}
+.gsh{font:700 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:16px 4px 6px}
+.gsr{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin:0 0 8px;color:var(--ink);font:inherit;cursor:pointer;transition:transform .12s}.gsr:active{transform:scale(.985)}.gsr b{font-size:15px}.gsr small{color:var(--mute);font-size:12.5px}
+.gsc{display:inline-block;margin:0 6px 8px 0;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}
+.gsn{color:var(--mute);padding:18px 4px;line-height:1.45}
+#gs .pph>span{display:none}#gs .pph{gap:10px}
+#hdSearch svg{width:20px;height:20px}
 /* red dots: something is waiting for you */
 .rdt{display:inline-block;width:9px;height:9px;margin-left:7px;border-radius:50%;background:#e5484d;vertical-align:middle;animation:rdp 2.4s ease-in-out infinite}
 @keyframes rdp{50%{box-shadow:0 0 0 4px rgba(229,72,77,.22)}}
@@ -1043,7 +1055,8 @@ nav button{touch-action:manipulation}
 .rwt2:active{transform:scale(.97)}.rwt2.on{border-color:var(--vi);box-shadow:0 0 0 3px color-mix(in srgb,var(--vi) 18%,transparent)}
 .rwt2 .rwp{display:block;margin-bottom:6px}.rwt2 .rwp .rwsvg,.rwt2 .rwp .rwth{width:100%;height:auto;max-height:84px;aspect-ratio:1/1;max-width:84px}
 .rwt2 b{font-size:14px;line-height:1.2}.rwt2>small{color:var(--mute);font-size:11.5px;line-height:1.3}
-.rwt2.lk .rwp{filter:grayscale(.85);opacity:.5}.rwt2.lk b{opacity:.8}.rwt2 .pb{display:block;width:100%;margin:6px 0 0}.rwt2 .rwto{font-size:11px!important;margin:0}
+.rwt2.lk{border-style:dashed}.rwt2.lk .rwp{filter:grayscale(.85);opacity:.5;position:relative}.rwt2.lk .rwp::after{content:"";position:absolute;right:-5px;bottom:-5px;width:24px;height:24px;border-radius:50%;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%238a9a94%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%275%27 y=%2711%27 width=%2714%27 height=%279%27 rx=%272%27/%3E%3Cpath d=%27M8 11V8a4 4 0 0 1 8 0v3%27/%3E%3C/svg%3E") center/13px no-repeat;border:1.5px solid var(--line);filter:none}
+.rwcf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:6}.rwt2.lk b{opacity:.8}.rwt2 .pb{display:block;width:100%;margin:6px 0 0}.rwt2 .rwto{font-size:11px!important;margin:0}
 .rwst{margin-top:6px;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:color-mix(in srgb,var(--vi) 12%,transparent);color:var(--vi)}.rwst.use{background:var(--vi);color:#fff}.rwst.lock{background:var(--line);color:var(--mute)}
 .rwnew{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 6px;border-radius:999px;color:#fff;margin-left:4px;background:linear-gradient(110deg,#ef4444 30%,#f59e0b 50%,#ef4444 70%);background-size:220% 100%;animation:rwShimmer 2s linear infinite;vertical-align:middle}
 .rwt2.nw{border-color:#f59e0b}.rwt2.pop{animation:rwPop .7s cubic-bezier(.2,1.4,.4,1)}.rwt2.shake{animation:rwShake .45s}
@@ -1169,7 +1182,7 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
 </head>
 <body data-tab="mapV">
 <header>
-  <div class="top"><button class="hdav" id="hdAv" aria-label="Your profile"></button><h1 id="appT">Explored Karnataka</h1><span class="pct" id="pct">0%</span><button class="lang" id="instBtn" hidden>Install</button><button class="lang" id="langBtn" hidden aria-label="Switch place names between English and Kannada">ಕ</button><button class="lang" id="setBtn" hidden aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"/><circle cx="16" cy="6" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="17.5" cy="18" r="2.2"/></svg></button></div>
+  <div class="top"><button class="hdav" id="hdAv" aria-label="Your profile"></button><h1 id="appT">Explored Karnataka</h1><span class="pct" id="pct">0%</span><button class="lang" id="hdSearch" aria-label="Search the whole app" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button><button class="lang" id="instBtn" hidden>Install</button><button class="lang" id="langBtn" hidden aria-label="Switch place names between English and Kannada">ಕ</button><button class="lang" id="setBtn" hidden aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"/><circle cx="16" cy="6" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="17.5" cy="18" r="2.2"/></svg></button></div>
   <div class="bar"><i id="barI" style="width:0"></i></div>
   <p class="sub" id="sub">Loading boundaries…</p>
 </header>
@@ -1181,7 +1194,8 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
     <div id="sky" aria-hidden="true"></div><div id="skyfx" aria-hidden="true"></div><canvas id="wxc" aria-hidden="true"></canvas><button class="sunchip" id="sunChip" hidden></button>
     <div class="load" id="load">Loading Karnataka boundaries…</div>
     <div class="search"><input type="text" id="q" placeholder="Search a place or village" autocomplete="off"><div class="res" id="res"></div></div>
-    <div class="ctl"><button id="lyrBtn" aria-label="Map layers and jump to a place" title="Layers"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg></button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="m3Btn" aria-label="3D terrain view" title="3D terrain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 8v8L12 21l8.5-5V8z"/><path d="M3.5 8 12 13l8.5-5M12 13v8"/></svg></button><button id="sunBtn" aria-label="Sun and moon: sunrise, sunset and the time of day on the map" title="Sun and moon"></button><button id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
+    <div class="ctl"><button id="lyrBtn" aria-label="Map layers and jump to a place" title="Layers"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg></button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="sunBtn" aria-label="Sun, moon and 3D terrain" title="Sun, moon and 3D" aria-haspopup="true" aria-expanded="false"></button><button id="locBtn" aria-label="Show my location"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
+    <div class="skym" id="skyM" hidden role="menu"><button id="skyS" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9"/></svg>Sun and moon</button><button id="m3Btn" role="menuitem" aria-label="3D terrain view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 8v8L12 21l8.5-5V8z"/><path d="M3.5 8 12 13l8.5-5M12 13v8"/></svg>3D terrain</button></div>
     <div class="tip" id="tip" hidden role="status"><span id="tipT"></span><button id="tipGo">See place</button><button class="x" id="tipX" aria-label="Dismiss">✕</button></div>
     <div class="lyr" id="lyr"><h4>Map view</h4>
       <div class="filt" id="filt"></div>
@@ -1396,7 +1410,8 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
 </div>
 <div class="pp kx" id="gd" hidden role="dialog" aria-label="User guide"><div class="pph"><button class="gmb" id="gdX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>User guide</b><span></span></div><iframe id="gdF" title="User guide"></iframe></div>
 <div id="forceU" hidden role="alertdialog" aria-modal="true" aria-labelledby="fuH"><div class="fuc"><div id="fuI"></div><h3 id="fuH">Update required</h3><p>This is a big update and the old version can no longer be used. Your places, photos, trips and settings stay safe on this phone.</p><p class="muted" id="fuN" hidden></p><button class="btn vi" id="fuGo">Update now</button><small id="fuOff" role="status"></small></div></div>
-<div class="pp kx" id="m3" hidden role="dialog" aria-label="3D terrain"><div class="pph"><button class="gmb" id="m3X" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>3D terrain</b><span></span></div><div id="m3W"><canvas id="m3c" role="img" aria-label="3D terrain of Karnataka. Drag to turn it, pinch to zoom."></canvas><canvas id="m3l" aria-hidden="true"></canvas><div class="m3n" id="m3N"></div><div class="m3n m3p" id="m3P" hidden></div><div class="m3b"><div class="m3r" id="m3Ex"><button data-ex="5">Flat</button><button data-ex="11" class="on">Relief</button><button data-ex="18">Dramatic</button><button id="m3Tilt" aria-pressed="false">Tilt</button></div><div class="m3t"><span id="m3T"></span><input type="range" id="m3S" min="0" max="1430" step="10" aria-label="Time of day"><button id="m3Live" class="m3k">Live</button></div></div></div></div>
+<div class="pp kx" id="gs" hidden role="dialog" aria-label="Search"><div class="pph"><button class="gmb" id="gsX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><input id="gsQ" class="gsq" type="search" placeholder="Search places, hills, tools, rewards" autocomplete="off" enterkeyhint="search" aria-label="Search the whole app"><span></span></div><div class="kxb" id="gsB"></div></div>
+<div class="pp kx" id="m3" hidden role="dialog" aria-label="3D terrain"><div class="pph"><button class="gmb" id="m3X" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>3D terrain</b><span></span></div><div id="m3W"><canvas id="m3c" role="img" aria-label="3D terrain of Karnataka. Drag to turn it, pinch to zoom."></canvas><canvas id="m3l" aria-hidden="true"></canvas><div class="m3n" id="m3N"></div><div class="m3n m3p" id="m3P" hidden></div><button class="m3q" id="m3Q" aria-label="3D detail level">Detailed</button><div class="m3ld" id="m3Ld" hidden role="status"><i></i><span>Building the terrain…</span></div><div class="m3b"><div class="m3r" id="m3Ex"><button data-ex="5">Flat</button><button data-ex="11" class="on">Relief</button><button data-ex="18">Dramatic</button><button id="m3Tilt" aria-pressed="false">Tilt</button></div><div class="m3t"><span id="m3T"></span><input type="range" id="m3S" min="0" max="1430" step="10" aria-label="Time of day"><button id="m3Live" class="m3k">Live</button></div></div></div></div>
 <div class="pp kx" id="rw" hidden role="dialog" aria-label="Rewards"><div class="pph"><button class="gmb" id="rwX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Rewards</b><span></span></div><div class="kxb" id="rwS"><div id="rwSum"></div><div class="seg ppseg" id="rwTabs"></div><div id="rwB"></div></div></div>
 <div class="pp kx" id="pf" hidden role="dialog" aria-label="Profile"><div class="pph"><button class="gmb" id="pfX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Profile</b><span></span></div><div class="kxb" id="pfB"></div></div>
 <div id="tu" hidden role="dialog" aria-label="Tutorial"><div id="tuRing"></div><div id="tuCard"><div class="tuc"><div id="tuI"></div><div class="tut"><small id="tuT"></small><b id="tuH"></b><p id="tuB"></p></div></div><div class="tub"><button id="tuSkip" class="btn ghost">Skip</button><span id="tuN"></span><button id="tuPrev" class="btn ghost">Back</button><button id="tuNext" class="btn vi">Next</button></div></div></div>
@@ -1576,7 +1591,8 @@ async function load(){
   paint();drawFocus();applyLY();performance.mark('ka-drawn');
   try{sunApply()}catch(e){}   // the level (and so the sky style you may use) is only known once the map data is in
   try{const f0=localStorage.getItem('explored-ka-filter');if(f0&&FL.some(f=>f[0]===f0))setFilter(f0,true)}catch(e){}
-  Promise.resolve(loadBase()).then(()=>setTimeout(tipInit,600)).catch(()=>{});
+  // lakes, rivers and railways are off by default, so they load once the map is on screen and the phone is idle
+  (window.requestIdleCallback||(f=>setTimeout(f,1200)))(()=>{Promise.resolve(loadBase()).then(()=>setTimeout(tipInit,600)).catch(()=>{})},{timeout:3000});
 }
 const STATE=[[[74.085,14.9],[74.096,14.897],[74.113,14.845],[74.125,14.84],[74.124,14.805],[74.113,14.797],[74.113,14.805],[74.093,14.804],[74.11,14.785],[74.118,14.787],[74.119,14.774],[74.141,14.779],[74.158,14.76],[74.152,14.747],[74.177,14.751],[74.208,14.718],[74.204,14.736],[74.228,14.738],[74.227,14.748],[74.249,14.741],[74.265,14.713],[74.257,14.707],[74.272,14.7],[74.286,14.634],[74.27,14.627],[74.315,14.546],[74.31,14.521],[74.34,14.515],[74.355,14.522],[74.355,14.503],[74.384,14.44],[74.381,14.424],[74.398,14.408],[74.413,14.317],[74.442,14.225],[74.453,14.2],[74.464,14.201],[74.469,14.189],[74.514,13.987],[74.549,13.949],[74.567,13.949],[74.585,13.928],[74.596,13.883],[74.61,13.865],[74.646,13.682],[74.669,13.64],[74.695,13.455],[74.694,13.344],[74.708,13.335],[74.716,13.313],[74.776,13.072],[74.777,13.103],[74.782,13.042],[74.824,12.851],[74.864,12.761],[74.864,12.771],[74.882,12.754],[74.933,12.781],[74.958,12.785],[74.968,12.776],[74.987,12.783],[74.989,12.795],[74.998,12.786],[75.003,12.792],[75.009,12.768],[74.983,12.737],[75.013,12.728],[75.001,12.716],[75.052,12.72],[75.056,12.693],[75.04,12.685],[75.047,12.668],[75.069,12.665],[75.085,12.675],[75.086,12.704],[75.106,12.697],[75.111,12.682],[75.133,12.676],[75.152,12.683],[75.15,12.673],[75.162,12.672],[75.139,12.643],[75.161,12.622],[75.183,12.633],[75.202,12.63],[75.199,12.612],[75.21,12.6],[75.201,12.588],[75.209,12.591],[75.22,12.569],[75.237,12.57],[75.276,12.619],[75.312,12.59],[75.327,12.592],[75.315,12.573],[75.291,12.583],[75.285,12.57],[75.273,12.569],[75.271,12.548],[75.28,12.525],[75.304,12.523],[75.305,12.504],[75.333,12.498],[75.337,12.464],[75.361,12.465],[75.373,12.477],[75.368,12.491],[75.382,12.502],[75.416,12.5],[75.416,12.515],[75.423,12.467],[75.393,12.451],[75.366,12.458],[75.373,12.4],[75.422,12.373],[75.41,12.347],[75.432,12.309],[75.414,12.291],[75.43,12.299],[75.479,12.295],[75.54,12.217],[75.533,12.201],[75.553,12.193],[75.56,12.176],[75.593,12.148],[75.619,12.157],[75.636,12.149],[75.649,12.109],[75.662,12.099],[75.703,12.108],[75.702,12.092],[75.718,12.086],[75.715,12.07],[75.753,12.084],[75.803,12.079],[75.794,12.055],[75.823,12.013],[75.827,11.988],[75.847,11.982],[75.859,11.959],[76.003,11.931],[76.013,11.942],[76.034,11.94],[76.07,11.967],[76.112,11.977],[76.113,11.858],[76.12,11.85],[76.156,11.87],[76.19,11.871],[76.207,11.862],[76.21,11.828],[76.224,11.808],[76.246,11.803],[76.28,11.812],[76.29,11.793],[76.308,11.784],[76.317,11.752],[76.352,11.738],[76.414,11.759],[76.423,11.776],[76.41,11.742],[76.418,11.743],[76.427,11.726],[76.403,11.711],[76.415,11.674],[76.458,11.664],[76.482,11.693],[76.512,11.705],[76.551,11.674],[76.56,11.622],[76.577,11.614],[76.592,11.619],[76.614,11.608],[76.757,11.618],[76.823,11.608],[76.847,11.594],[76.858,11.614],[76.835,11.64],[76.835,11.655],[76.863,11.711],[76.888,11.734],[76.908,11.795],[76.954,11.792],[76.97,11.777],[76.982,11.812],[77.013,11.815],[77.014,11.806],[77.03,11.805],[77.039,11.794],[77.029,11.775],[77.035,11.77],[77.046,11.788],[77.063,11.79],[77.07,11.782],[77.056,11.77],[77.08,11.736],[77.105,11.733],[77.118,11.721],[77.111,11.773],[77.138,11.773],[77.189,11.793],[77.239,11.795],[77.25,11.813],[77.288,11.8],[77.294,11.809],[77.335,11.771],[77.36,11.779],[77.365,11.79],[77.394,11.788],[77.427,11.761],[77.45,11.796],[77.467,11.847],[77.462,11.9],[77.486,11.887],[77.494,11.943],[77.538,11.932],[77.558,11.942],[77.603,11.938],[77.652,11.955],[77.676,11.952],[77.696,12.016],[77.727,12.061],[77.756,12.08],[77.777,12.116],[77.751,12.136],[77.728,12.182],[77.611,12.206],[77.565,12.196],[77.546,12.205],[77.519,12.194],[77.475,12.206],[77.479,12.238],[77.448,12.25],[77.467,12.243],[77.488,12.28],[77.527,12.279],[77.533,12.291],[77.551,12.291],[77.579,12.336],[77.614,12.363],[77.63,12.418],[77.634,12.488],[77.626,12.496],[77.607,12.475],[77.584,12.479],[77.616,12.509],[77.587,12.515],[77.579,12.573],[77.593,12.619],[77.606,12.628],[77.599,12.667],[77.66,12.684],[77.676,12.679],[77.679,12.66],[77.711,12.667],[77.712,12.683],[77.725,12.671],[77.739,12.672],[77.739,12.699],[77.764,12.7],[77.774,12.724],[77.761,12.727],[77.762,12.735],[77.793,12.748],[77.794,12.758],[77.779,12.768],[77.809,12.797],[77.8,12.805],[77.81,12.832],[77.792,12.843],[77.823,12.856],[77.834,12.875],[77.851,12.866],[77.89,12.87],[77.909,12.885],[77.936,12.887],[77.928,12.875],[77.941,12.868],[77.923,12.856],[77.921,12.828],[77.941,12.823],[77.947,12.839],[77.94,12.853],[77.952,12.857],[77.965,12.848],[77.964,12.833],[77.98,12.835],[77.99,12.822],[77.989,12.808],[78.01,12.806],[78.015,12.814],[78.004,12.826],[78.029,12.845],[78.024,12.857],[78.053,12.854],[78.134,12.782],[78.231,12.761],[78.246,12.788],[78.252,12.861],[78.268,12.868],[78.282,12.859],[78.312,12.859],[78.314,12.876],[78.337,12.882],[78.335,12.889],[78.32,12.887],[78.324,12.902],[78.34,12.903],[78.356,12.941],[78.389,12.907],[78.399,12.917],[78.412,12.903],[78.446,12.912],[78.447,12.892],[78.465,12.867],[78.467,12.905],[78.438,12.929],[78.428,12.932],[78.419,12.922],[78.411,12.945],[78.42,12.948],[78.419,12.959],[78.438,12.964],[78.435,12.981],[78.467,12.975],[78.475,12.991],[78.464,13.005],[78.462,13.043],[78.514,13.062],[78.509,13.091],[78.539,13.106],[78.519,13.12],[78.517,13.132],[78.545,13.142],[78.541,13.156],[78.55,13.164],[78.58,13.167],[78.576,13.187],[78.55,13.19],[78.55,13.2],[78.579,13.213],[78.566,13.221],[78.587,13.281],[78.579,13.28],[78.566,13.312],[78.562,13.289],[78.539,13.288],[78.532,13.267],[78.514,13.291],[78.479,13.301],[78.483,13.321],[78.444,13.308],[78.44,13.328],[78.428,13.331],[78.401,13.315],[78.377,13.332],[78.383,13.344],[78.393,13.334],[78.409,13.343],[78.378,13.363],[78.365,13.362],[78.382,13.397],[78.371,13.47],[78.379,13.482],[78.375,13.509],[78.386,13.516],[78.407,13.577],[78.402,13.588],[78.326,13.595],[78.259,13.583],[78.236,13.599],[78.233,13.586],[78.219,13.592],[78.201,13.564],[78.193,13.565],[78.19,13.59],[78.203,13.607],[78.204,13.628],[78.168,13.633],[78.169,13.654],[78.114,13.657],[78.087,13.643],[78.09,13.659],[78.066,13.676],[78.071,13.698],[78.113,13.693],[78.121,13.716],[78.092,13.742],[78.126,13.786],[78.114,13.807],[78.124,13.845],[78.115,13.863],[78.082,13.861],[78.079,13.881],[78.049,13.896],[78.046,13.862],[78,13.873],[77.976,13.829],[77.953,13.827],[77.949,13.886],[77.984,13.897],[77.98,13.928],[77.988,13.955],[77.967,13.96],[77.927,13.905],[77.896,13.92],[77.896,13.941],[77.839,13.936],[77.827,13.945],[77.813,13.915],[77.816,13.903],[77.832,13.896],[77.836,13.881],[77.827,13.874],[77.837,13.87],[77.812,13.849],[77.782,13.844],[77.789,13.83],[77.782,13.818],[77.719,13.8],[77.717,13.741],[77.708,13.741],[77.703,13.77],[77.672,13.76],[77.68,13.787],[77.651,13.784],[77.621,13.768],[77.619,13.755],[77.642,13.747],[77.628,13.735],[77.614,13.752],[77.6,13.751],[77.587,13.733],[77.572,13.738],[77.561,13.722],[77.547,13.753],[77.525,13.753],[77.522,13.745],[77.537,13.731],[77.528,13.693],[77.512,13.697],[77.514,13.713],[77.485,13.715],[77.492,13.69],[77.454,13.685],[77.45,13.711],[77.465,13.711],[77.471,13.758],[77.456,13.789],[77.465,13.806],[77.445,13.811],[77.437,13.797],[77.423,13.799],[77.429,13.807],[77.416,13.808],[77.429,13.845],[77.382,13.839],[77.377,13.851],[77.362,13.854],[77.325,13.833],[77.311,13.867],[77.288,13.847],[77.257,13.847],[77.259,13.863],[77.246,13.868],[77.245,13.903],[77.231,13.903],[77.22,13.868],[77.215,13.886],[77.2,13.863],[77.181,13.87],[77.191,13.912],[77.185,13.925],[77.17,13.921],[77.162,13.907],[77.169,13.864],[77.148,13.868],[77.128,13.856],[77.132,13.846],[77.156,13.844],[77.154,13.834],[77.169,13.83],[77.158,13.806],[77.179,13.783],[77.173,13.762],[77.151,13.766],[77.137,13.758],[77.09,13.767],[77.086,13.742],[77.065,13.744],[77.043,13.778],[77.024,13.779],[77.017,13.739],[76.999,13.746],[76.985,13.791],[76.99,13.813],[76.976,13.817],[76.978,13.827],[76.992,13.849],[77.014,13.86],[77.023,13.903],[77.047,13.907],[77.042,13.933],[76.994,13.963],[76.999,13.99],[76.95,14.015],[76.943,14.03],[76.931,14.03],[76.932,14.054],[76.972,14.058],[76.973,14.084],[76.948,14.092],[76.928,14.078],[76.953,14.099],[76.925,14.137],[76.913,14.129],[76.886,14.138],[76.895,14.168],[76.92,14.164],[76.942,14.173],[76.948,14.198],[76.961,14.182],[77.023,14.182],[77.026,14.125],[77.015,14.1],[77.03,14.088],[77.025,14.066],[77.032,14.056],[77.076,14.053],[77.079,14.043],[77.127,14.047],[77.141,14.004],[77.173,14.001],[77.174,14.013],[77.245,14.012],[77.27,14.034],[77.279,14.032],[77.275,14.011],[77.307,14.032],[77.322,14.03],[77.336,13.995],[77.361,13.991],[77.349,13.958],[77.371,13.953],[77.348,13.916],[77.354,13.904],[77.398,13.906],[77.399,13.888],[77.435,13.915],[77.416,13.924],[77.412,13.946],[77.435,13.948],[77.438,13.976],[77.426,13.986],[77.382,13.976],[77.39,14.017],[77.332,14.031],[77.341,14.06],[77.361,14.063],[77.401,14.119],[77.391,14.127],[77.347,14.104],[77.351,14.13],[77.379,14.136],[77.394,14.174],[77.467,14.172],[77.468,14.165],[77.504,14.157],[77.517,14.186],[77.505,14.194],[77.493,14.231],[77.503,14.26],[77.498,14.279],[77.479,14.292],[77.45,14.281],[77.446,14.317],[77.431,14.313],[77.428,14.329],[77.411,14.337],[77.389,14.333],[77.379,14.323],[77.378,14.301],[77.387,14.271],[77.409,14.26],[77.419,14.212],[77.392,14.199],[77.379,14.226],[77.359,14.234],[77.364,14.276],[77.284,14.283],[77.287,14.34],[77.238,14.317],[77.197,14.321],[77.167,14.342],[77.139,14.34],[77.13,14.306],[77.116,14.292],[77.115,14.223],[77.081,14.214],[77.058,14.244],[77.036,14.247],[77.006,14.236],[76.986,14.247],[76.94,14.245],[76.925,14.274],[76.957,14.294],[76.946,14.313],[76.903,14.323],[76.882,14.356],[76.885,14.396],[76.899,14.398],[76.916,14.421],[76.943,14.399],[76.945,14.451],[76.96,14.45],[76.975,14.485],[76.901,14.489],[76.868,14.474],[76.856,14.51],[76.831,14.53],[76.806,14.531],[76.782,14.596],[76.765,14.602],[76.775,14.681],[76.803,14.742],[76.783,14.786],[76.837,14.791],[76.837,14.811],[76.854,14.809],[76.842,14.837],[76.854,14.843],[76.857,14.869],[76.845,14.889],[76.864,14.896],[76.867,14.97],[76.829,14.956],[76.818,14.969],[76.767,14.975],[76.762,14.988],[76.775,14.993],[76.79,15.021],[76.774,15.059],[76.777,15.078],[76.8,15.096],[76.866,15.06],[76.877,15.03],[76.918,15.036],[76.985,15.015],[76.986,15.026],[77.004,15.034],[77.05,15.033],[77.044,15.01],[77.082,15.006],[77.085,15.031],[77.113,15.034],[77.13,15.101],[77.156,15.123],[77.157,15.14],[77.135,15.148],[77.141,15.159],[77.163,15.157],[77.169,15.171],[77.148,15.224],[77.125,15.227],[77.126,15.24],[77.136,15.241],[77.144,15.257],[77.168,15.258],[77.167,15.269],[77.147,15.273],[77.152,15.292],[77.118,15.295],[77.113,15.334],[77.064,15.328],[77.065,15.344],[77.045,15.356],[77.047,15.39],[77.029,15.406],[77.034,15.433],[76.977,15.49],[76.975,15.511],[77.03,15.503],[77.03,15.634],[77.072,15.647],[77.083,15.659],[77.121,15.631],[77.129,15.666],[77.079,15.695],[77.087,15.715],[77.079,15.716],[77.08,15.728],[77.049,15.73],[77.052,15.77],[77.067,15.788],[77.065,15.827],[77.026,15.837],[77.075,15.912],[77.185,15.957],[77.235,15.957],[77.249,15.965],[77.38,15.94],[77.43,15.949],[77.513,15.927],[77.52,15.967],[77.51,15.98],[77.514,16.008],[77.504,16.011],[77.494,16.037],[77.507,16.08],[77.494,16.086],[77.501,16.106],[77.513,16.108],[77.49,16.12],[77.486,16.163],[77.501,16.222],[77.516,16.228],[77.492,16.229],[77.49,16.255],[77.505,16.276],[77.522,16.278],[77.537,16.267],[77.545,16.292],[77.563,16.302],[77.598,16.293],[77.588,16.333],[77.595,16.343],[77.573,16.341],[77.523,16.376],[77.49,16.385],[77.442,16.381],[77.413,16.367],[77.297,16.407],[77.263,16.404],[77.288,16.409],[77.262,16.452],[77.236,16.473],[77.294,16.477],[77.299,16.496],[77.33,16.486],[77.369,16.489],[77.378,16.514],[77.402,16.522],[77.417,16.517],[77.419,16.549],[77.404,16.551],[77.393,16.57],[77.423,16.569],[77.44,16.587],[77.464,16.588],[77.468,16.61],[77.454,16.617],[77.476,16.65],[77.462,16.654],[77.445,16.639],[77.434,16.641],[77.439,16.645],[77.419,16.658],[77.419,16.669],[77.464,16.676],[77.47,16.688],[77.474,16.717],[77.447,16.721],[77.438,16.712],[77.426,16.721],[77.443,16.763],[77.439,16.789],[77.467,16.78],[77.477,16.788],[77.457,16.83],[77.464,16.851],[77.454,16.914],[77.469,16.919],[77.465,16.957],[77.481,16.97],[77.48,16.996],[77.502,17.009],[77.497,17.043],[77.488,17.048],[77.481,17.079],[77.463,17.094],[77.464,17.11],[77.407,17.125],[77.378,17.14],[77.378,17.153],[77.364,17.159],[77.372,17.196],[77.394,17.194],[77.404,17.21],[77.38,17.223],[77.408,17.241],[77.42,17.238],[77.426,17.256],[77.459,17.279],[77.438,17.292],[77.456,17.331],[77.454,17.374],[77.479,17.371],[77.474,17.362],[77.484,17.355],[77.53,17.371],[77.524,17.388],[77.538,17.406],[77.514,17.414],[77.513,17.431],[77.537,17.444],[77.576,17.431],[77.576,17.456],[77.614,17.446],[77.615,17.473],[77.645,17.478],[77.657,17.507],[77.652,17.483],[77.688,17.475],[77.689,17.511],[77.597,17.534],[77.594,17.565],[77.551,17.552],[77.537,17.575],[77.528,17.575],[77.507,17.542],[77.494,17.568],[77.443,17.584],[77.456,17.632],[77.448,17.651],[77.452,17.695],[77.522,17.726],[77.546,17.727],[77.569,17.749],[77.569,17.766],[77.555,17.764],[77.538,17.78],[77.507,17.786],[77.529,17.813],[77.528,17.828],[77.554,17.82],[77.576,17.875],[77.599,17.873],[77.586,17.908],[77.619,17.904],[77.619,17.939],[77.633,17.947],[77.625,17.96],[77.633,17.967],[77.637,17.952],[77.649,17.95],[77.656,17.968],[77.649,17.999],[77.628,17.997],[77.607,18.01],[77.606,18.02],[77.589,18.012],[77.581,18.032],[77.554,18.036],[77.548,18.056],[77.548,18.065],[77.599,18.093],[77.597,18.156],[77.581,18.162],[77.563,18.196],[77.585,18.22],[77.572,18.244],[77.605,18.281],[77.573,18.293],[77.561,18.285],[77.513,18.31],[77.512,18.282],[77.493,18.267],[77.481,18.272],[77.465,18.263],[77.44,18.283],[77.438,18.31],[77.409,18.301],[77.366,18.307],[77.357,18.32],[77.4,18.347],[77.395,18.368],[77.41,18.377],[77.414,18.393],[77.4,18.402],[77.373,18.401],[77.362,18.43],[77.366,18.452],[77.345,18.434],[77.32,18.458],[77.317,18.442],[77.279,18.43],[77.259,18.413],[77.242,18.413],[77.234,18.388],[77.246,18.371],[77.226,18.365],[77.22,18.349],[77.23,18.348],[77.219,18.326],[77.199,18.315],[77.213,18.28],[77.175,18.285],[77.17,18.261],[77.149,18.239],[77.152,18.217],[77.098,18.197],[77.116,18.171],[77.112,18.156],[77.064,18.151],[77.052,18.173],[77.033,18.182],[77.023,18.176],[77.023,18.159],[77.001,18.161],[76.991,18.19],[76.952,18.188],[76.942,18.156],[76.931,18.16],[76.924,18.147],[76.932,18.134],[76.92,18.118],[76.954,18.111],[76.966,18.098],[76.945,18.083],[76.952,18.04],[76.914,18.035],[76.906,18.01],[76.919,17.916],[76.901,17.917],[76.884,17.894],[76.84,17.899],[76.831,17.886],[76.81,17.887],[76.807,17.871],[76.775,17.878],[76.768,17.901],[76.74,17.9],[76.738,17.857],[76.767,17.852],[76.79,17.826],[76.779,17.8],[76.762,17.787],[76.741,17.779],[76.721,17.788],[76.714,17.781],[76.728,17.738],[76.699,17.727],[76.709,17.701],[76.693,17.707],[76.694,17.678],[76.664,17.688],[76.656,17.718],[76.633,17.728],[76.632,17.755],[76.615,17.77],[76.605,17.759],[76.601,17.726],[76.582,17.705],[76.57,17.705],[76.564,17.751],[76.573,17.761],[76.523,17.76],[76.524,17.715],[76.487,17.715],[76.49,17.66],[76.453,17.656],[76.442,17.649],[76.445,17.641],[76.429,17.645],[76.42,17.604],[76.331,17.597],[76.341,17.542],[76.363,17.537],[76.367,17.519],[76.347,17.513],[76.346,17.493],[76.376,17.49],[76.331,17.47],[76.333,17.434],[76.372,17.436],[76.363,17.378],[76.409,17.371],[76.412,17.351],[76.397,17.347],[76.383,17.315],[76.354,17.314],[76.345,17.354],[76.314,17.348],[76.318,17.332],[76.276,17.335],[76.272,17.361],[76.251,17.36],[76.242,17.379],[76.229,17.376],[76.229,17.365],[76.17,17.353],[76.183,17.319],[76.176,17.301],[76.165,17.303],[76.163,17.345],[76.119,17.371],[76.1,17.365],[76.079,17.332],[76.062,17.355],[76.011,17.353],[75.998,17.338],[75.931,17.323],[75.891,17.357],[75.894,17.401],[75.884,17.418],[75.861,17.386],[75.851,17.411],[75.821,17.421],[75.814,17.373],[75.793,17.37],[75.772,17.386],[75.766,17.405],[75.734,17.42],[75.712,17.408],[75.691,17.409],[75.676,17.456],[75.633,17.477],[75.607,17.42],[75.614,17.392],[75.574,17.383],[75.581,17.351],[75.61,17.345],[75.604,17.306],[75.622,17.295],[75.628,17.274],[75.654,17.274],[75.658,17.263],[75.662,17.215],[75.64,17.189],[75.628,17.189],[75.625,17.174],[75.65,17.134],[75.65,17.116],[75.672,17.116],[75.677,17.065],[75.65,17.057],[75.641,17.038],[75.65,17.032],[75.67,17.038],[75.666,16.98],[75.677,16.968],[75.642,16.955],[75.634,16.97],[75.608,16.971],[75.607,17.005],[75.573,17.01],[75.568,16.966],[75.529,16.969],[75.51,16.95],[75.49,16.945],[75.483,16.976],[75.466,16.988],[75.442,16.982],[75.428,16.966],[75.392,16.98],[75.342,16.956],[75.28,16.957],[75.279,16.923],[75.29,16.904],[75.282,16.88],[75.265,16.863],[75.238,16.868],[75.228,16.843],[75.214,16.842],[75.182,16.843],[75.189,16.875],[75.177,16.868],[75.136,16.874],[75.135,16.895],[75.117,16.913],[75.096,16.914],[75.089,16.952],[75.045,16.942],[75.025,16.928],[75.027,16.944],[74.993,16.952],[74.964,16.948],[74.965,16.927],[74.932,16.945],[74.922,16.93],[74.955,16.905],[74.964,16.91],[74.96,16.881],[74.936,16.879],[74.926,16.864],[74.902,16.863],[74.92,16.772],[74.869,16.774],[74.866,16.763],[74.85,16.773],[74.845,16.762],[74.796,16.748],[74.772,16.751],[74.732,16.718],[74.691,16.716],[74.689,16.686],[74.681,16.686],[74.69,16.677],[74.68,16.666],[74.665,16.666],[74.653,16.639],[74.688,16.618],[74.687,16.607],[74.64,16.61],[74.629,16.578],[74.619,16.584],[74.61,16.57],[74.569,16.554],[74.555,16.565],[74.567,16.585],[74.559,16.595],[74.543,16.595],[74.544,16.635],[74.489,16.63],[74.469,16.664],[74.455,16.647],[74.467,16.607],[74.435,16.601],[74.422,16.585],[74.397,16.583],[74.38,16.529],[74.358,16.538],[74.356,16.56],[74.34,16.548],[74.316,16.554],[74.315,16.505],[74.306,16.504],[74.302,16.529],[74.292,16.534],[74.283,16.525],[74.281,16.541],[74.27,16.548],[74.264,16.54],[74.278,16.504],[74.247,16.497],[74.261,16.48],[74.274,16.486],[74.28,16.505],[74.291,16.505],[74.289,16.463],[74.333,16.455],[74.335,16.401],[74.364,16.405],[74.353,16.366],[74.336,16.394],[74.325,16.378],[74.317,16.381],[74.325,16.36],[74.318,16.353],[74.327,16.343],[74.315,16.34],[74.323,16.334],[74.317,16.327],[74.329,16.324],[74.325,16.314],[74.343,16.298],[74.321,16.284],[74.325,16.272],[74.35,16.275],[74.346,16.294],[74.359,16.291],[74.373,16.262],[74.381,16.262],[74.383,16.277],[74.414,16.283],[74.418,16.258],[74.455,16.253],[74.469,16.24],[74.48,16.25],[74.503,16.225],[74.496,16.214],[74.508,16.202],[74.48,16.147],[74.491,16.117],[74.484,16.091],[74.428,16.112],[74.39,16.089],[74.391,16.08],[74.372,16.078],[74.361,16.054],[74.377,16.055],[74.369,16.039],[74.381,16.035],[74.43,16.059],[74.463,16.043],[74.431,15.957],[74.387,15.905],[74.406,15.855],[74.388,15.854],[74.369,15.894],[74.363,15.875],[74.338,15.855],[74.383,15.849],[74.381,15.835],[74.36,15.817],[74.37,15.811],[74.369,15.788],[74.346,15.765],[74.323,15.773],[74.308,15.748],[74.286,15.742],[74.268,15.755],[74.238,15.744],[74.227,15.763],[74.233,15.787],[74.209,15.781],[74.201,15.759],[74.162,15.751],[74.122,15.721],[74.132,15.702],[74.126,15.681],[74.088,15.67],[74.136,15.648],[74.164,15.653],[74.167,15.672],[74.181,15.682],[74.191,15.679],[74.187,15.667],[74.204,15.664],[74.205,15.651],[74.222,15.656],[74.215,15.663],[74.224,15.669],[74.252,15.654],[74.244,15.626],[74.264,15.616],[74.245,15.567],[74.262,15.565],[74.283,15.531],[74.251,15.492],[74.275,15.449],[74.269,15.419],[74.283,15.383],[74.323,15.368],[74.316,15.363],[74.317,15.329],[74.336,15.295],[74.326,15.284],[74.276,15.284],[74.261,15.26],[74.251,15.259],[74.26,15.241],[74.302,15.224],[74.317,15.186],[74.296,15.151],[74.285,15.149],[74.285,15.114],[74.273,15.097],[74.296,15.041],[74.268,15.002],[74.254,14.998],[74.264,14.979],[74.253,14.959],[74.237,14.967],[74.202,14.926],[74.179,14.957],[74.164,14.958],[74.154,14.943],[74.162,14.912],[74.124,14.925],[74.085,14.9]]];   // outline of the whole state (union of the districts)
 let BASE=null,RIV=[],TWN=[];
@@ -1888,11 +1904,12 @@ $('q').addEventListener('input',async()=>{
   $('res').innerHTML=r.length?r.map((o,i)=>`<button data-i="${i}"><span>${esc(nameOf(o))}</span><small>${esc(o.lab)}</small></button>`).join(''):'<button disabled><span>No place found</span></button>';
   $('res').r=r;
 });
-$('res').addEventListener('click',async e=>{const b=e.target.closest('[data-i]');if(!b)return;const o=$('res').r[+b.dataset.i];$('q').value='';$('res').innerHTML='';$('q').blur();
+$('res').addEventListener('click',async e=>{const b=e.target.closest('[data-i]');if(!b)return;const o=$('res').r[+b.dataset.i];$('q').value='';$('res').innerHTML='';$('q').blur();placeGo(o)});
+async function placeGo(o){
   if(o.k==='d'){sel=null;fitB(o.x.b,1.15);paint();toast(nm(o.x)+' district: tap a taluk to mark it')}
   else if(o.k==='v'){const[,t,lo,la,i]=o.x;fitB([lo-.04,la-.04,lo+.04,la+.04],1);try{await loadTile(t);const u=byId[i];if(u){fitB(u.b,2.2);open(u)}}catch(err){toast('Could not load that village')}}
   else if(o.k==='g'){const[n,t,lo,la,,k]=o.x;fitB([lo-.05,la-.05,lo+.05,la+.05],1);loadTile(t).catch(()=>{});toast((LANG==='kn'&&k?k:n)+' gram panchayat (dashed green line)')}
-  else{fitB(o.x.b,isW(o.x)?2.2:1.6);open(o.x)}});
+  else{fitB(o.x.b,isW(o.x)?2.2:1.6);open(o.x)}}
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)goVisit(b.dataset.id)});
 async function goVisit(id){tab('mapV');
   if(id[0]==='k'){const v=V[id];if(v.b)fitB(v.b,2.2);try{await loadTile(v.tk);if(byId[id])open(byId[id])}catch(err){toast('Could not load that place')}return}
@@ -3186,7 +3203,7 @@ fdLoad().then(()=>{try{if(D.length)paint()}catch(e){}}).catch(()=>{});
 
 // ---------- explorer tools: type card, live compass, map match and dialect atlas ----------
 const KXS={tab:'ty',inc:null,rg:'south'};
-const KXT={ty:'Explorer type',co:'Live compass',hi:'Hills near you',ma:'Map match',di:'Dialect atlas',he:'Where am I',tr:'Trail kit',pk:'Packing list',tp:'Trip planner',of:'Offline check',pm:'Printable route map',wl:'Trip wallet'};
+const KXT={ty:'Explorer type',co:'Live compass',hi:'Hills',ma:'Map match',di:'Dialect atlas',he:'Where am I',tr:'Trail kit',pk:'Packing list',tp:'Trip planner',of:'Offline check',pm:'Printable route map',wl:'Trip wallet'};
 const KXG=[   // [id, name, blurb, collections it counts]
   ['coast','Coast Hugger','Salt air, sand and sunsets. You follow the Arabian Sea.',['coast','islands']],
   ['ghat','Ghat Wanderer','Mist, waterfalls and winding hill roads are your idea of a good day.',['falls','hills','peaks','caves','adventure']],
@@ -3276,7 +3293,7 @@ async function kxCmpStart(){KC.run=true;KC.head=null;KC.nosensor='';KC.gps=false
   if(typeof DeviceOrientationEvent==='undefined')KC.nosensor='none';
   addEventListener('deviceorientationabsolute',kxOri,true);addEventListener('deviceorientation',kxOri,true);
   const fb=()=>{if(!KC.pos){const m=manLL(),o=m?{ll:m,name:'your hand-set position'}:nearOrigin();KC.pos=o.ll;KC.from=o.name}};
-  if(navigator.geolocation){try{KC.w=navigator.geolocation.watchPosition(p=>{KC.pos=manLL()||[p.coords.longitude,p.coords.latitude];KC.acc=p.coords.accuracy;KC.alt=p.coords.altitude;KC.gps=true;kxCmpPaint()},err=>{KC.gerr=err&&err.code||1;fb();kxCmpPaint()},{enableHighAccuracy:true,maximumAge:2000,timeout:25000})}catch(e){fb()}}else fb();
+  if(navigator.geolocation){try{KC.w=navigator.geolocation.watchPosition(p=>{KC.pos=manLL()||[p.coords.longitude,p.coords.latitude];KC.acc=p.coords.accuracy;KC.alt=p.coords.altitude;KC.gps=true;if(KXS.tab==='hi'&&!KHL.me)khlMyElev();kxCmpPaint()},err=>{KC.gerr=err&&err.code||1;fb();kxCmpPaint()},{enableHighAccuracy:true,maximumAge:2000,timeout:25000})}catch(e){fb()}}else fb();
   if(KXS.tab==='hi')kxDrawHills();else kxDrawCmp()}
 function kxCmpStop(){if(KC.w!=null){try{navigator.geolocation.clearWatch(KC.w)}catch(e){}KC.w=null}removeEventListener('deviceorientationabsolute',kxOri,true);removeEventListener('deviceorientation',kxOri,true);KC.run=false;KC.head=null;KC.pos=null;KC.tgt=null;KC.gps=false}
 function kxDrawCmp(){const B=$('kxB');
@@ -3433,7 +3450,7 @@ async function kxCopyText(t){try{await navigator.clipboard.writeText(t);toast('M
 
 
 // ----- 6. hills near you: which way the known hills and treks lie, and which one you are facing -----
-const KHL={list:null,key:'',rows:[]};
+const KHL={list:null,q:'',sort:'',sg:'',me:null,hh:{},E:null};
 async function khlLoad(){if(KHL.list)return KHL.list;try{KHL.hh=await getJSON('hillh.json')}catch(e){KHL.hh={}}const out=[];
   const add=(n,k,ll,d,s,kind,it)=>{if(!ll)return;if(out.some(o=>dkm(o.ll,ll)<3&&(o.n.toLowerCase().includes(n.toLowerCase().split(' ')[0])||n.toLowerCase().includes(o.n.toLowerCase().split(' ')[0]))))return;out.push({n,k,ll,d,s,kind,it})};
   try{const m=await getJSON('mountains.json');(m.p||[]).forEach(p=>add(p.n,p.k,p.l,'','','Peak',null))}catch(e){}
@@ -3444,29 +3461,44 @@ async function khlLoad(){if(KHL.list)return KHL.list;try{KHL.hh=await getJSON('h
 async function khlMyElev(){let me=null;
   if(KC.gps&&KC.alt!=null&&isFinite(KC.alt))me={m:Math.round(KC.alt),s:'GPS'};
   else if(KC.pos)try{KHL.E??=await m3Terrain();me={m:Math.round(m3H(KHL.E,KC.pos[0],KC.pos[1])),s:'map'}}catch(e){}
-  KHL.me=me;khlElPaint()}
-function khlElPaint(){const me=KHL.me,box=$('khlMe');
-  if(box)box.innerHTML=me?'<small>YOUR ELEVATION</small><b>'+me.m.toLocaleString()+' m</b><span>above sea level, from '+(me.s==='GPS'?'your phone\'s GPS (it can be off by 20 to 50 m)':'the app\'s elevation model (about, within 100 m)')+'</span>':'<small>YOUR ELEVATION</small><span>Working it out…</span>';
-  $('khlL')&&$('khlL').querySelectorAll('li[data-i]').forEach(li=>{const r=KHL.rows[+li.dataset.i],c=li.querySelector('.khc'),hm=KHL.hh&&r&&KHL.hh[r.h.n];if(!c)return;
-    if(me&&hm){const d=hm-me.m;c.textContent=' · '+(Math.abs(d)<25?'about the same height as you':Math.abs(d).toLocaleString()+' m '+(d>0?'higher':'lower')+' than you');c.className='khc '+(d>25?'up':d<-25?'dn':'')}else c.textContent=''})}
-function khlRows(){const o=KC.pos;if(!o||!KHL.list)return[];return KHL.list.map(h=>({h,km:dkm(o,h.ll),b:kxBear(o,h.ll)})).filter(x=>x.km<=120).sort((a,b)=>a.km-b.km).slice(0,12)}
+  KHL.me=me;KHL.sg='';khlPaint()}
+const khlCmp=(el)=>{const me=KHL.me;if(!me||el==null)return'';const d=el-me.m;return Math.abs(d)<25?'about the same height as you':Math.abs(d).toLocaleString()+' m '+(d>0?'higher':'lower')+' than you'};
+function khlRows(){const o=KC.pos;let a=(KHL.list||[]).map(h=>({h,el:KHL.hh[h.n],km:o?dkm(o,h.ll):null,b:o?kxBear(o,h.ll):null})),q=KHL.q.trim().toLowerCase();
+  if(q)a=a.filter(x=>x.h.n.toLowerCase().includes(q)||(x.h.k||'').includes(q)||x.h.kind.toLowerCase().includes(q)||(x.h.s||'').toLowerCase().includes(q));
+  const s=KHL.sort==='near'&&!o?'high':KHL.sort||(o?'near':'high');
+  a.sort(s==='near'?(x,y)=>x.km-y.km:s==='high'?(x,y)=>(y.el||0)-(x.el||0):(x,y)=>x.h.n.localeCompare(y.h.n));return a}
 function khlPaint(){if(KXS.tab!=='hi'||!$('khlL'))return;
-  if(!KC.pos){$('khlF').textContent=KC.gerr===1?'Location is blocked. Allow it to see hills near you.':'Finding you…';return}
-  if(!KHL.list){$('khlF').textContent='Loading hills…';return}
-  const key=KC.pos[0].toFixed(3)+','+KC.pos[1].toFixed(3);
-  if(key!==KHL.key){KHL.key=key;KHL.rows=khlRows();KHL.me=null;khlMyElev();
-    $('khlL').innerHTML=KHL.rows.length?KHL.rows.map((r,i)=>`<li data-i="${i}"><svg viewBox="-12 -12 24 24" class="khla" aria-hidden="true"><path d="M0-10 L7 7 L0 3 L-7 7Z"/></svg><div><b>${esc(LANG==='kn'&&r.h.k?r.h.k:r.h.n)}</b><small>${kxDist(r.km)} ${DIR8[Math.round(r.b/45)%8]} · ${r.h.kind}${r.h.s?' · '+esc(r.h.s):''}<i class="khc"></i></small></div>${KHL.hh&&KHL.hh[r.h.n]?'<span class="khh"><b>'+KHL.hh[r.h.n].toLocaleString()+' m</b><small>elevation</small></span>':''}</li>`).join(''):'<li>No known hills within 120 km of here.<small></small></li>'}
-  const h=KC.head;
-  {const sg=key+'|'+(KHL.me?KHL.me.m:'')+'|'+KHL.rows.length;if(KHL.sg!==sg){KHL.sg=sg;khlElPaint()}}
-  $('khlL').querySelectorAll('li[data-i]').forEach(li=>{const r=KHL.rows[+li.dataset.i],a=li.querySelector('.khla'),rel=h==null?r.b:(r.b-h+360)%360;a.dataset.r=String(kxSpin(+(a.dataset.r||0),rel));a.style.transform=`rotate(${a.dataset.r}deg)`;li.classList.toggle('on',h!=null&&(rel<12||rel>348))});
-  let best=null,bs=1e9;if(h!=null)for(const r of KHL.rows){const d=Math.abs(((r.b-h+540)%360)-180);if(d<=14){const sc=d+r.km/40;if(sc<bs){bs=sc;best=r}}}
-  $('khlF').innerHTML=h==null?(KC.nosensor?'The compass is off, so arrows point as if the top of the screen is north.':'Waiting for the compass. Hold your phone flat and move it in a figure of eight.'):best?`You are facing <b>${esc(LANG==='kn'&&best.h.k?best.h.k:best.h.n)}</b>, ${kxDist(best.km)} away`:'Turn slowly. A hill is highlighted when you face it.'}
-async function kxDrawHills(){const B=$('kxB');
-  if(!KC.run){B.innerHTML=`<div class="kxc"><b>Hills near you</b><p>Shows the known hills, peaks and treks around you, which way each lies and how far, and tells you which one you are facing. Hold the phone flat. It works with no signal once the app is open.</p><div class="kxrow"><button class="btn vi" id="khlGo">Start</button></div></div>`;$('khlGo').onclick=kxCmpStart;return}
-  B.innerHTML=`<div class="kxc khlf"><span id="khlF">Finding you…</span></div><div class="kxc khlme" id="khlMe"><small>YOUR ELEVATION</small><span>Working it out…</span></div><p class="kxfn" style="margin:0 4px 6px"><b>Elevation</b> is height above sea level, in metres. <b>Distance</b> is how far away a hill is along the ground, in km.</p><ul class="kxl khl" id="khlL"></ul>
-  <p class="kxfn">The app knows about 80 named hills and treks, not every hill. Each hill shows its elevation, the highest point found near it (from an elevation model, so it can read a little under the published figure), and how much higher or lower it is than where you stand. It cannot tell whether a hill is hidden behind another, so use this for direction, not to name a view. Check trek permits and the weather before you go.</p><div class="kxrow"><button class="btn" id="khlStop">Stop</button></div>`;
-  $('khlStop').onclick=()=>{kxCmpStop();kxDrawHills()};KHL.key='';
-  await khlLoad();khlPaint()}
+  const o=KC.pos,top=$('khlF');
+  if(top){if(!o)top.textContent=KC.gerr===1?'Location is blocked. Allow it to see distances and directions.':'Finding you…';else{const hd=KC.head;let best=null,bs=1e9;
+    if(hd!=null)for(const r of khlRows()){if(r.km>120)continue;const d=Math.abs(((r.b-hd+540)%360)-180);if(d<=14){const sc=d+r.km/40;if(sc<bs){bs=sc;best=r}}}
+    top.innerHTML=hd==null?(KC.nosensor?'The compass is off, so arrows point as if the top of the screen is north.':'Waiting for the compass. Hold your phone flat and move it in a figure of eight.'):best?'You are facing <b>'+esc(LANG==='kn'&&best.h.k?best.h.k:best.h.n)+'</b>, '+kxDist(best.km)+' away':'Turn slowly. A hill is highlighted when you face it.'}}
+  const me=KHL.me,box=$('khlMe');if(box){box.hidden=!KC.run;if(KC.run)box.innerHTML=me?'<small>YOUR ELEVATION</small><b>'+me.m.toLocaleString()+' m</b><span>above sea level, from '+(me.s==='GPS'?'your phone\'s GPS (it can be off by 20 to 50 m)':'the app\'s elevation model (about, within 100 m)')+'</span>':'<small>YOUR ELEVATION</small><span>Working it out…</span>'}
+  $('khlS').querySelectorAll('button').forEach(b=>{const on=b.dataset.s===(KHL.sort==='near'&&!o?'high':KHL.sort||(o?'near':'high'));b.classList.toggle('on',on);b.hidden=b.dataset.s==='near'&&!o});
+  const key=(o?o[0].toFixed(3)+','+o[1].toFixed(3):'-')+'|'+KHL.sort+'|'+KHL.q+'|'+(me?me.m:'')+'|'+(KHL.list?KHL.list.length:0);
+  if(key!==KHL.sg){KHL.sg=key;KHL.rows=khlRows();
+    $('khlL').innerHTML=KHL.rows.length?KHL.rows.map((r,i)=>{const c=khlCmp(r.el);return'<li data-i="'+i+'" tabindex="0" role="button">'+(o?'<svg viewBox="-12 -12 24 24" class="khla" aria-hidden="true"><path d="M0-10 L7 7 L0 3 L-7 7Z"/></svg>':'<svg viewBox="0 0 24 24" class="khla khm" aria-hidden="true"><path d="m3 19 6-11 4 7 3-4 5 8z"/></svg>')+'<div><b>'+esc(LANG==='kn'&&r.h.k?r.h.k:r.h.n)+'</b><small>'+(r.km!=null?kxDist(r.km)+' '+DIR8[Math.round(r.b/45)%8]+' · ':'')+r.h.kind+(r.h.s?' · '+esc(r.h.s):'')+(c?'<i class="khc '+(/higher/.test(c)?'up':/lower/.test(c)?'dn':'')+'"> · '+c+'</i>':'')+'</small></div>'+(r.el?'<span class="khh"><b>'+r.el.toLocaleString()+' m</b><small>elevation</small></span>':'')+'</li>'}).join(''):'<li class="khn">No hill matches that search.</li>'}
+  if(o){const hd=KC.head;$('khlL').querySelectorAll('li[data-i]').forEach(li=>{const r=KHL.rows[+li.dataset.i],a=li.querySelector('.khla'),rel=hd==null?r.b:(r.b-hd+360)%360;a.dataset.r=String(kxSpin(+(a.dataset.r||0),rel));a.style.transform='rotate('+a.dataset.r+'deg)';li.classList.toggle('on',hd!=null&&(rel<12||rel>348))})}}
+// a hill's own page: elevation, distance, how it compares with you, and shortcuts to the map and the 3D view
+function khlOpen(r){if(!r)return;const h=r.h,nmx=LANG==='kn'&&h.k?h.k:h.n,c=khlCmp(r.el);
+  openS('<button class="xb" data-close aria-label="Close">✕</button><h3>'+esc(nmx)+'</h3><div class="muted">'+h.kind+(h.s?' · '+esc(h.s):'')+'</div>'
+    +'<div class="kv"><div>Elevation<b>'+(r.el?r.el.toLocaleString()+' m':'not known')+'</b></div>'+(r.km!=null?'<div>Distance<b>'+kxDist(r.km)+' '+DIR8[Math.round(r.b/45)%8]+'</b></div>':'')+(c?'<div>Compared with you<b>'+c+'</b></div>':'')+'</div>'
+    +(h.d?'<p class="muted">'+esc(h.d)+'</p>':'')+'<p class="kxfn">Elevation is height above sea level. Distance is how far away it is along the ground.</p>'
+    +'<div class="row act"><button class="btn vi" id="hlMap">Show on map</button><button class="btn ghost" id="hl3d">Show in 3D</button></div>');
+  $('hlMap').onclick=()=>{closeS();kxClose();const u=findUnit(h.ll[0],h.ll[1]);goPlace(h.it||{ll:h.ll,t:u&&u.id})};
+  $('hl3d').onclick=()=>{closeS();kxClose();m3Open({lon:h.ll[0],lat:h.ll[1],n:nmx,el:r.el})}}
+async function kxDrawHills(){const B=$('kxB'),run=KC.run;
+  B.innerHTML='<div class="kxc khlf">'+(run?'<span id="khlF">Finding you…</span><div class="kxrow"><button class="btn" id="khlStop">Stop</button></div>':'<span>Every named hill and trek in the app, with its elevation. Start the compass to see which way each lies, how far, and which one you are facing.</span><div class="kxrow"><button class="btn vi" id="khlGo">Start compass</button></div>')+'</div>'
+    +'<div class="kxc khlme" id="khlMe" hidden></div>'
+    +'<div class="khlbar"><input class="f" id="khlQ" type="search" placeholder="Search all hills and treks" autocomplete="off" aria-label="Search hills" value="'+esc(KHL.q)+'"><div class="khls" id="khlS"><button data-s="near">Nearest</button><button data-s="high">Highest</button><button data-s="az">A to Z</button></div></div>'
+    +'<p class="kxfn" style="margin:0 4px 6px"><b>Elevation</b> is height above sea level, in metres. <b>Distance</b> is how far away a hill is along the ground, in km. Tap a hill for details.</p>'
+    +'<ul class="kxl khl" id="khlL"></ul>'
+    +'<p class="kxfn">The app knows about 80 named hills and treks, not every hill. Elevation is the highest point found near each hill (from an elevation model, so it can read a little under the published figure). It cannot tell whether a hill is hidden behind another, so use this for direction, not to name a view. Check trek permits and the weather before you go.</p>';
+  if(run)$('khlStop').onclick=()=>{kxCmpStop();kxDrawHills()};else $('khlGo').onclick=kxCmpStart;
+  $('khlQ').oninput=e=>{KHL.q=e.target.value;khlPaint()};
+  $('khlS').onclick=e=>{const b=e.target.closest('[data-s]');if(b){KHL.sort=b.dataset.s;khlPaint()}};
+  $('khlL').onclick=e=>{const li=e.target.closest('li[data-i]');if(li)khlOpen(KHL.rows[+li.dataset.i])};
+  $('khlL').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const li=e.target.closest('li[data-i]');if(li){e.preventDefault();khlOpen(KHL.rows[+li.dataset.i])}}};
+  KHL.sg='';await khlLoad();if(run&&KC.pos)khlMyElev();khlPaint()}
 
 
 // ----- 7. trail kit: turn-back timer, breadcrumbs with a way back, checklist, offline tips -----
@@ -5218,7 +5250,8 @@ load();
 // ----- 16. tutorials: guided walkthroughs that highlight the real buttons, one for every feature (all offline) -----
 const TUK='explored-ka-tutorials';let TUD=[];try{TUD=JSON.parse(localStorage.getItem(TUK))||[]}catch(e){}
 const tuSave=()=>{try{localStorage.setItem(TUK,JSON.stringify(TUD))}catch(e){svFail()}lvSoon();try{tuDot()}catch(e){}};
-const tuLeft=()=>Math.max(0,(typeof TU!=='undefined'?TU.length:0)-TUD.length);
+// the red dot at a tutorial's entry points is for the four starter tutorials only; inside the list, only the next one to try is marked
+const TUCORE=['welcome','around','map','mark'];const tuLeft=()=>TUCORE.filter(id=>!TUD.includes(id)).length;const tuNext=()=>(typeof TU!=='undefined'?TU:[]).find(t=>!TUD.includes(t.id));
 function tuDot(){const b=$('tuOpenS');if(b)b.innerHTML='Tutorials: learn each feature step by step'+(tuLeft()?'<i class="rdt" aria-label="Tutorials not finished"></i>':'')}
 let TUR=null,TUIGN=0;const tuWait=ms=>new Promise(r=>setTimeout(r,ms));
 function tuReset(keep){TUIGN=Date.now();try{if(keep!=='kx'&&!$('kx').hidden)kxClose()}catch(e){}try{if(!$('pp').hidden)ppClose()}catch(e){}try{if(!$('gm').hidden)gmClose()}catch(e){}try{if(!$('gd').hidden)gdClose()}catch(e){}try{if(!$('rw').hidden)rewClose()}catch(e){}try{if(!$('pf').hidden)pfClose()}catch(e){}try{if($('ov').classList.contains('open'))closeS()}catch(e){}$('lyr').classList.remove('open')}
@@ -5336,7 +5369,7 @@ const TU=[
  [null,'#ofAll','Save all villages','Saves every village boundary in Karnataka (about 41 MB, use wifi). It shows progress and you can stop and carry on later.']]},
 {id:'compass',g:'On the trail',t:'Compass and hills',d:'Point at places and peaks',s:[
  [tuKx('co'),'#kxRose, #kxB','Compass','An arrow points at the nearest place you have not been to, using your phone\'s compass. Hold the phone flat.'],
- [tuKx('hi'),'#kxB','Hills','Lists known hills, peaks and treks within 120 km, with an arrow that turns as you turn. It gives direction, distance and elevation, and compares each hill with your own elevation.']]},
+ [tuKx('hi'),'#kxB','Hills','Every named hill and trek, with its elevation. Search the list, sort by nearest, highest or A to Z, and tap one for details. Start the compass to see direction, distance and how each compares with your own elevation.']]},
 {id:'type',g:'More',t:'Explorer type and Match',d:'Your type, and compare with a friend',s:[
  [tuKx('ty'),'#kxB','Explorer type','The app reads which kinds of places you have explored and gives you a type, with a card you can share. It needs at least 3 places.'],
  [tuKx('ma'),'#kxNick','Match with a friend','Make a Share link holding only a tick list of your places and your first name. Open a friend\'s link to compare maps. Nothing is uploaded.']]},
@@ -5362,8 +5395,8 @@ const TU=[
  [null,'#stProof','Visit options','Double-tap marking and requiring a photo are in this group.']]}
 ];
 const TUHELP={tp:'plan',wl:'wallet',pk:'pack',pm:'print',he:'here',tr:'trail',of:'offline',co:'compass',hi:'compass',ty:'type',ma:'type',di:'speak'};
-function tuList(){const gs=[];TU.forEach(t=>{let g=gs.find(x=>x[0]===t.g);if(!g)gs.push(g=[t.g,[]]);g[1].push(t)});
-  openS(`<h3>Tutorials</h3><p class="muted">Short guided walkthroughs that point at the real buttons. They work with no internet. ${TUD.length} of ${TU.length} done.</p>`+gs.map(([g,ts])=>`<h4 class="tuh4">${esc(g)}</h4>`+ts.map(t=>`<button class="tur" data-tu="${t.id}"><span class="tuk2" aria-hidden="true">${ill(t.id,40)}${TUD.includes(t.id)?'<i class="tudn">✓</i>':''}</span><span><b>${esc(t.t)}${TUD.includes(t.id)?'':'<i class="rdt" aria-hidden="true"></i>'}</b><small>${esc(t.d)} · ${t.s.length} steps</small></span></button>`).join('')).join(''))}
+function tuList(){const gs=[],nx=tuNext();TU.forEach(t=>{let g=gs.find(x=>x[0]===t.g);if(!g)gs.push(g=[t.g,[]]);g[1].push(t)});
+  openS(`<h3>Tutorials</h3><p class="muted">Short guided walkthroughs that point at the real buttons. They work with no internet. ${TUD.length} of ${TU.length} done.</p>`+gs.map(([g,ts])=>`<h4 class="tuh4">${esc(g)}</h4>`+ts.map(t=>`<button class="tur" data-tu="${t.id}"><span class="tuk2" aria-hidden="true">${ill(t.id,40)}${TUD.includes(t.id)?'<i class="tudn">✓</i>':''}</span><span><b>${esc(t.t)}${nx&&nx.id===t.id?'<i class="rdt" aria-hidden="true"></i>':''}</b><small>${esc(t.d)} · ${t.s.length} steps${nx&&nx.id===t.id?' · Up next':''}</small></span></button>`).join('')).join(''))}
 function tuStart(id){const t=TU.find(x=>x.id===id);if(!t)return;try{if($('ov').classList.contains('open'))closeS()}catch(e){}TUR={t,i:0};$('tu').hidden=false;tuShow()}
 async function tuShow(){const R=TUR;if(!R)return;const{t,i}=R,s=t.s[i],n=t.s.length,ring=$('tuRing'),card=$('tuCard');
   if(s[0]){TUIGN=Date.now();try{await s[0]()}catch(e){}TUIGN=Date.now()}
@@ -5525,6 +5558,7 @@ function rewDraw(tab,anim){const open=anim!==false;RTAB=tab||RTAB;const P=ptsCal
       return`<button class="rwt2 ${ok?'':'lk'} ${isOn?'on':''} ${nw?'nw':''}" data-rw="${r.k}:${r.id}" style="--i:${i}" aria-label="${esc(r.n)}, ${ok?(isOn?'in use':'unlocked'):'locked, level '+r.lv}"><span class="rwp">${rewPrev(r)}</span><b>${esc(r.n)}${nw?' <em class="rwnew">New</em>':''}</b><small>${esc(r.d)}</small>${ok?`<span class="rwst ${isOn?'use':nw?'cl':''}">${isOn?'In use':nw?'Tap to claim':(r.lv<=1?'Free':'Unlocked')}</span>`:`<span class="rwst lock"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Level ${r.lv}</span><i class="pb"><i style="width:${(have/need*100).toFixed(1)}%"></i></i><small class="rwto">${(need-P.total).toLocaleString()} pts to go</small>`}</button>`}).join('')+'</div>'}
   $('rwB').classList.toggle('still',!open);$('rwB').innerHTML=h;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const c=$('rwSum').querySelector('circle[data-t]');if(c)c.style.strokeDashoffset=c.dataset.t;const u=$('rwCnt');if(u)rwCount(u,P.total,open);
+    if(RWPOPL){RWPOPL.forEach((k,i)=>{const t=document.querySelector('#rwB [data-rw="'+k+'"]');if(t){t.style.animationDelay=(i*70)+'ms';t.classList.add('pop');setTimeout(()=>{t.classList.remove('pop');t.style.animationDelay=''},1400+i*70)}});RWPOPL=null}
     if(RWPOP){const t=document.querySelector('#rwB [data-rw="'+RWPOP+'"]');if(t){t.classList.add('pop');setTimeout(()=>t.classList.remove('pop'),900)}RWPOP=''}
     if(open&&RTAB==='road'&&!unc.length){const n=$('rwB').querySelector('.rwl.now');if(n)setTimeout(()=>{try{n.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},700)}}))}
 function rewUse(k,id){const r=rewList().find(x=>x.k===k&&x.id===id);if(!r)return;const t=document.querySelector('#rwB [data-rw="'+k+':'+id+'"]');
@@ -5535,7 +5569,11 @@ function rewUse(k,id){const r=rewList().find(x=>x.k===k&&x.id===id);if(!r)return
 function rewOpen(t){if(!D.length){toast('The map is still loading');return}if($('rw').hidden)navOpen('rw',()=>rewClose(true));$('rw').hidden=false;rewDraw(t||'road',true)}
 function rewClose(fp){if(!$('rw').hidden){navClose('rw',fp===true);try{rwDot(ptsCalc().lv)}catch(e){}}$('rw').hidden=true}
 $('rwX').onclick=()=>rewClose();
-$('rwSum').addEventListener('click',e=>{if(!e.target.closest('#rwClaimAll'))return;const u=rwUncl(),n=u.length;rwClaim(u.map(r=>r.k+':'+r.id));try{rwDot(ptsCalc().lv);navigator.vibrate&&navigator.vibrate(15)}catch(err){}rewDraw(null,false);toast(n+' reward'+(n>1?'s':'')+' claimed')});
+$('rwSum').addEventListener('click',e=>{if(!e.target.closest('#rwClaimAll'))return;const u=rwUncl(),n=u.length;RWPOPL=u.filter(r=>r.k===RTAB).map(r=>r.k+':'+r.id);rwClaim(u.map(r=>r.k+':'+r.id));try{rwDot(ptsCalc().lv);navigator.vibrate&&navigator.vibrate([15,40,15])}catch(err){}rewDraw(null,false);rwBurst();toast(n+' reward'+(n>1?'s':'')+' claimed')});
+var RWPOPL=null;
+function rwBurst(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;const el=document.createElement('div');el.className='rwcf';el.setAttribute('aria-hidden','true');
+  el.innerHTML=Array.from({length:46},(_,k)=>'<i class="cf" style="left:'+(k*2.2+Math.random()*2).toFixed(1)+'%;background:'+cfCol(k)+';animation-delay:'+(Math.random()*.5).toFixed(2)+'s"></i>').join('');
+  $('rw').appendChild(el);setTimeout(()=>el.remove(),3200)}
 $('rwTabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(b)rewDraw(b.dataset.rt)});
 $('rwB').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){rewDraw(g.dataset.go);$('rwS').scrollTop=0}});
 $('rwB').addEventListener('click',e=>{if(e.target.closest('#rwShare')){rewClose();setTimeout(()=>{const s=document.querySelector('[data-share]');if(s)s.click()},150);return}const b=e.target.closest('[data-rw]');if(b){const[k,id]=b.dataset.rw.split(':');rewUse(k,id)}});
@@ -5652,7 +5690,12 @@ function sunOpen(){openS(sunHTML());const sh=$('sheet'),sl=sh.querySelector('#su
     const hd=sh.querySelector('.sunh');hd.querySelector('b').textContent=SKYN[S.ph]+' (preview)';hd.querySelector('.sico').style.background=SKYG[S.ph];hd.querySelector('.sico').innerHTML=svgI(sunIco(S.ph));sh.querySelector('#sunNx').textContent='Previewing the map at '+sunFmt(sunNow())};
   sh.querySelector('#sunLive').onclick=()=>{SUN.over=null;sunApply();sunOpen()};
   sh.querySelector('#sunOn').onchange=e=>{ST.sun=e.target.checked;stSave();$('stSun').checked=ST.sun;sunApply()}}
-$('sunBtn').addEventListener('click',sunOpen);
+function skyMenu(force){const m=$('skyM'),btn=$('sunBtn'),open=force!=null?force:m.hidden;
+  if(open){const r=btn.getBoundingClientRect(),p=$('mapV').getBoundingClientRect();m.style.top=Math.max(8,r.top-p.top-6)+'px';m.style.right=(p.right-r.left+8)+'px'}
+  m.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false')}
+$('sunBtn').addEventListener('click',e=>{e.stopPropagation();skyMenu()});
+$('skyS').addEventListener('click',()=>{skyMenu(false);sunOpen()});
+document.addEventListener('click',e=>{if(!$('skyM').hidden&&!e.target.closest('#skyM'))skyMenu(false)});
 $('sunChip').addEventListener('click',()=>{SUN.over=null;sunApply();toast('Back to the real time')});   // a preview stays until you tap this, or the app is reopened
 setInterval(()=>{if(SUN.over==null)sunApply()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SUN.over==null)sunApply()});
@@ -5719,7 +5762,7 @@ function skyPrev(id){const rain=id==='rain'||id==='monsoon'||id==='living',dk=id
 // Karnataka cut out as a floating slab, from a real elevation model (terrain.png, about 900 m cells), with the rivers drawn on it. It is
 // drawn with WebGL and no libraries, lit by the real sun for the chosen time of day with cast shadows and shaded valleys, with your
 // visited taluks painted on it. Works offline.
-const M3={on:false,gl:null,P:null,W:null,yaw:0,pitch:.6,dist:1130,ex:11,exA:11,tiltY:0,tiltP:0,tY:0,tP:0,tiltOn:false,pin:null,dirty:false,ptrs:new Map(),peaks:[],busy:false,sway:false,t0:0,shDirty:false,shAt:0,tex:{},GX:200,GY:300,rivL:[]};
+const M3={ftN:0,ftS:0,ftT:0,on:false,gl:null,P:null,W:null,yaw:0,pitch:.6,dist:1130,ex:11,exA:11,tiltY:0,tiltP:0,tY:0,tP:0,tiltOn:false,pin:null,dirty:false,ptrs:new Map(),peaks:[],busy:false,sway:false,t0:0,shDirty:false,shAt:0,tex:{},GX:200,GY:300,rivL:[]};
 const M3_LON=[74,78.7],M3_LAT=[11.5,18.5],M3_CL=76.35,M3_CT=15.0,M3_KX=107.5,M3_KY=110.6,M3_SX=200,M3_SY=300;
 function sunDir(ms,la,lo){const d=sDays(ms),s=sSolar(d),H=SR*(280.16+360.9856235*d)+SR*lo-s.ra,phi=SR*la,
     alt=Math.asin(Math.sin(phi)*Math.sin(s.dec)+Math.cos(phi)*Math.cos(s.dec)*Math.cos(H)),az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(phi)-Math.tan(s.dec)*Math.cos(phi));
@@ -5774,8 +5817,8 @@ function m3Look(e,c,u){let z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]],l=Math.hypot(...z);
   const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]],o=new Float32Array(16);
   o[0]=x[0];o[1]=y[0];o[2]=z[0];o[4]=x[1];o[5]=y[1];o[6]=z[1];o[8]=x[2];o[9]=y[2];o[10]=z[2];o[12]=-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]);o[13]=-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]);o[14]=-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]);o[15]=1;return o}
 const m3Base=()=>-(2.5+M3.exA*.45);
-function m3Cam(yaw,pitch){const cv=M3.cv,asp=cv.width/Math.max(1,cv.height),cp=Math.cos(pitch),ty=M3.exA*.2,
-    e=[Math.sin(yaw)*cp*M3.dist,Math.sin(pitch)*M3.dist+ty,Math.cos(yaw)*cp*M3.dist];M3.eye=e;M3.tgt=[0,ty,0];M3.asp=asp;
+function m3Cam(yaw,pitch){const cv=M3.cv,asp=cv.width/Math.max(1,cv.height),cp=Math.cos(pitch),ty=M3.exA*.2,tx=M3.cx||0,tz=M3.cz||0,
+    e=[tx+Math.sin(yaw)*cp*M3.dist,Math.sin(pitch)*M3.dist+ty,tz+Math.cos(yaw)*cp*M3.dist];M3.eye=e;M3.tgt=[tx,ty,tz];M3.asp=asp;
   return m3Mul(m3Persp(.9,asp,8,4000),m3Look(e,M3.tgt,[0,1,0]))}
 function m3Prog(gl,vs,fs,attrs){const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o},p=gl.createProgram();
   gl.attachShader(p,mk(gl.VERTEX_SHADER,vs));gl.attachShader(p,mk(gl.FRAGMENT_SHADER,fs));attrs.forEach((n,i)=>gl.bindAttribLocation(p,i,n));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error('link');return p}
@@ -5821,10 +5864,11 @@ function m3Light(){const lc=sunLoc(),ms=sunNow(),S=sunPhase(ms,lc.la,lc.lo),d=su
   M3.sc=sc.map(v=>v*Math.max(k,.62)*.95);M3.am=am;M3.fog=fog;M3.S=S;M3.shDirty=true;
   $('m3W').style.background=SKYG[p];$('m3N').textContent=SKYN[p]+' · '+sunFmt(ms)+(SUN.over!=null?' (preview)':'');
   const mins=SUN.over!=null?SUN.over:Math.round((ms-istStart(ms))/6e4);$('m3S').value=mins;$('m3T').textContent=sunFmt(istStart(ms)+mins*6e4);$('m3Live').disabled=SUN.over==null}
-function m3Size(){const cv=M3.cv,w=$('m3W'),dpr=Math.min(2,window.devicePixelRatio||1),W=Math.max(2,Math.round(w.clientWidth*dpr)),H=Math.max(2,Math.round(w.clientHeight*dpr));
+function m3Size(){const cv=M3.cv,w=$('m3W'),dpr=Math.min(M3.ql==='smooth'?1.5:2,window.devicePixelRatio||1),W=Math.max(2,Math.round(w.clientWidth*dpr)),H=Math.max(2,Math.round(w.clientHeight*dpr));
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;M3.lb.width=W;M3.lb.height=H;if(M3.gl)M3.gl.viewport(0,0,W,H)}}
 function m3Bind(gl,buf,spec,stride){gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(const[loc,sz,off]of spec){gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,sz,gl.FLOAT,false,stride,off*4)}}
-function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl;let anim=false;
+function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl;
+  if(M3.ql==='detail'&&M3.qAuto&&M3.ftN<40){const t=performance.now();if(M3.ftT){M3.ftN++;if(M3.ftN>6)M3.ftS+=t-M3.ftT}M3.ftT=t;if(M3.ftN===40&&M3.ftS/34>45)setTimeout(()=>m3SetQ('smooth',true),0)}let anim=false;
   if(Math.abs(M3.exA-M3.ex)>.02){M3.exA+=(M3.ex-M3.exA)*.13;anim=true}else M3.exA=M3.ex;
   if(Math.abs(M3.tY-M3.tiltY)>.002||Math.abs(M3.tP-M3.tiltP)>.002){M3.tiltY+=(M3.tY-M3.tiltY)*.18;M3.tiltP+=(M3.tP-M3.tiltP)*.18;anim=true}
   if(M3.shDirty){if(performance.now()-M3.shAt>110)m3Shadow();else setTimeout(m3Kick,120)}
@@ -5856,14 +5900,23 @@ function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl;let anim=f
   if(M3.pin){const q=M3.pin,a=pr(q.x,q.y/1000*EX,q.z),b=pr(q.x,q.y/1000*EX+14+EX*.3,q.z);if(a&&b){c.strokeStyle='#fff';c.lineWidth=1.6*dpr;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.fillStyle='#ef4444';c.strokeStyle='#fff';c.lineWidth=2*dpr;c.beginPath();c.arc(b[0],b[1],5*dpr,0,7);c.fill();c.stroke()}}
   if(swaying||M3.shDirty||anim)m3Kick()}
 const m3Kick=()=>{if(M3.q)return;M3.q=true;requestAnimationFrame(t=>{M3.q=false;m3Draw(t)})};   // at most one draw queued per frame
+// Smooth uses a lighter mesh and fewer pixels, Detailed a finer mesh where 32-bit indices exist. The first run picks one from the phone, and
+// switches to Smooth by itself if the first frames are slow. Your own choice is remembered.
+function m3QDef(){let q=null;try{q=localStorage.getItem('explored-ka-3dq')}catch(e){}M3.qAuto=!(q==='smooth'||q==='detail');if(!M3.qAuto)return q;return((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3)?'smooth':'detail'}
+function m3Dims(E){if(M3.ql==='detail'&&M3.u32&&E.step<.05){M3.GX=330;M3.GY=490}else{M3.GX=200;M3.GY=300}}
+function m3MeshGL(gl,E){const me=m3Mesh(E,M3.GX,M3.GY);if(M3.vbT)gl.deleteBuffer(M3.vbT);if(M3.ibT)gl.deleteBuffer(M3.ibT);
+  M3.vbT=M3.mkb(gl.ARRAY_BUFFER,me.vb);M3.ibT=M3.mkb(gl.ELEMENT_ARRAY_BUFFER,me.ib);M3.nT=me.ib.length;M3.big=me.big}
+async function m3SetQ(q,auto){if(M3.ql===q||!M3.gl)return;M3.ql=q;if(!auto){M3.qAuto=false;try{localStorage.setItem('explored-ka-3dq',q)}catch(e){}}
+  $('m3Ld').hidden=false;await new Promise(r=>setTimeout(r,60));try{m3Dims(M3.E);m3MeshGL(M3.gl,M3.E);M3.cv.width=1;m3Size();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height)}catch(e){}
+  $('m3Ld').hidden=true;$('m3Q').textContent=q==='smooth'?'Smooth':'Detailed';M3.shDirty=true;m3Kick();toast(auto?'Switched to Smooth 3D to keep it fluid. You can change it at the top right.':(q==='smooth'?'Smooth 3D: lighter and faster':'Detailed 3D: finer hills'))}
+$('m3Q').addEventListener('click',()=>m3SetQ(M3.ql==='smooth'?'detail':'smooth'));
 async function m3Init(){
   const E=await m3Terrain();if(!E||!E.z)throw new Error('no elevation');
-  const cv=M3.cv=$('m3c');M3.lb=$('m3l');
+  const cv=M3.cv=$('m3c');M3.lb=$('m3l');M3.ql=m3QDef();$('m3Q').textContent=M3.ql==='smooth'?'Smooth':'Detailed';
   const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false})||cv.getContext('experimental-webgl');if(!gl)throw new Error('no webgl');
-  if(gl.getExtension('OES_element_index_uint')&&E.step<.05){M3.GX=330;M3.GY=490}   // a finer mesh where 32-bit indices are available
+  M3.u32=!!gl.getExtension('OES_element_index_uint');m3Dims(E);
   M3.P=m3Prog(gl,M3_VS,M3_FS,['aP','aS','aUV']);M3.Q=m3Prog(gl,M3_QV,M3_QF,['aQ']);M3.uQ={uM:gl.getUniformLocation(M3.Q,'uM'),uY:gl.getUniformLocation(M3.Q,'uY')};M3.qb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,M3.qb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-340,-470,340,-470,-340,470,340,470]),gl.STATIC_DRAW);M3.W=m3Prog(gl,M3_WV,M3_WF,['aW','aT','aNm']);
-  const me=m3Mesh(E,M3.GX,M3.GY),wl=m3Walls(E),mkb=(t,d)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b};
-  M3.vbT=mkb(gl.ARRAY_BUFFER,me.vb);M3.ibT=mkb(gl.ELEMENT_ARRAY_BUFFER,me.ib);M3.nT=me.ib.length;M3.big=me.big;
+  const wl=m3Walls(E),mkb=(t,d)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b};M3.mkb=mkb;m3MeshGL(gl,E);
   M3.vbW=mkb(gl.ARRAY_BUFFER,wl.vb);M3.ibW=mkb(gl.ELEMENT_ARRAY_BUFFER,wl.ib);M3.nW=wl.ib.length;
   m3Grid(E);gl.activeTexture(gl.TEXTURE2);M3.tex.sh=m3Tex(gl,null,M3_SX,M3_SY);
   const loc=(P,names)=>{const o={};for(const n of names)o[n]=gl.getUniformLocation(P,n);return o};
@@ -5873,13 +5926,15 @@ async function m3Init(){
   try{M3.riv=await getJSON('rivers.json');M3.rivL=m3RiverLabels(E,M3.riv)}catch(e){M3.riv=[]}
   M3.peaks=m3Peaks(E)}
 function m3Textures(){const gl=M3.gl,p=m3Paint();gl.activeTexture(gl.TEXTURE0);if(M3.tex.ov)gl.deleteTexture(M3.tex.ov);M3.tex.ov=m3Tex(gl,p.ov);gl.activeTexture(gl.TEXTURE1);if(M3.tex.mk)gl.deleteTexture(M3.tex.mk);M3.tex.mk=m3Tex(gl,p.mk)}
-async function m3Open(){if(M3.busy)return;if(!D.length){toast('The map is still loading');return}M3.busy=true;
-  try{$('m3').hidden=false;if(!M3.on)navOpen('m3',()=>m3Close(true));M3.on=true;if(!M3.gl){$('m3N').textContent='Building the terrain…';await m3Init()}
-    M3.exA=Math.max(.4,M3.ex*.08);M3.pin=null;$('m3P').hidden=true;m3Size();m3Textures();m3Light();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height);M3.sway=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);M3.t0=performance.now();m3Kick()}
-  catch(e){M3.on=false;$('m3').hidden=true;try{navClose('m3',false)}catch(err){}toast('3D needs WebGL, which this browser does not offer')}
+async function m3Open(f){if(M3.busy)return;f=f&&f.lon!=null?f:null;if(!D.length){toast('The map is still loading');return}M3.busy=true;
+  try{$('m3').hidden=false;if(!M3.on)navOpen('m3',()=>m3Close(true));M3.on=true;M3.ftN=0;M3.ftS=0;M3.ftT=0;if(!M3.gl){$('m3Ld').hidden=false;await new Promise(r=>setTimeout(r,50));await m3Init()}
+    M3.exA=Math.max(.4,M3.ex*.08);M3.pin=null;$('m3P').hidden=true;M3.cx=M3.cz=0;M3.yaw=0;M3.pitch=.6;M3.dist=1130;
+    if(f){M3.cx=(f.lon-M3_CL)*M3_KX;M3.cz=-(f.lat-M3_CT)*M3_KY;M3.dist=330;M3.pitch=.5;const el=f.el||Math.round(m3H(M3.E,f.lon,f.lat));M3.pin={x:M3.cx,z:M3.cz,y:el};$('m3P').textContent=f.n+' · '+el.toLocaleString()+' m';$('m3P').hidden=false}
+    m3Size();m3Textures();m3Light();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height);M3.sway=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);M3.t0=performance.now();m3Kick();$('m3Ld').hidden=true}
+  catch(e){$('m3Ld').hidden=true;M3.on=false;$('m3').hidden=true;try{navClose('m3',false)}catch(err){}toast('3D needs WebGL, which this browser does not offer')}
   M3.busy=false}
 function m3Close(fp){if(!M3.on)return;if(M3.tiltOn&&M3.tiltOff)M3.tiltOff();navClose('m3',fp===true);M3.on=false;$('m3').hidden=true}
-$('m3Btn').addEventListener('click',m3Open);$('m3X').onclick=()=>m3Close();
+$('m3Btn').addEventListener('click',()=>{try{skyMenu(false)}catch(e){}});$('m3Btn').addEventListener('click',m3Open);$('m3X').onclick=()=>m3Close();
 $('m3Ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;M3.ex=+b.dataset.ex;$('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));M3.shDirty=true;m3Kick()});
 $('m3S').oninput=e=>{SUN.over=+e.target.value;sunApply();m3Light();m3Kick()};
 $('m3Live').onclick=()=>{SUN.over=null;sunApply();m3Light();m3Kick()};
@@ -5891,7 +5946,7 @@ $('m3Live').onclick=()=>{SUN.over=null;sunApply();m3Light();m3Kick()};
     M3.ptrs.set(e.pointerId,n);m3Kick()});
   const up=e=>{M3.ptrs.delete(e.pointerId)};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
   w.addEventListener('wheel',e=>{e.preventDefault();M3.sway=false;M3.dist=Math.max(160,Math.min(1700,M3.dist*Math.exp(e.deltaY*.0012)));m3Kick()},{passive:false});
-  w.addEventListener('dblclick',()=>{M3.yaw=0;M3.pitch=.6;M3.dist=1130;m3Kick()});
+  w.addEventListener('dblclick',()=>{M3.yaw=0;M3.pitch=.6;M3.dist=1130;M3.cx=M3.cz=0;m3Kick()});
   window.addEventListener('resize',()=>{if(M3.on)m3Kick()})}
 
 // tap the terrain to read its height: cast a ray from the camera and find where it meets the ground
@@ -5928,6 +5983,81 @@ function m3Tap(cx,cy){const p=m3Pick(cx,cy);if(!p){M3.pin=null;$('m3P').hidden=t
     tm=setTimeout(()=>{if(M3.tiltOn&&!got&&matchMedia('(pointer:coarse)').matches)toast('No motion sensor found on this device')},2500)};
   M3.tiltOff=off}
 try{tuDot()}catch(e){}
+
+// ---------- 21. main search ----------
+// One search for the whole app: tools and features, places (districts, taluks, wards, villages), tourist places, hills, rivers,
+// rewards and tutorials. Everything but the village index is already on the phone, so it works with no signal.
+const GSRK='explored-ka-gsrecent',GSR=[];
+const GS_TOOLS=[
+ ['Trip planner','Plan stops, days and distances','plan trip itinerary route journey',()=>kxOpen('tp')],
+ ['Trip wallet','Bookings, permits, emergency card','wallet bookings permits documents emergency ticket',()=>kxOpen('wl')],
+ ['Packing list','What to pack for a trip','pack packing list bag checklist',()=>kxOpen('pk')],
+ ['Printable route map','Print a route map','print route map paper pdf',()=>kxOpen('pm')],
+ ['Where am I','Your spot in words, and a rescue text','here location gps rescue sos lost',()=>kxOpen('he')],
+ ['Trail kit','Turn-back time, trail recording, tips','trail hiking trek turn back breadcrumbs',()=>kxOpen('tr')],
+ ['No signal check','What is saved offline, weak GPS','offline signal network saved weak gps',()=>kxOpen('of')],
+ ['Compass','Live compass','compass direction north heading',()=>kxOpen('co')],
+ ['Hills','Every named hill and trek, with elevation','hills peaks treks mountains height elevation',()=>kxOpen('hi')],
+ ['Explorer type','What kind of explorer you are','type personality explorer',()=>kxOpen('ty')],
+ ['Map match','Match places on the map','match game quiz map',()=>kxOpen('ma')],
+ ['Dialect atlas','Kannada dialects','speak dialect kannada language words',()=>kxOpen('di')],
+ ['Passport','Your district stamps','passport stamps districts',()=>ppOpen(0)],
+ ['Badges','Badges you can earn','badges achievements medals',()=>tab('badgeV')],
+ ['Rewards','Themes, cards, rings, titles and more','rewards unlock claim level themes',()=>rewOpen('road')],
+ ['Taste of Karnataka','Dishes to try','food taste dishes eat cuisine',()=>tab('foodV')],
+ ['Fog of war','Dark fog on the places you have not explored','fog war explored cover',()=>{tab('mapV');setFilter('FG')}],
+ ['3D terrain','A 3D relief of Karnataka','3d terrain relief elevation model rivers',()=>m3Open()],
+ ['Sun and moon','Sunrise, sunset, golden hour and moon phase','sun moon sunrise sunset golden hour daylight',()=>{tab('mapV');sunOpen()}],
+ ['Visited places','Your visits and journal','visited journal list history places',()=>tab('listV')],
+ ['Explore','Collections, places near you','explore collections near nearby list',()=>tab('exV')],
+ ['Weekly challenge','This week\'s map challenge','weekly challenge puzzle game',()=>gmGo({mode:'where',lvl:5,d:'',t:'',h:'',dif:1,week:gmWeekId()})],
+ ['Settings','Theme, layout, backups, place names','settings theme dark mode layout backup restore language',()=>$('setBtn').click()],
+ ['Your profile','Name, picture and your numbers','profile name picture avatar',()=>$('hdAv').click()],
+ ['User guide','How to use every feature, works with no signal','help guide manual how to docs',()=>gdOpen()],
+ ['Tutorials','Step by step walkthroughs','tutorials learn help walkthrough',()=>tuList()]];
+async function placeSearch(raw){const q=raw.toLowerCase();if(q.length<2)return[];
+  if(!VI){VIp??=Promise.all([getJSON('vindex.json'),getJSON('gindex.json')]).then(([d,g])=>{VI=d;d.forEach(x=>x[6]=x[0].toLowerCase());GI=g;g.forEach(x=>x[6]=x[0].toLowerCase())}).catch(()=>{VIp=null});await VIp}
+  const al=Object.entries(ALIAS).filter(([k])=>k.startsWith(q)||q.startsWith(k)).flatMap(([,v])=>v.map(x=>x.toLowerCase())),
+    m=x=>x.n.toLowerCase().includes(q)||(x.k&&x.k.includes(raw))||al.some(a=>x.n.toLowerCase()===a),lab=(x,t)=>(V[x.id]?'Visited · ':'')+t,r=[];
+  r.push(...D.filter(m).map(x=>({k:'d',x,lab:'District'})),...T.filter(m).map(x=>({k:'u',x,lab:lab(x,'Taluk, '+x.dt)})),...Wd.filter(m).map(x=>({k:'u',x,lab:lab(x,'Bengaluru ward')})));
+  if(VI){const hitV=x=>x[6].startsWith(q)||(x[5]&&x[5].startsWith(raw)),inV2=x=>x[6].includes(q)||(x[5]&&x[5].includes(raw)),st=VI.filter(hitV),inn=st.length<8?VI.filter(x=>!hitV(x)&&inV2(x)):[];
+    for(const x of[...st,...inn].slice(0,8))r.push({k:'v',x,lab:lab({id:x[4]},'Village, '+nm(byId[x[1]]))});
+    for(const x of(GI||[]).filter(x=>x[6].startsWith(q)||(x[5]&&x[5].startsWith(raw))).slice(0,3))r.push({k:'g',x,lab:'Gram panchayat, '+nm(byId[x[1]])})}
+  return r.slice(0,10)}
+let GSSEQ=0;
+async function gsRun(raw){const my=++GSSEQ,box=$('gsB'),q=raw.trim().toLowerCase();
+  if(!q){const rc=(()=>{try{return JSON.parse(localStorage.getItem(GSRK))||[]}catch(e){return[]}})();
+    box.innerHTML=(rc.length?'<h4 class="gsh">Recent</h4>'+rc.map(s=>'<button class="gsc" data-q="'+esc(s)+'">'+esc(s)+'</button>').join(''):'')+'<h4 class="gsh">Try</h4>'+['Mullayanagiri','Hampi','Jog Falls','Trip wallet','Gold ring','Cauvery','sunset','Bengaluru'].map(s=>'<button class="gsc" data-q="'+s+'">'+s+'</button>').join('')+'<p class="gsn">Search for a village, taluk or district, a tourist place, a hill or trek, a river, a reward, a tutorial, or any tool in the app.</p>';return}
+  const tk=q.split(/\s+/).filter(Boolean),hit=s=>tk.every(t=>s.toLowerCase().includes(t)),starts=s=>s.toLowerCase().startsWith(q),G=[];GSR.length=0;
+  const tools=GS_TOOLS.filter(t=>hit(t[0]+' '+t[1]+' '+t[2])).sort((a,b)=>starts(b[0])-starts(a[0])).slice(0,5);
+  G.push(['Tools and features',tools.map(t=>({t:t[0],s:t[1],go:t[3]}))]);
+  const rw=rewList().filter(r=>hit(r.n+' '+(r.d||'')+' '+RW_KIND[r.k])).slice(0,4);
+  G.push(['Rewards',rw.map(r=>({t:r.n,s:RW_KIND[r.k]+' reward · level '+r.lv,go:()=>rewOpen(r.k)}))]);
+  const tu=(typeof TU!=='undefined'?TU:[]).filter(t=>hit(t.t+' '+t.d)).slice(0,3);
+  G.push(['Tutorials',tu.map(t=>({t:t.t,s:'Tutorial · '+t.d,go:()=>tuStart(t.id)}))]);
+  const tp=UNIQ.filter(p=>p.it.n.toLowerCase().includes(q)||(p.it.k&&p.it.k.includes(raw.trim()))).slice(0,6);
+  G.push(['Tourist places',tp.map(p=>({t:p.it.n,s:(COLS[p.k]&&COLS[p.k].title||'Tourist place')+(p.it.vn?' · '+p.it.vn:''),go:()=>goPlace(p.it)}))]);
+  try{await khlLoad();const hl=KHL.list.filter(x=>x.n.toLowerCase().includes(q)||(x.k&&x.k.includes(raw.trim()))).slice(0,5);
+    G.push(['Hills',hl.map(x=>({t:x.n,s:x.kind+(KHL.hh[x.n]?' · elevation '+KHL.hh[x.n].toLocaleString()+' m':''),go:()=>khlOpen({h:x,el:KHL.hh[x.n],km:null,b:null})}))])}catch(e){}
+  try{const rx=await loadRx();G.push(['Rivers',(rx||[]).filter(c=>c.n.toLowerCase().includes(q)||(c.kn&&c.kn.includes(raw.trim()))).slice(0,4).map(c=>({t:c.n+' river',s:'River explorer · '+(c.basin||'')+(c.km?' · '+c.km+' km':''),go:()=>{RXN=c.n;try{localStorage.setItem(RXK,c.n)}catch(e){}tab('mapV');setFilter('ER')}}))])}catch(e){}
+  if(my!==GSSEQ)return;
+  let pl=[];try{pl=await placeSearch(raw.trim())}catch(e){}
+  if(my!==GSSEQ)return;
+  G.push(['Places',pl.map(o=>({t:o.k==='v'||o.k==='g'?(LANG==='kn'&&o.x[5]?o.x[5]:o.x[0]):nm(o.x),s:o.lab,go:()=>{tab('mapV');placeGo(o)}}))]);
+  const ORD=['Tools and features','Hills','Tourist places','Places','Rivers','Rewards','Tutorials'];G.sort((a,b)=>ORD.indexOf(a[0])-ORD.indexOf(b[0]));
+  let n=0;const html=G.map(([t,rs])=>rs.length?'<h4 class="gsh">'+t+'</h4>'+rs.map(r=>{GSR[n]=r;return'<button class="gsr" data-n="'+(n++)+'"><b>'+esc(r.t)+'</b><small>'+esc(r.s)+'</small></button>'}).join(''):'').join('');
+  box.innerHTML=html||'<p class="gsn">Nothing found for “'+esc(raw.trim())+'”. Try a place, a hill, a tool or a reward.</p>'}
+function gsOpen(){if($('gs').hidden)navOpen('gs',()=>gsClose(true));$('gs').hidden=false;$('gsQ').value='';gsRun('');setTimeout(()=>{try{$('gsQ').focus()}catch(e){}},80)}
+function gsClose(fp){if($('gs').hidden)return;navClose('gs',fp===true);$('gs').hidden=true;try{$('gsQ').blur()}catch(e){}}
+$('hdSearch').addEventListener('click',gsOpen);$('gsX').onclick=()=>gsClose();
+{let t=0;$('gsQ').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>gsRun($('gsQ').value),140)})}
+$('gsB').addEventListener('click',e=>{const c=e.target.closest('[data-q]');if(c){$('gsQ').value=c.dataset.q;gsRun(c.dataset.q);return}
+  const b=e.target.closest('[data-n]');if(!b)return;const r=GSR[+b.dataset.n];if(!r)return;
+  const q=$('gsQ').value.trim();if(q)try{const rc=(JSON.parse(localStorage.getItem(GSRK))||[]).filter(s=>s!==q);rc.unshift(q);localStorage.setItem(GSRK,JSON.stringify(rc.slice(0,6)))}catch(err){}
+  gsClose();setTimeout(()=>{try{r.go()}catch(err){toast('Could not open that')}},80)});
+addEventListener('keydown',e=>{if((e.key==='/'&&!/input|textarea|select/i.test((e.target.tagName||'')))||((e.ctrlKey||e.metaKey)&&e.key==='k')){e.preventDefault();gsOpen()}else if(e.key==='Escape'&&!$('gs').hidden)gsClose()});
+// the offline pack downloads in the background once the app is idle, and not on data saver or a slow connection
+setTimeout(()=>{try{const c=navigator.connection;if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))return;const k=navigator.serviceWorker&&navigator.serviceWorker.controller;if(k)k.postMessage({type:'precache'})}catch(e){}},7000);
 }
 
 </script>
