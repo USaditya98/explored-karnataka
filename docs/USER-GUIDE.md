@@ -662,7 +662,7 @@ Settings shows whether the browser has marked the app's storage as protected, wh
 
 ## 20. Accuracy and limits
 
-- Boundaries: Government of India LGD and Bharat Maps (2023 data, districts renamed to 2025 names). Bengaluru wards use the 2022 map with 243 wards; the newer 369-ward map is not included yet.
+- Boundaries: Government of India LGD and Bharat Maps (2023 data, districts renamed to 2025 names). Bengaluru wards are the 369 final wards of the Greater Bengaluru Authority (five city corporations, notified November 2025), from OpenCity under CC0. If you had visited wards on the older 243-ward map, each moved to the new ward that holds its centre the first time you opened the updated app, and an old backup is converted the same way when you restore it.
 - Tourist places were located using OpenStreetMap and some pins are approximate. Descriptions, district profiles and best-season notes were compiled for this app. Please report mistakes.
 - Trip distances use 1.35 times the straight line; times are estimates. They are not turn-by-turn directions.
 - Sunrise and sunset are calculated on the phone and are good to a few minutes.

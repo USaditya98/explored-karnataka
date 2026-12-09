@@ -112,13 +112,15 @@ saved copy, change the cache names at the top of `sw.js` (`ka-shell-v3`, `ka-dat
 | `badgedata.json` | What the river, peak and history badges count: villages on river banks, villages near the five highest peaks, and the tourist places each era page lists |
 | `eras.json` | 27 history periods: approximate district shading, capitals, sites, trade routes |
 | `base.json`, `rivers.json`, `forests.json`, `protected.json`, `mountains.json`, `roads.json` | base map layers |
-| `taluk_detail.json`, `ward_full.json` | detailed boundaries for the coordinates export |
+| `taluk_detail.json`, `ward_full.json` | detailed boundaries for the coordinates export (369 Greater Bengaluru wards) |
+| `ward_migrate.json` | Old BBMP ward id (w1 to w243) to the new ward id (w1001 and up). Used once, to move visits, photos, collection items and old backups to the 369-ward map |
 
 ## Data sources and credits
 
 - Boundaries: Government of India LGD / Bharat Maps (2023 data, districts renamed to 2025 names), shared openly by
-  ramSeraph and DataMeet. Bengaluru wards: BBMP 2022 map with 243 wards (the 369-ward map of November 2025 is not
-  included yet). Population: 2011 census, where it matches the village.
+  ramSeraph and DataMeet. Bengaluru wards: the 369 final wards of the Greater Bengaluru Authority (five city corporations,
+  notified November 2025), from OpenCity under CC0 (CC0 1.0), via bharatlas. Visits saved against the older 243 BBMP wards move to the
+  new ward that holds the old ward's centre (see `ward_migrate.json`). Population: 2011 census, where it matches the village.
 - Roads: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), simplified for this app.
 - Dams and waterfalls on the river explorer: OpenStreetMap contributors (ODbL), queried in December 2026 and filtered to named features near the rivers.
 - Terrain heights: Open-Meteo elevation service (SRTM-based), sampled on a 0.1 degree grid. Peak heights are rounded published figures.
