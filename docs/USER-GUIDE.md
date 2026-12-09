@@ -378,7 +378,7 @@ There are twelve ranks: Newcomer (level 1), Wanderer (100 points), Trailfinder (
 
 ### Rewards
 
-When you unlock something new, a red dot appears on the **Rewards** tab and the new items carry a **New** chip. Both go away once you have opened the Rewards list.
+**Red dots** tell you something is waiting. A red dot appears on the **Rewards** tab, on your level card on Home and on the Rewards row until you have claimed what you unlocked. Inside Rewards, new items have a **Tap to claim** chip and a dot on their tab; tap one to claim and use it, or press **Claim all** at the top. A red dot also shows next to **Tutorials** (in Settings and in the Explore list, and beside each tutorial you have not finished) until all of them are done, and next to **Today's challenge** until you have played it.
 
 **Rewards** (a row on Home, a tile in the Full layout, and the **See all rewards** button in the points sheet) opens on a **Roadmap**: a ring that fills as you climb, the next reward, and every level with what it unlocks. Tap a reward name on the roadmap to jump to its list. The tabs along the top (Themes, Cards, Frames, Stamps, Fog, Rings, Titles, Confetti and Weather) hold the rewards themselves. Tap an unlocked reward to use it. A locked one shows a bar with how many points you still need, and shakes if you tap it.
 
@@ -523,7 +523,7 @@ A big arrow points at the nearest unexplored place using your phone's compass an
 
 ### Hills
 
-Lists known hills, peaks, treks and hill stations within 120 km (about 80 are in the app), with distance and direction. Each has an arrow that turns as you turn the phone, and the hill you are facing is highlighted and named. It has no heights and cannot tell whether a hill is hidden behind another, so it gives direction, not an identification of a view. Works with no signal.
+Lists known hills, peaks, treks and hill stations within 120 km (about 80 are in the app), with distance and direction. Each has an arrow that turns as you turn the phone, and the hill you are facing is highlighted and named. Each hill shows its **height** in metres, taken as the highest point found around it from an elevation model (about 90 m resolution), so it can read a little under the published figure. It cannot tell whether a hill is hidden behind another, so it gives direction and height, not an identification of a view. Works with no signal.
 
 ### Type: explorer type
 

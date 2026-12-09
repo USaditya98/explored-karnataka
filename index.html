@@ -869,6 +869,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .khhero{text-align:left}.khhero small{display:block;opacity:.85;font-size:12.5px;letter-spacing:.04em}.khhero .khpl{display:block;font:800 22px Outfit,Inter,sans-serif!important;margin:4px 0 2px!important;color:#fff!important;line-height:1.2}.khhero span{display:block;font-size:14px;opacity:.95}.khhero code{display:block;margin:10px 0 2px;font:600 15px ui-monospace,Menlo,Consolas,monospace;color:var(--gl)}
 .khcall{display:grid;place-items:center;text-decoration:none;min-height:44px;border-radius:12px;font-weight:700}#khMsg{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
 .khlf{font-size:15px;line-height:1.4}.khlf b{color:var(--act)}
+.khh{margin-left:auto;flex:none;padding-left:8px;white-space:nowrap;font:700 14px Outfit,Inter,sans-serif;color:var(--vi);font-variant-numeric:tabular-nums}
 .khl li{display:flex;align-items:center;gap:12px;padding:10px 6px;border-radius:12px;transition:background .2s}.khl li.on{background:var(--aci)}.khl li.on .khla{fill:var(--kxa)}
 .khla{flex:none;width:34px;height:34px;fill:var(--ink);transition:transform .28s linear,fill .2s}.khl b{display:block;font:700 15px Outfit,Inter,sans-serif}.khl small{display:block;color:var(--mute);font-size:12.5px;font-weight:400;margin-top:1px}
 .trchip{position:fixed;left:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:37;border:0;border-radius:99px;padding:9px 14px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font:700 12.5px Inter,sans-serif;box-shadow:0 6px 18px color-mix(in srgb,var(--g1) 45%,transparent);cursor:pointer}.trchip[hidden]{display:none}
@@ -978,6 +979,12 @@ nav button{touch-action:manipulation}
 .m3r button,.m3k{border:0;background:none;color:#fff;font:600 13px Inter,sans-serif;padding:8px 14px;border-radius:12px;cursor:pointer;min-height:36px}.m3r button.on{background:rgba(255,255,255,.22)}.m3k:disabled{opacity:.45}
 .m3t{width:min(420px,100%);padding:6px 10px}.m3t span{flex:none;min-width:62px;font:600 13px Inter,sans-serif;font-variant-numeric:tabular-nums}.m3t input{flex:1;min-width:0;accent-color:#fff}
 #m3Btn svg{width:24px;height:24px}
+/* red dots: something is waiting for you */
+.rdt{display:inline-block;width:9px;height:9px;margin-left:7px;border-radius:50%;background:#e5484d;vertical-align:middle;animation:rdp 2.4s ease-in-out infinite}
+@keyframes rdp{50%{box-shadow:0 0 0 4px rgba(229,72,77,.22)}}
+.hlv{position:relative}.hlv.nw::after{content:"";position:absolute;top:10px;right:10px;width:11px;height:11px;border-radius:50%;background:#e5484d;border:2px solid #fff}
+.rwst.cl{background:#e5484d;color:#fff}.rwca{width:100%;margin:10px 0 0}
+@media(prefers-reduced-motion:reduce){.rdt{animation:none}}
 /* weather over the map: mist, haze and rain */
 #skyfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;--mc:196,212,224;--hz:255,236,200;--oc:92,106,126}
 #skyfx[data-ph=morning]{--mc:200,216,224;--hz:255,226,170}#skyfx[data-ph=golden]{--mc:255,232,200;--hz:255,170,90}#skyfx[data-ph=dawn]{--mc:236,200,214;--hz:255,170,170}#skyfx[data-ph=dusk]{--mc:226,200,240;--hz:190,110,200}#skyfx[data-ph=night]{--mc:150,170,215;--hz:70,90,160;--oc:20,30,56}
@@ -2561,7 +2568,7 @@ function gmMenu(){
   const c=GC,opt=(a,v,all)=>`<option value="">${all}</option>`+a.map(([val,t])=>`<option value="${esc(val)}"${val===v?' selected':''}>${esc(t)}</option>`).join('');
   $('gmMode').querySelectorAll('[data-gm]').forEach(b=>b.classList.toggle('on',b.dataset.gm===c.mode));
   const td=gmDay(Date.now()),dd=GM.daily&&GM.daily.d===td?GM.daily:null,lv=gmDailyLvl(),st=GM.lastDay===td||GM.lastDay===gmDay(Date.now()-864e5)?GM.streak||0:0;
-  $('gmDay').innerHTML=`<div class="gmd"><div><b>Today's challenge</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}${st?` · ${st}-day streak`:''}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi" id="gmDayGo">Play</button>'}</div>`;
+  $('gmDay').innerHTML=`<div class="gmd"><div><b>Today's challenge${dd?'':'<i class="rdt" aria-label="Not played today"></i>'}</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}${st?` · ${st}-day streak`:''}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi" id="gmDayGo">Play</button>'}</div>`;
   if(GM.save&&GM.save.mode==='jig')$('gmDay').insertAdjacentHTML('afterbegin',`<div class="gmd"><div><b>Continue your puzzle</b><small>${esc(GM.save.title)} · ${GDIF[GM.save.dif][0]} · ${GM.save.placed.length} of ${GM.save.n} placed</small></div><button class="btn vi" id="gmCont">Continue</button></div>`);
   $('gmDay').insertAdjacentHTML('beforeend',gmWeekCard());
   const verb={jig:'Put together',quiz:'Name',find:'Find',where:'',river:''}[c.mode];
@@ -3070,7 +3077,7 @@ function homeDraw(){const el=$('homeV');if(!el||!D.length||!T.length)return;
     <button class="hstreak ${st?'on':''}" data-h="daily">${HFLAME}<span>${st?st+'-day streak':'Start a streak'}</span></button></div>${lvStrip()}</div>
   ${gsCard()}
   ${instCard()}
-  <div class="hw hslim"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>
+  <div class="hw hslim"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge${dd?'':'<i class="rdt" aria-label="Not played today"></i>'}</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>
   <div class="hw"><div class="hlab">Nearest place you have not been to</div>${near?`<div class="hrow"><div class="hm"><b>${esc(exName(near.p.it))}</b><small>${esc(placeWhere(near.p.it))} · ${near.km<10?near.km.toFixed(1):Math.round(near.km)} km from ${esc(near.from)}</small></div><button class="btn vi sm" data-h="place">See place</button></div><div class="hlinks"><button data-h="near">More near me</button></div>`:'<p class="muted">You have been to every place on the list. Wow.</p>'}</div>
   <div class="htiles"><button class="hw tile wide" data-h="kxp"><b class="kxs">Trip planner</b><span>Pick places, get a route split into days with honest estimates</span></button><button class="hw tile wide" data-h="kxo"><b class="kxs">No signal or weak GPS</b><span>Check what is saved offline, and set your position by hand</span></button><button class="hw tile wide" data-h="kxw"><b class="kxs">Trip wallet</b><span>Bookings, permits, host numbers and an emergency card, all usable with no signal</span></button><button class="hw tile wide" data-h="kxr"><b class="kxs">Hiker's trail kit</b><span>Turn-back timer, a way back along your path, checklist and offline tips</span></button><button class="hw tile wide" data-h="kxh"><b class="kxs">Where am I</b><span>Your spot in words, and a rescue message that works with no signal</span></button><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass &amp; hills</b><span>Next place, and hills near you</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile wide" data-h="rewards"><b class="kxs">Rewards</b><span>Themes, stamp inks, card frames and fog looks you unlock as you level up</span></button><button class="hw tile wide" data-h="settings"><b class="kxs">Settings</b><span>Theme, layout, backups, place names and help</span></button><button class="hw tile wide" data-h="tutorials"><b class="kxs">Tutorials</b><span>Step-by-step walkthroughs of every feature</span></button><button class="hw tile wide" data-h="guide"><b class="kxs">User guide</b><span>How to use every feature, with screenshots</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
   HOME_NEAR=near;if(layNow()==='min'){const ht=el.querySelector('.htiles');if(ht)ht.outerHTML=homeMin(bo,B.length,wk)}
@@ -3413,7 +3420,7 @@ async function kxCopyText(t){try{await navigator.clipboard.writeText(t);toast('M
 
 // ----- 6. hills near you: which way the known hills and treks lie, and which one you are facing -----
 const KHL={list:null,key:'',rows:[]};
-async function khlLoad(){if(KHL.list)return KHL.list;const out=[];
+async function khlLoad(){if(KHL.list)return KHL.list;try{KHL.hh=await getJSON('hillh.json')}catch(e){KHL.hh={}}const out=[];
   const add=(n,k,ll,d,s,kind,it)=>{if(!ll)return;if(out.some(o=>dkm(o.ll,ll)<3&&(o.n.toLowerCase().includes(n.toLowerCase().split(' ')[0])||n.toLowerCase().includes(o.n.toLowerCase().split(' ')[0]))))return;out.push({n,k,ll,d,s,kind,it})};
   try{const m=await getJSON('mountains.json');(m.p||[]).forEach(p=>add(p.n,p.k,p.l,'','','Peak',null))}catch(e){}
   for(const it of(COLS.peaks?COLS.peaks.items:[]))add(it.n,it.k,it.ll,it.d,it.s,'Hill or trek',it);
@@ -3425,7 +3432,7 @@ function khlPaint(){if(KXS.tab!=='hi'||!$('khlL'))return;
   if(!KHL.list){$('khlF').textContent='Loading hills…';return}
   const key=KC.pos[0].toFixed(3)+','+KC.pos[1].toFixed(3);
   if(key!==KHL.key){KHL.key=key;KHL.rows=khlRows();
-    $('khlL').innerHTML=KHL.rows.length?KHL.rows.map((r,i)=>`<li data-i="${i}"><svg viewBox="-12 -12 24 24" class="khla" aria-hidden="true"><path d="M0-10 L7 7 L0 3 L-7 7Z"/></svg><div><b>${esc(LANG==='kn'&&r.h.k?r.h.k:r.h.n)}</b><small>${kxDist(r.km)} ${DIR8[Math.round(r.b/45)%8]} · ${r.h.kind}${r.h.s?' · '+esc(r.h.s):''}</small></div></li>`).join(''):'<li>No known hills within 120 km of here.<small></small></li>'}
+    $('khlL').innerHTML=KHL.rows.length?KHL.rows.map((r,i)=>`<li data-i="${i}"><svg viewBox="-12 -12 24 24" class="khla" aria-hidden="true"><path d="M0-10 L7 7 L0 3 L-7 7Z"/></svg><div><b>${esc(LANG==='kn'&&r.h.k?r.h.k:r.h.n)}</b><small>${kxDist(r.km)} ${DIR8[Math.round(r.b/45)%8]} · ${r.h.kind}${r.h.s?' · '+esc(r.h.s):''}</small></div>${KHL.hh&&KHL.hh[r.h.n]?'<span class="khh">'+KHL.hh[r.h.n].toLocaleString()+' m</span>':''}</li>`).join(''):'<li>No known hills within 120 km of here.<small></small></li>'}
   const h=KC.head;
   $('khlL').querySelectorAll('li[data-i]').forEach(li=>{const r=KHL.rows[+li.dataset.i],a=li.querySelector('.khla'),rel=h==null?r.b:(r.b-h+360)%360;a.dataset.r=String(kxSpin(+(a.dataset.r||0),rel));a.style.transform=`rotate(${a.dataset.r}deg)`;li.classList.toggle('on',h!=null&&(rel<12||rel>348))});
   let best=null,bs=1e9;if(h!=null)for(const r of KHL.rows){const d=Math.abs(((r.b-h+540)%360)-180);if(d<=14){const sc=d+r.km/40;if(sc<bs){bs=sc;best=r}}}
@@ -3433,7 +3440,7 @@ function khlPaint(){if(KXS.tab!=='hi'||!$('khlL'))return;
 async function kxDrawHills(){const B=$('kxB');
   if(!KC.run){B.innerHTML=`<div class="kxc"><b>Hills near you</b><p>Shows the known hills, peaks and treks around you, which way each lies and how far, and tells you which one you are facing. Hold the phone flat. It works with no signal once the app is open.</p><div class="kxrow"><button class="btn vi" id="khlGo">Start</button></div></div>`;$('khlGo').onclick=kxCmpStart;return}
   B.innerHTML=`<div class="kxc khlf"><span id="khlF">Finding you…</span></div><ul class="kxl khl" id="khlL"></ul>
-  <p class="kxfn">The app knows about 80 named hills and treks, not every hill. It has no heights and cannot tell whether a hill is hidden behind another, so use this for direction, not to name a view. Check trek permits and the weather before you go.</p><div class="kxrow"><button class="btn" id="khlStop">Stop</button></div>`;
+  <p class="kxfn">The app knows about 80 named hills and treks, not every hill. The height is the highest point found near each hill (from an elevation model, so it can read a little under the published figure). It cannot tell whether a hill is hidden behind another, so use this for direction, not to name a view. Check trek permits and the weather before you go.</p><div class="kxrow"><button class="btn" id="khlStop">Stop</button></div>`;
   $('khlStop').onclick=()=>{kxCmpStop();kxDrawHills()};KHL.key='';
   await khlLoad();khlPaint()}
 
@@ -3658,7 +3665,7 @@ async function ofSave(dns,needV,say){const urls=new Set();dns.forEach(d=>ofUrls(
   for(const d of dns)if(!OFF.includes(d))OFF.push(d);try{localStorage.setItem('explored-ka-offline',JSON.stringify(OFF))}catch(e){}
   try{await ensureVI()}catch(e){}}
 // what each feature needs saved, so the Offline tab can say what will work with no signal
-const OFGRP=[['Map and boundaries',['ka.json','base.json']],['Village search and names',['vindex.json','gindex.json']],['Hoblis',['hobli.json']],['Rivers, roads, forests and parks',['rivers.json','roads.json','forests.json','protected.json','mountains.json']],['River explorer',['riverdb.json','riverfeat.json','rivervil.json']],['History eras',['eras.json']],['Taste of Karnataka',['food.json']],['Terrain and Hills',['elevation.json','terrain.png']],['Badges',['badgedata.json']],['District and taluk facts',['districts.json','taluks.json']],['This user guide',['docs/index.html']]];
+const OFGRP=[['Map and boundaries',['ka.json','base.json']],['Village search and names',['vindex.json','gindex.json']],['Hoblis',['hobli.json']],['Rivers, roads, forests and parks',['rivers.json','roads.json','forests.json','protected.json','mountains.json']],['River explorer',['riverdb.json','riverfeat.json','rivervil.json']],['History eras',['eras.json']],['Taste of Karnataka',['food.json']],['Terrain and Hills',['elevation.json','terrain.png','hillh.json']],['Badges',['badgedata.json']],['District and taluk facts',['districts.json','taluks.json']],['This user guide',['docs/index.html']]];
 async function ofCore(){const out=[];for(const[t,fs]of OFGRP){let ok=true;for(const f of fs)if(!(await ofCached(f))){ok=false;break}out.push([t,ok])}return out}
 let OFSTOP=false;
 async function ofAll(say){OFSTOP=false;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -3845,7 +3852,7 @@ async function kxDrawPm(){const B=$('kxB'),plan=tpPlan();
 
 // ----- 12. settings and preferences inside backup files -----
 try{localStorage.removeItem('explored-ka-sync');localStorage.removeItem('explored-ka-gcid')}catch(e){}   // leftovers from the removed Google Drive auto-sync
-const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-pinthemes','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew','explored-ka-profile',SK];
+const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-pinthemes','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew','explored-ka-rwclaim','explored-ka-profile',SK];
 const PRP=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-start','explored-ka-sosnum','explored-ka-nick'];   // plain text, the rest is JSON
 const STSYNC=['proof','dbl','trips','fog','fogR','pin','bkAuto','bkRemind','bkEvery'];   // the settings that are about taste, not about this phone's backups
 function bkPrefs(){const p={};for(const k of PRK){let v=null;try{v=localStorage.getItem(k)}catch(e){}
@@ -3979,8 +3986,8 @@ async function wlEdit(id){const ex=WAL.items.find(x=>x.id===id);if(!ex&&WAL.item
 function homeMin(bo,nb,wk){const r=(h,t,d,v)=>`<button class="hrw" data-h="${h}"><span><b>${t}</b>${d?`<small>${d}</small>`:''}</span>${v?`<em>${v}</em>`:''}<i aria-hidden="true">›</i></button>`,g=(t,rows)=>`<div class="hgrp"><h3 class="hsec">${t}</h3>${rows.join('')}</div>`;
   return'<div class="hmin">'+g('Plan a trip',[r('kxp','Trip planner','Stops, days and distances'),r('kxw','Trip wallet','Bookings, permits, emergency card'),r('kxk','Packing list',''),r('kxn','Printable route map','')])
   +g('On the trail',[r('kxh','Where am I','Your spot in words, and a rescue text'),r('kxr','Trail kit','Turn-back time, trail recording, tips'),r('kxo','No signal check','What is saved offline, weak GPS'),r('kxc','Compass and hills','')])
-  +g('Your progress',[r('pp','Passport',"",Object.keys(ppData()).length+' / 31'),r('rewards','Rewards','Themes, stamps, card frames, fog',(()=>{const a=rewList(),l=ptsCalc().lv;return a.filter(x=>l>=x.lv).length+' / '+a.length})()),r('badges','Badges','',bo+' / '+nb),r('food','Taste of Karnataka','',fdStats().ate+' / '+(fdStats().tot||74)),r('fog','Fog of war','',(FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT))+'%'),r('week','Weekly challenge','',wk.plays?wk.best+' / 1000':'New')])
-  +g('More',[r('kxt','Explorer type','',kxTop()),r('kxm','Map match',''),r('kxd','Dialects',''),r('settings','Settings','Theme, layout, backups, place names'),r('tutorials','Tutorials','Step by step, point at the real buttons',(TUD.length)+' / '+TU.length),r('guide','User guide','How to use every feature, works with no signal')])+'</div>'}
+  +g('Your progress',[r('pp','Passport',"",Object.keys(ppData()).length+' / 31'),r('rewards','Rewards'+(rwUncl().length?'<i class="rdt" aria-label="New rewards to claim"></i>':''),'Themes, stamps, card frames, fog',(()=>{const a=rewList(),l=ptsCalc().lv;return a.filter(x=>l>=x.lv).length+' / '+a.length})()),r('badges','Badges','',bo+' / '+nb),r('food','Taste of Karnataka','',fdStats().ate+' / '+(fdStats().tot||74)),r('fog','Fog of war','',(FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT))+'%'),r('week','Weekly challenge','',wk.plays?wk.best+' / 1000':'New')])
+  +g('More',[r('kxt','Explorer type','',kxTop()),r('kxm','Map match',''),r('kxd','Dialects',''),r('settings','Settings','Theme, layout, backups, place names'),r('tutorials','Tutorials'+(tuLeft()?'<i class="rdt" aria-label="Tutorials not finished"></i>':''),'Step by step, point at the real buttons',(TUD.length)+' / '+TU.length),r('guide','User guide','How to use every feature, works with no signal')])+'</div>'}
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
 var DSORT='x';
@@ -5186,7 +5193,9 @@ stDraw();
 load();
 // ----- 16. tutorials: guided walkthroughs that highlight the real buttons, one for every feature (all offline) -----
 const TUK='explored-ka-tutorials';let TUD=[];try{TUD=JSON.parse(localStorage.getItem(TUK))||[]}catch(e){}
-const tuSave=()=>{try{localStorage.setItem(TUK,JSON.stringify(TUD))}catch(e){svFail()}lvSoon()};
+const tuSave=()=>{try{localStorage.setItem(TUK,JSON.stringify(TUD))}catch(e){svFail()}lvSoon();try{tuDot()}catch(e){}};
+const tuLeft=()=>Math.max(0,(typeof TU!=='undefined'?TU.length:0)-TUD.length);
+function tuDot(){const b=$('tuOpenS');if(b)b.innerHTML='Tutorials: learn each feature step by step'+(tuLeft()?'<i class="rdt" aria-label="Tutorials not finished"></i>':'')}
 let TUR=null,TUIGN=0;const tuWait=ms=>new Promise(r=>setTimeout(r,ms));
 function tuReset(keep){TUIGN=Date.now();try{if(keep!=='kx'&&!$('kx').hidden)kxClose()}catch(e){}try{if(!$('pp').hidden)ppClose()}catch(e){}try{if(!$('gm').hidden)gmClose()}catch(e){}try{if(!$('gd').hidden)gdClose()}catch(e){}try{if(!$('rw').hidden)rewClose()}catch(e){}try{if(!$('pf').hidden)pfClose()}catch(e){}try{if($('ov').classList.contains('open'))closeS()}catch(e){}$('lyr').classList.remove('open')}
 const tuNv=id=>()=>{tuReset();if(id==='game'){exShow('game');tab('exV');return}const b=document.querySelector('nav [data-tab="'+id+'"]');if(b)b.click();else tab(id)};
@@ -5266,7 +5275,7 @@ const TU=[
  [tuNv('homeV'),'.hlv','Rewards come with levels','Each level you reach unlocks something new. The card tells you what the next level unlocks.'],
  [()=>{tuReset();rewOpen('theme')},'#rwSum','Your progress','Your level and points, and the next reward with how many points you still need.'],
  [()=>{tuReset();rewOpen('road')},'#rwTabs','Lots to unlock','Roadmap shows every level. The other tabs hold Themes, share Cards and Frames, Stamps, Fog, picture Rings, profile Titles, Confetti and map Weather.'],
- [null,'#rwB','Locked and unlocked','Each reward shows its level and the points it needs. Tap an unlocked one to use it. Locked ones show a bar with the points to go.']]},
+ [null,'#rwB','Locked and unlocked','Each reward shows its level and the points it needs. Tap an unlocked one to use it. New ones have a red dot until you claim them. Locked ones show a bar with the points to go.']]},
 {id:'taste',g:'Explore and play',t:'Taste of Karnataka',d:'74 dishes, one stamp per district',s:[
  [tuNv('foodV'),'#foodV .fdh','Taste of Karnataka','Every district has its signature sweets, snacks, dishes and drinks.'],
  [null,'#foodV .pad','Tick what you have tried','Finish a district to earn a Taste stamp. Stamps also appear in the passport, and six food badges are waiting.']]},
@@ -5303,7 +5312,7 @@ const TU=[
  [null,'#ofAll','Save all villages','Saves every village boundary in Karnataka (about 41 MB, use wifi). It shows progress and you can stop and carry on later.']]},
 {id:'compass',g:'On the trail',t:'Compass and hills',d:'Point at places and peaks',s:[
  [tuKx('co'),'#kxRose, #kxB','Compass','An arrow points at the nearest place you have not been to, using your phone\'s compass. Hold the phone flat.'],
- [tuKx('hi'),'#kxB','Hills','Lists known hills, peaks and treks within 120 km, with an arrow that turns as you turn. It gives direction, not heights.']]},
+ [tuKx('hi'),'#kxB','Hills','Lists known hills, peaks and treks within 120 km, with an arrow that turns as you turn. It gives direction and height.']]},
 {id:'type',g:'More',t:'Explorer type and Match',d:'Your type, and compare with a friend',s:[
  [tuKx('ty'),'#kxB','Explorer type','The app reads which kinds of places you have explored and gives you a type, with a card you can share. It needs at least 3 places.'],
  [tuKx('ma'),'#kxNick','Match with a friend','Make a Share link holding only a tick list of your places and your first name. Open a friend\'s link to compare maps. Nothing is uploaded.']]},
@@ -5330,7 +5339,7 @@ const TU=[
 ];
 const TUHELP={tp:'plan',wl:'wallet',pk:'pack',pm:'print',he:'here',tr:'trail',of:'offline',co:'compass',hi:'compass',ty:'type',ma:'type',di:'speak'};
 function tuList(){const gs=[];TU.forEach(t=>{let g=gs.find(x=>x[0]===t.g);if(!g)gs.push(g=[t.g,[]]);g[1].push(t)});
-  openS(`<h3>Tutorials</h3><p class="muted">Short guided walkthroughs that point at the real buttons. They work with no internet. ${TUD.length} of ${TU.length} done.</p>`+gs.map(([g,ts])=>`<h4 class="tuh4">${esc(g)}</h4>`+ts.map(t=>`<button class="tur" data-tu="${t.id}"><span class="tuk2" aria-hidden="true">${ill(t.id,40)}${TUD.includes(t.id)?'<i class="tudn">✓</i>':''}</span><span><b>${esc(t.t)}</b><small>${esc(t.d)} · ${t.s.length} steps</small></span></button>`).join('')).join(''))}
+  openS(`<h3>Tutorials</h3><p class="muted">Short guided walkthroughs that point at the real buttons. They work with no internet. ${TUD.length} of ${TU.length} done.</p>`+gs.map(([g,ts])=>`<h4 class="tuh4">${esc(g)}</h4>`+ts.map(t=>`<button class="tur" data-tu="${t.id}"><span class="tuk2" aria-hidden="true">${ill(t.id,40)}${TUD.includes(t.id)?'<i class="tudn">✓</i>':''}</span><span><b>${esc(t.t)}${TUD.includes(t.id)?'':'<i class="rdt" aria-hidden="true"></i>'}</b><small>${esc(t.d)} · ${t.s.length} steps</small></span></button>`).join('')).join(''))}
 function tuStart(id){const t=TU.find(x=>x.id===id);if(!t)return;try{if($('ov').classList.contains('open'))closeS()}catch(e){}TUR={t,i:0};$('tu').hidden=false;tuShow()}
 async function tuShow(){const R=TUR;if(!R)return;const{t,i}=R,s=t.s[i],n=t.s.length,ring=$('tuRing'),card=$('tuCard');
   if(s[0]){TUIGN=Date.now();try{await s[0]()}catch(e){}TUIGN=Date.now()}
@@ -5365,7 +5374,14 @@ function thName(id){return (KT.T.find(t=>t.id===id)||{n:id}).n}
 var PCM=null,PCT=0;function ptsCalc(fresh){if(!fresh&&PCM&&Date.now()-PCT<600)return PCM;PCM=ptsCalc0();PCT=Date.now();try{rwDot(PCM.lv)}catch(e){}return PCM}
 // rewards you have unlocked but not looked at yet: a dot on the Rewards tab and a New chip in the list
 var RWSK='explored-ka-rwseen';function rwSeen(lv){if(!RWSK)return lv;let s=null;try{s=localStorage.getItem(RWSK)}catch(e){}if(s===null||isNaN(+s)){try{localStorage.setItem(RWSK,String(lv))}catch(e){}return lv}return +s}
-function rwDot(lv){const n=lv>rwSeen(lv)&&rewList().some(r=>r.lv>1&&r.lv>rwSeen(lv)&&r.lv<=lv);document.querySelectorAll('nav [data-tab=badgeV],.bklk [data-gl=rw]').forEach(b=>b.classList.toggle('nw',n))}
+// A reward you unlock stays "new" (red dot, New chip, a Claim button) until you claim it: tap it, or use Claim all.
+var RCK='explored-ka-rwclaim',RCS=null;
+function rwCl(){if(RCS)return RCS;let a=null;try{a=JSON.parse(localStorage.getItem(RCK))}catch(e){}
+  if(!Array.isArray(a)){const s=rwSeen(ptsCalc().lv);a=rewList().filter(r=>r.lv<=s).map(r=>r.k+':'+r.id);try{localStorage.setItem(RCK,JSON.stringify(a))}catch(e){}}   // anything you had already looked at counts as claimed
+  return RCS=new Set(a)}
+function rwUncl(lv){const L=lv==null?ptsCalc().lv:lv,c=rwCl();return rewList().filter(r=>r.lv>1&&r.lv<=L&&!c.has(r.k+':'+r.id))}
+function rwClaim(keys){const s=rwCl();let ch=false;for(const k of keys)if(!s.has(k)){s.add(k);ch=true}if(ch)try{localStorage.setItem(RCK,JSON.stringify([...s]))}catch(e){}return ch}
+function rwDot(lv){const n=rwUncl(lv).length>0;document.querySelectorAll('nav [data-tab=badgeV],.bklk [data-gl=rw],.hlv').forEach(b=>b.classList.toggle('nw',n))}
 function ptsCalc0(){
   let s;try{s=stats()}catch(e){s={vv:[],vw:[],vk:[],vt:new Set(),dists:new Set()}}
   let notes=0,photos=0;for(const k in V){const e=V[k];if(e&&e.note)notes++;if(e&&(e.ph||(e.g&&e.g.length)))photos++}
@@ -5388,7 +5404,7 @@ function ptsCalc0(){
   const nxt=LVL[lv]||null,base=LVL[lv-1][0];
   return{rows,total,lv,rank:LVL[lv-1][1],base,next:nxt?nxt[0]:null,nextRank:nxt?nxt[1]:'',pct:nxt?Math.min(100,(total-base)/(nxt[0]-base)*100):100}}
 function lvStrip(){try{rewFog()}catch(e){}const P=ptsCalc();
-  return`<button class="hlv${P.lv>=12?' hlvg':''}" data-h="points" aria-label="Level ${P.lv}, ${esc(P.rank)}, ${P.total} points. Open points and levels"><div class="hlvr">${emblem(P.lv,40)}<div class="hlvm"><div class="hlvh"><b>Level ${P.lv} · ${esc(P.rank)}</b><span>${P.total.toLocaleString()} pts</span></div><div class="pb"><i style="width:${P.pct.toFixed(1)}%"></i></div><small>${P.next!=null?(P.next-P.total).toLocaleString()+' pts to '+esc(P.nextRank)+' · unlocks '+esc(rewAtTxt(P.lv+1)):'Top level reached'}</small></div></div></button>`}
+  return`<button class="hlv${P.lv>=12?' hlvg':''}${rwUncl(P.lv).length?' nw':''}" data-h="points" aria-label="Level ${P.lv}, ${esc(P.rank)}, ${P.total} points. Open points and levels"><div class="hlvr">${emblem(P.lv,40)}<div class="hlvm"><div class="hlvh"><b>Level ${P.lv} · ${esc(P.rank)}</b><span>${P.total.toLocaleString()} pts</span></div><div class="pb"><i style="width:${P.pct.toFixed(1)}%"></i></div><small>${P.next!=null?(P.next-P.total).toLocaleString()+' pts to '+esc(P.nextRank)+' · unlocks '+esc(rewAtTxt(P.lv+1)):'Top level reached'}</small></div></div></button>`}
 function ptsSheet(){const P=ptsCalc(true);
   openS(`<h3>Points and levels</h3>
   <div class="ptsh">${emblem(P.lv,68)}<div><div class="ptsl">Level ${P.lv}</div><b>${esc(P.rank)}</b><span>${P.total.toLocaleString()} points</span></div></div>
@@ -5470,31 +5486,32 @@ var RWHINT={road:'Every level and what it unlocks. Tap a reward name to jump to 
 var RWPOP='',RWCNT=0;
 function rwCount(el,to,anim){if(!anim||matchMedia('(prefers-reduced-motion:reduce)').matches||!to){el.textContent=to.toLocaleString();return}const t0=performance.now(),D0=900,id=++RWCNT;
   const f=t=>{if(id!==RWCNT)return;const p=Math.min(1,(t-t0)/D0),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString();if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-function rewDraw(tab,anim){const open=anim!==false;RTAB=tab||RTAB;const P=ptsCalc(),all=rewList(),got=all.filter(r=>P.lv>=r.lv).length,nx=all.filter(r=>P.lv<r.lv)[0],seen=rwSeen(P.lv),C=2*Math.PI*52;
+function rewDraw(tab,anim){const open=anim!==false;RTAB=tab||RTAB;const P=ptsCalc(),all=rewList(),got=all.filter(r=>P.lv>=r.lv).length,nx=all.filter(r=>P.lv<r.lv)[0],cl=rwCl(),unc=all.filter(r=>P.lv>=r.lv&&r.lv>1&&!cl.has(r.k+':'+r.id)),C=2*Math.PI*52;
   $('rwSum').innerHTML=`<div class="rwhero"><div class="rwring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" style="stroke-dasharray:${C};stroke-dashoffset:${open?C:C*(1-P.pct/100)}" data-t="${C*(1-P.pct/100)}"/></svg><div class="rwem">${emblem(P.lv,78)}</div></div>
   <div class="rwhm"><small>LEVEL ${P.lv}</small><b>${esc(P.rank)}</b><span class="rwpts"><u id="rwCnt">${open?'0':P.total.toLocaleString()}</u> pts</span><span class="rwgot">${got} of ${all.length} rewards unlocked</span></div></div>`+
-  (nx?`<div class="rwnx"><span class="rwnp">${rewPrev(nx)}</span><span class="rwnt"><small>NEXT REWARD</small><b>${esc(nx.n)}</b><small>Level ${nx.lv} · ${(LVL[nx.lv-1][0]-P.total).toLocaleString()} pts to go</small><i class="pb"><i style="width:${Math.min(100,P.total/LVL[nx.lv-1][0]*100).toFixed(1)}%"></i></i></span></div>`:'<div class="rwnx"><span class="rwnt"><b>Everything unlocked</b><small>You have reached the top. Well done.</small></span></div>');
-  const tbs=$('rwTabs'),sl=tbs.scrollLeft;$('rwTabs').innerHTML=Object.entries(RW_KIND).map(([k,l])=>{const t=all.filter(r=>r.k===k),n=t.filter(r=>P.lv>=r.lv&&r.lv>1&&r.lv>seen).length;return`<button data-rt="${k}" class="${k===RTAB?'on':''}">${l}${k==='road'?'':` <small>${t.filter(r=>P.lv>=r.lv).length}/${t.length}</small>`}${n?'<i class="rwdot"></i>':''}</button>`}).join('');
+  (nx?`<div class="rwnx"><span class="rwnp">${rewPrev(nx)}</span><span class="rwnt"><small>NEXT REWARD</small><b>${esc(nx.n)}</b><small>Level ${nx.lv} · ${(LVL[nx.lv-1][0]-P.total).toLocaleString()} pts to go</small><i class="pb"><i style="width:${Math.min(100,P.total/LVL[nx.lv-1][0]*100).toFixed(1)}%"></i></i></span></div>`:'<div class="rwnx"><span class="rwnt"><b>Everything unlocked</b><small>You have reached the top. Well done.</small></span></div>')+(unc.length?'<button class="btn vi rwca" id="rwClaimAll">Claim '+unc.length+' new reward'+(unc.length>1?'s':'')+'</button>':'');
+  const tbs=$('rwTabs'),sl=tbs.scrollLeft;$('rwTabs').innerHTML=Object.entries(RW_KIND).map(([k,l])=>{const t=all.filter(r=>r.k===k),n=k==='road'?unc.length:t.filter(r=>unc.includes(r)).length;return`<button data-rt="${k}" class="${k===RTAB?'on':''}">${l}${k==='road'?'':` <small>${t.filter(r=>P.lv>=r.lv).length}/${t.length}</small>`}${n?'<i class="rwdot"></i>':''}</button>`}).join('');
   tbs.scrollLeft=sl;const on=tbs.querySelector('.on');if(on){const w=tbs.clientWidth,x=on.offsetLeft-(w-on.offsetWidth)/2;if(Math.abs(tbs.scrollLeft-x)>20)tbs.scrollLeft=Math.max(0,x)}
   const cur=RTAB==='theme'?KT.id():rewCur(RTAB);let h=`<p class="muted rwh">${RWHINT[RTAB]||''}</p>`;
   if(RTAB==='road'){
     h+='<div class="rwroad">'+LVL.map((l,i)=>{const lv=i+1,st=lv<P.lv?'done':lv===P.lv?'now':'next',rs=all.filter(r=>r.lv===lv);
       return`<div class="rwl ${st}" style="--i:${i}"><div class="rwe">${emblem(lv,46)}</div><div class="rwlm"><b>Level ${lv} · ${esc(l[1])}</b><small>${l[0].toLocaleString()} pts${st==='now'?' · you are here':''}</small>${lv===1?`<div class="rwch"><em>${rs.length} starter rewards, free</em></div>`:`<div class="rwch">${rs.map(r=>`<button data-go="${r.k}">${esc(r.n)}</button>`).join('')||'<em>A new rank</em>'}</div>`}</div><span class="rwck" aria-hidden="true">${st==='done'?'✓':st==='now'?'●':''}</span></div>`}).join('')+'</div>'}
   else{
-    h+=(RTAB==='design'||RTAB==='frame'?'<button class="btn vi" id="rwShare" style="width:100%;margin:0 0 14px">Share my map with these</button>':'')+'<div class="rwgrid">'+all.filter(r=>r.k===RTAB).map((r,i)=>{const ok=P.lv>=r.lv||(r.k==='theme'&&r.id===KT.id()),isOn=r.id===cur,need=LVL[r.lv-1][0],have=Math.min(P.total,need),nw=ok&&r.lv>1&&r.lv>seen;
-      return`<button class="rwt2 ${ok?'':'lk'} ${isOn?'on':''} ${nw?'nw':''}" data-rw="${r.k}:${r.id}" style="--i:${i}" aria-label="${esc(r.n)}, ${ok?(isOn?'in use':'unlocked'):'locked, level '+r.lv}"><span class="rwp">${rewPrev(r)}</span><b>${esc(r.n)}${nw?' <em class="rwnew">New</em>':''}</b><small>${esc(r.d)}</small>${ok?`<span class="rwst ${isOn?'use':''}">${isOn?'In use':(r.lv<=1?'Free':'Unlocked')}</span>`:`<span class="rwst lock"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Level ${r.lv}</span><i class="pb"><i style="width:${(have/need*100).toFixed(1)}%"></i></i><small class="rwto">${(need-P.total).toLocaleString()} pts to go</small>`}</button>`}).join('')+'</div>'}
+    h+=(RTAB==='design'||RTAB==='frame'?'<button class="btn vi" id="rwShare" style="width:100%;margin:0 0 14px">Share my map with these</button>':'')+'<div class="rwgrid">'+all.filter(r=>r.k===RTAB).map((r,i)=>{const ok=P.lv>=r.lv||(r.k==='theme'&&r.id===KT.id()),isOn=r.id===cur,need=LVL[r.lv-1][0],have=Math.min(P.total,need),nw=unc.includes(r);
+      return`<button class="rwt2 ${ok?'':'lk'} ${isOn?'on':''} ${nw?'nw':''}" data-rw="${r.k}:${r.id}" style="--i:${i}" aria-label="${esc(r.n)}, ${ok?(isOn?'in use':'unlocked'):'locked, level '+r.lv}"><span class="rwp">${rewPrev(r)}</span><b>${esc(r.n)}${nw?' <em class="rwnew">New</em>':''}</b><small>${esc(r.d)}</small>${ok?`<span class="rwst ${isOn?'use':nw?'cl':''}">${isOn?'In use':nw?'Tap to claim':(r.lv<=1?'Free':'Unlocked')}</span>`:`<span class="rwst lock"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Level ${r.lv}</span><i class="pb"><i style="width:${(have/need*100).toFixed(1)}%"></i></i><small class="rwto">${(need-P.total).toLocaleString()} pts to go</small>`}</button>`}).join('')+'</div>'}
   $('rwB').classList.toggle('still',!open);$('rwB').innerHTML=h;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const c=$('rwSum').querySelector('circle[data-t]');if(c)c.style.strokeDashoffset=c.dataset.t;const u=$('rwCnt');if(u)rwCount(u,P.total,open);
     if(RWPOP){const t=document.querySelector('#rwB [data-rw="'+RWPOP+'"]');if(t){t.classList.add('pop');setTimeout(()=>t.classList.remove('pop'),900)}RWPOP=''}
-    if(open&&RTAB==='road'){const n=$('rwB').querySelector('.rwl.now');if(n)setTimeout(()=>{try{n.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},700)}}))}
+    if(open&&RTAB==='road'&&!unc.length){const n=$('rwB').querySelector('.rwl.now');if(n)setTimeout(()=>{try{n.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},700)}}))}
 function rewUse(k,id){const r=rewList().find(x=>x.k===k&&x.id===id);if(!r)return;const t=document.querySelector('#rwB [data-rw="'+k+':'+id+'"]');
   if(!(ptsCalc().lv>=r.lv||(k==='theme'&&id===KT.id()))){if(t){t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}toast('Reach level '+r.lv+' ('+LVL[r.lv-1][1]+') to unlock '+r.n);return}
   if(k==='theme'){KT.set(id);try{thDraw();homeDraw()}catch(e){}}else{RSEL[k]=id;rewSave();if(k==='fog')rewFog();if(k==='sky')try{sunApply()}catch(e){}}
   try{pfRow()}catch(e){}
-  RWPOP=k+':'+id;try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}rewDraw(null,false);toast(r.n+' in use')}
+  RWPOP=k+':'+id;rwClaim([k+':'+id]);try{rwDot(ptsCalc().lv)}catch(e){}try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}rewDraw(null,false);toast(r.n+' in use')}
 function rewOpen(t){if(!D.length){toast('The map is still loading');return}if($('rw').hidden)navOpen('rw',()=>rewClose(true));$('rw').hidden=false;rewDraw(t||'road',true)}
-function rewClose(fp){if(!$('rw').hidden){navClose('rw',fp===true);try{localStorage.setItem(RWSK,String(ptsCalc().lv));rwDot(ptsCalc().lv)}catch(e){}}$('rw').hidden=true}
+function rewClose(fp){if(!$('rw').hidden){navClose('rw',fp===true);try{rwDot(ptsCalc().lv)}catch(e){}}$('rw').hidden=true}
 $('rwX').onclick=()=>rewClose();
+$('rwSum').addEventListener('click',e=>{if(!e.target.closest('#rwClaimAll'))return;const u=rwUncl(),n=u.length;rwClaim(u.map(r=>r.k+':'+r.id));try{rwDot(ptsCalc().lv);navigator.vibrate&&navigator.vibrate(15)}catch(err){}rewDraw(null,false);toast(n+' reward'+(n>1?'s':'')+' claimed')});
 $('rwTabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(b)rewDraw(b.dataset.rt)});
 $('rwB').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){rewDraw(g.dataset.go);$('rwS').scrollTop=0}});
 $('rwB').addEventListener('click',e=>{if(e.target.closest('#rwShare')){rewClose();setTimeout(()=>{const s=document.querySelector('[data-share]');if(s)s.click()},150);return}const b=e.target.closest('[data-rw]');if(b){const[k,id]=b.dataset.rw.split(':');rewUse(k,id)}});
@@ -5886,6 +5903,7 @@ function m3Tap(cx,cy){const p=m3Pick(cx,cy);if(!p){M3.pin=null;$('m3P').hidden=t
     toast(matchMedia('(pointer:coarse)').matches?'Tilt your phone to look around':'Move your pointer over the model to look around');
     tm=setTimeout(()=>{if(M3.tiltOn&&!got&&matchMedia('(pointer:coarse)').matches)toast('No motion sensor found on this device')},2500)};
   M3.tiltOff=off}
+try{tuDot()}catch(e){}
 }
 
 </script>
