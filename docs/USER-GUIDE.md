@@ -538,7 +538,7 @@ The app reads which kinds of place you have explored and gives you a type: Coast
 
 ### Speak: dialect atlas
 
-Phrases (how are you, thank you, where is the bus stand) for Bengaluru and Old Mysuru, Dharwad and Belagavi, Kalaburagi and Bidar, and Mangaluru and Udupi. Each shows Kannada script, a Latin spelling and a speaker button that reads it out (this needs a Kannada voice in your phone's text-to-speech settings). The phrases have not been checked by native speakers. Kodava, Havyaka and Konkani are not included yet.
+Eight regions, as chips you can swipe: **Bengaluru and Old Mysuru**, **Dharwad and Belagavi**, **Kalaburagi and Bidar**, **Mangaluru and Udupi**, **Kodagu (Kodava and Arebhashe)**, **Malnad and Uttara Kannada (Havigannada)**, **Coastal Konkani** and **Byari (Beary) of the coast**. Each shows a short note, the districts it covers (the ones you have visited are highlighted), and a few phrases or words. Tap the speaker to hear a line written in Kannada script (it needs a Kannada voice on your phone). Lines that the source gives only in Roman letters, such as Konkani and Byari, have no speaker. The first four regions come from general knowledge; the other four come from Wikipedia, Wikivoyage and Wiktionary, named under each region, and are short because those sources are. None of it has been checked by native speakers, and speech varies from place to place. If you can add or correct phrases, tell the developer.
 
 ---
 
