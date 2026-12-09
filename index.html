@@ -869,7 +869,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .khhero{text-align:left}.khhero small{display:block;opacity:.85;font-size:12.5px;letter-spacing:.04em}.khhero .khpl{display:block;font:800 22px Outfit,Inter,sans-serif!important;margin:4px 0 2px!important;color:#fff!important;line-height:1.2}.khhero span{display:block;font-size:14px;opacity:.95}.khhero code{display:block;margin:10px 0 2px;font:600 15px ui-monospace,Menlo,Consolas,monospace;color:var(--gl)}
 .khcall{display:grid;place-items:center;text-decoration:none;min-height:44px;border-radius:12px;font-weight:700}#khMsg{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
 .khlf{font-size:15px;line-height:1.4}.khlf b{color:var(--act)}
-.khh{margin-left:auto;flex:none;padding-left:8px;white-space:nowrap;font:700 14px Outfit,Inter,sans-serif;color:var(--vi);font-variant-numeric:tabular-nums}
+.khh{margin-left:auto;flex:none;padding-left:8px;text-align:right;white-space:nowrap;color:var(--vi);font-variant-numeric:tabular-nums}.khh b{display:block;font:700 15px Outfit,Inter,sans-serif}.khh small{display:block;font:600 9.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.khc{font-style:normal}.khc.up{color:#c2410c}.khc.dn{color:#0369a1}
+.khlme{display:flex;flex-direction:column;gap:2px}.khlme small{font:700 10.5px Inter,sans-serif;letter-spacing:.12em;color:var(--mute)}.khlme b{font:800 24px Outfit,Inter,sans-serif}.khlme span{font-size:12.5px;color:var(--mute)}
 .khl li{display:flex;align-items:center;gap:12px;padding:10px 6px;border-radius:12px;transition:background .2s}.khl li.on{background:var(--aci)}.khl li.on .khla{fill:var(--kxa)}
 .khla{flex:none;width:34px;height:34px;fill:var(--ink);transition:transform .28s linear,fill .2s}.khl b{display:block;font:700 15px Outfit,Inter,sans-serif}.khl small{display:block;color:var(--mute);font-size:12.5px;font-weight:400;margin-top:1px}
 .trchip{position:fixed;left:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:37;border:0;border-radius:99px;padding:9px 14px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font:700 12.5px Inter,sans-serif;box-shadow:0 6px 18px color-mix(in srgb,var(--g1) 45%,transparent);cursor:pointer}.trchip[hidden]{display:none}
@@ -979,6 +981,14 @@ nav button{touch-action:manipulation}
 .m3r button,.m3k{border:0;background:none;color:#fff;font:600 13px Inter,sans-serif;padding:8px 14px;border-radius:12px;cursor:pointer;min-height:36px}.m3r button.on{background:rgba(255,255,255,.22)}.m3k:disabled{opacity:.45}
 .m3t{width:min(420px,100%);padding:6px 10px}.m3t span{flex:none;min-width:62px;font:600 13px Inter,sans-serif;font-variant-numeric:tabular-nums}.m3t input{flex:1;min-width:0;accent-color:#fff}
 #m3Btn svg{width:24px;height:24px}
+/* explorer tools: three groups, then the tools in the chosen group */
+.kxg{display:flex;gap:4px;padding:4px;margin:10px 14px 0;width:calc(100% - 28px);max-width:532px;box-sizing:border-box;background:var(--line);border-radius:15px}
+.kxg button{flex:1;min-height:38px;border:0;border-radius:11px;background:none;color:var(--mute);font:600 13.5px Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}.kxg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px var(--shc)}
+.kxtl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 38px 6px 14px;width:100%;max-width:560px;box-sizing:border-box;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}.kxtl::-webkit-scrollbar{display:none}
+.kxtl button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 15px 0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s,transform .12s}
+.kxtl button:active{transform:scale(.96)}.kxtl button[hidden]{display:none}
+.kxtl button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.kxtl button.on{background:var(--vi);border-color:var(--vi);color:#fff}.kxtl button.on svg{opacity:1}
 /* red dots: something is waiting for you */
 .rdt{display:inline-block;width:9px;height:9px;margin-left:7px;border-radius:50%;background:#e5484d;vertical-align:middle;animation:rdp 2.4s ease-in-out infinite}
 @keyframes rdp{50%{box-shadow:0 0 0 4px rgba(229,72,77,.22)}}
@@ -1380,7 +1390,8 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
 </div>
 <div class="pp kx" id="kx" hidden role="dialog" aria-label="Explorer tools">
   <div class="pph"><button class="gmb" id="kxX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="kxT">Explorer type</b><button class="gmb" id="kxHelp" aria-label="How this works">?</button></div>
-  <div class="seg ppseg" id="kxTabs"><button data-k="tp">Plan</button><button data-k="wl">Wallet</button><button data-k="pk">Pack</button><button data-k="pm">Print</button><button data-k="he">Here</button><button data-k="tr">Trail</button><button data-k="of">Offline</button><button data-k="co">Compass</button><button data-k="hi">Hills</button><button data-k="ty">Type</button><button data-k="ma">Match</button><button data-k="di">Speak</button></div>
+  <div class="kxg" id="kxG" role="tablist" aria-label="Tool groups"><button data-g="plan">Plan a trip</button><button data-g="trail">On the trail</button><button data-g="disc">Discover</button></div>
+  <div class="kxtl" id="kxTabs" role="tablist" aria-label="Tools"><button data-k="tp" data-g="plan" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Plan</button><button data-k="wl" data-g="plan" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/></svg>Wallet</button><button data-k="pk" data-g="plan" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0v11H6z"/><path d="M9 14h6M10 4V3h4v1"/></svg>Pack</button><button data-k="pm" data-g="plan" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Print</button><button data-k="he" data-g="trail" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Here</button><button data-k="tr" data-g="trail" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h5a3.5 3.5 0 0 0 0-7h-2a3.5 3.5 0 0 1 0-7h5"/></svg>Trail</button><button data-k="of" data-g="trail" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 4-2.4M22 8.5a15 15 0 0 0-8-3.8M5 12.5a10 10 0 0 1 3-2M19 12.5a10 10 0 0 0-5-2.7M9 16.5a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r=".8"/><path d="M3 3l18 18"/></svg>Offline</button><button data-k="co" data-g="trail" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Compass</button><button data-k="hi" data-g="trail" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 19 6-11 4 7 3-4 5 8z"/></svg>Hills</button><button data-k="ty" data-g="disc" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>Type</button><button data-k="ma" data-g="disc" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M13 16.5h7M16.5 13v7"/></svg>Match</button><button data-k="di" data-g="disc" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Speak</button></div>
   <div class="kxb" id="kxB"></div>
 </div>
 <div class="pp kx" id="gd" hidden role="dialog" aria-label="User guide"><div class="pph"><button class="gmb" id="gdX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>User guide</b><span></span></div><iframe id="gdF" title="User guide"></iframe></div>
@@ -3191,10 +3202,13 @@ $('gdX').onclick=()=>gdClose();$('bkDriveOpen').addEventListener('click',e=>{if(
 function kxOpen(t){if(!D.length){toast('The map is still loading');return}if($('kx').hidden)navOpen('kx',()=>kxClose(true));$('kx').hidden=false;kxTab(t||'ty')}
 const kxTop=()=>{try{const t=kxType().top;return t?esc(t.g[1]):'Not yet typed'}catch(e){return'Explorer type'}};
 function kxClose(fp){if(!$('kx').hidden)navClose('kx',fp===true);$('kx').hidden=true;kxCmpStop();khStop();trWatchStop();trChip();try{speechSynthesis.cancel()}catch(e){}}
-function kxTab(t){if(t!=='co'&&t!=='hi')kxCmpStop();if(t!=='he')khStop();if(t!=='tr')trWatchStop();KXS.tab=t;$('kxT').textContent=KXT[t];$('kxTabs').querySelectorAll('button').forEach(b=>{const on=b.dataset.k===t;b.classList.toggle('on',on);if(on)try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});$('kxB').scrollTop=0;
+const KXGR={plan:['tp','wl','pk','pm'],trail:['he','tr','of','co','hi'],disc:['ty','ma','di']};
+function kxGroup(t){const g=Object.keys(KXGR).find(k=>KXGR[k].includes(t))||'plan';(KXS.lg??={})[g]=t;$('kxG').querySelectorAll('button').forEach(b=>{const on=b.dataset.g===g;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});$('kxTabs').querySelectorAll('button').forEach(b=>{b.hidden=b.dataset.g!==g;b.setAttribute('aria-selected',b.dataset.k===t)})}
+function kxTab(t){kxGroup(t);if(t!=='co'&&t!=='hi')kxCmpStop();if(t!=='he')khStop();if(t!=='tr')trWatchStop();KXS.tab=t;$('kxT').textContent=KXT[t];$('kxTabs').querySelectorAll('button').forEach(b=>{const on=b.dataset.k===t;b.classList.toggle('on',on);if(on)try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});$('kxB').scrollTop=0;
   try{({ty:kxDrawType,co:kxDrawCmp,hi:kxDrawHills,ma:kxDrawMatch,di:kxDrawDial,he:kxDrawHere,tr:kxDrawTrail,pk:kxDrawPack,tp:kxDrawPlan,of:kxDrawOff,pm:kxDrawPm,wl:kxDrawWallet})[t]()}catch(e){$('kxB').innerHTML='<div class="kxc"><b>Something went wrong</b><p>Close this and try again.</p></div>'}}
 $('kxX').onclick=kxClose;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('kx').hidden)kxClose()});$('kxTabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)kxTab(b.dataset.k)});
+$('kxG').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;kxTab((KXS.lg&&KXS.lg[g])||KXGR[g][0])});
 const kxWrap=(s,n)=>{const o=[];let l='';for(const w of String(s).split(' ')){if(l&&(l+' '+w).length>n){o.push(l);l=w}else l=l?l+' '+w:w}if(l)o.push(l);return o};
 async function kxShareSvg(svg,fn,text){try{const img=new Image();
   await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
@@ -3262,7 +3276,7 @@ async function kxCmpStart(){KC.run=true;KC.head=null;KC.nosensor='';KC.gps=false
   if(typeof DeviceOrientationEvent==='undefined')KC.nosensor='none';
   addEventListener('deviceorientationabsolute',kxOri,true);addEventListener('deviceorientation',kxOri,true);
   const fb=()=>{if(!KC.pos){const m=manLL(),o=m?{ll:m,name:'your hand-set position'}:nearOrigin();KC.pos=o.ll;KC.from=o.name}};
-  if(navigator.geolocation){try{KC.w=navigator.geolocation.watchPosition(p=>{KC.pos=manLL()||[p.coords.longitude,p.coords.latitude];KC.acc=p.coords.accuracy;KC.gps=true;kxCmpPaint()},err=>{KC.gerr=err&&err.code||1;fb();kxCmpPaint()},{enableHighAccuracy:true,maximumAge:2000,timeout:25000})}catch(e){fb()}}else fb();
+  if(navigator.geolocation){try{KC.w=navigator.geolocation.watchPosition(p=>{KC.pos=manLL()||[p.coords.longitude,p.coords.latitude];KC.acc=p.coords.accuracy;KC.alt=p.coords.altitude;KC.gps=true;kxCmpPaint()},err=>{KC.gerr=err&&err.code||1;fb();kxCmpPaint()},{enableHighAccuracy:true,maximumAge:2000,timeout:25000})}catch(e){fb()}}else fb();
   if(KXS.tab==='hi')kxDrawHills();else kxDrawCmp()}
 function kxCmpStop(){if(KC.w!=null){try{navigator.geolocation.clearWatch(KC.w)}catch(e){}KC.w=null}removeEventListener('deviceorientationabsolute',kxOri,true);removeEventListener('deviceorientation',kxOri,true);KC.run=false;KC.head=null;KC.pos=null;KC.tgt=null;KC.gps=false}
 function kxDrawCmp(){const B=$('kxB');
@@ -3426,21 +3440,31 @@ async function khlLoad(){if(KHL.list)return KHL.list;try{KHL.hh=await getJSON('h
   for(const it of(COLS.peaks?COLS.peaks.items:[]))add(it.n,it.k,it.ll,it.d,it.s,'Hill or trek',it);
   for(const it of(COLS.hills?COLS.hills.items:[]))add(it.n,it.k,it.ll,it.d,it.s,'Hill station',it);
   return KHL.list=out}
+// where you stand: the GPS altitude when the phone gives one, otherwise read from the app's elevation model
+async function khlMyElev(){let me=null;
+  if(KC.gps&&KC.alt!=null&&isFinite(KC.alt))me={m:Math.round(KC.alt),s:'GPS'};
+  else if(KC.pos)try{KHL.E??=await m3Terrain();me={m:Math.round(m3H(KHL.E,KC.pos[0],KC.pos[1])),s:'map'}}catch(e){}
+  KHL.me=me;khlElPaint()}
+function khlElPaint(){const me=KHL.me,box=$('khlMe');
+  if(box)box.innerHTML=me?'<small>YOUR ELEVATION</small><b>'+me.m.toLocaleString()+' m</b><span>above sea level, from '+(me.s==='GPS'?'your phone\'s GPS (it can be off by 20 to 50 m)':'the app\'s elevation model (about, within 100 m)')+'</span>':'<small>YOUR ELEVATION</small><span>Working it out…</span>';
+  $('khlL')&&$('khlL').querySelectorAll('li[data-i]').forEach(li=>{const r=KHL.rows[+li.dataset.i],c=li.querySelector('.khc'),hm=KHL.hh&&r&&KHL.hh[r.h.n];if(!c)return;
+    if(me&&hm){const d=hm-me.m;c.textContent=' · '+(Math.abs(d)<25?'about the same height as you':Math.abs(d).toLocaleString()+' m '+(d>0?'higher':'lower')+' than you');c.className='khc '+(d>25?'up':d<-25?'dn':'')}else c.textContent=''})}
 function khlRows(){const o=KC.pos;if(!o||!KHL.list)return[];return KHL.list.map(h=>({h,km:dkm(o,h.ll),b:kxBear(o,h.ll)})).filter(x=>x.km<=120).sort((a,b)=>a.km-b.km).slice(0,12)}
 function khlPaint(){if(KXS.tab!=='hi'||!$('khlL'))return;
   if(!KC.pos){$('khlF').textContent=KC.gerr===1?'Location is blocked. Allow it to see hills near you.':'Finding you…';return}
   if(!KHL.list){$('khlF').textContent='Loading hills…';return}
   const key=KC.pos[0].toFixed(3)+','+KC.pos[1].toFixed(3);
-  if(key!==KHL.key){KHL.key=key;KHL.rows=khlRows();
-    $('khlL').innerHTML=KHL.rows.length?KHL.rows.map((r,i)=>`<li data-i="${i}"><svg viewBox="-12 -12 24 24" class="khla" aria-hidden="true"><path d="M0-10 L7 7 L0 3 L-7 7Z"/></svg><div><b>${esc(LANG==='kn'&&r.h.k?r.h.k:r.h.n)}</b><small>${kxDist(r.km)} ${DIR8[Math.round(r.b/45)%8]} · ${r.h.kind}${r.h.s?' · '+esc(r.h.s):''}</small></div>${KHL.hh&&KHL.hh[r.h.n]?'<span class="khh">'+KHL.hh[r.h.n].toLocaleString()+' m</span>':''}</li>`).join(''):'<li>No known hills within 120 km of here.<small></small></li>'}
+  if(key!==KHL.key){KHL.key=key;KHL.rows=khlRows();KHL.me=null;khlMyElev();
+    $('khlL').innerHTML=KHL.rows.length?KHL.rows.map((r,i)=>`<li data-i="${i}"><svg viewBox="-12 -12 24 24" class="khla" aria-hidden="true"><path d="M0-10 L7 7 L0 3 L-7 7Z"/></svg><div><b>${esc(LANG==='kn'&&r.h.k?r.h.k:r.h.n)}</b><small>${kxDist(r.km)} ${DIR8[Math.round(r.b/45)%8]} · ${r.h.kind}${r.h.s?' · '+esc(r.h.s):''}<i class="khc"></i></small></div>${KHL.hh&&KHL.hh[r.h.n]?'<span class="khh"><b>'+KHL.hh[r.h.n].toLocaleString()+' m</b><small>elevation</small></span>':''}</li>`).join(''):'<li>No known hills within 120 km of here.<small></small></li>'}
   const h=KC.head;
+  {const sg=key+'|'+(KHL.me?KHL.me.m:'')+'|'+KHL.rows.length;if(KHL.sg!==sg){KHL.sg=sg;khlElPaint()}}
   $('khlL').querySelectorAll('li[data-i]').forEach(li=>{const r=KHL.rows[+li.dataset.i],a=li.querySelector('.khla'),rel=h==null?r.b:(r.b-h+360)%360;a.dataset.r=String(kxSpin(+(a.dataset.r||0),rel));a.style.transform=`rotate(${a.dataset.r}deg)`;li.classList.toggle('on',h!=null&&(rel<12||rel>348))});
   let best=null,bs=1e9;if(h!=null)for(const r of KHL.rows){const d=Math.abs(((r.b-h+540)%360)-180);if(d<=14){const sc=d+r.km/40;if(sc<bs){bs=sc;best=r}}}
   $('khlF').innerHTML=h==null?(KC.nosensor?'The compass is off, so arrows point as if the top of the screen is north.':'Waiting for the compass. Hold your phone flat and move it in a figure of eight.'):best?`You are facing <b>${esc(LANG==='kn'&&best.h.k?best.h.k:best.h.n)}</b>, ${kxDist(best.km)} away`:'Turn slowly. A hill is highlighted when you face it.'}
 async function kxDrawHills(){const B=$('kxB');
   if(!KC.run){B.innerHTML=`<div class="kxc"><b>Hills near you</b><p>Shows the known hills, peaks and treks around you, which way each lies and how far, and tells you which one you are facing. Hold the phone flat. It works with no signal once the app is open.</p><div class="kxrow"><button class="btn vi" id="khlGo">Start</button></div></div>`;$('khlGo').onclick=kxCmpStart;return}
-  B.innerHTML=`<div class="kxc khlf"><span id="khlF">Finding you…</span></div><ul class="kxl khl" id="khlL"></ul>
-  <p class="kxfn">The app knows about 80 named hills and treks, not every hill. The height is the highest point found near each hill (from an elevation model, so it can read a little under the published figure). It cannot tell whether a hill is hidden behind another, so use this for direction, not to name a view. Check trek permits and the weather before you go.</p><div class="kxrow"><button class="btn" id="khlStop">Stop</button></div>`;
+  B.innerHTML=`<div class="kxc khlf"><span id="khlF">Finding you…</span></div><div class="kxc khlme" id="khlMe"><small>YOUR ELEVATION</small><span>Working it out…</span></div><p class="kxfn" style="margin:0 4px 6px"><b>Elevation</b> is height above sea level, in metres. <b>Distance</b> is how far away a hill is along the ground, in km.</p><ul class="kxl khl" id="khlL"></ul>
+  <p class="kxfn">The app knows about 80 named hills and treks, not every hill. Each hill shows its elevation, the highest point found near it (from an elevation model, so it can read a little under the published figure), and how much higher or lower it is than where you stand. It cannot tell whether a hill is hidden behind another, so use this for direction, not to name a view. Check trek permits and the weather before you go.</p><div class="kxrow"><button class="btn" id="khlStop">Stop</button></div>`;
   $('khlStop').onclick=()=>{kxCmpStop();kxDrawHills()};KHL.key='';
   await khlLoad();khlPaint()}
 
@@ -5312,7 +5336,7 @@ const TU=[
  [null,'#ofAll','Save all villages','Saves every village boundary in Karnataka (about 41 MB, use wifi). It shows progress and you can stop and carry on later.']]},
 {id:'compass',g:'On the trail',t:'Compass and hills',d:'Point at places and peaks',s:[
  [tuKx('co'),'#kxRose, #kxB','Compass','An arrow points at the nearest place you have not been to, using your phone\'s compass. Hold the phone flat.'],
- [tuKx('hi'),'#kxB','Hills','Lists known hills, peaks and treks within 120 km, with an arrow that turns as you turn. It gives direction and height.']]},
+ [tuKx('hi'),'#kxB','Hills','Lists known hills, peaks and treks within 120 km, with an arrow that turns as you turn. It gives direction, distance and elevation, and compares each hill with your own elevation.']]},
 {id:'type',g:'More',t:'Explorer type and Match',d:'Your type, and compare with a friend',s:[
  [tuKx('ty'),'#kxB','Explorer type','The app reads which kinds of places you have explored and gives you a type, with a card you can share. It needs at least 3 places.'],
  [tuKx('ma'),'#kxNick','Match with a friend','Make a Share link holding only a tick list of your places and your first name. Open a friend\'s link to compare maps. Nothing is uploaded.']]},

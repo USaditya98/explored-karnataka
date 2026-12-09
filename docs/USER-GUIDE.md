@@ -443,7 +443,7 @@ Open it from Home. Every district has its signature sweets, snacks, dishes and d
 
 ## 14. Explorer tools
 
-The tools are one screen with tabs, opened from Home. The tabs show in two rows, in this order: **Plan, Wallet, Pack, Print, Here, Trail, Offline, Compass, Hills, Type, Match, Speak**. Tap the **X** or press Back to close.
+The tools are one screen with tabs, opened from Home. The tools are in three groups along the top: **Plan a trip** (Plan, Wallet, Pack, Print), **On the trail** (Here, Trail, Offline, Compass, Hills) and **Discover** (Type, Match, Speak). Pick a group, then a tool from the row of chips under it (swipe the row if it runs off the screen). The app remembers the last tool you used in each group. Tap the **X** or press Back to close.
 
 ### Plan: trip planner
 
@@ -523,7 +523,7 @@ A big arrow points at the nearest unexplored place using your phone's compass an
 
 ### Hills
 
-Lists known hills, peaks, treks and hill stations within 120 km (about 80 are in the app), with distance and direction. Each has an arrow that turns as you turn the phone, and the hill you are facing is highlighted and named. Each hill shows its **height** in metres, taken as the highest point found around it from an elevation model (about 90 m resolution), so it can read a little under the published figure. It cannot tell whether a hill is hidden behind another, so it gives direction and height, not an identification of a view. Works with no signal.
+Lists known hills, peaks, treks and hill stations within 120 km (about 80 are in the app), with distance and direction. Each has an arrow that turns as you turn the phone, and the hill you are facing is highlighted and named. At the top, **Your elevation** gives your height above sea level, from your phone's GPS when it reports one (it can be off by 20 to 50 m) or otherwise from the app's elevation model (about, within 100 m). Each hill shows its **elevation** on the right (height above sea level, in metres, not a distance), and underneath its name how much **higher or lower than you** it is. The distance is the km figure beside the direction. A hill's elevation is the highest point found around it from an elevation model, so it can read a little under the published figure. It cannot tell whether a hill is hidden behind another, so it gives direction, distance and elevation, not an identification of a view.
 
 ### Type: explorer type
 
