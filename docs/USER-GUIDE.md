@@ -208,7 +208,7 @@ The map changes with the sun. It is tinted rosy at dawn, warm in the morning, cl
 
 Tap the **sun button** on the map to see, for the centre of your map (or your last known location): first light, sunrise, the end of the morning golden hour, solar noon, the start of the evening golden hour, sunset, last light and the length of the day. It also tells you when to be off the trail (45 minutes before sunset) and shows the moon's phase, how much of it is lit, and the next full and new moon. Move **See the map at another time** to preview the map at any hour. The preview stays on the map after you close the sheet, with a **Previewing** pill you tap to go back to the real time (it also resets when you reopen the app).
 
-Everything is worked out on your phone, so it works with no signal. Times are in India time. The moon phase is good to about half a day. Turn the effect off with **Map follows the time of day** in Settings. Moving things on the map (the sun and moon, clouds, twinkling stars, a horizon glow) are rewards you unlock in **Rewards > Sky**.
+Everything is worked out on your phone, so it works with no signal. Times are in India time. The moon phase is good to about half a day. Turn the effect off with **Map follows the time of day** in Settings. Weather over the map (mist, haze, rain) is a set of rewards you unlock in **Rewards > Weather**. The sun button also shows the day's weather mood once you use one.
 
 ### Map views worth knowing
 
@@ -373,22 +373,22 @@ There are twelve ranks: Newcomer (level 1), Wanderer (100 points), Trailfinder (
 
 When you unlock something new, a red dot appears on the **Rewards** tab and the new items carry a **New** chip. Both go away once you have opened the Rewards list.
 
-**Rewards** (a row on Home, a tile in the Full layout, and the **See all rewards** button in the points sheet) opens on a **Roadmap**: a ring that fills as you climb, the next reward, and every level with what it unlocks. Tap a reward name on the roadmap to jump to its list. The tabs along the top (Themes, Cards, Frames, Stamps, Fog, Rings, Titles, Confetti and Sky) hold the rewards themselves. Tap an unlocked reward to use it. A locked one shows a bar with how many points you still need, and shakes if you tap it.
+**Rewards** (a row on Home, a tile in the Full layout, and the **See all rewards** button in the points sheet) opens on a **Roadmap**: a ring that fills as you climb, the next reward, and every level with what it unlocks. Tap a reward name on the roadmap to jump to its list. The tabs along the top (Themes, Cards, Frames, Stamps, Fog, Rings, Titles, Confetti and Weather) hold the rewards themselves. Tap an unlocked reward to use it. A locked one shows a bar with how many points you still need, and shakes if you tap it.
 
 | Level | Points | Unlocks |
 |---|---|---|
 | 1 Newcomer | 0 | Forest and Karnataka themes, theme-colour stamps, no frame, Night fog |
 | 2 Wanderer | 100 | Water theme, Line frame |
-| 3 Trailfinder | 300 | Hills theme, Gold ink, Mist fog, Poster card, Gold ring, Trail scout title, Sun and moon sky |
+| 3 Trailfinder | 300 | Hills theme, Gold ink, Mist fog, Poster card, Gold ring, Trail scout title, Morning mist weather |
 | 4 Pathfinder | 700 | Wildlife theme, Double frame, Village hopper title, Gold dust confetti |
-| 5 Ranger | 1,300 | Coast theme, Ink black stamps, Double ring, Ghat walker title, Soft clouds sky |
+| 5 Ranger | 1,300 | Coast theme, Ink black stamps, Double ring, Ghat walker title, Golden haze weather |
 | 6 Voyager | 2,200 | Coffee theme, Gold frame, Parchment fog, Noir gold card, Coffee-trail regular title |
-| 7 Trailblazer | 3,500 | Heritage theme, Sunset ink, Rainbow ring, Heritage hunter title, Karnataka flag confetti, Starlight sky |
+| 7 Trailblazer | 3,500 | Heritage theme, Sunset ink, Rainbow ring, Heritage hunter title, Karnataka flag confetti, Gentle rain weather |
 | 8 Pioneer | 5,500 | Temple theme, Corner frame, Temple trekker title |
-| 9 Explorer | 8,000 | Midnight ink, Storm fog, Glow ring, Map keeper title, Horizon glow sky |
+| 9 Explorer | 8,000 | Midnight ink, Storm fog, Glow ring, Map keeper title, Monsoon weather |
 | 10 Cartographer | 11,500 | Royal frame, Karnataka cartographer title, Theme colours confetti |
 | 11 Karnataka scholar | 16,000 | Royal purple ink, Taluk scholar title |
-| 12 Legend | 22,000 | Legend frame (royal frame with a crest), Legend ring, Legend of Karnataka title, Living sky and a gold edge on the Home level card |
+| 12 Legend | 22,000 | Legend frame (royal frame with a crest), Legend ring, Legend of Karnataka title, Living weather and a gold edge on the Home level card |
 
 - **Themes** recolour the whole app.
 - **Stamps** change the ink on your Passport stamps.
@@ -398,7 +398,7 @@ When you unlock something new, a red dot appears on the **Rewards** tab and the 
 - **Fog** changes the colour of the fog on the map (switch on **Fog** in the map layers).
 - **Rings** go around your profile picture in the header and on your profile: Gold (level 3), Double (5), Rainbow (7), Glow (9, it softly pulses) and Legend (12, a slow gold shine).
 - **Titles** are the line under your name on your profile and on your share cards. **Your rank** is the default and updates as you level up. Pick a title such as Trail scout or Heritage hunter to replace it.
-- **Sky** adds movement to the time-of-day map (see [The map follows the time of day](#the-map-follows-the-time-of-day)). **Soft sky** is the plain tint and is free. **Sun and moon** (level 3) is a soft sun that crosses the map by day and the moon, in its real phase, by night. **Soft clouds** (5) are faint clouds drifting slowly across, coloured by the hour. **Starlight** (7) makes the stars twinkle at night, with an occasional shooting star. **Horizon glow** (9) is a gentle glow at the horizon through dawn, golden hour and dusk. **Living sky** (12) combines them all. The effects are kept quiet on purpose. The tint and the sun button stay free for everyone.
+- **Weather** lays a calm weather mood over the time-of-day map (see [The map follows the time of day](#the-map-follows-the-time-of-day)). **Soft sky** is the plain tint and is free. **Morning mist** (level 3) is low mist drifting slowly across the map around dawn and in the morning. **Golden haze** (5) is a warm haze through the afternoon and golden hour. **Gentle rain** (7) is light rain under a soft grey light. **Monsoon** (9) is heavier rain under darker cloud. **Living weather** (12) picks a mood for each day to suit the season: more rain in the monsoon months, more morning mist in winter, more haze in the hot months. It is a mood for atmosphere, not a forecast, because the app has no network. The tint and the sun button stay free for everyone.
 - **Confetti** sets the colours of the celebration when you level up or earn a badge: Rainbow (free), Gold dust (level 4), Karnataka flag (7) and Theme colours (10).
 
 A reward you are using stays selected. If points drop because you removed places and you fall below a reward's level, stamps, frames, fog, rings, titles and confetti go back to the default, and your current theme stays.
