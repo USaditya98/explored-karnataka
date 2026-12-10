@@ -13,15 +13,15 @@ const REPO = 'https://github.com/USaditya98/explored-karnataka';
 /* ---- screenshots: which pictures go with which section (file in img/, caption) ---- */
 const GALLERY = {
   5: [['home', 'Home'], ['home-tools', 'Tools on Home'], ['home-dark', 'Dark mode']],
-  6: [['map', 'Progress view'], ['map-layers', 'Layers panel'], ['map-dark', 'Dark map']],
+  6: [['map', 'Progress view'], ['map-layers', 'Layers panel'], ['map-dark', 'Dark map at night'], ['search', 'Main search'], ['map-3d', '3D terrain'], ['map-sun', 'Sun and moon']],
   8: [['explore', 'For you'], ['near', 'Near me'], ['collections', 'Collections']],
   9: [['game', 'Choose a puzzle']],
   10: [['visited', 'Visited'], ['journal', 'Journal'], ['passport', 'Passport cover'], ['passport-page', 'A stamped page']],
-  11: [['badges', 'Badges']],
+  11: [['badges', 'Badges'], ['rewards', 'Rewards roadmap']],
   12: [['fog', 'Fog of war']],
   16: [['settings', 'Settings']],
 };
-const TOOLSHOT = { plan: 'plan', wallet: 'wallet', pack: 'pack', print: 'print', here: 'here', trail: 'trail', offline: 'offline', compass: 'compass', type: 'type', match: 'match', speak: 'speak' };
+const TOOLSHOT = { plan: 'plan', wallet: 'wallet', pack: 'pack', print: 'print', here: 'here', trail: 'trail', offline: 'offline', compass: 'compass', type: 'type', match: 'match', speak: 'speak', hills: 'hills' };
 const GROUPS = [[1, 'Get started'], [4, 'Using the app'], [14, 'Explorer tools and trips'], [16, 'Reference']];
 
 /* ---- tiny markdown converter (headings, paragraphs, lists, tables, quotes) ---- */

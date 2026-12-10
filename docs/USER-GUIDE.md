@@ -150,13 +150,13 @@ The **User guide** (a row at the bottom of Home, and **Settings > Help**) opens 
 - Every tutorial has its own small illustration, on its step card and in the Tutorials list.
 - Tutorials are part of the app itself, so they work with no internet.
 
-There are 27 tutorials in six groups:
+There are 31 tutorials in six groups:
 
 | Group | Tutorials |
 |---|---|
-| **Start here** | Welcome tour, Getting around |
+| **Start here** | Welcome tour, Getting around, Search everything |
 | **The map** | The map and layers, Mark places as visited, Fog of war |
-| **Explore and play** | Explore, Collections and My list, Map puzzle, Visited and Journal, Passport, Badges, Points and levels, Rewards, Taste of Karnataka |
+| **Explore and play** | Explore, Collections and My list, Map puzzle, Visited and Journal, Passport, Badges, Points and levels, Rewards, Taste of Karnataka, 3D terrain, Sun moon and weather, Claiming rewards |
 | **Trip tools** | Trip planner, Trip wallet, Packing list, Printable route map |
 | **On the trail** | Where am I and rescue text, Trail kit and recording, Work with no internet, Compass and hills |
 | **More** | Explorer type and Match, Dialects, Your profile, Backup and restore, Themes and settings |
@@ -210,7 +210,7 @@ Your choices are remembered.
 
 ### 3D terrain
 
-The cube button opens Karnataka as a 3D relief, cut out like a model with a layered earth edge around it. Hills cast real shadows that move with the sun, valleys are shaded darker, and each named peak has a pin standing above it. The Western Ghats rise from the coast, the plateau spreads east, and 15 named peaks are labelled. The model rises out of the page when it opens and sways gently, then stops when you touch it. **Drag** to turn it and tilt it, **pinch** or use the mouse wheel to zoom, and **double-tap** to reset the view. **Tap** any spot to read its height in metres and the taluk and district it is in; a red pin marks it. **Tilt** (the last button) lets you look around the model by tilting your phone; on an iPhone it asks for motion access first. **Flat**, **Relief** and **Dramatic** change how steep the hills look. Taluks you have visited are painted in your theme colour, and district boundaries are drawn on top. Thin contour lines show every 100 m of height, with a stronger line every 500 m, and the model casts a soft shadow below it.
+The cube button opens Karnataka as a 3D relief, cut out like a model with a layered earth edge around it. Hills cast real shadows that move with the sun, valleys are shaded darker, and each named peak has a pin standing above it. The Western Ghats rise from the coast, the plateau spreads east, and 15 named peaks are labelled. The model rises out of the page when it opens and sways gently, then stops when you touch it. **Drag** to turn it and tilt it, **pinch** or use the mouse wheel to zoom, and **double-tap** to reset the view. **Tap** any spot to read its height in metres and the taluk and district it is in; a red pin marks it. **Tilt** (the last button) lets you look around the model by tilting your phone; on an iPhone it asks for motion access first. **Flat**, **Relief** and **Dramatic** change how steep the hills look. Taluks you have visited are painted in your theme colour, and district boundaries are drawn on top. Thin contour lines show every 100 m of height, with a stronger line every 500 m, and the model casts a soft shadow below it. The **Key** button (top right) explains the colours, the lines and the pins. **Tap a river** to read its name and length, or tap any other spot for its height. **Reset** (next to Tilt) puts the view back, and the steepness you pick (Flat, Relief or Dramatic) is remembered.
 
 It is lit by the real sun for the time on your phone, with the sky and haze changing from dawn to night. Use the slider at the bottom to move through the day and see the shadows change; **Live** returns to now. It works with no signal. The hills come from a real elevation model with a point about every 900 m, so ridges, valleys and the Western Ghats escarpment are recognisable, but it is still a model for a feel of the land, not for navigation. The rivers are drawn on the terrain, thicker for the big ones, and the main ones are named (Krishna, Tungabhadra, Bhima and others). Terrain heights come from AWS Terrain Tiles (Terrarium), built from NASA SRTM and other open sources.
 
@@ -540,7 +540,7 @@ The app reads which kinds of place you have explored and gives you a type: Coast
 
 ### Speak: dialect atlas
 
-Eight regions, as chips you can swipe: **Bengaluru and Old Mysuru**, **Dharwad and Belagavi**, **Kalaburagi and Bidar**, **Mangaluru and Udupi**, **Kodagu (Kodava and Arebhashe)**, **Malnad and Uttara Kannada (Havigannada)**, **Coastal Konkani** and **Byari (Beary) of the coast**. Each shows a short note, the districts it covers (the ones you have visited are highlighted), and a few phrases or words. Tap the speaker to hear a line written in Kannada script (it needs a Kannada voice on your phone). Lines that the source gives only in Roman letters, such as Konkani and Byari, have no speaker. The first four regions come from general knowledge; the other four come from Wikipedia, Wikivoyage and Wiktionary, named under each region, and are short because those sources are. None of it has been checked by native speakers, and speech varies from place to place. If you can add or correct phrases, tell the developer.
+Eight regions, as chips you can swipe: **Bengaluru and Old Mysuru**, **Dharwad and Belagavi**, **Kalaburagi and Bidar**, **Mangaluru and Udupi**, **Kodagu (Kodava and Arebhashe)**, **Malnad and Uttara Kannada (Havigannada)**, **Coastal Konkani** and **Byari (Beary) of the coast**. Each shows a short note, the districts it covers (the ones you have visited are highlighted), and a few phrases or words. Tap the speaker to hear a line written in Kannada script (it needs a Kannada voice on your phone). Lines that the source gives only in Roman letters, such as Konkani and Byari, have no speaker. The first four regions come from general knowledge; the other four come from Wikipedia, Wikivoyage and Wiktionary, named under each region, and are short because those sources are. None of it has been checked by native speakers, and speech varies from place to place. If you can add or correct phrases, tell the developer. Each region ends with a box that says whether a native speaker has checked it (none have yet). **Send to a speaker to check** shares the list of phrases, through your phone's share sheet or by copying it, so you can ask someone who speaks it for corrections.
 
 ---
 
@@ -617,7 +617,9 @@ Settings are in six groups, each with a short line about what is inside: **Appea
 
 ### What a backup contains
 
-Visits, journal notes, photos, GPS trips, your list, your own collections, saved trails, the trip plan, packing list and checklist, food ticks, the wallet (with photos), and your settings.
+Everything you have made or chosen: visits, journal notes and photos, GPS trips, your list, your own collections, saved trails, the trip plan, packing list and checklist, food ticks, the wallet (with photos), your profile, points, level, claimed rewards and tutorials done, and every setting and choice (theme, light or dark, layout, language, map layers and filter, fog, 3D view options, search history, notification choices and so on).
+
+Only things that belong to one phone are left out: its last GPS fix, a position you set by hand, a trail being recorded right now, where the map was last scrolled to, how much is saved offline, and the install card. Restoring never overwrites places you already have on the new phone.
 
 ### Back up
 

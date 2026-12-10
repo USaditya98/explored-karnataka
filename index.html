@@ -862,6 +862,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .kxl{list-style:none;margin:0;padding:0}.kxl li{padding:7px 0;border-top:1px solid var(--line);font-size:14px;font-weight:600}.kxl li:first-child{border-top:0}.kxl small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
 .kxchips{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px}.kxchips button{flex:none;border:0;border-radius:99px;padding:9px 14px;background:var(--line);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}.kxchips button.on{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
 .kxds{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.kxds span{font-size:12px;padding:4px 9px;border-radius:99px;background:var(--line);color:var(--mute)}.kxds span.on{background:var(--gl);color:#1b1305;font-weight:700}
+.kxrv b{font-size:15px}.kxrv .kxrow{margin-top:8px}
 .kxph{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:14px 16px;margin:0 0 10px;box-shadow:0 2px 4px var(--shc),0 10px 28px var(--shc)}.kxpm{flex:1}.kxpm small{display:block;font-size:12.5px;color:var(--mute)}.kxpm b{display:block;font:700 24px 'Noto Sans Kannada','Nirmala UI',Inter,sans-serif;margin:3px 0}.kxpm em{font-style:normal;font-size:14px;color:var(--act)}
 .kxsp{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--aci);cursor:pointer;display:grid;place-items:center;transition:transform .15s var(--ease)}.kxsp:active{transform:scale(.9)}.kxsp svg{width:24px;height:24px;fill:var(--act);stroke:var(--act);stroke-width:1.6;stroke-linecap:round}
 .khhero{text-align:left}.khhero small{display:block;opacity:.85;font-size:12.5px;letter-spacing:.04em}.khhero .khpl{display:block;font:800 22px Outfit,Inter,sans-serif!important;margin:4px 0 2px!important;color:#fff!important;line-height:1.2}.khhero span{display:block;font-size:14px;opacity:.95}.khhero code{display:block;margin:10px 0 2px;font:600 15px ui-monospace,Menlo,Consolas,monospace;color:var(--gl)}
@@ -985,6 +986,11 @@ nav button{touch-action:manipulation}
 .m3q{position:absolute;right:12px;top:12px;border:0;border-radius:999px;padding:7px 13px;background:rgba(0,0,0,.42);color:#fff;font:600 12.5px Inter,sans-serif;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .m3ld{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:rgba(10,18,16,.55);color:#fff;font:600 14px Inter,sans-serif;z-index:3}.m3ld[hidden]{display:none}.m3ld i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:m3sp .9s linear infinite}@keyframes m3sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.m3ld i{animation-duration:2.4s}}
+.m3kb{top:50px}
+.m3key{position:absolute;right:12px;top:88px;width:min(300px,calc(100% - 24px));padding:12px 14px 6px;border-radius:16px;background:rgba(10,18,16,.78);color:#fff;font:500 12.5px/1.35 Inter,sans-serif;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:3}.m3key[hidden]{display:none}
+.m3key b{display:block;margin:2px 0 6px;font:700 10.5px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.7}.m3key p{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.m3rp{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,rgb(77,128,79) 0%,rgb(140,153,87) 13%,rgb(173,153,102) 35%,rgb(143,120,97) 61%,rgb(224,219,209) 100%)}.m3rl{display:flex;justify-content:space-between;margin:3px 0 10px;font-size:11px;opacity:.85}.m3rl em{font-style:normal}
+.m3key s{flex:none;width:26px;height:0;border-top:1px solid rgba(255,255,255,.7)}.m3key s.m3c5{border-top-width:3px}.m3key s.m3rv{border-top:2px solid #58b2f8}.m3key s.m3vt,.m3key s.m3pk{height:12px;border:0;border-radius:4px;background:#14b8a6}.m3key s.m3pk{width:12px;margin:0 7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px #fff}
 .m3p{top:52px;background:rgba(0,0,0,.55)}
 .m3b{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:center}
 .m3r,.m3t{display:flex;align-items:center;gap:6px;padding:6px;border-radius:16px;background:rgba(0,0,0,.46);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;max-width:100%}
@@ -1011,7 +1017,7 @@ nav button{touch-action:manipulation}
 /* red dots: something is waiting for you */
 .rdt{display:inline-block;width:9px;height:9px;margin-left:7px;border-radius:50%;background:#e5484d;vertical-align:middle;animation:rdp 2.4s ease-in-out infinite}
 @keyframes rdp{50%{box-shadow:0 0 0 4px rgba(229,72,77,.22)}}
-.hlv{position:relative}.hlv.nw::after{content:"";position:absolute;top:10px;right:10px;width:11px;height:11px;border-radius:50%;background:#e5484d;border:2px solid #fff}
+.hlv{position:relative}.hlv.nw::after{content:"";position:absolute;top:-5px;right:-5px;width:11px;height:11px;border-radius:50%;background:#e5484d;border:2px solid #fff}
 .rwst.cl{background:#e5484d;color:#fff}.rwca{width:100%;margin:10px 0 0}
 @media(prefers-reduced-motion:reduce){.rdt{animation:none}}
 /* weather over the map: mist, haze and rain */
@@ -1423,7 +1429,8 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
 <div class="pp kx" id="gd" hidden role="dialog" aria-label="User guide"><div class="pph"><button class="gmb" id="gdX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>User guide</b><span></span></div><iframe id="gdF" title="User guide"></iframe></div>
 <div id="forceU" hidden role="alertdialog" aria-modal="true" aria-labelledby="fuH"><div class="fuc"><div id="fuI"></div><h3 id="fuH">Update required</h3><p>This is a big update and the old version can no longer be used. Your places, photos, trips and settings stay safe on this phone.</p><p class="muted" id="fuN" hidden></p><button class="btn vi" id="fuGo">Update now</button><small id="fuOff" role="status"></small></div></div>
 <div class="pp kx" id="gs" hidden role="dialog" aria-label="Search"><div class="pph"><button class="gmb" id="gsX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><input id="gsQ" class="gsq" type="search" placeholder="Search places, hills, tools, rewards" autocomplete="off" enterkeyhint="search" aria-label="Search the whole app"><span></span></div><div class="kxb" id="gsB"></div></div>
-<div class="pp kx" id="m3" hidden role="dialog" aria-label="3D terrain"><div class="pph"><button class="gmb" id="m3X" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>3D terrain</b><span></span></div><div id="m3W"><canvas id="m3c" role="img" aria-label="3D terrain of Karnataka. Drag to turn it, pinch to zoom."></canvas><canvas id="m3l" aria-hidden="true"></canvas><div class="m3n" id="m3N"></div><div class="m3n m3p" id="m3P" hidden></div><button class="m3q" id="m3Q" aria-label="3D detail level">Detailed</button><div class="m3ld" id="m3Ld" hidden role="status"><i></i><span>Building the terrain…</span></div><div class="m3b"><div class="m3r" id="m3Ex"><button data-ex="5">Flat</button><button data-ex="11" class="on">Relief</button><button data-ex="18">Dramatic</button><button id="m3Tilt" aria-pressed="false">Tilt</button></div><div class="m3t"><span id="m3T"></span><input type="range" id="m3S" min="0" max="1430" step="10" aria-label="Time of day"><button id="m3Live" class="m3k">Live</button></div></div></div></div>
+<div class="pp kx" id="m3" hidden role="dialog" aria-label="3D terrain"><div class="pph"><button class="gmb" id="m3X" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>3D terrain</b><span></span></div><div id="m3W"><canvas id="m3c" role="img" aria-label="3D terrain of Karnataka. Drag to turn it, pinch to zoom."></canvas><canvas id="m3l" aria-hidden="true"></canvas><div class="m3n" id="m3N"></div><div class="m3n m3p" id="m3P" hidden></div><button class="m3q" id="m3Q" aria-label="3D detail level">Detailed</button><button class="m3q m3kb" id="m3Kb" aria-expanded="false" aria-controls="m3Key">Key</button>
+  <div class="m3key" id="m3Key" hidden role="group" aria-label="What the 3D view shows"><b>Height</b><i class="m3rp" aria-hidden="true"></i><span class="m3rl"><em>0 m</em><em>1,000</em><em>2,000+</em></span><b>Lines</b><p><s class="m3c1"></s>A thin line every 100 m of height</p><p><s class="m3c5"></s>A stronger line every 500 m</p><p><s class="m3rv"></s>Rivers. The thickest are the biggest, and the main ones are named</p><b>Colours</b><p><s class="m3vt"></s>Taluks you have visited</p><p><s class="m3pk"></s>A named peak. Tap any spot to read its height, or tap a river to read its name</p></div><div class="m3ld" id="m3Ld" hidden role="status"><i></i><span>Building the terrain…</span></div><div class="m3b"><div class="m3r" id="m3Ex"><button data-ex="5">Flat</button><button data-ex="11" class="on">Relief</button><button data-ex="18">Dramatic</button><button id="m3Tilt" aria-pressed="false">Tilt</button><button id="m3Rs" aria-label="Reset the view">Reset</button></div><div class="m3t"><span id="m3T"></span><input type="range" id="m3S" min="0" max="1430" step="10" aria-label="Time of day"><button id="m3Live" class="m3k">Live</button></div></div></div></div>
 <div class="pp kx" id="rw" hidden role="dialog" aria-label="Rewards"><div class="pph"><button class="gmb" id="rwX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Rewards</b><span></span></div><div class="kxb" id="rwS"><div id="rwSum"></div><div class="seg ppseg" id="rwTabs"></div><div id="rwB"></div></div></div>
 <div class="pp kx" id="pf" hidden role="dialog" aria-label="Profile"><div class="pph"><button class="gmb" id="pfX" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Profile</b><span></span></div><div class="kxb" id="pfB"></div></div>
 <div id="tu" hidden role="dialog" aria-label="Tutorial"><div id="tuRing"></div><div id="tuCard"><div class="tuc"><div id="tuI"></div><div class="tut"><small id="tuT"></small><b id="tuH"></b><p id="tuB"></p></div></div><div class="tub"><button id="tuSkip" class="btn ghost">Skip</button><span id="tuN"></span><button id="tuPrev" class="btn ghost">Back</button><button id="tuNext" class="btn vi">Next</button></div></div></div>
@@ -1464,6 +1471,10 @@ var ILL={
  type:'<circle class="a" cx="30" cy="22" r="10"/><path class="b" d="M10 56c0-12 9-19 20-19s20 7 20 19z"/><path class="c" d="'+ilStar(48,14,9,4,5)+'"/>',
  speak:'<path class="a" d="M10 12h32a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H27l-9 8v-8h-8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z"/><circle class="w" cx="16" cy="23" r="2.2"/><circle class="w" cx="26" cy="23" r="2.2"/><circle class="w" cx="36" cy="23" r="2.2"/><path class="c" d="M34 32h18a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-3v7l-8-7H34a4 4 0 0 1-4-4V36a4 4 0 0 1 4-4z" style="opacity:.95"/>',
  backup:'<path class="a" d="M17 47a10 10 0 0 1 0-20 14 14 0 0 1 27-3 11 11 0 0 1-1 23z"/><path class="kw" d="M32 43V30M26 35l6-6 6 6"/><path class="kc" d="M20 55h24"/>',
+ search:'<circle class="a" cx="27" cy="27" r="16"/><circle class="w" cx="27" cy="27" r="9"/><path class="kc" d="M39 39 53 53"/><path class="kb" d="M23 25a6 6 0 0 1 6-3"/>',
+ terrain:'<path class="a" d="M6 50 22 24 31 38 40 18 58 50Z"/><path class="b" d="M40 18 49 34 43 34 40 28 37 34 31 38Z"/><path class="kb" d="M6 55C20 50 30 58 58 52"/><circle class="c" cx="50" cy="14" r="5"/>',
+ sky:'<circle class="c" cx="24" cy="24" r="9"/><path class="kc" d="M24 7v4M24 37v4M7 24h4M37 24h4M12 12l3 3M33 33l3 3M36 12l-3 3M15 33l-3 3"/><path class="a" d="M24 50a8 8 0 0 1 1-16 11 11 0 0 1 21 3 7 7 0 0 1-1 13Z"/>',
+ claim:'<path class="a" d="M12 30h40v24H12z"/><rect class="b" x="9" y="23" width="46" height="10" rx="3"/><rect class="c" x="29" y="23" width="6" height="31"/><circle class="kb" cx="50" cy="14" r="6" fill="#e5484d" stroke="#fff"/>',
  themes:'<path class="a" d="M32 9C18 9 8 19 8 32s10 23 23 23c4 0 6-3 4-6-2-3 0-6 4-6h8c6 0 10-4 10-10C57 19 47 9 32 9z"/><circle class="c" cx="20" cy="29" r="4"/><circle class="w" cx="30" cy="19" r="4"/><circle class="b" cx="43" cy="22" r="4"/><circle class="n" cx="19" cy="41" r="3.4"/>',
  star:'<path class="c" d="'+ilStar(32,33,23,10,5)+'"/><path class="kb" d="'+ilStar(32,33,23,10,5)+'" style="stroke-width:2"/>',
  book:'<path class="a" d="M8 15c9-2 17-1 24 5v34c-7-6-15-7-24-5z"/><path class="b" d="M56 15c-9-2-17-1-24 5v34c7-6 15-7 24-5z"/><path class="kw" d="M14 26c4-1 9-1 13 1M14 34c4-1 9-1 13 1M37 27c4-2 9-2 13-1M37 35c4-2 9-2 13-1"/>',
@@ -2419,7 +2430,9 @@ $('phIn').addEventListener('change',async e=>{
 
 // ---------- backup, restore, export ----------
 const cp=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){openS(`<h3>Copy this text</h3><p class="muted">Copying is blocked here. Select all and copy it by hand.</p><textarea class="f" rows="8" readonly>${esc(t)}</textarea><div class="row"><button class="btn ghost" data-close>Close</button></div>`)}};
-// A backup holds visits, photos and trips. Restoring merges: places you already have are never overwritten.
+// A backup holds visits, notes, photos, GPS trips, saved trails, your list and collections, food ticks, the wallet, and every setting and choice
+// you have made (the PRK list below). Left out on purpose: things that belong to one phone, such as its last GPS fix, a hand-set position, a trail being
+// recorded right now, the map position, how much is saved offline, and the install card. Restoring merges: places you already have are never overwritten.
 async function bkBuild(withPhotos=true){
   const visits={},photos={};
   for(const k in V){visits[k]={...V[k]};if(withPhotos)for(const key of photoKeys(k)){try{const p=await PH.get(key);if(p)photos[key]=p}catch(e){}}}
@@ -3399,10 +3412,14 @@ function kxDrawDial(){const B=$('kxB'),r=KXD.find(x=>x.id===KXS.rg)||KXD[0],dd=p
   <div class="kxc"><b>${esc(r.n)}</b><p>${esc(r.note)}</p><div class="kxds">${r.ds.map(d=>`<span class="${dd[d]?'on':''}">${esc(d)}</span>`).join('')}</div><small class="kxm">You have been to ${vis} of ${r.ds.length} districts here.</small></div>
   ${r.ph.map((p,i)=>`<div class="kxph"><div class="kxpm"><small>${esc(p[0])}</small>${p[1]?`<b lang="kn">${esc(p[1])}</b><em>${esc(p[2])}</em>`:`<b>${esc(p[2])}</b>`}</div>${p[1]?`<button class="kxsp" data-sp="${i}" aria-label="Hear it"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>`:''}</div>`).join('')}
   ${r.src?`<p class="kxfn">Source: ${esc(r.src)}</p>`:''}
+  <div class="kxc kxrv"><b>${r.rv?'Checked by a speaker':'Not checked by a speaker yet'}</b><p>${r.rv?esc(r.rv):'Nobody who speaks this has reviewed these lines yet. If you know someone who does, send them the list and ask what is wrong or missing.'}</p><div class="kxrow"><button class="btn vi" id="kxRev">Send to a speaker to check</button></div></div>
   <p class="kxfn">The first four regions come from general knowledge. The others come from Wikipedia, Wikivoyage and Wiktionary, named under each region, and are not complete. None of it has been checked by native speakers of each area, and local speech varies from village to village and community to community. If you speak one of these and spot a mistake or can add phrases, tell the developer. Tap the speaker to hear a line written in Kannada script; it needs a Kannada voice on your phone.</p>`;
   B.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{KXS.rg=b.dataset.rg;kxDrawDial()});
   try{B.querySelector('.kxchips .on').scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
-  B.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>kxSpeak(r.ph[+b.dataset.sp][1]))}
+  B.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>kxSpeak(r.ph[+b.dataset.sp][1]));
+  $('kxRev').onclick=async()=>{const nl=String.fromCharCode(10),t='Could you check these '+r.n+' phrases for me? Please reply with anything that is wrong or missing.'+nl+nl+r.ph.map(p=>'- '+p[0]+': '+(p[1]?p[1]+' ('+p[2]+')':p[2])).join(nl)+nl+nl+'From the Dialect atlas in Explored Karnataka.';
+    try{if(navigator.share){await navigator.share({title:'Check these '+r.n+' phrases',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(t);toast('Copied. Paste it into a message to someone who speaks it.')}catch(e){toast('Could not copy the list on this device.')}}}
 
 
 // ----- 5. where am I: your spot in words, and a rescue message that works with no internet -----
@@ -3746,7 +3763,7 @@ function khManSearch(q){q=q.trim().toLowerCase();const out=[];if(q.length<2)retu
   for(const t of TWN)if(t.n.toLowerCase().includes(q))out.push({n:t.n,sub:'Town',ll:t.l,r:t.n.toLowerCase().startsWith(q)?0:1});
   if(VI)for(const r of VI)if(r[6].includes(q)){const tk=byId[r[1]];out.push({n:r[0],sub:'Village'+(tk?', '+tk.n+', '+tk.dt:''),ll:[r[2],r[3]],r:r[6].startsWith(q)?0:1});if(out.length>400)break}
   return out.map(x=>({...x,km:dkm(pt,x.ll)})).sort((a,b)=>a.r-b.r||a.km-b.km).slice(0,8)}
-async function ofCached(u){try{return!!(await caches.match(u))}catch(e){return false}}
+async function ofCached(u){try{return!!(await caches.match(u,{ignoreSearch:true}))}catch(e){return false}}   // app.js and styles.css are saved under a versioned address
 function ofDistricts(){const s=new Set();for(const it of tpStops()){const d=byId[it.t]&&byId[it.t].dt;if(d)s.add(d)}const f=khLoadFix(),m=manLL(),p=m||(f&&[f.lo,f.la]);if(p){const d=elDistrict(p[0],p[1]);if(d)s.add(d)}return[...s].sort()}
 const ofUrls=dn=>[...T.filter(t=>t.dt===dn).map(t=>'v/'+t.id+'.json'),'hobli.json','forests.json','protected.json','roads.json','vindex.json','gindex.json','taluk_detail.json'];
 async function ofSave(dns,needV,say){const urls=new Set();dns.forEach(d=>ofUrls(d).forEach(u=>urls.add(u)));if(needV){urls.add('vindex.json');urls.add('gindex.json')}
@@ -3764,7 +3781,7 @@ async function ofAll(say){OFSTOP=false;try{navigator.storage&&navigator.storage.
   await Promise.all([worker(),worker(),worker()]);return{n,fail,total:todo.length,stopped:OFSTOP}}
 async function kxDrawOff(){const B=$('kxB');B.innerHTML='<div class="kxc"><b>Checking what is saved…</b></div>';
   const core=await ofCore(),coreOk=core.every(x=>x[1]);let tilesN=0;for(const t of T)if(await ofCached('v/'+t.id+'.json'))tilesN++;
-  const app=(await ofCached('index.html'))&&(await ofCached('ka.json')),vil=!!VI||((await ofCached('vindex.json'))&&(await ofCached('gindex.json'))),dns=ofDistricts(),miss=dns.filter(d=>!OFF.includes(d)),total=3+dns.length,ready=(app?1:0)+(vil?1:0)+(coreOk?1:0)+(dns.length-miss.length);
+  const app=(await ofCached('index.html'))&&(await ofCached('app.js'))&&(await ofCached('styles.css'))&&(await ofCached('ka.json')),vil=!!VI||((await ofCached('vindex.json'))&&(await ofCached('gindex.json'))),dns=ofDistricts(),miss=dns.filter(d=>!OFF.includes(d)),total=3+dns.length,ready=(app?1:0)+(vil?1:0)+(coreOk?1:0)+(dns.length-miss.length);
   if(KXS.tab!=='of')return;
   const row=(ok,t,s)=>`<li class="ofr ${ok?'ok':'no'}"><span class="ofi" aria-hidden="true">${ok?'✓':'!'}</span><div><b>${esc(t)}</b><small>${esc(s)}</small></div></li>`;
   B.innerHTML=`<div class="kxc kxhero"><small>Ready for no signal?</small><b>${ready} of ${total}</b><span>${ready===total?'Everything this trip needs is saved on your phone':'Save the missing parts while you still have internet'}</span></div>
@@ -3941,9 +3958,9 @@ async function kxDrawPm(){const B=$('kxB'),plan=tpPlan();
 
 // ----- 12. settings and preferences inside backup files -----
 try{localStorage.removeItem('explored-ka-sync');localStorage.removeItem('explored-ka-gcid')}catch(e){}   // leftovers from the removed Google Drive auto-sync
-const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-pinthemes','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew','explored-ka-rwclaim','explored-ka-3dq','explored-ka-gsrecent','explored-ka-profile',SK];
-const PRP=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-start','explored-ka-sosnum','explored-ka-nick','explored-ka-3dq'];   // plain text, the rest is JSON
-const STSYNC=['proof','dbl','trips','fog','fogR','pin','bkAuto','bkRemind','bkEvery'];   // the settings that are about taste, not about this phone's backups
+const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-pinthemes','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew','explored-ka-rwclaim','explored-ka-3dq','explored-ka-3dex','explored-ka-gsrecent','explored-ka-profile','explored-ka-card','explored-ka-era','explored-ka-explore','explored-ka-filter','explored-ka-layers','explored-ka-near','explored-ka-river','explored-ka-terrain','explored-ka-xtab','explored-ka-gs-hide','explored-ka-tu-seen','explored-ka-rwseen','explored-ka-notif',SK];
+const PRP=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-start','explored-ka-sosnum','explored-ka-nick','explored-ka-3dq','explored-ka-3dex','explored-ka-card','explored-ka-era','explored-ka-filter','explored-ka-river','explored-ka-terrain','explored-ka-xtab','explored-ka-gs-hide','explored-ka-tu-seen','explored-ka-rwseen','explored-ka-lvl'];   // plain text, the rest is JSON
+const STSYNC=['proof','dbl','sun','trips','fog','fogR','pin','bkAuto','bkRemind','bkEvery'];   // the settings that are about taste, not about this phone's backups
 function bkPrefs(){const p={};for(const k of PRK){let v=null;try{v=localStorage.getItem(k)}catch(e){}
   if(k===SK){const o={};for(const f of STSYNC)o[f]=ST[f];p[k]=JSON.stringify(o);continue}
   if(typeof v==='string'&&v.length<2e5)p[k]=v}return p}
@@ -3956,6 +3973,14 @@ function bkApplyPrefs(p,force){let n=0;
     else if(k==='ka-mode'&&!['auto','light','dark'].includes(v))continue;
     else if(k==='ka-layout'&&!['min','full'].includes(v))continue;
     else if(k==='explored-ka-3dq'&&!['smooth','detail'].includes(v))continue;
+    else if(k==='explored-ka-3dex'&&!['5','11','18'].includes(v))continue;
+    else if(k==='explored-ka-card'&&!['post','story'].includes(v))continue;
+    else if(k==='explored-ka-terrain'&&!['el','ct','sl'].includes(v))continue;
+    else if(k==='explored-ka-xtab'&&!['for','near','col','wish','game'].includes(v))continue;
+    else if(k==='explored-ka-era'&&!/^\d{1,3}$/.test(v))continue;
+    else if((k==='explored-ka-rwseen'||k==='explored-ka-lvl')&&!/^\d{1,2}$/.test(v))continue;   // the level you last saw, so a restored phone does not replay the level-up celebrations
+    else if(k==='explored-ka-filter'&&!FL.some(f=>f[0]===v))continue;
+    else if((k==='explored-ka-gs-hide'||k==='explored-ka-tu-seen')&&v!=='1')continue;
     else if(v.length>40)continue;
     try{localStorage.setItem(k,v);n++}catch(e){}}
   return n}
@@ -5293,7 +5318,7 @@ const tuSave=()=>{try{localStorage.setItem(TUK,JSON.stringify(TUD))}catch(e){svF
 const TUCORE=['welcome','around','map','mark'];const tuLeft=()=>TUCORE.filter(id=>!TUD.includes(id)).length;const tuNext=()=>(typeof TU!=='undefined'?TU:[]).find(t=>!TUD.includes(t.id));
 function tuDot(){const b=$('tuOpenS');if(b)b.innerHTML='Tutorials: learn each feature step by step'+(tuLeft()?'<i class="rdt" aria-label="Tutorials not finished"></i>':'')}
 let TUR=null,TUIGN=0;const tuWait=ms=>new Promise(r=>setTimeout(r,ms));
-function tuReset(keep){TUIGN=Date.now();try{if(keep!=='kx'&&!$('kx').hidden)kxClose()}catch(e){}try{if(!$('pp').hidden)ppClose()}catch(e){}try{if(!$('gm').hidden)gmClose()}catch(e){}try{if(!$('gd').hidden)gdClose()}catch(e){}try{if(!$('rw').hidden)rewClose()}catch(e){}try{if(!$('pf').hidden)pfClose()}catch(e){}try{if($('ov').classList.contains('open'))closeS()}catch(e){}$('lyr').classList.remove('open')}
+function tuReset(keep){TUIGN=Date.now();try{if(keep!=='kx'&&!$('kx').hidden)kxClose()}catch(e){}try{if(!$('pp').hidden)ppClose()}catch(e){}try{if(!$('gm').hidden)gmClose()}catch(e){}try{if(!$('gd').hidden)gdClose()}catch(e){}try{if(!$('rw').hidden)rewClose()}catch(e){}try{if(!$('pf').hidden)pfClose()}catch(e){}try{if(!$('gs').hidden)gsClose()}catch(e){}try{if(M3&&M3.on)m3Close()}catch(e){}try{if(!$('skyM').hidden)skyMenu(false)}catch(e){}try{if($('ov').classList.contains('open'))closeS()}catch(e){}$('lyr').classList.remove('open')}
 const tuNv=id=>()=>{tuReset();if(id==='game'){exShow('game');tab('exV');return}const b=document.querySelector('nav [data-tab="'+id+'"]');if(b)b.click();else tab(id)};
 const tuKx=t=>()=>{tuReset('kx');if($('kx').hidden)kxOpen(t);else kxTab(t)};
 const tuLy=on=>()=>{$('lyr').classList.toggle('open',on)};
@@ -5431,7 +5456,30 @@ const TU=[
  [null,'#stMode','Light or dark','Auto follows your phone. Every theme has both.'],
  [null,'#stLay','Layout','Minimal is a calm list-style Home. Full brings back big tiles and pictures.'],
  [null,'#stStart','Start screen','Open on Home or on the Map.'],
- [null,'#stProof','Visit options','Double-tap marking and requiring a photo are in this group.']]}
+ [null,'#stProof','Visit options','Double-tap marking and requiring a photo are in this group.']]},
+{id:'search',g:'Start here',t:'Search everything',d:'Places, hills, tools, rewards',s:[
+ [tuNv('homeV'),'#hdSearch','One search for the whole app','The magnifier at the top right searches places, hills, tourist places, rivers, rewards, tutorials and every tool. On a computer you can press / instead.'],
+ [()=>{tuReset();gsOpen()},'#gsQ','Type a name','Try Mysore, Kaveri, Hampi or sunset. Older spellings work: Bangalore finds Bengaluru. Results are grouped under headings.'],
+ [()=>{tuReset();gsOpen();$('gsQ').value='hampi';gsRun('hampi')},'#gsB','Tap a result','A place opens on the map, a hill opens its page, a tool or reward opens that screen and a tutorial starts. Your last searches stay as chips.'],
+ [tuNv('mapV'),'#q','The map has its own box','This one searches places only: districts, taluks, wards, villages and gram panchayats. Use the magnifier when you are not sure what you are looking for.']]},
+{id:'terrain',g:'Explore and play',t:'3D terrain',d:'Karnataka as a 3D model',s:[
+ [tuNv('mapV'),'#sunBtn','Sun, moon and 3D','This map button opens a small menu with Sun and moon, and 3D terrain.'],
+ [()=>{tuReset();tab('mapV');$('m3Btn').click()},'#m3c','Karnataka in 3D','The Western Ghats rise from the coast and the plateau spreads east. Rivers are drawn on the land and the big ones are named. Taluks you have visited are coloured in.'],
+ [null,'#m3Ex','How steep','Flat, Relief and Dramatic change how tall the hills look.'],
+ [null,'#m3S','Move the sun','Slide through the day and the shadows move across the hills, from dawn to night. Live brings you back to now.'],
+ [null,'#m3Tilt','Look around','Drag to turn it, pinch to zoom and tap any spot to read its height. Tilt lets you look around by tilting your phone, or by moving your pointer on a computer.']]},
+{id:'sky',g:'Explore and play',t:'Sun, moon and weather',d:'The map follows the day',s:[
+ [tuNv('mapV'),'#sunBtn','The map follows the sun','The map changes with the real time: warm in the morning, amber at golden hour, dark at night. The sun button turns into a moon after sunset.'],
+ [()=>{tuReset();tab('mapV');setTimeout(()=>skyMenu(true),60)},'#skyM','Sun and moon','Open Sun and moon for sunrise, sunset, golden hour, daylight, the moon phase and a time to be off the trail.'],
+ [()=>{tuReset();tab('mapV');$('skyS').click()},'.sunr','The day in times','First light, sunrise, golden hour, noon, sunset and daylight for the middle of your map. Below the moon, a slider shows the map at any other hour, and Live brings you back. It all works with no signal.'],
+ [()=>{tuReset();rewOpen('sky')},'#rwB','Weather is a reward','Mist, haze and rain over the map unlock as you level up. They set a mood, they are not a forecast.'],
+ [tuNv('setV'),'#stSun','Switch it off','Map follows the time of day can be turned off in Settings, under Map and sky.']]},
+{id:'claim',g:'Explore and play',t:'Claiming rewards',d:'Red dots and Claim all',s:[
+ [tuNv('homeV'),'.hlv','Red dots','A red dot on Rewards, your level card or a row on Home means something is waiting: new rewards, a starter tutorial or an unplayed challenge.'],
+ [()=>{tuReset();rewOpen('road')},'#rwTabs','Find the new ones','Each tab with a new reward has a dot. Open it to see what you unlocked.'],
+ [null,'#rwB','Tap to claim','New rewards say Tap to claim. Tapping one claims it and starts using it.'],
+ [null,'#rwSum','Claim all','When several are waiting, a Claim all button appears at the top and claims them in one tap, with confetti.']]}
+
 ];
 const TUHELP={tp:'plan',wl:'wallet',pk:'pack',pm:'print',he:'here',tr:'trail',of:'offline',co:'compass',hi:'compass',ty:'type',ma:'type',di:'speak'};
 function tuList(){const gs=[],nx=tuNext();TU.forEach(t=>{let g=gs.find(x=>x[0]===t.g);if(!g)gs.push(g=[t.g,[]]);g[1].push(t)});
@@ -5801,7 +5849,8 @@ function skyPrev(id){const rain=id==='rain'||id==='monsoon'||id==='living',dk=id
 // Karnataka cut out as a floating slab, from a real elevation model (terrain.png, about 900 m cells), with the rivers drawn on it. It is
 // drawn with WebGL and no libraries, lit by the real sun for the chosen time of day with cast shadows and shaded valleys, with your
 // visited taluks painted on it. Works offline.
-const M3={ftN:0,ftS:0,ftT:0,on:false,gl:null,P:null,W:null,yaw:0,pitch:.6,dist:1130,ex:11,exA:11,tiltY:0,tiltP:0,tY:0,tP:0,tiltOn:false,pin:null,dirty:false,ptrs:new Map(),peaks:[],busy:false,sway:false,t0:0,shDirty:false,shAt:0,tex:{},GX:200,GY:300,rivL:[]};
+let M3EX=11;try{const e=+localStorage.getItem('explored-ka-3dex');if([5,11,18].includes(e))M3EX=e}catch(err){}
+const M3={ftN:0,ftS:0,ftT:0,on:false,gl:null,P:null,W:null,yaw:0,pitch:.6,dist:1130,ex:M3EX,exA:M3EX,tiltY:0,tiltP:0,tY:0,tP:0,tiltOn:false,pin:null,dirty:false,ptrs:new Map(),peaks:[],busy:false,sway:false,t0:0,shDirty:false,shAt:0,tex:{},GX:200,GY:300,rivL:[]};
 const M3_LON=[74,78.7],M3_LAT=[11.5,18.5],M3_CL=76.35,M3_CT=15.0,M3_KX=107.5,M3_KY=110.6,M3_SX=200,M3_SY=300;
 function sunDir(ms,la,lo){const d=sDays(ms),s=sSolar(d),H=SR*(280.16+360.9856235*d)+SR*lo-s.ra,phi=SR*la,
     alt=Math.asin(Math.sin(phi)*Math.sin(s.dec)+Math.cos(phi)*Math.cos(s.dec)*Math.cos(H)),az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(phi)-Math.tan(s.dec)*Math.cos(phi));
@@ -5969,14 +6018,14 @@ async function m3Init(){
 function m3Textures(){const gl=M3.gl,p=m3Paint();gl.activeTexture(gl.TEXTURE0);if(M3.tex.ov)gl.deleteTexture(M3.tex.ov);M3.tex.ov=m3Tex(gl,p.ov);gl.activeTexture(gl.TEXTURE1);if(M3.tex.mk)gl.deleteTexture(M3.tex.mk);M3.tex.mk=m3Tex(gl,p.mk)}
 async function m3Open(f){if(M3.busy)return;f=f&&f.lon!=null?f:null;if(!D.length){toast('The map is still loading');return}M3.busy=true;
   try{$('m3').hidden=false;if(!M3.on)navOpen('m3',()=>m3Close(true));M3.on=true;M3.ftN=0;M3.ftS=0;M3.ftT=0;if(!M3.gl){$('m3Ld').hidden=false;await new Promise(r=>setTimeout(r,50));await m3Init()}
-    M3.exA=Math.max(.4,M3.ex*.08);M3.pin=null;$('m3P').hidden=true;M3.cx=M3.cz=0;M3.yaw=0;M3.pitch=.6;M3.dist=1130;
+    $('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.ex===M3.ex));M3.exA=Math.max(.4,M3.ex*.08);M3.pin=null;$('m3P').hidden=true;M3.cx=M3.cz=0;M3.yaw=0;M3.pitch=.6;M3.dist=1130;
     if(f){M3.cx=(f.lon-M3_CL)*M3_KX;M3.cz=-(f.lat-M3_CT)*M3_KY;M3.dist=330;M3.pitch=.5;const el=f.el||Math.round(m3H(M3.E,f.lon,f.lat));M3.pin={x:M3.cx,z:M3.cz,y:el};$('m3P').textContent=f.n+' · '+el.toLocaleString()+' m';$('m3P').hidden=false}
     m3Size();m3Textures();m3Light();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height);M3.sway=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);M3.t0=performance.now();m3Kick();$('m3Ld').hidden=true}
   catch(e){$('m3Ld').hidden=true;M3.on=false;$('m3').hidden=true;try{navClose('m3',false)}catch(err){}toast('3D needs WebGL, which this browser does not offer')}
   M3.busy=false}
 function m3Close(fp){if(!M3.on)return;if(M3.tiltOn&&M3.tiltOff)M3.tiltOff();navClose('m3',fp===true);M3.on=false;$('m3').hidden=true}
 $('m3Btn').addEventListener('click',()=>{try{skyMenu(false)}catch(e){}});$('m3Btn').addEventListener('click',m3Open);$('m3X').onclick=()=>m3Close();
-$('m3Ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;M3.ex=+b.dataset.ex;$('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));M3.shDirty=true;m3Kick()});
+$('m3Ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;M3.ex=+b.dataset.ex;try{localStorage.setItem('explored-ka-3dex',String(M3.ex))}catch(err){}$('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));M3.shDirty=true;m3Kick()});
 $('m3S').oninput=e=>{SUN.over=+e.target.value;sunApply();m3Light();m3Kick()};
 $('m3Live').onclick=()=>{SUN.over=null;sunApply();m3Light();m3Kick()};
 {const w=$('m3W');
@@ -5987,7 +6036,9 @@ $('m3Live').onclick=()=>{SUN.over=null;sunApply();m3Light();m3Kick()};
     M3.ptrs.set(e.pointerId,n);m3Kick()});
   const up=e=>{M3.ptrs.delete(e.pointerId)};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
   w.addEventListener('wheel',e=>{e.preventDefault();M3.sway=false;M3.dist=Math.max(160,Math.min(1700,M3.dist*Math.exp(e.deltaY*.0012)));m3Kick()},{passive:false});
-  w.addEventListener('dblclick',()=>{M3.yaw=0;M3.pitch=.6;M3.dist=1130;M3.cx=M3.cz=0;m3Kick()});
+  function m3Home(){M3.yaw=0;M3.pitch=.6;M3.dist=1130;M3.cx=M3.cz=0;M3.sway=false;M3.pin=null;$('m3P').hidden=true;m3Kick()}
+  w.addEventListener('dblclick',m3Home);$('m3Rs').addEventListener('click',m3Home);
+  $('m3Kb').addEventListener('click',()=>{const k=$('m3Key'),o=k.hidden;k.hidden=!o;$('m3Kb').setAttribute('aria-expanded',o?'true':'false')});
   window.addEventListener('resize',()=>{if(M3.on)m3Kick()})}
 
 // tap the terrain to read its height: cast a ray from the camera and find where it meets the ground
@@ -6001,7 +6052,15 @@ function m3Pick(cx,cy){const r=$('m3W').getBoundingClientRect(),nx=(cx-r.left)/r
     if(p[1]<=g){let lo=prev==null?s-3:prev,hi=s;for(let i=0;i<14;i++){const m=(lo+hi)/2,q=at(m),gg=gh(q[0],q[2]);if(gg!=null&&q[1]<=gg)hi=m;else lo=m}const q=at(hi);return{lon:M3_CL+q[0]/M3_KX,lat:M3_CT-q[2]/M3_KY,x:q[0],z:q[2]}}
     prev=s}
   return null}
+// the river nearest a spot on the ground, if one is close enough to mean it: [name, length, distance in km, lon, lat]
+function m3NearRiver(lon,lat){const kx=Math.cos(lat*Math.PI/180)*111.2,ky=111.2,lim=Math.max(1.6,M3.dist/190);let best=null,bd=lim;
+  for(const r of M3.riv||[]){for(const l of r.l){for(let i=0;i<l.length;i++){const ax=(l[i][0]-lon)*kx,ay=(l[i][1]-lat)*ky;let d;
+      if(i<l.length-1){const bx=(l[i+1][0]-lon)*kx,by=(l[i+1][1]-lat)*ky,dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/L)):0;d=Math.hypot(ax+t*dx,ay+t*dy)}else d=Math.hypot(ax,ay);
+      if(d<bd){bd=d;best=[r.n,r.km,d,l[i][0],l[i][1]]}}}}
+  return best}
 function m3Tap(cx,cy){const p=m3Pick(cx,cy);if(!p){M3.pin=null;$('m3P').hidden=true;m3Kick();return}
+  const rv=m3NearRiver(p.lon,p.lat);
+  if(rv){const hm=Math.round(m3H(M3.E,rv[3],rv[4]));M3.pin={x:(rv[3]-M3_CL)*M3_KX,z:-(rv[4]-M3_CT)*M3_KY,y:hm};const el=$('m3P');el.textContent=rv[0]+' · river'+(rv[1]?' · '+Math.round(rv[1]).toLocaleString()+' km':'')+' · '+hm.toLocaleString()+' m here';el.hidden=false;m3Kick();return}
   const u=hit(T,p.lon,p.lat);if(!u){M3.pin=null;$('m3P').hidden=true;m3Kick();return}
   const hm=Math.round(m3H(M3.E,p.lon,p.lat)),dt=u.dt?', '+(LANG==='kn'?u.dt:u.dt)+' district':'';M3.pin={x:p.x,z:p.z,y:hm};
   const el=$('m3P');el.textContent=hm.toLocaleString()+' m · '+nm(u)+' taluk'+dt;el.hidden=false;m3Kick()}
