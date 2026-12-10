@@ -605,7 +605,8 @@ Settings are in six groups, each with a short line about what is inside: **Appea
 | **Backup reminder** | On / off | If automatic backup is off, reminds you instead. |
 | **Backup & restore** | buttons | See [section 17](#17-backup-restore-and-moving-phones). |
 | **Help** | Tutorials, Open the user guide | Tutorials are guided walkthroughs of every feature. The guide opens inside the app. Both work offline. |
-| **Clear all data** | button | Removes every visit, note, photo and trip from the phone. Badges reset too. Undo is available until you reload. |
+| **Clear all data** | button | Starts again from zero: removes every visit, note, photo, trip, trail, list and collection, food tick, puzzle score, tutorial done, reward, point and level. A tick box also clears your wallet, profile and settings. Undo is available until you close the app. |
+| **Version** | line | Shows the version number and date. **What's new** lists the latest changes, and **Check for updates** fetches the newest version if there is one. After an update the app also shows what changed, once. |
 
 **Every setting is saved automatically** on the phone and is still there after you close and reopen the app. If the phone's storage is full or blocked you will see a "Could not save your settings" message. Settings are also included in the backup file.
 

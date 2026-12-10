@@ -1,4 +1,6 @@
 {
+try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
+const APPV=122,APPD='2026-12-10';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -95,7 +97,10 @@ const PH={db:{},open(n){return this.db[n]??=new Promise((res,rej)=>{if(!window.i
   async del(k){this.c.delete(k);await this.tx(PDB(k),'readwrite',s=>s.delete(k))}};
 // photos saved by older versions were kept inside the visit itself: move them out
 (async()=>{let ch=false;for(const k in V){const e=V[k];if(typeof e.ph==='string'&&e.ph.length>1){try{await PH.put(k,e.ph);e.ph=1;e.pf??='photo';ch=true}catch(err){break}}}if(ch)try{localStorage.setItem(KEY,JSON.stringify(V))}catch(err){}
-  try{for(const n of['explored-ka-photos','explored-ka-journal']){const ks=await PH.tx(n,'readonly',s=>s.getAllKeys());for(const k of ks)if(!V[String(k).split('#')[0]])await PH.del(k)}}catch(err){}})();   // sweep photos of places no longer visited
+  sweepPhotos()})();
+function clrHold(){try{return!!sessionStorage.getItem('explored-ka-undo')}catch(e){return false}}   // an Undo is waiting, so nothing is thrown away yet
+// sweep photos of places no longer visited
+async function sweepPhotos(){if(clrHold())return;try{for(const n of['explored-ka-photos','explored-ka-journal']){const ks=await PH.tx(n,'readonly',s=>s.getAllKeys());for(const k of ks)if(!V[String(k).split('#')[0]])await PH.del(k)}}catch(err){}}
 let LBL={};try{LBL=JSON.parse(localStorage.getItem('explored-ka-labels'))||{}}catch(e){}   // names-only switches: D T H V W
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}lvSoon()};
 // Settings (the gear in the header). Everything below reads these, so changing one takes effect straight away.
@@ -1068,15 +1073,57 @@ $('gjCopy').onclick=async()=>{const ids=Object.keys(V);if(!ids.length){toast('No
   cp(JSON.stringify({type:'FeatureCollection',features:feats}),`${feats.length} areas copied as GeoJSON`)};
 
 // ---------- clear all data ----------
-$('clrAll').onclick=()=>{const n=Object.keys(V).length;
-  if(!n){toast('There is nothing to clear');return}
-  openS(`<h3>Clear all data?</h3><p>This deletes <b>${n} visited place${n===1?'':'s'}</b>, with all notes, photos, trips, your list and your own collections, from this phone. Badges and progress go back to zero.</p><p class="muted">Copy a backup first if you might want them back later.</p>
+// Clear all data wipes everything that earns points or that you made, and optionally your wallet, profile and settings. The page then restarts so nothing old
+// stays in memory, and Undo (kept for this tab only) puts every saved value back. Photos are only thrown away once Undo is dismissed or the tab is closed.
+const CLR_PROG=[KEY,'explored-ka-tracks','explored-ka-wish','explored-ka-custom','explored-ka-food','explored-ka-trails','explored-ka-crumbs','explored-ka-crumbs-meta','explored-ka-game','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew','explored-ka-rwclaim','explored-ka-rwseen','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-gsrecent','explored-ka-gs-hide','explored-ka-pinthemes','explored-ka-lastfix','explored-ka-manual','ka-theme'];
+const CLR_MORE=['explored-ka-wallet','explored-ka-profile','explored-ka-settings','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-start','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-3dq','explored-ka-3dex','explored-ka-card','explored-ka-era','explored-ka-explore','explored-ka-filter','explored-ka-layers','explored-ka-near','explored-ka-river','explored-ka-terrain','explored-ka-xtab','explored-ka-notif','explored-ka-view'];
+async function wlSweep(){if(clrHold())return;let has=true;try{has=localStorage.getItem(WLK)!==null}catch(e){}if(has)return;try{await WLDB.tx('readwrite',s=>s.clear())}catch(e){}}   // wallet photos when the wallet is gone
+$('clrAll').onclick=()=>{
+  const have=k=>{try{return localStorage.getItem(k)!==null}catch(e){return false}};
+  let some=false;try{some=Object.keys(V).length||(GM&&(GM.done||GM.top))||TUD.length||Object.keys(FD).length||TRL.length||WISH.size||CUST.length||TRK.length||wlHas()||WAL.items.length||(PF&&PF.n)}catch(e){some=[...CLR_PROG,...CLR_MORE].some(have)}
+  if(!some){toast('There is nothing to clear');return}
+  const n=Object.keys(V).length,snapOf=more=>{const o={};for(const k of more?[...CLR_PROG,...CLR_MORE]:CLR_PROG){try{o[k]=localStorage.getItem(k)}catch(e){o[k]=null}}return o};
+  const room=more=>JSON.stringify(snapOf(more)).length<3.5e6;
+  openS(`<h3>Clear all data?</h3><p>This deletes ${n?'<b>'+n+' visited place'+(n===1?'':'s')+'</b> with their notes and photos, ':''}your GPS trips and saved trails, your list and collections, food ticks, puzzle progress, tutorials done, rewards, points and level from this phone. Everything starts again from zero.</p>
+  <label class="row2"><span><b>Also clear my wallet, profile and settings</b><small>Bookings, permits and the emergency card, your name and picture, the theme and every other setting.</small></span><input type="checkbox" class="sw2" id="clrMore"></label>
+  <p class="muted" id="clrNote"></p>
   <div class="row"><button class="btn ghost" id="clrBk">Download a backup first</button></div>
   <div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="clrGo" style="background:var(--co);color:#fff">Delete everything</button></div>`);
+  const note=()=>{$('clrNote').textContent=room($('clrMore').checked)?'You can undo this until you close the app.':'There is too much to keep an undo copy, so this cannot be undone. Download a backup first.'};
+  note();$('clrMore').onchange=note;
   $('clrBk').onclick=()=>bkDownload();
-  $('clrGo').onclick=()=>{const old=JSON.stringify(V),oldTrk=TRK,oldWish=[...WISH],oldCust=JSON.stringify(CUST);WISH.clear();wishSave();CUST=[];custSave();COLSEL=null;V={};me=null;sel=null;try{localStorage.removeItem(KEY)}catch(e){}/* the photos stay until the next start, so Undo can bring them back; then orphans are swept */TRK=[];saveTrk();drawTracks();paint();
-    openS(`<h3>All data cleared</h3><p class="muted">Changed your mind? You can undo this until you close or reload the page.</p><div class="row"><button class="btn ghost" id="clrUndo">Undo</button><button class="btn vi" data-close>Done</button></div>`);
-    $('clrUndo').onclick=()=>{V=JSON.parse(old);TRK=oldTrk;WISH=new Set(oldWish);wishSave();CUST=JSON.parse(oldCust);custSave();saveTrk();save();paint();drawTracks();tripsDraw();closeS();toast('Your data is back')}}};
+  $('clrGo').onclick=()=>{const more=$('clrMore').checked,keys=more?[...CLR_PROG,...CLR_MORE]:CLR_PROG;
+    try{if(room(more))sessionStorage.setItem('explored-ka-undo',JSON.stringify(snapOf(more)));else sessionStorage.removeItem('explored-ka-undo')}catch(e){try{sessionStorage.removeItem('explored-ka-undo')}catch(err){}}
+    try{sessionStorage.setItem('explored-ka-wipe',JSON.stringify(keys))}catch(e){for(const k of keys){try{localStorage.removeItem(k)}catch(err){}}}   // no session storage: clear now
+    location.reload()}};
+function clrOffer(){let u=null;try{u=sessionStorage.getItem('explored-ka-undo')}catch(e){}if(!u)return;
+  openS(`<h3>All data cleared</h3><p class="muted">Your places, points and rewards are gone from this phone and the app is back at zero. Changed your mind? You can undo this until you close the app.</p><div class="row"><button class="btn ghost" id="clrUndo">Undo</button><button class="btn vi" id="clrDone">Done</button></div>`);
+  $('clrUndo').onclick=()=>{try{const s=JSON.parse(u);for(const k in s){if(s[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,s[k])}sessionStorage.removeItem('explored-ka-undo');sessionStorage.removeItem('explored-ka-wipe')}catch(e){toast('Could not undo');return}location.reload()};
+  $('clrDone').onclick=()=>{try{sessionStorage.removeItem('explored-ka-undo')}catch(e){}closeS();sweepPhotos();wlSweep()}}
+setTimeout(()=>{clrOffer();wlSweep()},1600);
+// after an update, show what changed once
+setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;localStorage.setItem('explored-ka-seenv',String(APPV));
+  if(!last&&Object.keys(V).length)last=APPV-1;   // an install from before this list existed: show the latest notes
+  if(last&&last<APPV&&!clrHold()&&!$('ov').classList.contains('open')&&$('tu').hidden)relOpen(last)}catch(e){}},2800);
+// the version, and a way to check for a newer one
+{const v=$('stVer');if(v){let d=APPD;try{d=new Date(APPD+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}catch(e){}v.innerHTML='<b>Version '+APPV+'</b> · '+d}
+  const nw=$('stNew');if(nw)nw.onclick=()=>relOpen(0);
+  const u=$('stUpd');if(u)u.onclick=()=>{u.disabled=true;u.textContent='Checking…';toast('Checking for a newer version');setTimeout(()=>appReload(),500)}}
+
+
+// ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
+const RELNOTES=[
+ [122,['Settings now shows the version, with What\'s new and Check for updates.','Clear all data now really starts again from zero: points, rewards, level, puzzles and tutorials reset too. It has an Undo, and you can also clear your wallet, profile and settings.','A backup now holds every setting and choice you have made.']],
+ [120,['Four new tutorials: search, 3D terrain, sun and weather, and claiming rewards.','3D terrain has a Key, a Reset button, tap a river to read its name, and it remembers how steep you like it.','Dialects: each region says whether a speaker has checked it, with a button to send the phrases to one.','All the pictures in the user guide were retaken.']],
+ [115,['Search understands older spellings such as Bangalore, Mysore and Kaveri, and shows each place\'s district.','A Next for you card on Home suggests one thing to do.','Fixed the explored percentage ever showing NaN.']],
+ [113,['Home is now icon tiles instead of long lists.','The Dialect atlas has four more regions: Kodagu, Malnad and Uttara Kannada, coastal Konkani and Byari.']],
+ [111,['Settings are in six groups, with a search box.']],
+ [110,['Main search: the magnifier at the top searches places, hills, tools, rewards and tutorials.','Every hill is listed with search and sorting, and a page for each.','Sun, moon and 3D share one map button, and 3D has Smooth and Detailed.']],
+ [105,['The Explorer tools are in three groups.','Hills show their elevation and how much higher or lower they are than you.']]];
+function relHTML(list){return list.map(([v,items])=>'<h4 class="rnh">Version '+v+(v===APPV?' <span class="rnc">this version</span>':'')+'</h4><ul class="rnl">'+items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>').join('')}
+// what's new: everything after the version you last saw (at most six releases), or the latest few when asked from Settings
+function relOpen(since){const list=since?RELNOTES.filter(n=>n[0]>since).slice(0,6):RELNOTES.slice(0,4);
+  openS('<h3>'+(since?'Updated to version '+APPV:'What\'s new')+'</h3><p class="muted">'+(since?'Here is what changed since you last opened the app.':'The latest changes, newest first.')+'</p>'+relHTML(list.length?list:RELNOTES.slice(0,1))+'<div class="row"><button class="btn vi" data-close>Done</button></div>')}
 
 // ---------- layer toggles ----------
 const LK='explored-ka-layers';let LY={};try{LY=JSON.parse(localStorage.getItem(LK))||{}}catch(e){}
@@ -4670,6 +4717,7 @@ const GS_TOOLS=[
  ['Visited places','Your visits and journal','visited journal list history places',()=>tab('listV')],
  ['Explore','Collections, places near you','explore collections near nearby list',()=>tab('exV')],
  ['Weekly challenge','This week\'s map challenge','weekly challenge puzzle game',()=>gmGo({mode:'where',lvl:5,d:'',t:'',h:'',dif:1,week:gmWeekId()})],
+ ['What\'s new','Version and release notes','version update new release notes changes whats new',()=>relOpen(0)],
  ['Settings','Theme, layout, backups, place names','settings theme dark mode layout backup restore language',()=>$('setBtn').click()],
  ['Your profile','Name, picture and your numbers','profile name picture avatar',()=>$('hdAv').click()],
  ['User guide','How to use every feature, works with no signal','help guide manual how to docs',()=>gdOpen()],
@@ -4735,7 +4783,7 @@ function stIndex(){const items=[];
   for(const it of items){let t=it.els.map(e=>e.textContent).join(' ');const ids=new Set();it.els.forEach(e=>{if(e.id)ids.add(e.id);e.querySelectorAll('[id]').forEach(x=>ids.add(x.id))});ids.forEach(i=>{if(STKW[i])t+=' '+STKW[i]});it.text=t.toLowerCase()}
   return items}
 function stFilter(raw){if(!STX)STX=stIndex();const q=raw.trim().toLowerCase(),tk=q.split(/\s+/).filter(Boolean),secs=[...document.querySelectorAll('#setV details.stsec')];
-  const top=['pfOpenS','instCard'].map(i=>$(i)).filter(Boolean);
+  const top=['pfOpenS','instCard','stVerBox'].map(i=>$(i)).filter(Boolean);
   if(!tk.length){STX.forEach(it=>it.els.forEach(e=>e.classList.remove('stx')));document.querySelectorAll('#setV .sset').forEach(b=>b.classList.remove('stx'));
     secs.forEach(s=>{s.classList.remove('stx');if(s.dataset.o!=null){s.open=s.dataset.o==='1';delete s.dataset.o}});top.forEach(e=>e.classList.remove('stx'));$('stNone').hidden=true;return}
   secs.forEach(s=>{if(s.dataset.o==null)s.dataset.o=s.open?'1':'0'});
