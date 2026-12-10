@@ -9,7 +9,7 @@ It is plain HTML, CSS and JavaScript with static data files: no build step and n
 
 ## Using the app
 
-For a complete step-by-step guide to every feature, see the [user guide](docs/USER-GUIDE.md). The app also has **Tutorials** (Home, and Settings > Help): 27 short guided walkthroughs, each with its own illustration, one per feature, that ring the real buttons and work offline, plus a **?** button in every Explorer tool. In the app the guide opens inside the app itself, with no internet needed: a **User guide** row on Home (in both layouts) and a button in **Settings > Help**. The service worker saves it (list in `docs/files.json`, written by `node docs/build.js`). The list below is the short version.
+For a complete step-by-step guide to every feature, see the [user guide](docs/USER-GUIDE.md). The app also has **Tutorials** (Home, and Settings > Help): 31 short guided walkthroughs, each with its own illustration, one per feature, that ring the real buttons and work offline, plus a **?** button in every Explorer tool. In the app the guide opens inside the app itself, with no internet needed: a **User guide** row on Home (in both layouts) and a button in **Settings > Help**. The service worker saves it (list in `docs/files.json`, written by `node docs/build.js`). The list below is the short version.
 
 
 - **Home.** The app opens on a Home screen: a progress ring (districts and taluks explored, with the percentage of Karnataka in the middle), your daily-puzzle streak, today's challenge, the nearest tourist place you have not been to (measured from your location, map spot or last visit), and tiles for passport stamps, badges, the weekly challenge and the map. Tap the app title any time to come back. **Settings > Start screen** switches the app to open on the map instead.
@@ -25,7 +25,8 @@ For a complete step-by-step guide to every feature, see the [user guide](docs/US
 - **3D terrain.** The cube button on the map opens a WebGL relief of Karnataka cut out as a floating slab with a layered edge, cast shadows and peak pins, contour lines, a rise-up opening, tap-to-read height and phone-tilt look-around (no libraries, works offline) built from an elevation model with a point about every 900 m, with the rivers drawn on it and the big ones named.
 - **Sun and moon.** The map is tinted for dawn, morning, daytime, golden hour and dusk and switches to dark colours at night, following the phone clock. The sun button on the map shows sunrise, sunset, golden hour, daylight length, a "be off the trail by" time and the moon phase, all computed on the phone (no data files, works offline), with a slider to preview the map at any hour. Switch off in Settings.
 - **Settings search.** Settings are grouped into six sections with a search box that filters the rows as you type (words like fog, dark, backup, sun are understood).
-- **Dialects.** Eight regions, now including Kodagu (Kodava, Arebhashe), Malnad and Uttara Kannada (Havigannada), coastal Konkani and Byari, with sources named and Roman-only lines marked.
+- **Dialects.** Each region says whether a native speaker has checked it and has a button that sends the phrases to one for corrections.
+- **Dialects (regions).** Eight regions, now including Kodagu (Kodava, Arebhashe), Malnad and Uttara Kannada (Havigannada), coastal Konkani and Byari, with sources named and Roman-only lines marked.
 - **Home.** The long lists on Home are two-column icon tiles in four colour groups.
 - **Next for you.** One nudge card on Home (claim rewards, keep a streak, next starter tutorial, this week's challenge), shown only when it adds something.
 - **Main search.** A magnifier in the header opens one search across tools, hills, tourist places, districts, taluks, wards, villages, rivers, rewards and tutorials (also the / key). Results are grouped and open the right screen.
@@ -101,13 +102,17 @@ Pages rebuilds in about a minute. The service worker (`sw.js`) shows saved data 
 the background; when a data file has changed, the app tells the user to reload. To force every phone to drop its
 saved copy, change the cache names at the top of `sw.js` (`ka-shell-v3`, `ka-data-v2`).
 
+**Every release:** the app is three files, `index.html` (the markup), `styles.css` and `app.js`. Raise the `ka-shell-vNNN` number in `sw.js`, then run `node tools/stamp.js`. It copies that number onto the `app.js?v=NNN` and `styles.css?v=NNN` links in `index.html` and onto the matching entries in `sw.js`, so a phone can never pair a new page with an old script, and the old pair keeps working offline until the new one is saved.
+
 **Major updates (forced).** A normal release shows a dismissible "new version" bar. For a release that every phone must install before it can be used, raise `FORCE` at the top of `sw.js` and `APPF` in `index.html` by one, together, and optionally put a one-line note in `WHATSNEW`. Apps older than `FORCE` then show a full-screen "Update required" page with only an **Update now** button (it needs internet and keeps all saved data). Apps that already have the new `APPF` are not affected.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `index.html` | the whole app (UI, map, logic) |
+| `index.html` | the page: markup and the first-paint theme script |
+| `styles.css`, `app.js` | all the styling, and all the logic (map, tools, rewards, 3D, search). Loaded with a version in the address, see Every release above |
+| `tools/stamp.js` | copies the `sw.js` cache version onto the `app.js` and `styles.css` links |
 | `docs/` | the user guide site: `USER-GUIDE.md` is the text, `build.js` turns it into `index.html` with `template.html` and `assets/`, `img/` holds the screenshots |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | offline support and install |
 | `ka.json` | district, taluk and Bengaluru ward boundaries |
