@@ -27,6 +27,7 @@ For a complete step-by-step guide to every feature, see the [user guide](docs/US
 - **Settings search.** Settings are grouped into six sections with a search box that filters the rows as you type (words like fog, dark, backup, sun are understood).
 - **Dialects.** Eight regions, now including Kodagu (Kodava, Arebhashe), Malnad and Uttara Kannada (Havigannada), coastal Konkani and Byari, with sources named and Roman-only lines marked.
 - **Home.** The long lists on Home are two-column icon tiles in four colour groups.
+- **Next for you.** One nudge card on Home (claim rewards, keep a streak, next starter tutorial, this week's challenge), shown only when it adds something.
 - **Main search.** A magnifier in the header opens one search across tools, hills, tourist places, districts, taluks, wards, villages, rivers, rewards and tutorials (also the / key). Results are grouped and open the right screen.
 - **Hills.** All ~80 named hills and treks with elevation, search, sort (nearest, highest, A to Z), a details page with Show on map and Show in 3D, and a comparison with your own elevation.
 - **Red dots.** New rewards stay marked (red dot on the Rewards tab, the Home level card and the Rewards row, a Tap to claim chip, a Claim all button) until you claim them. Unfinished tutorials and an unplayed daily challenge show a red dot where they are opened.

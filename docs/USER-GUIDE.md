@@ -117,6 +117,8 @@ Every tool is on Home in both layouts. Nothing is removed.
 
 ## 5. Home
 
+Under your progress card, Home sometimes shows one **Next for you** card with the single most useful thing to do now: claim new rewards, keep a streak that is about to lapse, try the next starter tutorial, or play this week's challenge. It disappears when there is nothing to nudge.
+
 Home gathers everything in one place.
 
 - **Greeting and progress ring.** Districts and taluks explored, with the percentage of Karnataka in the middle.
@@ -177,7 +179,7 @@ The map starts empty and shows only what you choose.
 
 ### Main search
 
-The **magnifier in the top right** of every screen (or the **/** key, or Ctrl+K, on a computer) opens one search for the whole app. It looks through tools and features, hills and treks, tourist places, places (districts, taluks, Bengaluru wards, villages and gram panchayats), rivers, rewards and tutorials, and shows the matches in groups. Tap a result to go straight there: a place opens on the map, a hill opens its page, a tool or reward opens that screen, a tutorial starts. Your last searches are kept as chips. Everything except the village index is already on your phone, so it works with no signal once the app has been used.
+The **magnifier in the top right** of every screen (or the **/** key, or Ctrl+K, on a computer) opens one search for the whole app. It looks through tools and features, hills and treks, tourist places, places (districts, taluks, Bengaluru wards, villages and gram panchayats), rivers, rewards and tutorials, and shows the matches in groups. Tap a result to go straight there: a place opens on the map, a hill opens its page, a tool or reward opens that screen, a tutorial starts. Your last searches are kept as chips. It understands the older and alternative spellings too: Bangalore finds Bengaluru, Mysore finds Mysuru, Kaveri finds the Cauvery river, Hampi also finds Vijayanagara, and so on. Villages and tourist places show their district, so two places with the same name are easy to tell apart. Everything except the village index is already on your phone, so it works with no signal once the app has been used.
 
 ### Search
 

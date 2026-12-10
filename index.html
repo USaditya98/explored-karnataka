@@ -933,6 +933,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .htl b{grid-column:2;align-self:end;font:700 14.5px Outfit,Inter,sans-serif;line-height:1.2}.htl small{grid-column:2;align-self:start;color:var(--mute);font-size:12px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.htl small strong{color:var(--c,var(--vi));font-weight:700;font-variant-numeric:tabular-nums}
 .hgrp[data-g=plan]{--c:#0f9d8a}.hgrp[data-g=trail]{--c:#d9772b}.hgrp[data-g=prog]{--c:#b8860b}.hgrp[data-g=more]{--c:#5b6fa8}
 :root[data-theme=dark] .hgrp[data-g=prog]{--c:#e0b43e}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hgrp[data-g=prog]{--c:#e0b43e}}
+.hw.hnext{display:flex;align-items:center;gap:12px;padding:12px 14px;border-left:4px solid var(--vi)}.hnl{font:700 10.5px Inter,sans-serif;letter-spacing:.12em;color:var(--vi)!important}.hnext .hm b{font-size:16px}
 .hmin{margin-top:6px}.hgrp{margin:20px 0 0}.hsec{margin:0 0 2px;font:700 12px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
 .hrw{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:13px 2px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}.hsec+.hrw{border-top:0}
 .hrw span{flex:1;min-width:0}.hrw b{display:block;font:600 16px Inter,sans-serif}.hrw small{display:block;margin-top:1px;color:var(--mute);font-size:13px;font-weight:400}.hrw em{font-style:normal;font-weight:600;font-size:14px;color:var(--mute)}.hrw i{font-style:normal;font-size:22px;line-height:1;color:var(--mute)}.hrw:active{background:var(--line)}
@@ -1624,7 +1625,8 @@ async function loadBase(){
 function totals(){
   const ids=Object.keys(V).filter(id=>id[0]!=='v'&&byId[id]);
   const vt=new Set(ids.filter(i=>i[0]==='t')),vw=ids.filter(i=>i[0]==='w'),vv=Object.keys(V).filter(i=>i[0]==='v');
-  let a=0,pop=0;vt.forEach(i=>a+=byId[i].a);vw.forEach(i=>{if(!vt.has(byId[i].pt))a+=byId[i].a});vv.forEach(i=>{pop+=V[i].pop||0;if(!vt.has(V[i].tk))a+=V[i].a});
+  let a=0,pop=0;const ar=x=>Number.isFinite(+x)?+x:0;   // a visit restored from an old backup may have no area
+  vt.forEach(i=>a+=ar(byId[i].a));vw.forEach(i=>{if(!vt.has(byId[i].pt))a+=ar(byId[i].a)});vv.forEach(i=>{pop+=ar(V[i].pop);if(!vt.has(V[i].tk))a+=ar(V[i].a)});
   const pv=new Set([...vw.map(i=>byId[i].pt),...vv.map(i=>V[i].tk)]);
   const dists=new Set([...vt].map(i=>byId[i].dt));pv.forEach(t=>t&&byId[t]&&dists.add(byId[t].dt));
   const vk=Object.keys(V).filter(i=>i[0]==='k');
@@ -1896,21 +1898,8 @@ function coordSheet(){
 let GI=null;
 $('q').addEventListener('input',async()=>{
   const raw=$('q').value.trim(),q=raw.toLowerCase();if(!q){$('res').innerHTML='';return}
-  if(q.length>=2&&!VI){VIp??=Promise.all([getJSON('vindex.json'),getJSON('gindex.json')]).then(([d,g])=>{VI=d;d.forEach(x=>x[6]=x[0].toLowerCase());GI=g;g.forEach(x=>x[6]=x[0].toLowerCase())}).catch(()=>{VIp=null});$('res').innerHTML='<button disabled><span>Loading 30,416 villages and 6,035 panchayats…</span></button>';await VIp;if($('q').value.trim().toLowerCase()!==q)return}
-  const al=Object.entries(ALIAS).filter(([k])=>k.startsWith(q)||q.startsWith(k)).flatMap(([,v])=>v.map(x=>x.toLowerCase()));
-  const m=x=>x.n.toLowerCase().includes(q)||(x.k&&x.k.includes(raw))||al.some(a=>x.n.toLowerCase()===a);
-  const lab=(x,t)=>(V[x.id]?'Visited · ':'')+t;
-  const r=[];
-  if(/^\d{4,}$/.test(q)&&VI){for(const x of VI)if(x[4]==='v'+q)r.push({k:'v',x,lab:lab({id:x[4]},'Village · LGD '+q)});for(const g of GI||[])if(String(g[4])===q)r.push({k:'g',x:g,lab:'Gram panchayat · LGD '+q})}
-  r.push(...D.filter(m).map(x=>({k:'d',x,lab:'District'})),...T.filter(m).map(x=>({k:'u',x,lab:lab(x,'Taluk, '+x.dt)})),...Wd.filter(m).map(x=>({k:'u',x,lab:lab(x,'Bengaluru ward')})));
-  if(VI&&q.length>=2){
-    const hitV=x=>x[6].startsWith(q)||(x[5]&&x[5].startsWith(raw)),inV2=x=>x[6].includes(q)||(x[5]&&x[5].includes(raw));
-    const st=VI.filter(hitV),inn=st.length<10?VI.filter(x=>!hitV(x)&&inV2(x)):[];
-    for(const x of[...st,...inn].slice(0,10))r.push({k:'v',x,lab:lab({id:x[4]},'Village, '+nm(byId[x[1]]))});
-    const gs=(GI||[]).filter(x=>x[6].startsWith(q)||(x[5]&&x[5].startsWith(raw))).slice(0,4);
-    for(const x of gs)r.push({k:'g',x,lab:'Gram panchayat, '+nm(byId[x[1]])});
-  }
-  r.splice(16);
+  const r=await placeSearch(raw,{min:1,lim:16,nv:10,ng:4,lgd:true,onLoad:()=>{$('res').innerHTML='<button disabled><span>Loading 30,416 villages and 6,035 panchayats…</span></button>'}});
+  if($('q').value.trim().toLowerCase()!==q)return;
   const nameOf=o=>o.k==='v'||o.k==='g'?(LANG==='kn'&&o.x[5]?o.x[5]:o.x[0]):nm(o.x);
   $('res').innerHTML=r.length?r.map((o,i)=>`<button data-i="${i}"><span>${esc(nameOf(o))}</span><small>${esc(o.lab)}</small></button>`).join(''):'<button disabled><span>No place found</span></button>';
   $('res').r=r;
@@ -3114,6 +3103,7 @@ function homeDraw(){const el=$('homeV');if(!el||!D.length||!T.length)return;
   <div class="hw hhero"><div class="hscene">${kiSvg(KT.id(),kiHero())}</div><div class="hring"><svg viewBox="0 0 140 140" role="img" aria-label="${nd} of 31 districts and ${nt} of ${T.length} taluks explored"><circle cx="70" cy="70" r="60" class="tr"/><circle cx="70" cy="70" r="60" class="a1" style="stroke-dasharray:${C1};stroke-dashoffset:${C1}" data-t="${C1*(1-f1)}"/><circle cx="70" cy="70" r="44" class="tr"/><circle cx="70" cy="70" r="44" class="a2" style="stroke-dasharray:${C2};stroke-dashoffset:${C2}" data-t="${C2*(1-f2)}"/></svg><div class="hpc"><b>${pcs}%</b><small>explored</small></div></div>
     <div class="hleg"><div><i style="background:var(--gl)"></i><b>${nd}<small> / 31</small></b><span>districts</span></div><div><i style="background:#fff"></i><b>${nt}<small> / ${T.length}</small></b><span>taluks</span></div>
     <button class="hstreak ${st?'on':''}" data-h="daily">${HFLAME}<span>${st?st+'-day streak':'Start a streak'}</span></button></div>${lvStrip()}</div>
+  ${homeNextCard(st,dd,wk)}
   ${gsCard()}
   ${instCard()}
   <div class="hw hslim"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge${dd?'':'<i class="rdt" aria-label="Not played today"></i>'}</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>
@@ -3131,11 +3121,22 @@ function gsSteps(){const P=ptsCalc(true),r=P.rows;let tu=0;try{tu=(JSON.parse(lo
     ['visited','Add a note or a photo to a visit','In Visited, open a place · +3 or +5 pts',r[4][1]+r[5][1]>0],
     ['daily','Play today\'s challenge','A quick puzzle · +5 pts',((GM&&GM.done)||0)>0],
     ['tutorials','Try a tutorial','A one minute walkthrough · +20 pts',tu>0]]}
+var HNX=null;
+// a single nudge: new rewards to claim, a streak that is about to lapse, a starter tutorial, or this week's challenge
+function homeNextCard(st,dd,wk){let c=null;const un=rwUncl().length;
+  if(un)c={t:'Claim '+un+' new reward'+(un>1?'s':''),s:'You unlocked them by levelling up',b:'Claim',go:()=>rewOpen('road')};
+  else if(st>0&&!dd)c={t:'Keep your '+st+'-day streak',s:'Play today\'s challenge before midnight',b:'Play',go:()=>{const td=gmDay(Date.now());gmGo({mode:'jig',lvl:gmDailyLvl(),d:'',t:'',h:'',dif:1,daily:td})}};
+  else if(!gsCardOn()&&tuLeft()&&tuNext())c={t:'Try a tutorial: '+tuNext().t,s:'A one minute walkthrough',b:'Start',go:()=>tuStart(tuNext().id)};
+  else if(wk&&!wk.plays)c={t:'This week\'s map challenge',s:'The same ten places for everyone',b:'Play',go:()=>gmGo({mode:'where',lvl:5,d:'',t:'',h:'',dif:1,week:gmWeekId()})};
+  HNX=c;if(!c)return'';
+  return'<div class="hw hnext"><div class="hm"><small class="hnl">NEXT FOR YOU</small><b>'+esc(c.t)+'</b><small>'+esc(c.s)+'</small></div><button class="btn vi sm" data-h="next">'+esc(c.b)+'</button></div>'}
+const gsCardOn=()=>{try{return!localStorage.getItem(GSK)&&gsSteps().filter(s=>s[3]).length<gsSteps().length}catch(e){return false}};
 function gsCard(){try{if(localStorage.getItem(GSK))return'';const S=gsSteps(),n=S.filter(s=>s[3]).length;if(n>=S.length)return'';
   return`<div class="hw hgs"><div class="hgsh"><b>Getting started</b><span>${n} of ${S.length}</span><button class="hgsx" data-h="gshide" aria-label="Hide getting started">Hide</button></div><div class="pb"><i style="width:${n/S.length*100}%"></i></div>${S.map(s=>`<button class="hgsr${s[3]?' ok':''}" data-h="gs-${s[0]}"><i class="hgsc" aria-hidden="true">${s[3]?'✓':''}</i><span><b>${s[1]}</b><small>${s[2]}</small></span><em aria-hidden="true">›</em></button>`).join('')}</div>`}catch(e){return''}}
 const ICONS_G='<svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>';
 $('badgeV').addEventListener('click',e=>{const b=e.target.closest('[data-gl]');if(!b)return;if(b.dataset.gl==='game'){exShow('game');tab('exV');$('exV').scrollTop=0}else rewOpen()});
 $('homeV').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const a=b.dataset.h;
+  if(a==='next'){if(HNX)HNX.go();return}
   if(a==='settings'){$('setBtn').click();return}
   if(a==='inst'){$('instBtn').click();return}
   if(a==='insthide'){try{localStorage.setItem('explored-ka-inst-hide','1')}catch(x){}homeDraw();return}
@@ -3940,8 +3941,8 @@ async function kxDrawPm(){const B=$('kxB'),plan=tpPlan();
 
 // ----- 12. settings and preferences inside backup files -----
 try{localStorage.removeItem('explored-ka-sync');localStorage.removeItem('explored-ka-gcid')}catch(e){}   // leftovers from the removed Google Drive auto-sync
-const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-pinthemes','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew','explored-ka-rwclaim','explored-ka-profile',SK];
-const PRP=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-start','explored-ka-sosnum','explored-ka-nick'];   // plain text, the rest is JSON
+const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-pinthemes','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew','explored-ka-rwclaim','explored-ka-3dq','explored-ka-gsrecent','explored-ka-profile',SK];
+const PRP=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-start','explored-ka-sosnum','explored-ka-nick','explored-ka-3dq'];   // plain text, the rest is JSON
 const STSYNC=['proof','dbl','trips','fog','fogR','pin','bkAuto','bkRemind','bkEvery'];   // the settings that are about taste, not about this phone's backups
 function bkPrefs(){const p={};for(const k of PRK){let v=null;try{v=localStorage.getItem(k)}catch(e){}
   if(k===SK){const o={};for(const f of STSYNC)o[f]=ST[f];p[k]=JSON.stringify(o);continue}
@@ -3954,6 +3955,7 @@ function bkApplyPrefs(p,force){let n=0;
     else if(k==='ka-theme'&&!KT.T.some(t=>t.id===v))continue;
     else if(k==='ka-mode'&&!['auto','light','dark'].includes(v))continue;
     else if(k==='ka-layout'&&!['min','full'].includes(v))continue;
+    else if(k==='explored-ka-3dq'&&!['smooth','detail'].includes(v))continue;
     else if(v.length>40)continue;
     try{localStorage.setItem(k,v);n++}catch(e){}}
   return n}
@@ -5808,7 +5810,9 @@ const m3cr=(a,b,c,d,t)=>b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));
 function m3H(E,lon,lat){const gx=(lon-E.lon0)/E.step,gy=(lat-E.lat0)/E.step,ix=Math.floor(gx),iy=Math.floor(gy),tx=gx-ix,ty=gy-iy,g=(x,y)=>E.z[Math.max(0,Math.min(E.ny-1,y))*E.nx+Math.max(0,Math.min(E.nx-1,x))],r=[];
   for(let j=-1;j<=2;j++)r.push(m3cr(g(ix-1,iy+j),g(ix,iy+j),g(ix+1,iy+j),g(ix+2,iy+j),tx));return Math.max(0,m3cr(r[0],r[1],r[2],r[3],ty))}
 // the elevation model is a PNG: red = high byte, green = low byte of the height in metres; the top row is the north edge
-async function m3Terrain(){try{const im=new Image();im.src='terrain.png';await im.decode();const cv=document.createElement('canvas'),nx=cv.width=im.naturalWidth,ny=cv.height=im.naturalHeight,c=cv.getContext('2d',{willReadFrequently:true});c.drawImage(im,0,0);
+let M3T=null;
+async function m3Terrain(){return M3T??=await m3TerrainLoad()}
+async function m3TerrainLoad(){try{const im=new Image();im.src='terrain.png';await im.decode();const cv=document.createElement('canvas'),nx=cv.width=im.naturalWidth,ny=cv.height=im.naturalHeight,c=cv.getContext('2d',{willReadFrequently:true});c.drawImage(im,0,0);
     const d=c.getImageData(0,0,nx,ny).data,z=new Float32Array(nx*ny);for(let r=0;r<ny;r++)for(let q=0;q<nx;q++){const o=(r*nx+q)*4;z[(ny-1-r)*nx+q]=d[o]*256+d[o+1]}
     return{lon0:74,lat0:11.5,step:.008,nx,ny,z}}catch(e){return loadElev()}}   // the coarse 0.1 degree grid is the fallback
 function m3Mesh(E,GX,GY){const nv=GX*GY,vb=new Float32Array(nv*7),H=new Float32Array(nv),dx=(M3_LON[1]-M3_LON[0])*M3_KX/(GX-1),dz=(M3_LAT[1]-M3_LAT[0])*M3_KY/(GY-1);let k=0;
@@ -5948,7 +5952,7 @@ async function m3SetQ(q,auto){if(M3.ql===q||!M3.gl)return;M3.ql=q;if(!auto){M3.q
   $('m3Ld').hidden=true;$('m3Q').textContent=q==='smooth'?'Smooth':'Detailed';M3.shDirty=true;m3Kick();toast(auto?'Switched to Smooth 3D to keep it fluid. You can change it at the top right.':(q==='smooth'?'Smooth 3D: lighter and faster':'Detailed 3D: finer hills'))}
 $('m3Q').addEventListener('click',()=>m3SetQ(M3.ql==='smooth'?'detail':'smooth'));
 async function m3Init(){
-  const E=await m3Terrain();if(!E||!E.z)throw new Error('no elevation');
+  const E=await m3Terrain();if(!E||!E.z){M3T=null;throw new Error('no elevation')}
   const cv=M3.cv=$('m3c');M3.lb=$('m3l');M3.ql=m3QDef();$('m3Q').textContent=M3.ql==='smooth'?'Smooth':'Detailed';
   const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false})||cv.getContext('experimental-webgl');if(!gl)throw new Error('no webgl');
   M3.u32=!!gl.getExtension('OES_element_index_uint');m3Dims(E);
@@ -6052,33 +6056,36 @@ const GS_TOOLS=[
  ['Your profile','Name, picture and your numbers','profile name picture avatar',()=>$('hdAv').click()],
  ['User guide','How to use every feature, works with no signal','help guide manual how to docs',()=>gdOpen()],
  ['Tutorials','Step by step walkthroughs','tutorials learn help walkthrough',()=>tuList()]];
-async function placeSearch(raw){const q=raw.toLowerCase();if(q.length<2)return[];
-  if(!VI){VIp??=Promise.all([getJSON('vindex.json'),getJSON('gindex.json')]).then(([d,g])=>{VI=d;d.forEach(x=>x[6]=x[0].toLowerCase());GI=g;g.forEach(x=>x[6]=x[0].toLowerCase())}).catch(()=>{VIp=null});await VIp}
+const dkn=n=>{const d=D.find(x=>x.n===n);return d?nm(d):n};
+async function placeSearch(raw,o={}){const q=raw.toLowerCase(),min=o.min||2,lim=o.lim||10,nv=o.nv||8,ng=o.ng||3;if(q.length<min)return[];
+  if(q.length>=2&&!VI){VIp??=Promise.all([getJSON('vindex.json'),getJSON('gindex.json')]).then(([d,g])=>{VI=d;d.forEach(x=>x[6]=x[0].toLowerCase());GI=g;g.forEach(x=>x[6]=x[0].toLowerCase())}).catch(()=>{VIp=null});if(o.onLoad)o.onLoad();await VIp}
   const al=Object.entries(ALIAS).filter(([k])=>k.startsWith(q)||q.startsWith(k)).flatMap(([,v])=>v.map(x=>x.toLowerCase())),
     m=x=>x.n.toLowerCase().includes(q)||(x.k&&x.k.includes(raw))||al.some(a=>x.n.toLowerCase()===a),lab=(x,t)=>(V[x.id]?'Visited · ':'')+t,r=[];
+  if(o.lgd&&/^\d{4,}$/.test(q)&&VI){for(const x of VI)if(x[4]==='v'+q)r.push({k:'v',x,lab:lab({id:x[4]},'Village · LGD '+q)});for(const g of GI||[])if(String(g[4])===q)r.push({k:'g',x:g,lab:'Gram panchayat · LGD '+q})}
   r.push(...D.filter(m).map(x=>({k:'d',x,lab:'District'})),...T.filter(m).map(x=>({k:'u',x,lab:lab(x,'Taluk, '+x.dt)})),...Wd.filter(m).map(x=>({k:'u',x,lab:lab(x,'Bengaluru ward')})));
-  if(VI){const hitV=x=>x[6].startsWith(q)||(x[5]&&x[5].startsWith(raw)),inV2=x=>x[6].includes(q)||(x[5]&&x[5].includes(raw)),st=VI.filter(hitV),inn=st.length<8?VI.filter(x=>!hitV(x)&&inV2(x)):[];
-    for(const x of[...st,...inn].slice(0,8))r.push({k:'v',x,lab:lab({id:x[4]},'Village, '+nm(byId[x[1]]))});
-    for(const x of(GI||[]).filter(x=>x[6].startsWith(q)||(x[5]&&x[5].startsWith(raw))).slice(0,3))r.push({k:'g',x,lab:'Gram panchayat, '+nm(byId[x[1]])})}
-  return r.slice(0,10)}
+  if(VI&&q.length>=2){const hitV=x=>x[6].startsWith(q)||(x[5]&&x[5].startsWith(raw)),inV2=x=>x[6].includes(q)||(x[5]&&x[5].includes(raw)),st=VI.filter(hitV),inn=st.length<nv?VI.filter(x=>!hitV(x)&&inV2(x)):[];
+    for(const x of[...st,...inn].slice(0,nv))r.push({k:'v',x,lab:lab({id:x[4]},'Village, '+nm(byId[x[1]])+(byId[x[1]]&&byId[x[1]].dt?', '+dkn(byId[x[1]].dt)+' district':''))});
+    for(const x of(GI||[]).filter(x=>x[6].startsWith(q)||(x[5]&&x[5].startsWith(raw))).slice(0,ng))r.push({k:'g',x,lab:'Gram panchayat, '+nm(byId[x[1]])})}
+  return r.slice(0,lim)}
+const GS_AL={kaveri:['cauvery'],cauvery:['kaveri'],bangalore:['bengaluru'],bengalooru:['bengaluru'],bengaluru:['bangalore'],mysore:['mysuru'],mysuru:['mysore'],mangalore:['mangaluru'],mangaluru:['mangalore'],belgaum:['belagavi'],belagavi:['belgaum'],hubli:['hubballi'],hubballi:['hubli'],gulbarga:['kalaburagi'],kalaburagi:['gulbarga'],bijapur:['vijayapura'],vijayapura:['bijapur'],shimoga:['shivamogga'],shivamogga:['shimoga'],chikmagalur:['chikkamagaluru'],chikkamagaluru:['chikmagalur'],coorg:['kodagu'],kodagu:['coorg'],mercara:['madikeri'],madikeri:['mercara'],bellary:['ballari'],ballari:['bellary'],hospet:['hosapete'],hosapete:['hospet'],tumkur:['tumakuru'],tumakuru:['tumkur'],davangere:['davanagere'],davanagere:['davangere'],badami:['vatapi'],vatapi:['badami'],hampi:['vijayanagara'],jog:['gerusoppa'],gersoppa:['jog'],ooty:['udhagamandalam'],cubbon:['bengaluru'],'nandi hills':['nandidurga'],nandidurga:['nandi hills']};
 let GSSEQ=0;
 async function gsRun(raw){const my=++GSSEQ,box=$('gsB'),q=raw.trim().toLowerCase();
   if(!q){const rc=(()=>{try{return JSON.parse(localStorage.getItem(GSRK))||[]}catch(e){return[]}})();
     box.innerHTML=(rc.length?'<h4 class="gsh">Recent</h4>'+rc.map(s=>'<button class="gsc" data-q="'+esc(s)+'">'+esc(s)+'</button>').join(''):'')+'<h4 class="gsh">Try</h4>'+['Mullayanagiri','Hampi','Jog Falls','Trip wallet','Gold ring','Cauvery','sunset','Bengaluru'].map(s=>'<button class="gsc" data-q="'+s+'">'+s+'</button>').join('')+'<p class="gsn">Search for a village, taluk or district, a tourist place, a hill or trek, a river, a reward, a tutorial, or any tool in the app.</p>';return}
-  const tk=q.split(/\s+/).filter(Boolean),hit=s=>tk.every(t=>s.toLowerCase().includes(t)),starts=s=>s.toLowerCase().startsWith(q),G=[];GSR.length=0;
+  const qs=[q,...(GS_AL[q]||[])],has=s=>qs.some(x=>s.toLowerCase().includes(x)),tk=q.split(/\s+/).filter(Boolean),hit=s=>tk.every(t=>s.toLowerCase().includes(t)),starts=s=>s.toLowerCase().startsWith(q),G=[];GSR.length=0;
   const tools=GS_TOOLS.filter(t=>hit(t[0]+' '+t[1]+' '+t[2])).sort((a,b)=>starts(b[0])-starts(a[0])).slice(0,5);
   G.push(['Tools and features',tools.map(t=>({t:t[0],s:t[1],go:t[3]}))]);
   const rw=rewList().filter(r=>hit(r.n+' '+(r.d||'')+' '+RW_KIND[r.k])).slice(0,4);
   G.push(['Rewards',rw.map(r=>({t:r.n,s:RW_KIND[r.k]+' reward · level '+r.lv,go:()=>rewOpen(r.k)}))]);
   const tu=(typeof TU!=='undefined'?TU:[]).filter(t=>hit(t.t+' '+t.d)).slice(0,3);
   G.push(['Tutorials',tu.map(t=>({t:t.t,s:'Tutorial · '+t.d,go:()=>tuStart(t.id)}))]);
-  const tp=UNIQ.filter(p=>p.it.n.toLowerCase().includes(q)||(p.it.k&&p.it.k.includes(raw.trim()))).slice(0,6);
-  G.push(['Tourist places',tp.map(p=>({t:p.it.n,s:(COLS[p.k]&&COLS[p.k].title||'Tourist place')+(p.it.vn?' · '+p.it.vn:''),go:()=>goPlace(p.it)}))]);
-  try{await khlLoad();const hl=KHL.list.filter(x=>x.n.toLowerCase().includes(q)||(x.k&&x.k.includes(raw.trim()))).slice(0,5);
+  const tp=UNIQ.filter(p=>has(p.it.n)||(p.it.k&&p.it.k.includes(raw.trim()))).slice(0,6);
+  G.push(['Tourist places',tp.map(p=>({t:p.it.n,s:(COLS[p.k]&&COLS[p.k].title||'Tourist place')+(p.it.vn?' · '+p.it.vn:'')+(byId[p.it.t]&&byId[p.it.t].dt?' · '+dkn(byId[p.it.t].dt)+' district':''),go:()=>goPlace(p.it)}))]);
+  try{await khlLoad();const hl=KHL.list.filter(x=>has(x.n)||(x.k&&x.k.includes(raw.trim()))).slice(0,5);
     G.push(['Hills',hl.map(x=>({t:x.n,s:x.kind+(KHL.hh[x.n]?' · elevation '+KHL.hh[x.n].toLocaleString()+' m':''),go:()=>khlOpen({h:x,el:KHL.hh[x.n],km:null,b:null})}))])}catch(e){}
-  try{const rx=await loadRx();G.push(['Rivers',(rx||[]).filter(c=>c.n.toLowerCase().includes(q)||(c.kn&&c.kn.includes(raw.trim()))).slice(0,4).map(c=>({t:c.n+' river',s:'River explorer · '+(c.basin||'')+(c.km?' · '+c.km+' km':''),go:()=>{RXN=c.n;try{localStorage.setItem(RXK,c.n)}catch(e){}tab('mapV');setFilter('ER')}}))])}catch(e){}
+  try{const rx=await loadRx();G.push(['Rivers',(rx||[]).filter(c=>has(c.n)||(c.kn&&c.kn.includes(raw.trim()))).slice(0,4).map(c=>({t:c.n+' river',s:'River explorer · '+(c.basin||'')+(c.km?' · '+c.km+' km':''),go:()=>{RXN=c.n;try{localStorage.setItem(RXK,c.n)}catch(e){}tab('mapV');setFilter('ER')}}))])}catch(e){}
   if(my!==GSSEQ)return;
-  let pl=[];try{pl=await placeSearch(raw.trim())}catch(e){}
+  let pl=[];try{const seen=new Set();for(const w of[raw.trim(),...(GS_AL[q]||[])]){for(const o of await placeSearch(w)){const k=o.x[4]||o.x.id||o.x.n;if(!seen.has(k)){seen.add(k);pl.push(o)}}}pl=pl.slice(0,10)}catch(e){}
   if(my!==GSSEQ)return;
   G.push(['Places',pl.map(o=>({t:o.k==='v'||o.k==='g'?(LANG==='kn'&&o.x[5]?o.x[5]:o.x[0]):nm(o.x),s:o.lab,go:()=>{tab('mapV');placeGo(o)}}))]);
   const ORD=['Tools and features','Hills','Tourist places','Places','Rivers','Rewards','Tutorials'];G.sort((a,b)=>ORD.indexOf(a[0])-ORD.indexOf(b[0]));
