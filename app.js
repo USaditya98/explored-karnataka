@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=122,APPD='2026-12-10';   // set by tools/stamp.js
+const APPV=123,APPD='2026-12-10';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -265,8 +265,10 @@ function labels(){
   $('gL').innerHTML=h;
   $('gM').innerHTML=me?`<circle class="me" cx="${me[0]}" cy="${me[1]}" r="${6*s}"/>`:'';
 }
-let vwT=0,softK=0,vbRaf=0,vbReady=false;
-const softUpd=()=>{if(softK){const e=$('softBv');if(e)e.setAttribute('stdDeviation',(softK*view.w/(svg.clientWidth||360)).toFixed(3))}};
+let vwT=0,softK=0,vbRaf=0,vbReady=false,animeOn=false;
+// the anime cel shadow is drawn in map units too, so its offset is rescaled with the zoom, like the soft blur
+const animeUpd=()=>{if(animeOn){const e=$('anShD');if(e){const k=view.w/(svg.clientWidth||360);e.setAttribute('dx',(3.5*k).toFixed(3));e.setAttribute('dy',(4.5*k).toFixed(3))}}};
+const softUpd=()=>{if(softK){const e=$('softBv');if(e)e.setAttribute('stdDeviation',(softK*view.w/(svg.clientWidth||360)).toFixed(3))}animeUpd()};
 const setVB=()=>{if(vbRaf){cancelAnimationFrame(vbRaf);vbRaf=0;svg.classList.remove('mv')}svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);softUpd();
   clearTimeout(vwT);vwT=setTimeout(()=>{try{localStorage.setItem('explored-ka-view',JSON.stringify([view.x,view.y,view.w]))}catch(e){}},500)};   // remembered for next time
 // glide: ease the picture to the new view (view already holds the target, so everything else can carry on at once)
@@ -1113,6 +1115,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [123,['New Anime theme, free for everyone: sakura pink and ink violet with an illustrated scene.','The printable route map has two new looks: Treasure map (old parchment, sepia ink, a dotted trail and a red X on the last stop) and Anime tourist (an illustrated map with pastel districts, trees, mountains and balloon pins).',' New Anime map style: ink outlines, a cel shadow under the land, a screentone sky and a few drifting blossom petals. Picking the Anime theme turns it on, or choose it under Layers, Map style.']],
  [122,['Settings now shows the version, with What\'s new and Check for updates.','Clear all data now really starts again from zero: points, rewards, level, puzzles and tutorials reset too. It has an Undo, and you can also clear your wallet, profile and settings.','A backup now holds every setting and choice you have made.']],
  [120,['Four new tutorials: search, 3D terrain, sun and weather, and claiming rewards.','3D terrain has a Key, a Reset button, tap a river to read its name, and it remembers how steep you like it.','Dialects: each region says whether a speaker has checked it, with a button to send the phrases to one.','All the pictures in the user guide were retaken.']],
  [115,['Search understands older spellings such as Bangalore, Mysore and Kaveri, and shows each place\'s district.','A Next for you card on Home suggests one thing to do.','Fixed the explored percentage ever showing NaN.']],
@@ -1153,7 +1156,8 @@ const MSP=[['Default',{c:{},w:{},ls:''}],
   ['Bold',{c:{},w:{kS:2,kD:1.7,kT:1.7,kO:1.4},ls:''}],
   ['Fine',{c:{},w:{kS:.8,kD:.6,kT:.6,kO:.6},ls:''}],
   ['Mono',{c:{vt:'#000000',cD:'#222222',cT:'#777777',vi2:'#555555',ward:'#eeeeee',rv:'#999999'},w:{},ls:''}],
-  ['Blueprint',{c:{vt:'#ffd166',cD:'#ffffff',cT:'#9cc7ff',vi2:'#ffb347',ward:'#1f4e8c',rv:'#7fd0ff'},w:{},ls:''}]];
+  ['Blueprint',{c:{vt:'#ffd166',cD:'#ffffff',cT:'#9cc7ff',vi2:'#ffb347',ward:'#1f4e8c',rv:'#7fd0ff'},w:{},ls:''}],
+  ['Anime',{c:{vt:'#2b1d3f',cD:'#4b3472',cT:'#b8a2da',vi2:'#ff8fb8',ward:'#fff4e8',rv:'#5fc2ff'},w:{kS:1.2,kD:1.2,kT:.9},ls:'',fx:'anime'}]];
 function applyStyle(){
   const r=document.documentElement.style,c=MS.c,w=MS.w,set=(k,v)=>v?r.setProperty(k,v):r.removeProperty(k);
   set('--vt',c.vt);set('--cD',c.cD);set('--cT',c.cT);set('--ward',c.ward);
@@ -1161,13 +1165,20 @@ function applyStyle(){
   set('--rv',c.rv);set('--lk',c.rv&&`color-mix(in srgb,${c.rv} 30%,var(--card))`);
   for(const k of ['kS','kD','kT','kO'])set('--'+k,w[k]&&w[k]!==1?String(w[k]):'');
   set('--bo',w.bo&&w.bo!==1?String(w.bo):'');set('--bd',MS.ls==='dash'?'8 4':MS.ls==='dot'?'1 5':'');
-  softK=w.bs||0;svg.classList.toggle('soft',softK>0);softUpd();
+  softK=w.bs||0;svg.classList.toggle('soft',softK>0);
+  animeOn=MS.fx==='anime';svg.classList.toggle('anime',animeOn);{const mv=$('mapV');if(mv){if(animeOn)mv.dataset.fx='anime';else delete mv.dataset.fx}}petalsSet(animeOn);softUpd();
 }
+// a few blossom petals drifting slowly across the map, only with the Anime map style and never with reduced motion
+function petalsSet(on){const mv=$('mapV');if(!mv)return;let p=$('petals');
+  if(!on||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){if(p)p.remove();return}
+  if(p)return;p=document.createElement('div');p.id='petals';p.setAttribute('aria-hidden','true');
+  p.innerHTML=Array.from({length:9},(_,i)=>'<i style="left:'+(6+i*10.5+(i%3)*2)+'%;--d:'+(16+(i*7)%9)+'s;--dl:-'+((i*5.3)%14).toFixed(1)+'s;--s:'+(.7+(i%4)*.18).toFixed(2)+';--x:'+(((i%2)?1:-1)*(30+i*5))+'px"></i>').join('');
+  mv.appendChild(p)}
 // the blur is drawn in map units, so it is rescaled whenever the zoom changes; it is skipped while the map is moving to keep panning smooth
 {let mvT;const mv=()=>{svg.classList.add('mv');clearTimeout(mvT);mvT=setTimeout(()=>svg.classList.remove('mv'),220)};
- svg.addEventListener('pointermove',e=>{if(softK&&(e.buttons||e.pointerType==='touch'))mv()});svg.addEventListener('wheel',()=>{if(softK)mv()},{passive:true})}
+ svg.addEventListener('pointermove',e=>{if((softK||animeOn)&&(e.buttons||e.pointerType==='touch'))mv()});svg.addEventListener('wheel',()=>{if(softK||animeOn)mv()},{passive:true})}
 function cssHex(p){const e=document.createElement('i');e.style.color='var('+p+')';document.body.appendChild(e);const m=getComputedStyle(e).color.match(/[\d.]+/g)||[0,0,0];e.remove();return'#'+m.slice(0,3).map(v=>(+v|0).toString(16).padStart(2,'0')).join('')}
-const msNorm=o=>JSON.stringify([o.c,o.w,o.ls||'']);
+const msNorm=o=>JSON.stringify([o.c,o.w,o.ls||'',o.fx||'']);
 function drawStyle(){
   $('styP').innerHTML=MSP.map(([n,p],i)=>`<button data-sp="${i}" class="${msNorm(p)===msNorm(MS)?'on':''}">${n}</button>`).join('');
   const wr=k=>MS.w[k]||1,
@@ -1179,7 +1190,7 @@ function drawStyle(){
     `<h4 style="margin:10px 0 2px;font-size:14px">Border look</h4>`+MSS.map(ss).join('')+
     `<div class="filt" id="styL" style="margin-top:6px">${MSL.map(([k,n])=>`<button data-ls="${k}" class="${MS.ls===k?'on':''}">${n}</button>`).join('')}</div>`;
 }
-function styleSave(){try{if(Object.keys(MS.c).length||Object.keys(MS.w).length||MS.ls)localStorage.setItem(MSK,JSON.stringify(MS));else localStorage.removeItem(MSK)}catch(e){}}
+function styleSave(){try{if(Object.keys(MS.c).length||Object.keys(MS.w).length||MS.ls||MS.fx)localStorage.setItem(MSK,JSON.stringify(MS));else localStorage.removeItem(MSK)}catch(e){}}
 $('styB').addEventListener('input',e=>{const t=e.target;
   if(t.dataset.sc)MS.c[t.dataset.sc]=t.value;
   else if(t.dataset.sw){const k=t.dataset.sw,v=+t.value,s=MSS.find(x=>x[0]===k);
@@ -2420,6 +2431,15 @@ const KI={
  heritage:c=>`<circle cx="214" cy="26" r="13" fill="${c.gl}"/>`+kiP('M0 74Q50 56 110 72T240 68V100H0Z',c.g1,.35)+[30,66,102,138,174].map(x=>`<rect x="${x}" y="52" width="10" height="38" fill="${c.g1}" opacity=".88"/><rect x="${x-3}" y="47" width="16" height="6" fill="${c.g1}"/><rect x="${x-2}" y="88" width="14" height="6" fill="${c.g1}"/>`).join('')+`<rect x="20" y="38" width="176" height="9" fill="${c.g1}"/><rect x="14" y="32" width="188" height="6" fill="${c.g1}" opacity=".8"/><ellipse cx="218" cy="88" rx="15" ry="9" fill="${c.g1}" opacity=".85"/><ellipse cx="230" cy="92" rx="10" ry="6" fill="${c.g1}" opacity=".85"/>`+kiP('M0 94H240V100H0Z',c.g1),
  coffee:c=>`<circle cx="60" cy="30" r="11" fill="${c.gl}" opacity=".9"/>`+kiP('M0 62Q60 40 120 58T240 52V100H0Z',c.g1,.4)+kiP('M0 76Q70 56 130 72T240 66V100H0Z',c.g1,.65)+[0,1,2].map(i=>`<path d="M0 ${80+i*5}Q70 ${62+i*5} 130 ${76+i*5}T240 ${70+i*5}" stroke="#fff" stroke-opacity=".3" stroke-width="1.4" fill="none" stroke-dasharray="2 3"/>`).join('')+kiP('M0 97Q80 88 140 96T240 92V100H0Z',c.g1)+`<g transform="translate(180 50)"><path d="M0 8H26V22Q26 34 13 34Q0 34 0 22Z" fill="${c.gl}"/><path d="M26 12Q38 12 36 21Q34 28 24 26" stroke="${c.gl}" stroke-width="3" fill="none"/><path d="M7 4Q3 -2 7 -8M16 4Q12 -2 16 -8" stroke="#fff" stroke-opacity=".7" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>`,
  coast:c=>kiP('M98 62A22 22 0 0 1 142 62Z',c.gl)+`<rect x="0" y="62" width="240" height="38" fill="${c.g1}" opacity=".35"/><rect x="108" y="66" width="24" height="2.5" fill="${c.gl}" opacity=".7"/><rect x="112" y="71" width="16" height="2.5" fill="${c.gl}" opacity=".6"/><rect x="116" y="76" width="8" height="2.5" fill="${c.gl}" opacity=".5"/><path d="M10 74q6-3 12 0t12 0M156 80q6-3 12 0t12 0M64 86q6-3 12 0t12 0" stroke="#fff" stroke-opacity=".5" fill="none" stroke-width="1.5"/>`+kiP('M168 63H192L188 69H172Z',c.g1)+kiP('M180 61V41L192 59Z','#fff',.9)+kiP('M178 61V47L169 59Z','#fff',.7)+kiP('M0 92Q60 84 130 92T240 88V100H0Z',c.g1)+kiPalm(30,42,-2,c.g1)+kiPalm(212,38,6,c.g1),
+ anime:c=>{const star=(x,y,r)=>`<path d="M${x} ${y-r}Q${x+r*.18} ${y-r*.18} ${x+r} ${y}Q${x+r*.18} ${y+r*.18} ${x} ${y+r}Q${x-r*.18} ${y+r*.18} ${x-r} ${y}Q${x-r*.18} ${y-r*.18} ${x} ${y-r}Z" fill="${c.gl}"/>`,
+   blossom=(x,y,r,o)=>[0,72,144,216,288].map(g=>`<ellipse cx="${x}" cy="${y-r*.9}" rx="${r*.62}" ry="${r}" fill="#ffd3e6" opacity="${o}" transform="rotate(${g} ${x} ${y})"/>`).join('')+`<circle cx="${x}" cy="${y}" r="${r*.28}" fill="${c.gl}"/>`;
+   return`<circle cx="178" cy="36" r="22" fill="${c.gl}" opacity=".9"/><circle cx="178" cy="36" r="22" fill="none" stroke="${c.g1}" stroke-width="1.4" opacity=".55"/>`
+   +star(34,20,4)+star(92,12,3)+star(126,30,2.4)+star(26,50,2.2)+star(222,66,2.6)
+   +kiP('M0 68L30 48L52 63L88 38L126 64L160 46L198 66L240 42V100H0Z',c.g1,.34)+kiP('M0 82L38 64L72 79L114 57L152 80L192 64L240 84V100H0Z',c.g1,.6)
+   +`<path d="M0 82L38 64L72 79L114 57L152 80L192 64L240 84" fill="none" stroke="${c.g1}" stroke-width="1.5" stroke-linejoin="round"/>`+kiP('M0 94Q60 88 120 93T240 91V100H0Z',c.g1)
+   +`<path d="M240 4C212 14 196 24 170 22C156 20 146 26 136 34" fill="none" stroke="${c.g1}" stroke-width="2.4" stroke-linecap="round"/><path d="M200 18C196 30 190 38 180 44" fill="none" stroke="${c.g1}" stroke-width="1.8" stroke-linecap="round"/>`
+   +blossom(214,10,4.6,.95)+blossom(190,24,4,.95)+blossom(170,23,3.4,.9)+blossom(150,30,3,.9)+blossom(182,44,3.2,.9)+blossom(137,34,2.6,.85)
+   +[[120,50,2.2],[98,66,1.8],[60,40,1.8]].map(([px,py,r])=>`<ellipse cx="${px}" cy="${py}" rx="${r}" ry="${r*.6}" fill="#ffd3e6" transform="rotate(-30 ${px} ${py})"/>`).join('')},
  temple:c=>{let o='';const tiers=[70,58,46,34,22];tiers.forEach((w,i)=>{const y=92-13*i;o+=kiP(`M${120-w/2} ${y}H${120+w/2}L${120+w/2-3} ${y-13}H${120-w/2+3}Z`,c.g1)+`<rect x="${120-w/2+3}" y="${y-5}" width="${w-6}" height="2" fill="${c.a}"/>`});
   o+=kiP('M120 27L116 18H124Z',c.g1)+`<circle cx="120" cy="15" r="2.5" fill="${c.a}"/>`;
   const garland=(x0,x1,xm)=>{let s='';for(let i=0;i<=12;i++){const t=i/12,x=(1-t)*(1-t)*x0+2*(1-t)*t*xm+t*t*x1,y=(1-t)*(1-t)*30+2*(1-t)*t*86+t*t*42;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${i%2?c.gl:c.a}"/>`}return s};
@@ -2432,17 +2452,27 @@ const kiHero=()=>{const c=kiCol(KT.cur(),kiDark());c.g1=kiDeep(c.g1,.5);return c
 const kiSvg=(id,c,cls)=>`<svg class="${cls||'kisc'}" viewBox="0 0 240 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${(KI[id]||KI.forest)(c)}</svg>`;
 
 // ---- printable route map (A4, drawn as one SVG so the same picture prints, saves as PDF or saves as an image) ----
-const PMK='explored-ka-printmap';let PMS={scope:'route',ink:'full',emerg:'off'};try{const x=JSON.parse(localStorage.getItem(PMK));if(x&&typeof x==='object')PMS={...PMS,...x}}catch(e){}
+const PMK='explored-ka-printmap';let PMS={scope:'route',ink:'full',emerg:'off',look:'modern'};try{const x=JSON.parse(localStorage.getItem(PMK));if(x&&typeof x==='object')PMS={...PMS,...x}}catch(e){}
 const pmSave=()=>{try{localStorage.setItem(PMK,JSON.stringify(PMS))}catch(e){}};
 const PMDAY=['#d4440f','#0b6b5d','#5b2a86','#0a62a8','#b4761a','#a3123f','#2f6b1c','#38406e'];
 const pmFmt=(v,d)=>(+v.toFixed(d))+'';
 function pmBuild(plan){
   const W=1000,H=1414,M=40,full=PMS.ink==='full',th=KT.cur(),c=kiCol(th,false),FW=920;
+  // the Treasure map look: old parchment, sepia ink, a dotted trail and a red X on the last stop
+  const tr=PMS.look==='treasure',an=PMS.look==='anime';
+  const K=tr?{sea:'#dcc590',land:'#f3e4bb',lake:'#bda97d',lakeS:'#9c8760',dist:'#a98f5f',distT:'#98804f',river:'#6c8586',txt:'#3a2714',txt2:'#5a4228',txt3:'#745a38',halo:'#f3e4bb',frame:'#3a2714',rail:'#6b5438',grat:'#9d8657',gratT:'#7d6842',head:'#3a2714',pin:'#3a2714',red:'#8e1b1b',card:'#f6ebcb',page:'#efdcae'}
+   :an?{sea:'#c6e9ff',land:'#fff7ea',lake:'#9fdcff',lakeS:'#4f8fd0',dist:'#ffffff',distT:'#8d79bd',river:'#3fa9f5',txt:'#2b1d3f',txt2:'#4b3472',txt3:'#6e5a99',halo:'#ffffff',frame:'#2b1d3f',rail:'#9a86c4',grat:'#b9a7e0',gratT:'#7d69ad',head:'#3b2a73',pin:'#2b1d3f',red:'#ff4f87',card:'#ffffff',page:'#f6f0ff'}
+   :{sea:full?'#e6eef2':'#fff',land:full?'#fffdf8':'#fff',lake:'#c4dfee',lakeS:'#9cc6dc',dist:'#cdc6b7',distT:'#b0a897',river:'#7fb6d6',txt:'#1b1b1b',txt2:'#444',txt3:'#666',halo:'#fff',frame:'#2a2a2a',rail:'#6b6b6b',grat:'#a89f8c',gratT:'#7d7566',head:th.g1,pin:'#222',red:'#d4440f',card:'#fff',page:'#fff'};
+  const DAYC=tr?['#8e1b1b','#35502a','#4a2a5c','#1d4a68','#7a4a10','#6e1c3d','#2f4a18','#2a3260']:an?['#ff4f87','#ff9f43','#1fb5a6','#7a63e8','#2f8fe6','#d44fe0','#5cb82e','#f0625f']:PMDAY;
+  const FONT=tr?'Palatino Linotype,Book Antiqua,Palatino,Georgia,serif':an?'Trebuchet MS,Segoe UI,Verdana,Arial,sans-serif':'Arial,Helvetica,sans-serif';
+  const rose=(x,y,r)=>`<g transform="translate(${x} ${y})"><circle r="${(r*1.02).toFixed(1)}" fill="${K.card}" fill-opacity=".5" stroke="${K.frame}" stroke-width="1.2"/><circle r="${(r*.8).toFixed(1)}" fill="none" stroke="${K.frame}" stroke-width=".8" stroke-dasharray="1 3"/><path transform="rotate(45)" d="M0 ${-r*.82}L${r*.11} ${-r*.11}L${r*.82} 0L${r*.11} ${r*.11}L0 ${r*.82}L${-r*.11} ${r*.11}L${-r*.82} 0L${-r*.11} ${-r*.11}Z" fill="${K.txt3}"/><path d="M0 ${-r*1.12}L${r*.16} ${-r*.16}L${r*1.12} 0L${r*.16} ${r*.16}L0 ${r*1.12}L${-r*.16} ${r*.16}L${-r*1.12} 0L${-r*.16} ${-r*.16}Z" fill="${K.frame}"/><path d="M0 ${-r*1.12}L${r*.16} ${-r*.16}L0 0Z" fill="${K.red}"/><circle r="${r*.1}" fill="${K.card}"/><g font-size="13" font-style="italic" font-weight="700" fill="${K.txt}" text-anchor="middle"><text y="${-r*1.2}">N</text><text y="${r*1.2+10}">S</text><text x="${r*1.28}" y="5">E</text><text x="${-r*1.28}" y="5">W</text></g></g>`;
+  const sparkle=(x,y,r,f)=>`<path d="M${x} ${y-r}Q${x+r*.16} ${y-r*.16} ${x+r} ${y}Q${x+r*.16} ${y+r*.16} ${x} ${y+r}Q${x-r*.16} ${y+r*.16} ${x-r} ${y}Q${x-r*.16} ${y-r*.16} ${x} ${y-r}Z" fill="${f}"/>`;
+  const compA=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="30" fill="#fff" fill-opacity=".9" stroke="${K.frame}" stroke-width="2.4"/><path d="M0 -26Q4 -4 26 0Q4 4 0 26Q-4 4 -26 0Q-4 -4 0 -26Z" fill="#ffd23f" stroke="${K.frame}" stroke-width="2" stroke-linejoin="round"/><circle r="4.5" fill="${K.red}" stroke="${K.frame}" stroke-width="1.4"/><text y="-36" text-anchor="middle" font-size="15" font-weight="800" fill="${K.frame}" paint-order="stroke" stroke="#fff" stroke-width="3.4">N</text></g>`;
   const tw=(s,fs)=>String(s).length*fs*.56;
   const clip=(s,fs,w)=>{s=String(s);const m=Math.max(4,Math.floor(w/(fs*.54)));return s.length>m?s.slice(0,m-1)+'…':s};
   // table blocks
   const blocks=[];let n=0;
-  plan.days.forEach((d,i)=>{blocks.push({h:'day',i,d});d.legs.forEach(l=>blocks.push({h:'leg',l,n:l.to.back?0:++n,c:PMDAY[i%PMDAY.length]}))});
+  plan.days.forEach((d,i)=>{blocks.push({h:'day',i,d});d.legs.forEach(l=>blocks.push({h:'leg',l,n:l.to.back?0:++n,c:DAYC[i%DAYC.length]}))});
   const bh=b=>b.h==='day'?30:b.l.to.back?24:38,tot=blocks.reduce((a,b)=>a+bh(b),0),cols=blocks.length>7?2:1;
   let colA=blocks,colB=[];
   if(cols===2){let acc=0,cut=blocks.length;for(let i=0;i<blocks.length;i++){acc+=bh(blocks[i]);if(acc>=tot/2){cut=blocks[i].h==='day'?i:i+1;break}}colA=blocks.slice(0,cut);colB=blocks.slice(cut)}
@@ -2461,81 +2491,119 @@ function pmBuild(plan){
   const inV=l=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of l){if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1]}return x1>=vloL&&x0<=vloR&&y1>=vlaB&&y0<=vlaT};
   const lineD=(l,close)=>{let o='',px=-1e9,py=-1e9;for(const p of l){const[x,y]=X(p);if(Math.abs(x-px)+Math.abs(y-py)<1.4)continue;o+=(o?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);px=x;py=y}return o&&close?o+'Z':o};
   const occ=[],free=(x,y,w,h)=>!occ.some(o=>x<o[0]+o[2]&&x+w>o[0]&&y<o[1]+o[3]&&y+h>o[1]),take=(x,y,w,h)=>occ.push([x,y,w,h]);
-  const halo='paint-order="stroke" stroke="#fff" stroke-width="3.6" stroke-linejoin="round"';
+  const halo=`paint-order="stroke" stroke="${K.halo}" stroke-width="3.6" stroke-linejoin="round"`;
   const inF=(x,y,m)=>x>mx+m&&x<mx+fw-m&&y>my+m&&y<my+fh-m;
   const g=[];
   // ground
-  g.push(`<rect x="${mx}" y="${my}" width="${fw}" height="${fh}" fill="${full?'#e6eef2':'#fff'}"/>`);
-  g.push(`<path d="${STATE.map(r=>lineD(r,1)).join('')}" fill="${full?'#fffdf8':'#fff'}" stroke="none"/>`);
+  g.push(`<rect x="${mx}" y="${my}" width="${fw}" height="${fh}" fill="${K.sea}"/>`);if(tr)g.push(`<rect x="${mx}" y="${my}" width="${fw}" height="${fh}" fill="url(#pmw)"/>`);
+  if(an)g.push(`<path transform="translate(0 7)" d="${STATE.map(r=>lineD(r,1)).join('')}" fill="#2b1d3f" fill-opacity=".22"/>`);
+  g.push(`<path d="${STATE.map(r=>lineD(r,1)).join('')}" fill="${K.land}" stroke="none"/>`);
+  if(an){const PAS=['#ffe1ea','#e3f5d6','#fff0c4','#e6e2ff','#d6f1f1','#ffe7d1'];g.push(`<g stroke="none">${D.map((d,i)=>`<path fill="${PAS[i%PAS.length]}" d="${d.r.filter(r=>r.length>2&&inV(r)).map(r=>lineD(r,1)).join('')}"/>`).join('')}</g>`)}
+  if(tr)g.push(`<path d="${STATE.map(r=>lineD(r,1)).join('')}" fill="none" stroke="${K.txt3}" stroke-opacity=".25" stroke-width="8" stroke-linejoin="round"/><path d="${STATE.map(r=>lineD(r,1)).join('')}" fill="none" stroke="${K.frame}" stroke-width="1.7" stroke-linejoin="round"/>`);
   // lakes, districts
-  if(BASE&&BASE.lk)g.push(`<g fill="#c4dfee" stroke="#9cc6dc" stroke-width=".6">${BASE.lk.filter(l=>l.r&&inV(l.r.flat?l.r.flat():l.r)).map(l=>`<path d="${l.r.map(r=>lineD(r,1)).join('')}"/>`).join('')}</g>`);
-  g.push(`<g fill="none" stroke="#cdc6b7" stroke-width=".9">${D.map(d=>d.r.filter(r=>r.length>2&&inV(r)).map(r=>`<path d="${lineD(r,1)}"/>`).join('')).join('')}</g>`);
+  if(BASE&&BASE.lk)g.push(`<g fill="${K.lake}" stroke="${K.lakeS}" stroke-width=".6">${BASE.lk.filter(l=>l.r&&inV(l.r.flat?l.r.flat():l.r)).map(l=>`<path d="${l.r.map(r=>lineD(r,1)).join('')}"/>`).join('')}</g>`);
+  g.push(`<g fill="none" stroke="${K.dist}" stroke-width="${an?2.2:.9}"${tr?' stroke-dasharray="3 3"':''}${an?' stroke-linejoin="round"':''}>${D.map(d=>d.r.filter(r=>r.length>2&&inV(r)).map(r=>`<path d="${lineD(r,1)}"/>`).join('')).join('')}</g>`);
+  if(an)g.push(`<path d="${STATE.map(r=>lineD(r,1)).join('')}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-opacity=".75"/><path d="${STATE.map(r=>lineD(r,1)).join('')}" fill="none" stroke="${K.frame}" stroke-width="2.8" stroke-linejoin="round"/>`);
   // district names, faint
   const dl=[];D.forEach(d=>{let best=null;for(const r of d.r)if(!best||r.length>best.length)best=r;if(!best)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of best){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}const[x,y]=X([(x0+x1)/2,(y0+y1)/2]);if(inF(x,y,50))dl.push(`<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="middle">${esc(d.n.toUpperCase())}</text>`)});
-  g.push(`<g font-size="12" fill="#b0a897" letter-spacing="1.6" font-weight="700">${dl.join('')}</g>`);
+  g.push(`<g font-size="12" fill="${K.distT}" letter-spacing="1.6" font-weight="700"${tr?' font-style="italic"':''}>${dl.join('')}</g>`);
   // rivers, rail, highways
   const rk=sc<1.2?150:sc<3?60:20;
-  g.push(`<g fill="none" stroke="#7fb6d6" stroke-linecap="round" stroke-linejoin="round">${RIV.filter(r=>r.km>=rk).map(r=>r.l.filter(inV).map(l=>`<path stroke-width="${r.km>=150?2.2:1.4}" d="${lineD(l)}"/>`).join('')).join('')}</g>`);
-  if(BASE&&BASE.rl)g.push(`<path d="${BASE.rl.filter(inV).map(l=>lineD(l)).join('')}" fill="none" stroke="#6b6b6b" stroke-width="1.1" stroke-dasharray="6 3"/>`);
-  if(BASE&&BASE.nh){const nh=BASE.nh.map(r=>({r,ls:r.l.filter(inV)})).filter(x=>x.ls.length);g.push(`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${nh.map(x=>x.ls.map(l=>lineD(l)).join('')).join('')}" stroke="#fff" stroke-width="4.6"/><path d="${nh.map(x=>x.ls.map(l=>lineD(l)).join('')).join('')}" stroke="#d98a1e" stroke-width="2.4"/></g>`)}
+  g.push(`<g fill="none" stroke="${K.river}" stroke-linecap="round" stroke-linejoin="round">${RIV.filter(r=>r.km>=rk).map(r=>r.l.filter(inV).map(l=>`<path stroke-width="${r.km>=150?2.2:1.4}" d="${lineD(l)}"/>`).join('')).join('')}</g>`);
+  if(BASE&&BASE.rl)g.push(`<path d="${BASE.rl.filter(inV).map(l=>lineD(l)).join('')}" fill="none" stroke="${K.rail}" stroke-width="1.1" stroke-dasharray="6 3"/>`);
+  if(!tr&&BASE&&BASE.nh){const nh=BASE.nh.map(r=>({r,ls:r.l.filter(inV)})).filter(x=>x.ls.length);g.push(`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${nh.map(x=>x.ls.map(l=>lineD(l)).join('')).join('')}" stroke="#fff" stroke-width="${an?4:4.6}"/><path d="${nh.map(x=>x.ls.map(l=>lineD(l)).join('')).join('')}" stroke="${an?'#ffc65c':'#d98a1e'}" stroke-width="${an?2.2:2.4}"/></g>`)}
   // graticule
   let st=2;for(const s of[.05,.1,.25,.5,1,2])if((vloR-vloL)/s<=7){st=s;break}
   const gr=[],gt=[];
   for(let lo=Math.ceil(vloL/st)*st;lo<=vloR;lo+=st){const x=X([lo,vlaT])[0];gr.push('M'+x.toFixed(1)+' '+my+'V'+(my+fh));gt.push(`<text x="${(x+3).toFixed(1)}" y="${my+fh-5}">${pmFmt(lo,2)}°E</text>`)}
   for(let la=Math.ceil(vlaB/st)*st;la<=vlaT;la+=st){const y=X([vloL,la])[1];gr.push('M'+mx+' '+y.toFixed(1)+'H'+(mx+fw));gt.push(`<text x="${mx+4}" y="${(y-3).toFixed(1)}">${pmFmt(la,2)}°N</text>`)}
-  g.push(`<path d="${gr.join('')}" fill="none" stroke="#a89f8c" stroke-width=".7" stroke-dasharray="1 5"/><g font-size="11" fill="#7d7566">${gt.join('')}</g>`);
+  g.push(`<path d="${gr.join('')}" fill="none" stroke="${K.grat}" stroke-width=".7" stroke-dasharray="1 5"/><g font-size="11" fill="${K.gratT}">${gt.join('')}</g>`);
   // route and numbers
   const route=[],mark=[],lab=[];let sx=0;
-  plan.days.forEach((d,di)=>{const col=PMDAY[di%PMDAY.length];d.legs.forEach(l=>{const p=X(l.from.ll),q=X(l.to.ll);
-    route.push(`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`,`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${l.to.back?'9 6':'0'}"/>`);
-    const len=Math.hypot(q[0]-p[0],q[1]-p[1]);if(len>46){const mxp=(p[0]+q[0])/2,myp=(p[1]+q[1])/2,ang=Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI;route.push(`<path transform="translate(${mxp.toFixed(1)} ${myp.toFixed(1)}) rotate(${ang.toFixed(1)})" d="M6 0L-5 -6V6Z" fill="${col}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>`);
-      if(len>130){const nx=-(q[1]-p[1])/len,ny=(q[0]-p[0])/len,lx=mxp+nx*13,ly=myp+ny*13+4,s=Math.round(l.km)+' km';lab.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}" ${halo}>${s}</text>`)}}})});
+  plan.days.forEach((d,di)=>{const col=DAYC[di%DAYC.length];d.legs.forEach(l=>{const p=X(l.from.ll),q=X(l.to.ll);
+    route.push(tr?'':`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="${K.halo}" stroke-width="${an?10.5:8}" stroke-linecap="round"/>`,`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="${col}" stroke-width="${tr?4.4:an?5.5:4}" stroke-linecap="round" stroke-dasharray="${tr?(l.to.back?'1 10':'1 8'):an?(l.to.back?'0.1 12':'0.1 9'):(l.to.back?'9 6':'0')}"/>`);
+    const len=Math.hypot(q[0]-p[0],q[1]-p[1]);if(len>46){const mxp=(p[0]+q[0])/2,myp=(p[1]+q[1])/2,ang=Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI;route.push(`<path transform="translate(${mxp.toFixed(1)} ${myp.toFixed(1)}) rotate(${ang.toFixed(1)})" d="M6 0L-5 -6V6Z" fill="${col}" stroke="${K.halo}" stroke-width="1.5" stroke-linejoin="round"/>`);
+      if(len>130){const nx=-(q[1]-p[1])/len,ny=(q[0]-p[0])/len,lx=mxp+nx*13,ly=myp+ny*13+4,s=Math.round(l.km)+' km';lab.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700"${tr?' font-style="italic"':''} fill="${col}" ${halo}>${s}</text>`)}}})});
   // stop markers first, so they keep their labels
+  const pin=s=>{const last=s.num===plan.n,x=s.x.toFixed(1),y=s.y.toFixed(1);return`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="2" rx="9" ry="3.2" fill="#2b1d3f" fill-opacity=".28"/><path d="M0 0C-5-10-15-15-15-26A15 15 0 1 1 15-26C15-15 5-10 0 0Z" fill="${s.col}" stroke="${K.frame}" stroke-width="2.4" stroke-linejoin="round"/><circle cy="-26" r="10.5" fill="#fff" stroke="${K.frame}" stroke-width="1.6"/><text y="${s.num>9?-21.6:-21}" text-anchor="middle" font-size="${s.num>9?12:14}" font-weight="800" fill="${K.frame}">${s.num}</text>${last?'<g transform="translate(14 -46) rotate(14)">'+sparkle(0,0,13,'#ffd23f').replace('<path','<path stroke="#2b1d3f" stroke-width="1.8" stroke-linejoin="round"')+'</g>':''}</g>`};
   const stopPts=[];let sn=0;const startNm=tpStartName()==='your location'?'Start':tpStartName();
   const s0=X(plan.days[0].legs[0].from.ll);stopPts.push({x:s0[0],y:s0[1],start:1,n:startNm});
-  plan.days.forEach((d,di)=>d.legs.forEach(l=>{if(l.to.back)return;const q=X(l.to.ll);stopPts.push({x:q[0],y:q[1],n:l.to.n,num:++sn,col:PMDAY[di%PMDAY.length]})}));
-  stopPts.forEach(s=>take(s.x-15,s.y-15,30,30));
-  stopPts.forEach(s=>{const fs=15,w=tw(s.n,fs)+4,cands=[[s.x+19,s.y+5,'start'],[s.x-19-w,s.y+5,'start'],[s.x-w/2,s.y-21,'start'],[s.x-w/2,s.y+30,'start']];
+  plan.days.forEach((d,di)=>d.legs.forEach(l=>{if(l.to.back)return;const q=X(l.to.ll);stopPts.push({x:q[0],y:q[1],n:l.to.n,num:++sn,col:DAYC[di%DAYC.length]})}));
+  stopPts.forEach(s=>an&&!s.start?take(s.x-17,s.y-46,34,60):take(s.x-15,s.y-15,30,30));
+  stopPts.forEach(s=>{const fs=15,w=tw(s.n,fs)+4,cands=an&&!s.start?[[s.x+21,s.y-14,'start'],[s.x-21-w,s.y-14,'start'],[s.x-w/2,s.y-50,'start'],[s.x-w/2,s.y+24,'start']]:[[s.x+19,s.y+5,'start'],[s.x-19-w,s.y+5,'start'],[s.x-w/2,s.y-21,'start'],[s.x-w/2,s.y+30,'start']];
     let pos=cands.find(([x,y])=>free(x,y-fs,w,fs+4)&&x>mx+2&&x+w<mx+fw-2)||cands[0];take(pos[0],pos[1]-fs,w,fs+4);
-    lab.push(`<text x="${pos[0].toFixed(1)}" y="${pos[1].toFixed(1)}" font-size="${fs}" font-weight="700" fill="#1b1b1b" ${halo}>${esc(s.n)}</text>`);
-    mark.push(s.start?`<path d="M${s.x.toFixed(1)} ${(s.y-14).toFixed(1)}L${(s.x+14).toFixed(1)} ${s.y.toFixed(1)}L${s.x.toFixed(1)} ${(s.y+14).toFixed(1)}L${(s.x-14).toFixed(1)} ${s.y.toFixed(1)}Z" fill="#222" stroke="#fff" stroke-width="2.5"/><text x="${s.x.toFixed(1)}" y="${(s.y+5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">S</text>`
-      :`<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="13" fill="${s.col}" stroke="#fff" stroke-width="2.5"/><text x="${s.x.toFixed(1)}" y="${(s.y+5).toFixed(1)}" text-anchor="middle" font-size="${s.num>9?12:14}" font-weight="700" fill="#fff">${s.num}</text>`)});
+    lab.push(`<text x="${pos[0].toFixed(1)}" y="${pos[1].toFixed(1)}" font-size="${fs}" font-weight="700"${tr?' font-style="italic"':''} fill="${K.txt}" ${halo}>${esc(s.n)}</text>`);
+    mark.push(s.start?`<path d="M${s.x.toFixed(1)} ${(s.y-14).toFixed(1)}L${(s.x+14).toFixed(1)} ${s.y.toFixed(1)}L${s.x.toFixed(1)} ${(s.y+14).toFixed(1)}L${(s.x-14).toFixed(1)} ${s.y.toFixed(1)}Z" fill="${K.pin}" stroke="${K.halo}" stroke-width="2.5"/><text x="${s.x.toFixed(1)}" y="${(s.y+5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="700" fill="${K.halo}">S</text>`
+      :an?pin(s):(tr&&s.num===plan.n?`<g transform="translate(${s.x.toFixed(1)} ${s.y.toFixed(1)})"><path d="M-13 -13L13 13M13 -13L-13 13" stroke="${K.halo}" stroke-width="11" stroke-linecap="round"/><path d="M-13 -13L13 13M13 -13L-13 13" stroke="${K.red}" stroke-width="6.5" stroke-linecap="round"/></g>`:`<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="13" fill="${s.col}" stroke="${K.halo}" stroke-width="2.5"/><text x="${s.x.toFixed(1)}" y="${(s.y+5).toFixed(1)}" text-anchor="middle" font-size="${s.num>9?12:14}" font-weight="700" fill="${K.halo}">${s.num}</text>`))});
   // towns
-  const tl=[];[...TWN].sort((p,q)=>q.rank-p.rank).forEach(t=>{if(t.rank<(sc>5?1:sc>1.2?2:3))return;const[x,y]=X(t.l);if(!inF(x,y,12))return;const fs=11,w=tw(t.n,fs);if(!free(x-4,y-fs,w+14,fs+6))return;take(x-4,y-fs,w+14,fs+6);tl.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="#444" stroke="#fff" stroke-width="1"/><text x="${(x+6).toFixed(1)}" y="${(y+4).toFixed(1)}" font-size="${fs}" fill="#333" ${halo}>${esc(t.n)}</text>`)});
+  const tl=[];[...TWN].sort((p,q)=>q.rank-p.rank).forEach(t=>{if(t.rank<(sc>5?1:sc>1.2?2:3))return;const[x,y]=X(t.l);if(!inF(x,y,12))return;const fs=11,w=tw(t.n,fs);if(!free(x-4,y-fs,w+14,fs+6))return;take(x-4,y-fs,w+14,fs+6);tl.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="${K.txt2}" stroke="${K.halo}" stroke-width="1"/><text x="${(x+6).toFixed(1)}" y="${(y+4).toFixed(1)}" font-size="${fs}"${tr?' font-style="italic"':''} fill="${K.txt2}" ${halo}>${esc(t.n)}</text>`)});
   // highway numbers
-  const hl=[];if(BASE&&BASE.nh)BASE.nh.forEach(r=>{let best=null;for(const l of r.l){const vis=l.filter(p=>{const[x,y]=X(p);return inF(x,y,20)});if(vis.length&&(!best||vis.length>best.length))best=vis}if(!best)return;const[x,y]=X(best[Math.floor(best.length/2)]),w=tw(r.n,10)+8;if(!free(x-w/2,y-8,w,16))return;take(x-w/2,y-8,w,16);hl.push(`<rect x="${(x-w/2).toFixed(1)}" y="${(y-8).toFixed(1)}" width="${w.toFixed(1)}" height="16" rx="4" fill="#d98a1e" stroke="#fff" stroke-width="1.4"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${esc(r.n)}</text>`)});
-  g.push(`<g>${route.join('')}</g>`,`<g>${hl.join('')}</g>`,`<g>${tl.join('')}</g>`,`<g>${mark.join('')}</g>`,`<g>${lab.join('')}</g>`);
+  const hl=[];if(!tr&&!an&&BASE&&BASE.nh)BASE.nh.forEach(r=>{let best=null;for(const l of r.l){const vis=l.filter(p=>{const[x,y]=X(p);return inF(x,y,20)});if(vis.length&&(!best||vis.length>best.length))best=vis}if(!best)return;const[x,y]=X(best[Math.floor(best.length/2)]),w=tw(r.n,10)+8;if(!free(x-w/2,y-8,w,16))return;take(x-w/2,y-8,w,16);hl.push(`<rect x="${(x-w/2).toFixed(1)}" y="${(y-8).toFixed(1)}" width="${w.toFixed(1)}" height="16" rx="4" fill="#d98a1e" stroke="#fff" stroke-width="1.4"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${esc(r.n)}</text>`)});
+  const dec=[];
+  if(an){let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+    const inSt=(x,y)=>{const lo=LON0+(cx+(x-mx-fw/2)/sc)/KX,la=LAT0-(cy+(y-my-fh/2)/sc)/KY;let ins=false;for(const r of STATE){let o=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>la)!==(b[1]>la)&&lo<(b[0]-a[0])*(la-a[1])/(b[1]-a[1])+a[0])o=!o}if(o)ins=!ins}return{ins,lo}};
+    let nT=0,nM=0,nC=0,nB=0;const cap=sc>2.2?14:sc>1.2?26:34;
+    for(let gy=my+30;gy<my+fh-26;gy+=44)for(let gx=mx+26;gx<mx+fw-26;gx+=44){const x=gx+rnd()*30-8,y=gy+rnd()*30-8,rr=rnd();if(rr<.42)continue;const{ins,lo}=inSt(x,y);
+      if(ins){if(lo<75.7&&nM<10&&rr<.8&&free(x-18,y-26,36,32)){nM++;take(x-18,y-26,36,32);dec.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M-17 0L-3-22L5-10L9-17L19 0Z" fill="#9fc9a2" stroke="${K.frame}" stroke-width="1.6" stroke-linejoin="round"/><path d="M-3-22L-8-13L-3-15L1-11L5-10Z" fill="#fff" stroke="${K.frame}" stroke-width="1.2" stroke-linejoin="round"/></g>`)}
+        else if(nT<cap&&free(x-9,y-22,18,26)){nT++;take(x-9,y-22,18,26);dec.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-1.6" y="-6" width="3.2" height="7" fill="#8a5a3c" stroke="${K.frame}" stroke-width="1"/><circle cy="-13" r="8.5" fill="#8fd694" stroke="${K.frame}" stroke-width="1.6"/><circle cx="-3" cy="-15" r="2.2" fill="#fff" fill-opacity=".6"/></g>`)}}
+      else if(lo<77&&gx<mx+fw-70){if(nC<8&&rr<.7&&free(x-26,y-14,52,24)){nC++;take(x-26,y-14,52,24);dec.push(`<g fill="#fff" stroke="${K.frame}" stroke-width="1.5" fill-opacity=".95"><path d="M${(x-22).toFixed(1)} ${y.toFixed(1)}a9 9 0 0 1 9-9a11 11 0 0 1 20-3a9 9 0 0 1 11 12Z"/></g>`)}
+        else if(nB<3&&free(x-16,y-26,32,34)){nB++;take(x-16,y-26,32,34);dec.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M-14 0H14L9 8H-9Z" fill="#ffd9a8" stroke="${K.frame}" stroke-width="1.5" stroke-linejoin="round"/><path d="M0-22V-1L12-3Z" fill="#fff" stroke="${K.frame}" stroke-width="1.5" stroke-linejoin="round"/><path d="M-3-18L-12-3H-3Z" fill="#ff9ec0" stroke="${K.frame}" stroke-width="1.5" stroke-linejoin="round"/><path d="M-16 12q4-3 8 0t8 0t8 0t8 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>`)}}}
+    for(let i=0;i<14;i++){const x=mx+30+rnd()*(fw-60),y=my+24+rnd()*(fh-48);if(!inSt(x,y).ins&&free(x-8,y-8,16,16)){take(x-8,y-8,16,16);dec.push(sparkle(+x.toFixed(1),+y.toFixed(1),+(5+rnd()*4).toFixed(1),'#fff'))}}}
+  g.push(...(an?['<g>'+dec.join('')+'</g>']:[]),`<g>${route.join('')}</g>`,`<g>${hl.join('')}</g>`,`<g>${tl.join('')}</g>`,`<g>${mark.join('')}</g>`,`<g>${lab.join('')}</g>`);
   // north arrow, scale bar
-  g.push(`<g transform="translate(${mx+fw-42} ${my+54})"><circle r="21" fill="#fff" fill-opacity=".92" stroke="#444" stroke-width="1.2"/><path d="M0 -15L7 9L0 4L-7 9Z" fill="#222"/><text y="-26" text-anchor="middle" font-size="14" font-weight="700" fill="#222">N</text></g>`);
+  g.push(tr?rose(mx+fw-60,my+74,28):an?compA(mx+fw-52,my+68):`<g transform="translate(${mx+fw-42} ${my+54})"><circle r="21" fill="#fff" fill-opacity=".92" stroke="#444" stroke-width="1.2"/><path d="M0 -15L7 9L0 4L-7 9Z" fill="#222"/><text y="-26" text-anchor="middle" font-size="14" font-weight="700" fill="#222">N</text></g>`);
   let nk=200;for(const k of[1,2,5,10,20,25,50,100,200])if(k*sc>=100&&k*sc<=250){nk=k;break}
   const bw2=nk*sc,sx0=mx+22,sy0=my+fh-44;
-  g.push(`<g><rect x="${sx0-10}" y="${sy0-20}" width="${(bw2+54).toFixed(1)}" height="46" rx="6" fill="#fff" fill-opacity=".9"/><rect x="${sx0}" y="${sy0}" width="${bw2.toFixed(1)}" height="8" fill="#fff" stroke="#222" stroke-width="1.2"/><rect x="${sx0}" y="${sy0}" width="${(bw2/2).toFixed(1)}" height="8" fill="#222"/><g font-size="12" fill="#222"><text x="${sx0}" y="${sy0-5}" text-anchor="middle">0</text><text x="${(sx0+bw2).toFixed(1)}" y="${sy0-5}" text-anchor="middle">${nk} km</text><text x="${sx0}" y="${sy0+22}" font-size="10" fill="#555">Straight-line distance</text></g></g>`);
+  g.push(`<g><rect x="${sx0-10}" y="${sy0-20}" width="${(bw2+54).toFixed(1)}" height="46" rx="6" fill="${K.card}" fill-opacity=".9"/><rect x="${sx0}" y="${sy0}" width="${bw2.toFixed(1)}" height="8" fill="${K.land}" stroke="${K.pin}" stroke-width="1.2"/><rect x="${sx0}" y="${sy0}" width="${(bw2/2).toFixed(1)}" height="8" fill="${K.pin}"/><g font-size="12" fill="${K.pin}"><text x="${sx0}" y="${sy0-5}" text-anchor="middle">0</text><text x="${(sx0+bw2).toFixed(1)}" y="${sy0-5}" text-anchor="middle">${nk} km</text><text x="${sx0}" y="${sy0+22}" font-size="10" fill="${K.txt3}">Straight-line distance</text></g></g>`);
   // overview inset
   if(PMS.scope!=='state'){const sk=STATE.flat().map(kk),k0=[Math.min(...sk.map(p=>p[0])),Math.min(...sk.map(p=>p[1]))],k1=[Math.max(...sk.map(p=>p[0])),Math.max(...sk.map(p=>p[1]))],si=Math.min(104/(k1[0]-k0[0]),126/(k1[1]-k0[1])),iw=118,ih=150;
     const spots=[[mx+fw-iw-12,my+fh-ih-12],[mx+12,my+12]],sp=spots.find(([x,y])=>free(x,y,iw,ih));
     if(sp){const[ix,iy]=sp,ox=ix+(iw-(k1[0]-k0[0])*si)/2,oy=iy+16+(ih-24-(k1[1]-k0[1])*si)/2,P2=p=>{const q=kk(p);return[ox+(q[0]-k0[0])*si,oy+(q[1]-k0[1])*si]};
       const sd=STATE.map(r=>'M'+r.map(p=>P2(p).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z').join(''),r0=P2([vloL,vlaT]),r1=P2([vloR,vlaB]);
-      g.push(`<g><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="6" fill="#fff" fill-opacity=".94" stroke="#444" stroke-width="1"/><text x="${ix+iw/2}" y="${iy+13}" text-anchor="middle" font-size="11" font-weight="700" fill="#333">KARNATAKA</text><path d="${sd}" fill="#e9e3d4" stroke="#6b645a" stroke-width=".9"/><rect x="${Math.max(ix+2,r0[0]).toFixed(1)}" y="${Math.max(iy+16,r0[1]).toFixed(1)}" width="${Math.max(5,r1[0]-r0[0]).toFixed(1)}" height="${Math.max(5,r1[1]-r0[1]).toFixed(1)}" fill="#d4440f" fill-opacity=".18" stroke="#d4440f" stroke-width="1.6"/></g>`)}}
+      g.push(`<g><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="6" fill="${K.card}" fill-opacity=".94" stroke="${K.frame}" stroke-width="1"/><text x="${ix+iw/2}" y="${iy+13}" text-anchor="middle" font-size="11" font-weight="700" fill="${K.txt}">KARNATAKA</text><path d="${sd}" fill="${tr?'#e6d3a0':an?'#ffe1ea':'#e9e3d4'}" stroke="${tr?K.txt3:an?K.frame:'#6b645a'}" stroke-width=".9"/><rect x="${Math.max(ix+2,r0[0]).toFixed(1)}" y="${Math.max(iy+16,r0[1]).toFixed(1)}" width="${Math.max(5,r1[0]-r0[0]).toFixed(1)}" height="${Math.max(5,r1[1]-r0[1]).toFixed(1)}" fill="${K.red}" fill-opacity=".18" stroke="${K.red}" stroke-width="1.6"/></g>`)}}
   // header
   const title=TP.name||'My trip',tfs=Math.max(24,Math.min(44,470/(title.length*.58))),sub=`${plan.n} ${plan.n===1?'stop':'stops'} · about ${Math.round(plan.tkm)} km · ${plan.days.length} ${plan.days.length===1?'day':'days'}`,sub2=`From ${startNm} · travelling in ${TMN[TP.month]}`;
   const hd=`<defs><linearGradient id="pmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${th.g1}"/><stop offset="1" stop-color="${th.g2}"/></linearGradient><clipPath id="pmh"><rect x="${M}" y="${M}" width="${FW}" height="${hdrH}" rx="18"/></clipPath><clipPath id="pmc"><rect x="${mx}" y="${my}" width="${fw}" height="${fh}"/></clipPath></defs>`
     +(full?`<rect x="${M}" y="${M}" width="${FW}" height="${hdrH}" rx="18" fill="url(#pmg)"/>`:`<rect x="${M}" y="${M+hdrH-4}" width="${FW}" height="4" rx="2" fill="${th.g2}"/>`)
     +`<g clip-path="url(#pmh)"><svg x="${M+430}" y="${M}" width="490" height="${hdrH}" viewBox="0 0 240 100" preserveAspectRatio="xMaxYMax slice">${KI[th.id](c)}</svg></g>`
     +`<text x="${M+30}" y="${M+54}" font-size="${tfs.toFixed(0)}" font-weight="700" fill="${full?'#fff':th.g1}">${esc(title)}</text><text x="${M+30}" y="${M+84}" font-size="19" fill="${full?'#fff':'#333'}">${esc(sub)}</text><text x="${M+30}" y="${M+110}" font-size="15" fill="${full?'#fff':'#555'}" fill-opacity=".9">${esc(sub2)}</text>`;
+  const hdT=`<defs><clipPath id="pmc"><rect x="${mx}" y="${my}" width="${fw}" height="${fh}"/></clipPath>`
+    +`<pattern id="pmw" width="26" height="16" patternUnits="userSpaceOnUse"><path d="M2 9q3-4 6 0t6 0t6 0" fill="none" stroke="${K.txt3}" stroke-opacity=".42" stroke-width="1"/></pattern>`
+    +`<filter id="pmn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 .32  0 0 0 0 .22  0 0 0 0 .08  0 0 0 .55 -.12"/><feComposite in2="SourceAlpha" operator="in"/></filter>`
+    +`<radialGradient id="pmv" cx="50%" cy="50%" r="72%"><stop offset=".55" stop-color="#6b4416" stop-opacity="0"/><stop offset="1" stop-color="#6b4416" stop-opacity=".42"/></radialGradient></defs>`
+    +`<rect x="${M}" y="${M}" width="${FW}" height="${hdrH}" rx="6" fill="${K.card}" fill-opacity=".55" stroke="${K.frame}" stroke-width="2.4"/><rect x="${M+7}" y="${M+7}" width="${FW-14}" height="${hdrH-14}" rx="3" fill="none" stroke="${K.frame}" stroke-width=".9"/>`
+    +`<text x="${M+FW/2}" y="${M+62}" text-anchor="middle" font-size="${Math.max(28,Math.min(56,800/(title.length*.55))).toFixed(0)}" font-style="italic" font-weight="700" fill="${K.txt}">${esc(title)}</text>`
+    +`<path d="M${M+FW/2-150} ${M+76}h110M${M+FW/2+40} ${M+76}h110" stroke="${K.frame}" stroke-width="1.2"/><path d="M${M+FW/2} ${M+70}l6 6l-6 6l-6-6Z" fill="${K.red}"/>`
+    +`<text x="${M+FW/2}" y="${M+98}" text-anchor="middle" font-size="17" font-style="italic" fill="${K.txt2}">${esc(sub)}</text><text x="${M+FW/2}" y="${M+116}" text-anchor="middle" font-size="13" fill="${K.txt3}">${esc(sub2)}</text>`;
+  const hdA=`<defs><linearGradient id="pmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b2a73"/><stop offset="1" stop-color="#ff7fb5"/></linearGradient><clipPath id="pmh"><rect x="${M}" y="${M}" width="${FW}" height="${hdrH}" rx="22"/></clipPath><clipPath id="pmc"><rect x="${mx}" y="${my}" width="${fw}" height="${fh}" rx="16"/></clipPath><pattern id="pmd" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.4" fill="#ff7fb5" fill-opacity=".22"/><circle cx="23" cy="23" r="1.6" fill="#7a63e8" fill-opacity=".2"/></pattern></defs>`
+    +`<rect x="${M+4}" y="${M+7}" width="${FW}" height="${hdrH}" rx="22" fill="#2b1d3f" fill-opacity=".28"/><rect x="${M}" y="${M}" width="${FW}" height="${hdrH}" rx="22" fill="url(#pmg)"/>`
+    +`<g clip-path="url(#pmh)"><svg x="${M+430}" y="${M}" width="490" height="${hdrH}" viewBox="0 0 240 100" preserveAspectRatio="xMaxYMax slice">${KI.anime({...c,gl:'#ffe27a'})}</svg></g>`
+    +`<rect x="${M}" y="${M}" width="${FW}" height="${hdrH}" rx="22" fill="none" stroke="${K.frame}" stroke-width="3.4"/><rect x="${M+6}" y="${M+6}" width="${FW-12}" height="${hdrH-12}" rx="17" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/>`
+    +`<text x="${M+30}" y="${M+56}" font-size="${Math.max(26,Math.min(46,470/(title.length*.6))).toFixed(0)}" font-weight="800" font-style="italic" fill="#fff" paint-order="stroke" stroke="#2b1d3f" stroke-width="6" stroke-linejoin="round">${esc(title)}</text><text x="${M+30}" y="${M+86}" font-size="19" font-weight="700" fill="#fff" paint-order="stroke" stroke="#2b1d3f" stroke-width="4" stroke-linejoin="round">${esc(sub)}</text><text x="${M+30}" y="${M+110}" font-size="15" font-weight="700" fill="#ffe9f3" paint-order="stroke" stroke="#2b1d3f" stroke-width="3.4" stroke-linejoin="round">${esc(sub2)}</text>`;
   // table
-  const tb=[`<text x="${M}" y="${tabY+16}" font-size="16" font-weight="700" fill="${th.g1}" letter-spacing="1">STOPS, DISTANCES AND COORDINATES</text>`];
+  const tb=[`<text x="${M}" y="${tabY+16}" font-size="16" font-weight="700" fill="${K.head}" letter-spacing="1">STOPS, DISTANCES AND COORDINATES</text>`];
   const drawCol=(list,x0)=>{let y=tabY+38;list.forEach(bk=>{
-    if(bk.h==='day'){const col=PMDAY[bk.i%PMDAY.length];tb.push(`<text x="${x0}" y="${y+14}" font-size="17" font-weight="700" fill="${col}">Day ${bk.i+1}</text><text x="${x0+62}" y="${y+14}" font-size="13" fill="#555">about ${esc(tpH(bk.d.drive))} driving</text><rect x="${x0}" y="${y+21}" width="${colW-10}" height="2" fill="${col}" fill-opacity=".5"/>`)}
+    if(bk.h==='day'){const col=DAYC[bk.i%DAYC.length];tb.push(`<text x="${x0}" y="${y+14}" font-size="17" font-weight="700" fill="${col}">Day ${bk.i+1}</text><text x="${x0+62}" y="${y+14}" font-size="13" fill="${K.txt3}">about ${esc(tpH(bk.d.drive))} driving</text><rect x="${x0}" y="${y+21}" width="${colW-10}" height="2" fill="${col}" fill-opacity=".5"/>`)}
     else{const l=bk.l,it=l.to.it;
-      if(l.to.back)tb.push(`<text x="${x0+4}" y="${y+15}" font-size="13" fill="#444">Back to ${esc(l.to.n)} · about ${Math.round(l.km)} km, ${esc(tpH(l.h))}</text>`);
+      if(l.to.back)tb.push(`<text x="${x0+4}" y="${y+15}" font-size="13" fill="${K.txt2}">Back to ${esc(l.to.n)} · about ${Math.round(l.km)} km, ${esc(tpH(l.h))}</text>`);
       else{const ok=it?tpOk(it,TP.month):null,ll=l.to.ll,info=(it?placeWhere(it)+' · ':'')+ll[1].toFixed(4)+'°N '+ll[0].toFixed(4)+'°E'+(ok===false?' · not ideal in '+TMN[TP.month]:'');
-        tb.push(`<circle cx="${x0+11}" cy="${y+12}" r="10" fill="${bk.c}"/><text x="${x0+11}" y="${y+16.5}" text-anchor="middle" font-size="${bk.n>9?11:13}" font-weight="700" fill="#fff">${bk.n}</text><text x="${x0+30}" y="${y+15}" font-size="15" font-weight="700" fill="#1b1b1b">${esc(clip(l.to.n,15,colW-170))}</text><text x="${x0+colW-10}" y="${y+15}" text-anchor="end" font-size="13" fill="#333">${Math.round(l.km)} km · ${esc(tpH(l.h))}</text><text x="${x0+30}" y="${y+31}" font-size="12" fill="#666">${esc(clip(info,12,colW-44))}</text>`)}}
+        tb.push(`<circle cx="${x0+11}" cy="${y+12}" r="10" fill="${bk.c}"/><text x="${x0+11}" y="${y+16.5}" text-anchor="middle" font-size="${bk.n>9?11:13}" font-weight="700" fill="${K.halo}">${bk.n}</text><text x="${x0+30}" y="${y+15}" font-size="15" font-weight="700" fill="${K.txt}">${esc(clip(l.to.n,15,colW-170))}</text><text x="${x0+colW-10}" y="${y+15}" text-anchor="end" font-size="13" fill="${K.txt2}">${Math.round(l.km)} km · ${esc(tpH(l.h))}</text><text x="${x0+30}" y="${y+31}" font-size="12" fill="${K.txt3}">${esc(clip(info,12,colW-44))}</text>`)}}
     y+=bh(bk)})};
   drawCol(colA,M);if(colB.length)drawCol(colB,M+480);
   // footer
-  const eb=ex?`<rect x="${M}" y="${H-M-58-ex+4}" width="${FW}" height="${ex-8}" rx="6" fill="#fff4f2" stroke="#d4440f"/>`+emL.map((l,i)=>`<text x="${M+10}" y="${H-M-58-ex+4+19+i*16}" font-size="12.5" font-weight="700" fill="#7a1d12">${esc(l)}</text>`).join(''):'';
-  const ft=eb+`<rect x="${M}" y="${H-M-52}" width="${FW}" height="1.2" fill="#bbb"/><g font-size="11" fill="#555"><text x="${M}" y="${H-M-34}">Straight lines show the order of the stops, not the road. Distances are estimates (straight line times 1.35) and times assume a typical speed.</text><text x="${M}" y="${H-M-19}">Check the road, permits, opening hours and weather before you go. Orange lines are highways, dashed grey lines are railways, blue are rivers.</text><text x="${M}" y="${H-M-4}" font-weight="700" fill="${th.g1}">Explored Karnataka</text><text x="${M+FW}" y="${H-M-4}" text-anchor="end">Printed ${esc(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))}</text></g>`;
-  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${hd}<g clip-path="url(#pmc)">${g.join('')}</g><rect x="${mx}" y="${my}" width="${fw}" height="${fh}" fill="none" stroke="#2a2a2a" stroke-width="2"/>${tb.join('')}${ft}</svg>`}
+  const eb=ex?`<rect x="${M}" y="${H-M-58-ex+4}" width="${FW}" height="${ex-8}" rx="6" fill="${tr?K.card:'#fff4f2'}" stroke="${K.red}"/>`+emL.map((l,i)=>`<text x="${M+10}" y="${H-M-58-ex+4+19+i*16}" font-size="12.5" font-weight="700" fill="#7a1d12">${esc(l)}</text>`).join(''):'';
+  const ft=eb+`<rect x="${M}" y="${H-M-52}" width="${FW}" height="1.2" fill="${K.grat}"/><g font-size="11" fill="${K.txt3}"><text x="${M}" y="${H-M-34}">${tr?'Dotted lines show the order of the stops, not the road. The red X marks the last stop. Distances are estimates':an?'Dotted lines show the order of the stops, not the road. The gold star marks the last stop. Distances are estimates':'Straight lines show the order of the stops, not the road. Distances are estimates'} (straight line times 1.35) and times assume a typical speed.</text><text x="${M}" y="${H-M-19}">Check the road, permits, opening hours and weather before you go. ${tr?'Dashed brown lines are railways and the grey-green lines are rivers.':an?'Yellow lines are highways, dashed purple lines are railways, blue lines are rivers.':'Orange lines are highways, dashed grey lines are railways, blue are rivers.'}</text><text x="${M}" y="${H-M-4}" font-weight="700" fill="${K.head}">Explored Karnataka</text><text x="${M+FW}" y="${H-M-4}" text-anchor="end">Printed ${esc(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))}</text></g>`;
+  // an uneven, torn edge and a worn, creased sheet; the same shapes every time
+  let pageT='',overT='';
+  if(tr){let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,J=()=>4+rnd()*8;let ed='';
+    for(let x=14;x<=W-14;x+=16)ed+=(ed?'L':'M')+x+' '+J().toFixed(1);for(let y=14;y<=H-14;y+=16)ed+='L'+(W-J()).toFixed(1)+' '+y;for(let x=W-14;x>=14;x-=16)ed+='L'+x+' '+(H-J()).toFixed(1);for(let y=H-14;y>=14;y-=16)ed+='L'+J().toFixed(1)+' '+y;ed+='Z';
+    pageT=`<rect width="${W}" height="${H}" fill="#fff"/><path d="${ed}" fill="${K.page}"/><path d="${ed}" fill="url(#pmv)"/><path d="${ed}" fill="#000" filter="url(#pmn)" opacity=".55"/><path d="${ed}" fill="none" stroke="#6b4416" stroke-opacity=".5" stroke-width="2"/>`
+      +`<g fill="none" stroke="#5a3b12" stroke-opacity=".16" stroke-width="1.3"><path d="M${W/2} 12V${H-12}M12 ${H/3}H${W-12}M12 ${H*2/3}H${W-12}"/></g><g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1"><path d="M${W/2+2} 12V${H-12}M12 ${H/3+2}H${W-12}M12 ${H*2/3+2}H${W-12}"/></g>`;
+    overT=`<rect x="${mx}" y="${my}" width="${fw}" height="${fh}" fill="#000" filter="url(#pmn)" opacity=".4"/><rect x="${mx}" y="${my}" width="${fw}" height="${fh}" fill="url(#pmv)" opacity=".7"/><rect x="${mx+5}" y="${my+5}" width="${fw-10}" height="${fh-10}" fill="none" stroke="${K.frame}" stroke-width=".9"/>`}
+  if(an){let sd=23;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,pet=[];for(let i=0;i<16;i++){const x=mx+20+rnd()*(fw-40),y=my+12+rnd()*(fh-24);if(free(x-8,y-8,16,16))pet.push(`<ellipse transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rnd()*180).toFixed(0)})" rx="6" ry="3.4" fill="#ffb3d0" fill-opacity=".92" stroke="#ff7fb5" stroke-width=".8"/>`)}
+    overT=`<g>${pet.join('')}</g><rect x="${mx+5}" y="${my+5}" width="${fw-10}" height="${fh-10}" rx="12" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>`;pageT=`<rect width="${W}" height="${H}" fill="${K.page}"/><rect width="${W}" height="${H}" fill="url(#pmd)"/>`}
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${FONT}">${tr||an?pageT:`<rect width="${W}" height="${H}" fill="#fff"/>`}${tr?hdT:an?hdA:hd}<g clip-path="url(#pmc)">${g.join('')}</g>${overT}<rect x="${mx}" y="${my}" width="${fw}" height="${fh}" rx="${an?16:0}" fill="none" stroke="${K.frame}" stroke-width="${an?3.6:2}"/>${tb.join('')}${ft}</svg>`}
+
 function pmPrint(svg){let d=$('pmPrint');if(!d){d=document.createElement('div');d.id='pmPrint';document.body.appendChild(d)}d.innerHTML=svg;
   const done=()=>{d.remove();removeEventListener('afterprint',done)};addEventListener('afterprint',done);setTimeout(()=>window.print(),60)}
 async function pmImage(svg,fn){try{const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
@@ -2553,10 +2621,10 @@ async function kxDrawPm(){const B=$('kxB'),plan=tpPlan();
   let svg='';try{svg=pmBuild(plan)}catch(e){B.innerHTML='<div class="kxc"><b>Could not draw the map</b><p>Try again, or reload the app.</p></div>';return}
   PM_SVG=svg;
   const chip=(k,v,l)=>`<button data-pm="${k}:${v}" class="${PMS[k]===v?'on':''}">${l}</button>`;
-  B.innerHTML=`<div class="kxchips">${chip('scope','route','Zoom to route')}${chip('scope','state','Whole of Karnataka')}${chip('ink','full','Full colour')}${chip('ink','light','Light ink')}${wlHas()?chip('emerg','off','No emergency card')+chip('emerg','on','Emergency card'):''}</div>
+  B.innerHTML=`<div class="kxchips">${chip('look','modern','Modern')}${chip('look','treasure','Treasure map')}${chip('look','anime','Anime tourist')}${chip('scope','route','Zoom to route')}${chip('scope','state','Whole of Karnataka')}${PMS.look!=='modern'?'':chip('ink','full','Full colour')+chip('ink','light','Light ink')}${wlHas()?chip('emerg','off','No emergency card')+chip('emerg','on','Emergency card'):''}</div>
   <div class="pmv" role="img" aria-label="Route map of ${esc(TP.name)}">${svg}</div>
   <div class="kxrow"><button class="btn vi" id="pmPrintB">Print or save as PDF</button><button class="btn" id="pmImgB">Save as picture</button></div>
-  <p class="kxfn">A4 portrait. In the print window choose Save as PDF to keep a copy on your phone. The picture works with no signal and can be shared or printed later. Stops, lines and distances come from your trip in the Plan tab.</p>`;
+  <p class="kxfn">A4 portrait. <b>Treasure map</b> prints the route on old parchment with a dotted trail and a red X. <b>Anime tourist</b> is a bright illustrated map with pastel districts, little trees and mountains, and balloon pins. In the print window choose Save as PDF to keep a copy on your phone. The picture works with no signal and can be shared or printed later. Stops, lines and distances come from your trip in the Plan tab.</p>`;
   B.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.pm.split(':');PMS[k]=v;pmSave();kxDrawPm()});
   $('pmPrintB').onclick=()=>pmPrint(PM_SVG);
   $('pmImgB').onclick=()=>pmImage(PM_SVG,(TP.name||'trip').replace(/[^\w]+/g,'-').toLowerCase()+'-route-map.png')}
@@ -3403,7 +3471,12 @@ $('tripList').addEventListener('click',e=>{const b=e.target.closest('[data-trip]
   if(b.dataset.trip==='play')tripReplay(i);
   if(b.dataset.trip==='del'){TRK.splice(i,1);saveTrk();drawTracks();tripsDraw()}});
 function thDraw(){const cur=KT.id();$('thGrid').innerHTML=KT.T.map(t=>`<button role="radio" aria-checked="${t.id===cur}" data-th="${t.id}" class="${t.id===cur?'on':''}${thLocked(t.id)?' lk':''}"><i class="thp" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${kiSvg(t.id,kiCol(t,kiDark()))}</i><b>${t.n}</b><small>${thLocked(t.id)?'Reach level '+thLvl(t.id)+' ('+LVL[thLvl(t.id)-1][1]+')':t.d}</small></button>`).join('')}
-$('thGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;if(thLocked(b.dataset.th)){toast('Reach level '+thLvl(b.dataset.th)+' ('+LVL[thLvl(b.dataset.th)-1][1]+') to unlock the '+thName(b.dataset.th)+' theme');return}KT.set(b.dataset.th);thDraw();try{homeDraw()}catch(e){}toast(KT.cur().n+' theme')});
+// the Anime theme brings the Anime map style with it when the map is still on Default, and takes it away again when you leave, if you have not changed it
+function animePair(prev,now){const an=JSON.parse(JSON.stringify(MSP.find(p=>p[0]==='Anime')[1]));
+  if(now==='anime'&&msNorm(MS)===msNorm(MSP[0][1])){MS=an;applyStyle();styleSave();try{drawStyle()}catch(e){}return' and map style'}
+  if(prev==='anime'&&now!=='anime'&&msNorm(MS)===msNorm(an)){MS={c:{},w:{},ls:''};applyStyle();styleSave();try{drawStyle()}catch(e){}}
+  return''}
+$('thGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;if(thLocked(b.dataset.th)){toast('Reach level '+thLvl(b.dataset.th)+' ('+LVL[thLvl(b.dataset.th)-1][1]+') to unlock the '+thName(b.dataset.th)+' theme');return}const pv=KT.id();KT.set(b.dataset.th);const note=animePair(pv,KT.id());thDraw();try{homeDraw()}catch(e){}toast(KT.cur().n+' theme'+(note?' on, with the anime map style':''))});
 function stDraw(){try{pfRow();lgDraw()}catch(e){}thDraw();stModeDraw();stLayDraw();instDraw();stStartDraw();
   $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stSun').checked=ST.sun;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkAuto').checked=ST.bkAuto;$('stBkN').value=String(ST.bkEvery);bkPersist(false);
   for(const[id,key]of[['stFog','fog'],['stFogR','fogR'],['stPin','pin']])document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-ST[key])<.01));
@@ -4021,6 +4094,7 @@ const TU=[
  [null,'#pkShare','Share or reset','Share the list as text, or untick everything.']]},
 {id:'print',g:'Trip tools',t:'Printable route map',d:'An A4 map for no signal',s:[
  [tuKx('pm'),'#pmc, #pmPlan, #kxB','Choose the look','The route map needs a trip. Add stops in the trip planner, then come back here to zoom to your route or show all of Karnataka, in full colour or light ink, with your emergency card if you like.'],
+ [null,'#kxB .kxchips, #pmPlan','Pick a look','Modern is a clean A4 map. Treasure map is an old parchment map with a red X. Anime tourist is a bright illustrated map with pastel districts and balloon pins.'],
  [null,'#pmPrintB, #pmPlan','Print or save as PDF','Opens the print window.'],
  [null,'#pmImgB, #pmPlan','Save as picture','Makes a PNG that works with no signal.']]},
 {id:'here',g:'On the trail',t:'Where am I and rescue text',d:'Your place in words',s:[
@@ -4058,7 +4132,7 @@ const TU=[
  [null,'#bkIn','Restore','Pick a backup file, from Drive or Downloads. A restore merges, so nothing you have is overwritten.'],
  [null,'#stBkAuto','Automatic backup','Saves a file to Downloads by itself after every 10, 25 or 50 new places.']]},
 {id:'themes',g:'More',t:'Themes and settings',d:'Make it yours',s:[
- [tuNv('setV'),'#thGrid','Nine themes','Each has an illustrated scene and recolours the whole app. Seven of them unlock as you level up. See all rewards from the level card on Home.'],
+ [tuNv('setV'),'#thGrid','Ten themes','Each has an illustrated scene and recolours the whole app. Seven of them unlock as you level up. Anime also brings an anime map style. See all rewards from the level card on Home.'],
  [null,'#stMode','Light or dark','Auto follows your phone. Every theme has both.'],
  [null,'#stLay','Layout','Minimal is a calm list-style Home. Full brings back big tiles and pictures.'],
  [null,'#stStart','Start screen','Open on Home or on the Map.'],
@@ -4256,7 +4330,7 @@ function rewDraw(tab,anim){const open=anim!==false;RTAB=tab||RTAB;const P=ptsCal
     if(open&&RTAB==='road'&&!unc.length){const n=$('rwB').querySelector('.rwl.now');if(n)setTimeout(()=>{try{n.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},700)}}))}
 function rewUse(k,id){const r=rewList().find(x=>x.k===k&&x.id===id);if(!r)return;const t=document.querySelector('#rwB [data-rw="'+k+':'+id+'"]');
   if(!(ptsCalc().lv>=r.lv||(k==='theme'&&id===KT.id()))){if(t){t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}toast('Reach level '+r.lv+' ('+LVL[r.lv-1][1]+') to unlock '+r.n);return}
-  if(k==='theme'){KT.set(id);try{thDraw();homeDraw()}catch(e){}}else{RSEL[k]=id;rewSave();if(k==='fog')rewFog();if(k==='sky')try{sunApply()}catch(e){}}
+  if(k==='theme'){const pv=KT.id();KT.set(id);animePair(pv,id);try{thDraw();homeDraw()}catch(e){}}else{RSEL[k]=id;rewSave();if(k==='fog')rewFog();if(k==='sky')try{sunApply()}catch(e){}}
   try{pfRow()}catch(e){}
   RWPOP=k+':'+id;rwClaim([k+':'+id]);try{rwDot(ptsCalc().lv)}catch(e){}try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}rewDraw(null,false);toast(r.n+' in use')}
 function rewOpen(t){if(!D.length){toast('The map is still loading');return}if($('rw').hidden)navOpen('rw',()=>rewClose(true));$('rw').hidden=false;rewDraw(t||'road',true)}

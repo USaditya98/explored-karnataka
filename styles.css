@@ -943,6 +943,17 @@ nav button{touch-action:manipulation}
 .gsn{color:var(--mute);padding:18px 4px;line-height:1.45}
 #gs .pph>span{display:none}#gs .pph{gap:10px}
 #hdSearch svg{width:20px;height:20px}
+/* anime map: ink outlines, a hard cel shadow under the land, a screentone sky, paper-cream land and blossom lettering */
+#mapV[data-fx=anime]{background:light-dark(linear-gradient(180deg,#cfe8ff 0%,#f3e4ff 62%,#ffe5f1 100%),linear-gradient(180deg,#1a1840 0%,#2a1d4d 62%,#3a2150 100%))!important}
+#mapV[data-fx=anime]::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(110,80,170,.17) 1.1px,transparent 1.7px) 0 0/8px 8px;-webkit-mask-image:linear-gradient(#000,transparent 78%);mask-image:linear-gradient(#000,transparent 78%)}
+#map.anime #gT{filter:url(#anSh)}#map.anime.mv #gT{filter:none}
+#map.anime #gSt path{stroke-width:calc(3px*var(--kS,1))}
+#map.anime #gT path.pv{fill:#ffe3ef}#map.anime #gT path.v{stroke:#2b1d3f;stroke-width:1.1px}
+#map.anime text{font-family:Outfit,Inter,sans-serif;font-weight:800;paint-order:stroke;stroke:light-dark(#ffffff,#1a1230);stroke-width:3.2px;stroke-linejoin:round}
+#petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+#petals i{position:absolute;top:-24px;width:11px;height:8px;border-radius:70% 30% 70% 30%;background:radial-gradient(circle at 30% 30%,#ffe9f2,#ffb3d0);opacity:.55;animation:ptl var(--d) linear var(--dl) infinite}
+@keyframes ptl{0%{transform:translate(0,-30px) rotate(0) scale(var(--s))}50%{transform:translate(var(--x),52vh) rotate(180deg) scale(var(--s))}100%{transform:translate(calc(var(--x)*-.4),108vh) rotate(380deg) scale(var(--s))}}
+@media(prefers-reduced-motion:reduce){#petals{display:none}}
 /* red dots: something is waiting for you */
 .rdt{display:inline-block;width:9px;height:9px;margin-left:7px;border-radius:50%;background:#e5484d;vertical-align:middle;animation:rdp 2.4s ease-in-out infinite}
 @keyframes rdp{50%{box-shadow:0 0 0 4px rgba(229,72,77,.22)}}

@@ -35,7 +35,7 @@ Explored Karnataka colours in every district, taluk, village and Bengaluru ward 
 - It is a **web app that installs like an app** (a PWA). No account, no sign-in, no server.
 - Your visits stay **on your phone**. Nothing is uploaded unless you press a share or backup button.
 - Most of it **works with no internet or mobile signal** once the data is saved on the phone.
-- It has an English and a Kannada place-name switch, nine themes and more rewards that unlock as you level up, light and dark modes, and a minimal or full layout.
+- It has an English and a Kannada place-name switch, ten themes and more rewards that unlock as you level up, light and dark modes, and a minimal or full layout.
 
 ---
 
@@ -190,7 +190,7 @@ The box at the top finds any place, town or village by name. Tap a result to zoo
 - **Quick views**: None, Districts, Taluks, Villages, Places, Progress.
 - **Whole state** and **Bengaluru**: jump buttons.
 - **More views**: Hoblis, Wards, District places, Taluk places, Fog, History eras, Terrain, River explorer, Rivers, Forests, Mountains.
-- **Style**: presets (Default, Soft, Bold, Fine, Mono, Blueprint). Under **Customise colours and lines** you can change colours, line thickness (0.4x to 3x), soft edges, border strength, and solid, dashed or dotted lines. **Reset to default** undoes it.
+- **Style**: presets (Default, Soft, Bold, Fine, Mono, Blueprint, Anime). **Anime** gives the map ink outlines, a hard cel shadow under the land, cream paper land with candy-pink visited places, a screentone sky and a few blossom petals drifting slowly (switched off if your phone asks for reduced motion). Under **Customise colours and lines** you can change colours, line thickness (0.4x to 3x), soft edges, border strength, and solid, dashed or dotted lines. **Reset to default** undoes it.
 - **More options**:
   - **Place themes**: show places by kind.
   - **Names only**: label one level at a time (District, Taluk, Hobli, Village, Ward) and nothing else.
@@ -484,8 +484,9 @@ Six trip types: monsoon trek, dry-season trek, beach weekend, temple tour, wildl
 
 An A4 map of the trip with districts, rivers, highways with their numbers, railways, towns, a latitude and longitude grid, a scale bar, a north arrow, a small Karnataka inset, numbered stops coloured by day, and a table of distances, times and coordinates.
 
+- Choose the look: **Modern** (a clean map), **Treasure map** or **Anime tourist**. Anime tourist is a bright illustrated map: pastel districts with white borders, an ink outline and soft shadow around the state, little trees, mountains on the Ghats side, clouds and boats on the sea, a gold compass, balloon pins coloured by day and a gold star on the last stop. The Treasure map look is described next. Treasure map prints on old parchment with a torn edge and fold lines, in sepia ink, with waves on the sea, a compass rose, a dotted trail instead of solid lines, and a big red **X** on the last stop. Highways are left off, as on an old map. The stops table and coordinates are the same in all three looks.
 - Choose **Zoom to route** or **Whole of Karnataka**.
-- Choose **Full colour** or **Light ink**.
+- Choose **Full colour** or **Light ink** (Modern look only).
 - Choose to include the **Emergency card** box (if you filled in the wallet).
 - **Print or save as PDF** opens the print window. **Save as picture** makes a PNG that works with no signal.
 
@@ -587,7 +588,7 @@ Settings are in six groups, each with a short line about what is inside: **Appea
 
 | Setting | Choices | What it does |
 | --- | --- | --- |
-| **Theme** | Forest, Karnataka, Water, Hills, Wildlife, Heritage, Coffee, Coast, Temple | Water to Temple unlock at levels 2 to 8, see [Rewards](#rewards). Recolours the header, buttons, bar, map, game, badges and share cards. Each has an illustrated scene. Default: Forest. |
+| **Theme** | Forest, Karnataka, Anime, Water, Hills, Wildlife, Heritage, Coffee, Coast, Temple | Water to Temple unlock at levels 2 to 8, see [Rewards](#rewards). **Anime** (sakura pink and ink violet) is free, and choosing it also switches the map to the Anime style if your map is still on Default. Switching to another theme takes the Anime map style away again, unless you changed it yourself. Recolours the header, buttons, bar, map, game, badges and share cards. Each has an illustrated scene. Default: Forest. |
 | **Light or dark** | Auto, Light, Dark | Auto follows the phone. Every theme has both. |
 | **Layout** | Minimal, Full | See [section 4](#layouts). Default: Minimal. |
 | **Start screen** | Home, Map | What the app opens on. |
