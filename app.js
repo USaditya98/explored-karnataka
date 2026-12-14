@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=132,APPD='2026-12-14';   // set by tools/stamp.js
+const APPV=133,APPD='2026-12-14';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1116,6 +1116,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [133,['A simpler Home: your map, mark a visit, the nearest place and trips. Everything else is under All features.']],
  [132,['Privacy policy and terms of use are now in Settings.']],
  [131,['More is free now: trip planner, trail kit, compass, passport, Taste of Karnataka and the daily and weekly challenges.']],
  [130,['3D map: a new Compass button turns the map with your phone, so what is ahead of you is at the top.','Fixed: the challenge Play buttons now follow Free and Pro like the other games.']],
@@ -1790,21 +1791,22 @@ function homeDraw(){const el=$('homeV');if(!el||!D.length||!T.length)return;
   const s=stats(),pc=TOTAL?s.a/TOTAL*100:0,pcs=pc>0&&pc<.1?pc.toFixed(3):pc<1?pc.toFixed(2):pc.toFixed(1),nd=s.dists.size,nt=s.tt.size,
     hr=new Date().getHours(),hi=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening',
     td=gmDay(Date.now()),dd=GM.daily&&GM.daily.d===td?GM.daily:null,lv=gmDailyLvl(),
-    st=GM.lastDay===td||GM.lastDay===gmDay(Date.now()-864e5)?GM.streak||0:0,wk=gmWk(),near=homeNearest(),B=badges(),bo=B.filter(b=>b.ok).length;
+    st=GM.lastDay===td||GM.lastDay===gmDay(Date.now()-864e5)?GM.streak||0:0,wk=gmWk(),near=homeNearest(),B=badges(),bo=B.filter(b=>b.ok).length,min=layNow()==='min';
+  if(min)HNX=null;
   const C1=2*Math.PI*60,C2=2*Math.PI*44,f1=Math.min(1,nd/31),f2=Math.min(1,nt/Math.max(1,T.length));
   el.querySelector('.pad').innerHTML=`<p class="hhi">${hi}${pfFirst()?', '+esc(pfFirst()):''}</p><h2 class="hh">Where to next?</h2>
-  <div class="hw hhero"><div class="hscene">${kiSvg(KT.id(),kiHero())}</div><div class="hring"><svg viewBox="0 0 140 140" role="img" aria-label="${nd} of 31 districts and ${nt} of ${T.length} taluks explored"><circle cx="70" cy="70" r="60" class="tr"/><circle cx="70" cy="70" r="60" class="a1" style="stroke-dasharray:${C1};stroke-dashoffset:${C1}" data-t="${C1*(1-f1)}"/><circle cx="70" cy="70" r="44" class="tr"/><circle cx="70" cy="70" r="44" class="a2" style="stroke-dasharray:${C2};stroke-dashoffset:${C2}" data-t="${C2*(1-f2)}"/></svg><div class="hpc"><b>${pcs}%</b><small>explored</small></div></div>
+  <div class="hw hhero"><div class="hscene">${kiSvg(KT.id(),kiHero())}</div><div class="hring"${min?' data-h="map" role="button" tabindex="0" aria-label="Open the map"':''}><svg viewBox="0 0 140 140" role="img" aria-label="${nd} of 31 districts and ${nt} of ${T.length} taluks explored"><circle cx="70" cy="70" r="60" class="tr"/><circle cx="70" cy="70" r="60" class="a1" style="stroke-dasharray:${C1};stroke-dashoffset:${C1}" data-t="${C1*(1-f1)}"/><circle cx="70" cy="70" r="44" class="tr"/><circle cx="70" cy="70" r="44" class="a2" style="stroke-dasharray:${C2};stroke-dashoffset:${C2}" data-t="${C2*(1-f2)}"/></svg><div class="hpc"><b>${pcs}%</b><small>explored</small></div></div>
     <div class="hleg"><div><i style="background:var(--gl)"></i><b>${nd}<small> / 31</small></b><span>districts</span></div><div><i style="background:#fff"></i><b>${nt}<small> / ${T.length}</small></b><span>taluks</span></div>
-    <button class="hstreak ${st?'on':''}" data-h="daily">${HFLAME}<span>${st?st+'-day streak':'Start a streak'}</span></button></div>${lvStrip()}</div>
-  ${homeNextCard(st,dd,wk)}
-  ${gsCard()}
+    ${min?'':`<button class="hstreak ${st?'on':''}" data-h="daily">${HFLAME}<span>${st?st+'-day streak':'Start a streak'}</span></button>`}</div>${lvStrip()}</div>
+  ${min?`<button class="btn vi hmark" data-h="mark">${Object.keys(V).length?'Mark a visit':'Mark your first place'}</button>`:homeNextCard(st,dd,wk)+gsCard()}
   ${instCard()}
-  <div class="hw hslim"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge${dd?'':'<i class="rdt" aria-label="Not played today"></i>'}</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>
+  ${min?'':`<div class="hw hslim"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge${dd?'':'<i class="rdt" aria-label="Not played today"></i>'}</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>`}
   <div class="hw"><div class="hlab">Nearest place you have not been to</div>${near?`<div class="hrow"><div class="hm"><b>${esc(exName(near.p.it))}</b><small>${esc(placeWhere(near.p.it))} · ${near.km<10?near.km.toFixed(1):Math.round(near.km)} km from ${esc(near.from)}</small></div><button class="btn vi sm" data-h="place">See place</button></div><div class="hlinks"><button data-h="near">More near me</button></div>`:'<p class="muted">You have been to every place on the list. Wow.</p>'}</div>
   <div class="htiles"><button class="hw tile wide" data-h="kxp"><b class="kxs">Trip planner</b><span>Pick places, get a route split into days with honest estimates</span></button><button class="hw tile wide" data-h="kxo"><b class="kxs">No signal or weak GPS</b><span>Check what is saved offline, and set your position by hand</span></button><button class="hw tile wide" data-h="kxw"><b class="kxs">Trip wallet</b><span>Bookings, permits, host numbers and an emergency card, all usable with no signal</span></button><button class="hw tile wide" data-h="kxr"><b class="kxs">Hiker's trail kit</b><span>Turn-back timer, a way back along your path, checklist and offline tips</span></button><button class="hw tile wide" data-h="kxh"><b class="kxs">Where am I</b><span>Your spot in words, and a rescue message that works with no signal</span></button><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass &amp; hills</b><span>Next place, and hills near you</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile wide" data-h="rewards"><b class="kxs">Rewards</b><span>Themes, stamp inks, card frames and fog looks you unlock as you level up</span></button><button class="hw tile wide" data-h="settings"><b class="kxs">Settings</b><span>Theme, layout, backups, place names and help</span></button><button class="hw tile wide" data-h="tutorials"><b class="kxs">Tutorials</b><span>Step-by-step walkthroughs of every feature</span></button><button class="hw tile wide" data-h="guide"><b class="kxs">User guide</b><span>How to use every feature, with screenshots</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
-  HOME_NEAR=near;if(layNow()==='min'){const ht=el.querySelector('.htiles');if(ht)ht.outerHTML=homeMin(bo,B.length,wk)}
+  HOME_NEAR=near;if(min){const ht=el.querySelector('.htiles');if(ht)ht.outerHTML=`<div class="hw hslim"><div class="hrow"><div class="hm"><b>Trips</b><small>Planner, wallet, packing and route map</small></div><button class="btn vi sm" data-h="kxp">Open</button></div></div>
+  <button class="btn ghost hall" data-h="all" aria-expanded="${HALL}">${HALL?'Show less':'All features'}</button>${HALL?homeMin(bo,B.length,wk):''}`}
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('circle[data-t]').forEach(c=>c.style.strokeDashoffset=c.dataset.t)))}
-let HOME_NEAR=null;
+let HOME_NEAR=null,HALL=false;
 function instCard(){try{if(!matchMedia('(max-width:959px)').matches||isInstalled()||$('instBtn').hidden||localStorage.getItem('explored-ka-inst-hide'))return'';
   return`<div class="hw hslim" id="hInst"><div class="hrow"><span class="hic"><svg viewBox="0 0 24 24"><path d="M12 3v11m0 0-4-4m4 4 4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="hm"><b>Install the app</b><small>Its own icon, full screen, works offline</small></div><button class="btn vi sm" data-h="inst">Install</button><button class="hgsx" data-h="insthide" aria-label="Dismiss">✕</button></div></div>`}catch(e){return''}}
 // getting started: four first steps for a new user, with the points each is worth; hides itself when done or when dismissed
@@ -1830,6 +1832,8 @@ const ICONS_G='<svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12
 $('badgeV').addEventListener('click',e=>{const b=e.target.closest('[data-gl]');if(!b)return;if(b.dataset.gl==='game'){exShow('game');tab('exV');$('exV').scrollTop=0}else rewOpen()});
 $('homeV').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const a=b.dataset.h;
   if(a==='next'){if(HNX)HNX.go();return}
+  if(a==='all'){HALL=!HALL;homeDraw();return}
+  if(a==='mark'){tab('mapV');toast(ST.dbl?'Zoom in to your village or ward, then double-tap it':'Zoom in to your village or ward, tap it, then mark it visited');return}
   if(a==='settings'){$('setBtn').click();return}
   if(a==='inst'){$('instBtn').click();return}
   if(a==='insthide'){try{localStorage.setItem('explored-ka-inst-hide','1')}catch(x){}homeDraw();return}
@@ -1846,6 +1850,7 @@ $('homeV').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(
   else if(a==='food')tab('foodV');
   else if(a==='tutorials')tuList();else if(a==='guide'){gdOpen()}else if(a==='kxk')kxOpen('pk');else if(a==='kxn')kxOpen('pm');else if(a==='kxw')kxOpen('wl');else if(a==='kxo')kxOpen('of');else if(a==='kxp')kxOpen('tp');else if(a==='kxr')kxOpen('tr');else if(a==='kxh')kxOpen('he');else if(a==='kxt')kxOpen('ty');else if(a==='kxc')kxOpen('co');else if(a==='kxm')kxOpen('ma');else if(a==='kxd')kxOpen('di');
   else if(a==='map')tab('mapV')});
+$('homeV').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.hring[data-h]')){e.preventDefault();e.target.click()}});
 $('appT').style.cursor='pointer';$('appT').setAttribute('role','button');$('appT').onclick=()=>tab('homeV');
 $('stStart').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;START=b.dataset.v;try{localStorage.setItem(HOMEK,START)}catch(err){svFail()}stStartDraw()});
 $('stMode').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(!b)return;KT.setMode(b.dataset.md);stModeDraw();try{thDraw();homeDraw()}catch(e){}toast(b.dataset.md==='auto'?'Following your phone':b.textContent+' mode')});
@@ -3160,7 +3165,7 @@ const HICO={kxp:'<path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 
 function homeMin(bo,nb,wk){const r=(h,t,d,v)=>`<button class="htl" data-h="${h}"><span class="hti" aria-hidden="true"><svg viewBox="0 0 24 24">${HICO[h]||''}</svg></span><b>${t}</b>${v||d?`<small>${v?`<strong>${v}</strong>`:''}${v&&d?' · ':''}${d||''}</small>`:''}</button>`,g=(t,rows,k)=>`<div class="hgrp" data-g="${k}"><h3 class="hsec">${t}</h3><div class="hgrid">${rows.join('')}</div></div>`;
   return'<div class="hmin">'+g('Plan a trip',[r('kxp','Trip planner','Stops and days'),r('kxw','Trip wallet','Bookings, permits'),r('kxk','Packing list','What to take'),r('kxn','Route map','Print for the trail')],'plan')
   +g('On the trail',[r('kxh','Where am I','Rescue text'),r('kxr','Trail kit','Turn-back timer'),r('kxo','No signal','What is offline'),r('kxc','Compass','Direction and hills')],'trail')
-  +g('Your progress',[r('pp','Passport','Stamps',Object.keys(ppData()).length+' / 31'),r('rewards','Rewards'+(rwUncl().length?'<i class="rdt" aria-label="New rewards to claim"></i>':''),'Themes and more',(()=>{const a=rewList(),l=ptsCalc().lv;return a.filter(x=>l>=x.lv).length+' / '+a.length})()),r('badges','Badges','Earned',bo+' / '+nb),r('food','Taste of Karnataka','Dishes',fdStats().ate+' / '+(fdStats().tot||74)),r('fog','Fog of war','Cleared',(FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT))+'%'),r('week','Weekly challenge','New each week',wk.plays?wk.best+' / 1000':'New')],'prog')
+  +g('Your progress',[r('pp','Passport','Stamps',Object.keys(ppData()).length+' / 31'),r('rewards','Rewards'+(rwUncl().length?'<i class="rdt" aria-label="New rewards to claim"></i>':''),'Themes and more',(()=>{const a=rewList(),l=ptsCalc().lv;return a.filter(x=>l>=x.lv).length+' / '+a.length})()),r('badges','Badges','Earned',bo+' / '+nb),r('food','Taste of Karnataka','Dishes',fdStats().ate+' / '+(fdStats().tot||74)),r('fog','Fog of war','Cleared',(FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT))+'%'),r('daily','Daily challenge','New each day'),r('week','Weekly challenge','New each week',wk.plays?wk.best+' / 1000':'New')],'prog')
   +g('More',[r('kxt','Explorer type','',kxTop()),r('kxm','Map match','A map game'),r('kxd','Dialects','By region'),r('settings','Settings','Theme, backups'),r('tutorials','Tutorials'+(tuLeft()?'<i class="rdt" aria-label="Tutorials not finished"></i>':''),'Step by step',(TUD.length)+' / '+TU.length),r('guide','User guide','Works offline')])+'</div>'}
 // ---------- progress by taluk & district ----------
 function vInTaluk(t){let n=0;for(const k in V)if(k[0]==='v'&&V[k].tk===t)n++;return n}
@@ -4391,9 +4396,9 @@ const TU=[
  [tuNv('homeV'),'.hhero','Your progress','The ring shows how much of Karnataka you have explored. It grows every time you mark a place as visited.'],
  [null,'nav','The bottom bar','Home, Explore, Map (the round button in the middle), Visited and Rewards. Swipe left or right to move between tabs. Tap the tab you are on to scroll back to the top.'],
  [tuNv('mapV'),'#lyrBtn','The map starts empty','Open Layers to choose what to see: districts, taluks, villages, rivers, history and more.'],
- [tuNv('homeV'),'.hmin, .htiles','Every tool is on Home','Trip planner, wallet, trail kit, offline check and more. Tap a row to open it. Each tool has a ? button that shows how it works.'],
+ [tuNv('homeV'),'.hmin, .htiles, [data-h="all"]','Every tool is on Home','Trip planner, wallet, trail kit, offline check and more. On the Minimal layout, tap All features to see them. Each tool has a ? button that shows how it works.'],
  [()=>{tuReset();pfOpen()},'#pfQuick','Settings','Tap your picture at the top left, then Settings. Themes, light or dark, layout, backups and this user guide live there.'],
- [tuNv('homeV'),null,'You are ready','Find every tutorial again under Home, Tutorials, or in Settings under Help. Take a backup now and then.']]},
+ [tuNv('homeV'),null,'You are ready','Find every tutorial again under Home, All features, or in Settings under Help and about. Take a backup now and then.']]},
 {id:'around',g:'Start here',t:'Getting around',d:'Back, swipe and Home',s:[
  [tuNv('homeV'),'nav','Six tabs','Tap a tab to switch. Home is always the first one, so you are never lost.'],
  [null,null,'Swipe between tabs','Swipe left or right on Home, Explore, Visited or Rewards to go to the next or previous tab. Swiping is off on the map so it does not fight with panning.'],
@@ -4519,7 +4524,7 @@ const TU=[
 {id:'themes',g:'More',t:'Themes and settings',d:'Make it yours',s:[
  [tuNv('setV'),'#thGrid','Ten themes','Each has an illustrated scene and recolours the whole app. Seven of them unlock as you level up. Anime also brings an anime map style. See all rewards from the level card on Home.'],
  [null,'#stMode','Light or dark','Auto follows your phone. Every theme has both.'],
- [null,'#stLay','Layout','Minimal is a calm list-style Home. Full brings back big tiles and pictures.'],
+ [null,'#stLay','Layout','Minimal is a short Home with the rest under All features. Full shows big tiles and pictures.'],
  [null,'#stStart','Start screen','Open on Home or on the Map.'],
  [null,'#stProof','Visit options','Double-tap marking and requiring a photo are in this group.']]},
 {id:'search',g:'Start here',t:'Search everything',d:'Places, hills, tools, rewards',s:[
