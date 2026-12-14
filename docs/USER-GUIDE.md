@@ -549,6 +549,12 @@ To unlock Pro, open **Settings**, tap **Explored Karnataka Pro** and paste your 
 
 In **Settings > Help and about** you will find the **Privacy policy** and **Terms of use**. Both open with no internet after your first visit.
 
+### Where have you been?
+
+The first time you open the app it asks where you have already been. Tick popular places or whole taluks and select **Add to my map**, or **Skip**. You can do it any time from **Home > Add places you have already been** (while your map is empty) or **All features > Past visits**. These entries appear in Visited as "Added from memory".
+
+When you have been to every taluk of a district, or every village of a taluk, the app celebrates it.
+
 ### SOS and check-in
 
 Tap the red **SOS** button at the top of the app. You can also open it from Where am I, or search for "SOS".
