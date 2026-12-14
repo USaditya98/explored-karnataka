@@ -505,6 +505,19 @@ The poster is an A4 sheet with your name, the number of districts you have explo
 
 > **Note:** The poster is made on your phone. Nothing is uploaded.
 
+### Print: Travel book
+
+Switch to **Travel book** at the top of the Print tool. You can also open it from your profile, or search for "travel book".
+
+The book is an A4 PDF of your trips: a cover, your map, and pages for each district with the dates, places, notes and photos of your visits. Districts appear in the order you first visited them.
+
+- Choose **Modern**, **Treasure map** or **Anime**, and **All time** or a single year.
+- Type your own **Book title** (up to 40 characters).
+- Add notes and photos under **My journal** on a visited place. Up to 6 photos from each visit go in the book.
+- Tap **Print or save as PDF**, then choose **Save as PDF** to keep a copy.
+
+> **Note:** The book is made on your phone. Nothing is uploaded. A book with many photos takes longer to open.
+
 ### Here: where am I
 
 - Says where you are in words: nearest village (or town if village names are not saved), taluk and district, with your coordinates and accuracy. The last fix is saved, so you still see where you were if the signal drops.

@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=127,APPD='2026-12-14';   // set by tools/stamp.js
+const APPV=128,APPD='2026-12-14';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -197,14 +197,14 @@ async function loadBase(){
     drawRx();labels();
   }catch(e){}
 }
-function totals(){
-  const ids=Object.keys(V).filter(id=>id[0]!=='v'&&byId[id]);
-  const vt=new Set(ids.filter(i=>i[0]==='t')),vw=ids.filter(i=>i[0]==='w'),vv=Object.keys(V).filter(i=>i[0]==='v');
+function totals(keys=Object.keys(V)){
+  const ids=keys.filter(id=>id[0]!=='v'&&byId[id]);
+  const vt=new Set(ids.filter(i=>i[0]==='t')),vw=ids.filter(i=>i[0]==='w'),vv=keys.filter(i=>i[0]==='v');
   let a=0,pop=0;const ar=x=>Number.isFinite(+x)?+x:0;   // a visit restored from an old backup may have no area
   vt.forEach(i=>a+=ar(byId[i].a));vw.forEach(i=>{if(!vt.has(byId[i].pt))a+=ar(byId[i].a)});vv.forEach(i=>{pop+=ar(V[i].pop);if(!vt.has(V[i].tk))a+=ar(V[i].a)});
   const pv=new Set([...vw.map(i=>byId[i].pt),...vv.map(i=>V[i].tk)]);
   const dists=new Set([...vt].map(i=>byId[i].dt));pv.forEach(t=>t&&byId[t]&&dists.add(byId[t].dt));
-  const vk=Object.keys(V).filter(i=>i[0]==='k');
+  const vk=keys.filter(i=>i[0]==='k');
   ids.push(...vv,...vk);
   return{ids,vt,vw,vv,vk,a,pv,dists,pop};
 }
@@ -544,7 +544,7 @@ const COLS={"temples":{"title":"Temples & pilgrimage","items":[{"n":"Achyutaraya
 const pid=it=>it.n+'@'+it.ll.join(',');   // one id per real place, whatever collection it is listed in
 const MEM=new Map(),UNIQ=[];Object.entries(COLS).forEach(([k,c])=>c.items.forEach((it,j)=>{const id=pid(it);if(!MEM.has(id)){MEM.set(id,[]);UNIQ.push({k,j,it,col:c.title})}MEM.get(id).push(k)}));
 const itemDone=it=>!!(V[it.v]||(it.w&&V[it.w])||(it.t&&V[it.t]));
-function stats(){const s=totals();const tt=new Set([...s.vt,...s.pv].filter(Boolean));return{...s,tt}}
+function stats(keys){const s=totals(keys);const tt=new Set([...s.vt,...s.pv].filter(Boolean));return{...s,tt}}
 // river, terrain and history badges use badgedata.json (villages along each river, villages near the five highest peaks, the places each era page lists)
 let BDATA=null;getJSON('badgedata.json').then(d=>{BDATA=d;if($('bgrid'))drawBadges()}).catch(()=>{});
 const UBY=new Map(UNIQ.map(p=>[pid(p.it),p.it]));
@@ -1116,6 +1116,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [128,['New Travel book: your trips as a printable book, with a cover, your map and pages for each district with your notes and photos. Find it in the Print tool.','Fixed: the artwork in the poster header now keeps its shape when printed.']],
  [127,['Easier on your battery: the Home screen no longer keeps the phone busy when you are not touching it.','Lighter first download: the guide’s pictures now come later, and are skipped on data saver.']],
  [126,['New SOS button at the top: call 112, or text your emergency contacts your location, or tell them you reached safely. Works with phone signal and no internet.']],
  [125,['The My Karnataka poster now picks up the photos you add in a visit’s journal.']],
@@ -1174,13 +1175,13 @@ function proRevert(){if(isPro())return;
 async function proLoad(){if(!proOn())return;let code='';try{code=localStorage.getItem(PROK)||''}catch(e){}
   PRL=code?await proRead(code):null;proRevert();proRow();try{if($('setV').classList.contains('on'))thDraw()}catch(e){}}
 function proRow(){const b=$('proOpenS');if(!b)return;b.hidden=!proOn();
-  b.innerHTML='<span><b>'+(PRL?'Pro is on':'Explored Karnataka Pro')+'</b><small>'+(PRL?'Thank you'+(PRL.n?', '+esc(PRL.n):''):'Posters, printed trip maps and the Anime look')+'</small></span><i aria-hidden="true">›</i>'}
+  b.innerHTML='<span><b>'+(PRL?'Pro is on':'Explored Karnataka Pro')+'</b><small>'+(PRL?'Thank you'+(PRL.n?', '+esc(PRL.n):''):'Travel book, posters, printed maps and the Anime look')+'</small></span><i aria-hidden="true">›</i>'}
 function proOpen(what){
   if(PRL){openS(`<h3 id="proSt">Pro is on</h3><p>Licensed to <b>${esc(PRL.n||'you')}</b>${PRL.d?' since '+esc(PRL.d):''}. Thank you for supporting the app.</p><p class="kxfn">Your code is included in your backups, so Pro comes with you to a new phone.</p><div class="row"><button class="btn ghost" id="proOff">Remove Pro from this phone</button><button class="btn vi" data-close>Done</button></div>`);
     let sure=false;$('proOff').onclick=()=>{if(!sure){sure=true;$('proOff').textContent='Tap again to remove';return}
       try{localStorage.removeItem(PROK)}catch(e){}PRL=null;proRevert();proRow();try{thDraw()}catch(e){}closeS();toast('Pro removed from this phone')};return}
   openS(`<h3 id="proSt">Explored Karnataka Pro</h3>${what?`<p><b>${esc(what)}</b> is part of Pro.</p>`:''}
-  <ul class="prols"><li>My Karnataka poster, to print or save</li><li>Printed trip maps, including the Treasure map and Anime tourist looks</li><li>The Anime theme and Anime map style</li></ul>
+  <ul class="prols"><li>Travel book: your trips, photos and notes as a PDF</li><li>My Karnataka poster, to print or save</li><li>Printed trip maps, including the Treasure map and Anime tourist looks</li><li>The Anime theme and Anime map style</li></ul>
   <p class="muted">Exploring, marking visits, trip planning, SOS, safety tools and backup stay free.</p>
   <p>${PRO_PRICE?`<b>${esc(PRO_PRICE)}</b>, paid once. `:''}${esc(PRO_BUY||'Ask the person who shared this app with you for a Pro code.')}</p>
   <label class="psl">Your Pro code<textarea id="proCode" class="kxin" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="KA1.…"></textarea></label>
@@ -2735,7 +2736,7 @@ function pmBuild(plan){
     overT=`<g>${pet.join('')}</g><rect x="${mx+5}" y="${my+5}" width="${fw-10}" height="${fh-10}" rx="12" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>`;pageT=`<rect width="${W}" height="${H}" fill="${K.page}"/><rect width="${W}" height="${H}" fill="url(#pmd)"/>`}
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${FONT}">${tr||an?pageT:`<rect width="${W}" height="${H}" fill="#fff"/>`}${tr?hdT:an?hdA:hd}<g clip-path="url(#pmc)">${g.join('')}</g>${overT}<rect x="${mx}" y="${my}" width="${fw}" height="${fh}" rx="${an?16:0}" fill="none" stroke="${K.frame}" stroke-width="${an?3.6:2}"/>${tb.join('')}${ft}</svg>`}
 
-function pmPrint(svg){if(!isPro())return proOpen('Printing this');let d=$('pmPrint');if(!d){d=document.createElement('div');d.id='pmPrint';document.body.appendChild(d)}
+function pmPrint(pages){const svg=[].concat(pages).join('');if(!isPro())return proOpen('Printing this');let d=$('pmPrint');if(!d){d=document.createElement('div');d.id='pmPrint';document.body.appendChild(d)}
   // the preview on screen is hidden while printing and uses the same ids: a copy that pointed at its clip paths and gradients would lose them
   d.innerHTML=svg.replace(/ id="([\w-]+)"/g,' id="$1-pr"').replace(/url\(#([\w-]+)\)/g,'url(#$1-pr)');
   const done=()=>{d.remove();removeEventListener('afterprint',done)};addEventListener('afterprint',done);setTimeout(()=>window.print(),60)}
@@ -2748,7 +2749,7 @@ async function pmImage(svg,fn){if(!isPro())return proOpen('Saving this picture')
 let PM_SVG='';
 // ---------- "My Karnataka" poster: what you have explored, with your own photos ----------
 const PSK='explored-ka-poster',PSMAX=8;let PST={look:'modern',title:'My Karnataka',pick:null},PMODE='route',PSSEQ=0,PSSVG='',PSOPEN=false;
-try{const x=JSON.parse(localStorage.getItem(PSK));if(x&&typeof x==='object')PST={look:['modern','treasure','anime'].includes(x.look)?x.look:'modern',title:String(x.title||'My Karnataka').slice(0,30),pick:Array.isArray(x.pick)?x.pick.filter(i=>typeof i==='string'):null}}catch(e){}
+try{const x=JSON.parse(localStorage.getItem(PSK));if(x&&typeof x==='object')PST={look:['modern','treasure','anime'].includes(x.look)?x.look:'modern',title:String(x.title||'My Karnataka').slice(0,30),book:String(x.book||'').slice(0,40),pick:Array.isArray(x.pick)?x.pick.filter(i=>typeof i==='string'):null}}catch(e){}
 const psSave=()=>{try{localStorage.setItem(PSK,JSON.stringify(PST))}catch(e){}};
 // every photo of every visit (the proof photo and the journal ones): one per place first, newest visit first, then the rest
 const psPhotoIds=()=>{const lists=Object.keys(V).sort((a,b)=>(V[b].t||0)-(V[a].t||0)).map(photoKeys).filter(l=>l.length),out=[];
@@ -2774,7 +2775,7 @@ function psBuild(d){
   else{o.push(`<rect width="${W}" height="${H}" fill="${K.page}"/>`);
     if(an){defs+=`<pattern id="psd" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.4" fill="#ff7fb5" fill-opacity=".22"/><circle cx="23" cy="23" r="1.6" fill="#7a63e8" fill-opacity=".2"/></pattern>`;o.push(`<rect width="${W}" height="${H}" fill="url(#psd)"/>`)}}
   // header: title, name and the headline figure
-  const title=PST.title.trim()||'My Karnataka',hh=170,who=[d.name,d.month].filter(Boolean).join(' · ');
+  const title=(d.title||PST.title).trim()||'My Karnataka',hh=170,who=[d.name,d.month].filter(Boolean).join(' · ');
   const tfs=w=>Math.max(30,Math.min(62,w/(title.length*.56))).toFixed(0);
   if(tr){o.push(`<rect x="${M}" y="${M}" width="${FW}" height="${hh}" rx="6" fill="${K.card}" fill-opacity=".55" stroke="${K.edge}" stroke-width="2.4"/><rect x="${M+7}" y="${M+7}" width="${FW-14}" height="${hh-14}" rx="3" fill="none" stroke="${K.edge}" stroke-width=".9"/>`)}
   else{defs+=`<linearGradient id="psg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${an?'#3b2a73':th.g1}"/><stop offset="1" stop-color="${an?'#ff7fb5':th.g2}"/></linearGradient><clipPath id="psh"><rect x="${M}" y="${M}" width="${FW}" height="${hh}" rx="22"/></clipPath>`;
@@ -2785,7 +2786,7 @@ function psBuild(d){
   o.push(`<text x="${M+32}" y="${M+84}" font-size="${tfs(600)}" font-weight="800"${it} fill="${hc}"${ol}>${esc(title)}</text><text x="${M+32}" y="${M+122}" font-size="21" font-weight="700"${it} fill="${hc}"${ol2}>${esc(clip(who,21,600))}</text><text x="${M+32}" y="${M+150}" font-size="15" fill="${hc}"${ol2}>${esc(d.rank)}</text>`);
   const big=s.dists.size+' / 31';o.push(`<text x="${M+FW-32}" y="${M+100}" text-anchor="end" font-size="${Math.min(78,330/(big.length*.6)).toFixed(0)}" font-weight="800" fill="${tr?K.full:'#fff'}"${ol}>${esc(big)}</text><text x="${M+FW-32}" y="${M+134}" text-anchor="end" font-size="17" font-weight="700"${it} fill="${hc}"${ol2}>districts explored</text>`);
   // the figures
-  const sy=M+hh+16,sh=86,st=[[s.vv.length.toLocaleString('en-IN'),'Villages'],[s.tt.size+' / 234','Taluks'],[d.pc+'%','Of the area'],[String(d.seen),'Places seen'],[String(d.badges),'Badges']],bw=(FW-4*12)/5;
+  const sy=M+hh+16,sh=86,st=[[s.vv.length.toLocaleString('en-IN'),'Villages'],[s.tt.size+' / 234','Taluks'],[d.pc+'%','Of the area'],[String(d.seen),'Places seen'],d.last||[String(d.badges),'Badges']],bw=(FW-4*12)/5;
   st.forEach(([v,l],i)=>{const x=M+i*(bw+12);o.push(`<rect x="${x.toFixed(1)}" y="${sy}" width="${bw.toFixed(1)}" height="${sh}" rx="${tr?5:14}" fill="${K.card}" fill-opacity="${tr?.6:1}" stroke="${an?K.edge:K.line}" stroke-width="${an?2.4:1.2}"/><text x="${(x+bw/2).toFixed(1)}" y="${sy+44}" text-anchor="middle" font-size="32" font-weight="800" fill="${K.ink}">${esc(v)}</text><text x="${(x+bw/2).toFixed(1)}" y="${sy+68}" text-anchor="middle" font-size="14"${it} fill="${K.mute}">${l}</text>`)});
   // the map: full width with no photos, otherwise on the left with the photos beside it
   const top=sy+sh+18,bot=H-M-54,mw=n?(n<=3?540:520):FW,mh=bot-top,mx=M;
@@ -2821,7 +2822,7 @@ function psBuild(d){
   // footer
   o.push(`<rect x="${M}" y="${H-M-36}" width="${FW}" height="1.2" fill="${K.line}"/><text x="${M}" y="${H-M-10}" font-size="16" font-weight="700"${it} fill="${tr?K.ink:an?K.ink:th.g1}">Explored Karnataka</text><text x="${M+FW}" y="${H-M-10}" text-anchor="end" font-size="12" fill="${K.mute}">${esc(d.printed)}</text>`);
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${FONT}"><defs>${defs}</defs>${o.join('')}</svg>`}
-const psSeg=()=>`<div class="seg" id="psSeg"><button data-m="route" class="${PMODE==='route'?'on':''}">Route map</button><button data-m="poster" class="${PMODE==='poster'?'on':''}">My poster</button></div>`;
+const psSeg=()=>`<div class="seg" id="psSeg"><button data-m="route" class="${PMODE==='route'?'on':''}">Route map</button><button data-m="poster" class="${PMODE==='poster'?'on':''}">My poster</button><button data-m="book" class="${PMODE==='book'?'on':''}">Travel book</button></div>`;
 const psSegWire=()=>{const e=$('psSeg');if(e)e.onclick=ev=>{const b=ev.target.closest('[data-m]');if(!b||b.dataset.m===PMODE)return;PMODE=b.dataset.m;kxDrawPm()}};
 const psOpen=()=>{PMODE='poster';kxOpen('pm')};
 async function psDraw(){
@@ -2862,7 +2863,121 @@ async function psDraw(){
     if(i>=0)cur.splice(i,1);else{if(cur.length>=PSMAX){toast('Up to '+PSMAX+' photos. Tap one to remove it first');return}cur.push(id)}
     PST.pick=cur;psSave();psDraw()};
 }
-async function kxDrawPm(){if(PMODE==='poster')return psDraw();PSSEQ++;const B=$('kxB'),plan=tpPlan();
+// ---------- travel book: cover, map and a chapter for each district ----------
+const TBPH=6;   // photos of one visit that go in the book
+let TB_PAGES=[],TBYEAR='';   // '' = all time
+const tbCtx=document.createElement('canvas').getContext('2d');
+const tbWrap=(text,fs,fw,w,font)=>{tbCtx.font=`${fw} ${fs}px ${font}`;const out=[];
+  for(const para of String(text).replace(/\r/g,'').split('\n')){let line='';
+    for(let word of para.split(/\s+/).filter(Boolean)){
+      while(tbCtx.measureText(word).width>w){let k=word.length-1;while(k>1&&tbCtx.measureText(word.slice(0,k)).width>w)k--;if(line){out.push(line);line=''}out.push(word.slice(0,k));word=word.slice(k)}
+      const t=line?line+' '+word:word;if(line&&tbCtx.measureText(t).width>w){out.push(line);line=word}else line=t}
+    if(line)out.push(line)}
+  return out};
+const tbClip=(text,fs,fw,w,font)=>{const l=tbWrap(text,fs,fw,w,font);return l.length>1?l[0]+'…':l[0]||''};
+const tbYear=id=>V[id].t?String(new Date(V[id].t).getFullYear()):'';
+const tbDistrict=id=>{const u=byId[id];if(id[0]==='v'||id[0]==='k'){const t=V[id].tk&&byId[V[id].tk];return t?t.dt:u&&u.dt||''}
+  if(u&&u.dt)return u.dt;const p=u&&u.pt&&byId[u.pt];return p?p.dt:''};
+const tbLoc=id=>{const u=byId[id];return u&&u.l?u.l:null};
+function tbStyle(){const th=KT.cur(),tr=PST.look==='treasure',an=PST.look==='anime';
+  return{tr,an,th,
+    page:tr?'#f1e2b6':an?'#f6f0ff':'#ffffff',card:tr?'#fbf3dc':'#ffffff',ink:tr?'#3a2714':an?'#2b1d3f':'#15201c',
+    mute:tr?'#745a38':an?'#6e5a99':'#66756f',line:tr?'#a98f5f':an?'#c9b8e8':'#cbd3cf',land:tr?'#f3e4bb':an?'#fff7ea':'#eef1ef',
+    accent:tr?'#8e1b1b':an?'#ff4f87':th.g1,g1:tr?'#5a3416':an?'#3b2a73':th.g1,g2:tr?'#9c6b30':an?'#ff7fb5':th.g2,
+    font:tr?"Palatino Linotype,Book Antiqua,Palatino,Georgia,'Noto Sans Kannada',serif":an?"Trebuchet MS,Segoe UI,Verdana,'Noto Sans Kannada',sans-serif":"Arial,Helvetica,'Noto Sans Kannada',sans-serif"}}
+// the state or one district, fitted into a box; dots mark the places visited
+function tbShape(rings,x,y,w,h){const pts=rings.flat().map(p=>[(p[0]-LON0)*KX,-(p[1]-LAT0)*KY]);let a=1e9,b=-1e9,c=1e9,e=-1e9;for(const p of pts){if(p[0]<a)a=p[0];if(p[0]>b)b=p[0];if(p[1]<c)c=p[1];if(p[1]>e)e=p[1]}
+  const sc=Math.min(w/(b-a||1),h/(e-c||1)),ox=x+(w-(b-a)*sc)/2,oy=y+(h-(e-c)*sc)/2,X=p=>[ox+((p[0]-LON0)*KX-a)*sc,oy+(-(p[1]-LAT0)*KY-c)*sc];
+  const path=rs=>rs.map(r=>{let out='',px=-1e9,py=-1e9;for(const p of r){const[i,j]=X(p);if(Math.abs(i-px)+Math.abs(j-py)<.8)continue;out+=(out?'L':'M')+i.toFixed(1)+' '+j.toFixed(1);px=i;py=j}return out?out+'Z':''}).join('');
+  return{X,path}}
+const tbSvg=(S,body)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1414" width="1000" height="1414" font-family="${S.font}"><rect width="1000" height="1414" fill="${S.page}"/>${body}</svg>`;
+const tbText=(x,y,fs,fw,fill,text,extra)=>`<text x="${x}" y="${y}" font-size="${fs}" font-weight="${fw}" fill="${fill}"${extra||''}>${esc(text)}</text>`;
+const tbPrint=(S,x,y,w,h,src,cap,rot)=>`<g transform="rotate(${rot} ${x+w/2} ${y+h/2})"><rect x="${x+4}" y="${y+6}" width="${w}" height="${h}" rx="3" fill="#000" fill-opacity=".16"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${S.tr?'#fbf3dc':'#fff'}" stroke="${S.line}"/><image x="${x+8}" y="${y+8}" width="${w-16}" height="${h-(cap?40:16)}" preserveAspectRatio="xMidYMid slice" href="${src}"/>${cap?tbText(x+w/2,y+h-12,15,700,'#1f1a14',cap,' text-anchor="middle"'):''}</g>`;
+function tbCover(S,d){
+  let o=`<defs><linearGradient id="tbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${S.g1}"/><stop offset="1" stop-color="${S.g2}"/></linearGradient></defs><rect width="1000" height="1414" fill="url(#tbg)"/><rect x="36" y="36" width="928" height="1342" rx="20" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>`;
+  const lines=tbWrap(d.title,82,800,860,S.font).slice(0,3);
+  lines.forEach((l,i)=>{o+=tbText(500,190+i*92,82,800,'#fff',l,' text-anchor="middle"')});
+  let y=190+(lines.length-1)*92+56;
+  o+=tbText(500,y,30,700,'#fff',[d.name,d.period].filter(Boolean).join(' · '),' text-anchor="middle"');
+  const top=y+40,pics=d.photos.slice(0,3),mh=(pics.length?920:1230)-top,M=tbShape(STATE,100,top,800,mh);
+  o+=`<path d="${M.path(STATE)}" fill="#fff" fill-opacity=".92"/><path d="${M.path(D.filter(x=>d.dists.has(x.n)).flatMap(x=>x.r.filter(r=>r.length>2)))}" fill="${S.accent}" fill-opacity=".85"/><path d="${M.path(D.flatMap(x=>x.r.filter(r=>r.length>2)))}" fill="none" stroke="${S.g1}" stroke-opacity=".45" stroke-width="1"/>`;
+  const pw=270,x0=500-(pics.length*pw+(pics.length-1)*24)/2;
+  pics.forEach((p,i)=>{o+=tbPrint(S,x0+i*(pw+24),950,pw,250,p.src,tbClip(p.name,15,700,pw-20,S.font),i%2?2:-2)});
+  o+=tbText(500,1280,44,800,'#fff',d.dists.size+' of 31 districts',' text-anchor="middle"');
+  o+=tbText(500,1318,22,700,'#fff',d.count+(d.count===1?' visit':' visits')+' · '+d.days+(d.days===1?' day':' days')+' out',' text-anchor="middle"');
+  o+=tbText(500,1356,16,400,'#fff','Explored Karnataka',' text-anchor="middle" opacity=".85"');
+  return tbSvg(S,o)}
+// district chapters: each visit is a heading, its note and its photos, flowed down as many pages as it takes
+function tbChapters(S,groups){
+  const pages=[],L=60,W=880,END=1340;let body='',y=0,cur=null;
+  const close=()=>{if(cur===null)return;pages.push({body,dist:cur})};
+  const fresh=(g,first)=>{close();cur=g.name;body='';
+    if(first){const D0=D.find(x=>x.n===g.name);
+      body+=`<rect x="0" y="0" width="1000" height="10" fill="${S.accent}"/>`+tbText(L,110,54,800,S.ink,g.name)+tbText(L,150,20,700,S.mute,g.items.length+(g.items.length===1?' visit':' visits')+' · '+g.range);
+      if(D0){const rs=D0.r.filter(r=>r.length>2),M=tbShape(rs,760,36,180,170);
+        body+=`<path d="${M.path(rs)}" fill="${S.land}" stroke="${S.ink}" stroke-width="1.6" stroke-linejoin="round"/>`+g.items.filter(i=>i.loc).map(i=>{const[a,b]=M.X(i.loc);return`<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="5" fill="${S.accent}" stroke="#fff" stroke-width="1.5"/>`}).join('')}
+      y=232}
+    else{body+=tbText(L,72,24,800,S.mute,g.name+' (continued)');y=110}
+    body+=`<rect x="${L}" y="${y-18}" width="${W}" height="1.5" fill="${S.line}"/>`};
+  for(const g of groups){fresh(g,true);
+    for(const it of g.items){
+      const blocks=[];
+      const head=tbWrap(it.name,30,800,W,S.font).slice(0,2),places=it.places?tbWrap(it.places,18,400,W,S.font).slice(0,3):[];
+      blocks.push({h:30+head.length*36+places.length*26,draw:t=>tbText(L,t+22,17,700,S.accent,it.date)+head.map((l,i)=>tbText(L,t+60+i*36,30,800,S.ink,l)).join('')+places.map((l,i)=>tbText(L,t+30+head.length*36+22+i*26,18,400,S.mute,l)).join('')});
+      const note=it.note?tbWrap(it.note,21,400,W,S.font):[];
+      for(let i=0;i<note.length;i+=8){const part=note.slice(i,i+8);blocks.push({h:part.length*30+(i+8>=note.length?12:0),draw:t=>part.map((l,k)=>tbText(L,t+26+k*30,21,400,S.ink,l)).join('')})}
+      for(let i=0;i<it.photos.length;){const left=it.photos.length-i,n=left===1?1:left===2||left===4?2:3,row=it.photos.slice(i,i+n),ph=n===1?360:n===2?320:240;i+=n;
+        const pw=n===1?540:(W-(n-1)*20)/n;blocks.push({h:ph+28,draw:t=>row.map((src,k)=>tbPrint(S,(n===1?L+(W-pw)/2:L+k*(pw+20)),t+10,pw,ph,src,'',k%2?1:-1)).join('')})}
+      // the heading stays with whatever follows it
+      if(y+blocks[0].h+(blocks[1]?blocks[1].h:0)>END)fresh(g,false);
+      blocks.forEach(b=>{if(y+b.h>END)fresh(g,false);body+=b.draw(y);y+=b.h});
+      y+=34}}
+  close();return pages}
+function tbBuild(d){const S=tbStyle(),chapters=tbChapters(S,d.groups),n=2+chapters.length;
+  const map=psBuild(d.map);
+  return[tbCover(S,d),map,...chapters.map((p,i)=>tbSvg(S,p.body+tbText(60,1384,15,700,S.mute,d.title)+tbText(940,1384,15,400,S.mute,(i+3)+' / '+n,' text-anchor="end"')))]}
+async function tbDraw(){
+  const B=$('kxB'),seq=++PSSEQ,live=()=>seq===PSSEQ&&KXS.tab==='pm'&&PMODE==='book';
+  const show=h=>{B.innerHTML=psSeg()+h;psSegWire()};
+  const every=Object.keys(V).filter(id=>id[0]==='v'||id[0]==='k'||byId[id]);
+  if(!every.length){show('<div class="kxc"><b>Your travel book starts with your first visit</b><p>Mark a village, taluk or place as visited, then add a note or photos to it. The book gives every district you have been to its own pages.</p><div class="kxrow"><button class="btn vi" id="psMap">Open the map</button></div></div>');$('psMap').onclick=()=>{kxClose();tab('mapV')};return}
+  if(!B.querySelector('.tbv'))show('<div class="kxc"><b>Making your book…</b></div>');
+  const years=[...new Set(every.map(tbYear).filter(Boolean))].sort().reverse();
+  if(TBYEAR&&!years.includes(TBYEAR))TBYEAR='';
+  const ids=every.filter(id=>!TBYEAR||tbYear(id)===TBYEAR).sort((a,b)=>(V[a].t||0)-(V[b].t||0));
+  try{await Promise.all([...new Set(ids.map(i=>V[i].tk).filter(Boolean))].map(t=>loadTile(t)))}catch(e){}
+  const day=t=>psDay(t),items=[];let dropped=0;
+  for(const id of ids){const keys=photoKeys(id),photos=[];dropped+=Math.max(0,keys.length-TBPH);
+    for(const k of keys.slice(0,TBPH)){try{const src=await PH.get(k);if(typeof src==='string'&&/^data:image\/[a-z+]+;base64,[A-Za-z0-9+/=]+$/.test(src))photos.push(src)}catch(e){}}
+    if(!live())return;
+    const name=visitName(id),u=byId[id]||{id},places=placesOf(u).map(x=>exName(x.it)).filter(p=>p!==name).join(', ');
+    items.push({id,name,places,date:day(V[id].t),t:V[id].t||0,note:String(V[id].note||'').trim(),photos,loc:tbLoc(id),dist:tbDistrict(id)||'Other places'})}
+  if(!live())return;
+  const by={};for(const it of items)(by[it.dist]??=[]).push(it);
+  const groups=Object.entries(by).map(([name,l])=>{const a=day(l[0].t),b=day(l[l.length-1].t);return{name,items:l,range:a===b?a:a+' to '+b}});
+  const s=stats(ids),pc=TOTAL?s.a/TOTAL*100:0,days=new Set(items.filter(i=>i.t).map(i=>new Date(i.t).toDateString())).size;
+  const title=(PST.book||'My Karnataka Journal').trim(),period=TBYEAR||(years.length>1?years[years.length-1]+' to '+years[0]:years[0]||'');
+  const done=p=>ids.includes(p.it.v)||(p.it.w&&ids.includes(p.it.w))||(p.it.t&&ids.includes(p.it.t));
+  try{TB_PAGES=tbBuild({title,period,name:PF.n||'',dists:s.dists,count:ids.length,days,groups,
+    photos:items.filter(i=>i.photos.length).slice(-3).map(i=>({src:i.photos[0],name:i.name})),
+    map:{title:TBYEAR?'My Karnataka '+TBYEAR:'My Karnataka',s,photos:[],units:[...s.vv,...s.vw].map(i=>byId[i]).filter(Boolean),pc:pc>0&&pc<.1?pc.toFixed(3):pc<1?pc.toFixed(2):pc.toFixed(1),
+      seen:UNIQ.filter(done).length,last:[String(days),'Days out'],name:PF.n||'',rank:'Level '+ptsCalc(true).lv+' · '+pfTitle(),month:period,printed:'Made '+day(Date.now())}})}
+  catch(e){console.error(e);show('<div class="kxc"><b>Could not make the book</b><p>Try again, or reload the app.</p></div>');return}
+  const y=B.scrollTop,chip=(a,v,l,on)=>`<button data-${a}="${v}" class="${on?'on':''}">${l}</button>`;
+  show(`<div class="kxchips">${chip('tbl','modern','Modern',PST.look==='modern')}${chip('tbl','treasure','Treasure map',PST.look==='treasure')}${chip('tbl','anime','Anime',PST.look==='anime')}</div>
+  ${years.length>1?`<div class="kxchips">${chip('tby','','All time',!TBYEAR)}${years.map(v=>chip('tby',v,v,TBYEAR===v)).join('')}</div>`:''}
+  <label class="psl">Book title<input id="tbTitle" class="kxin" maxlength="40" value="${esc(title)}" autocomplete="off"></label>
+  <p class="kxfn"><b>${TB_PAGES.length} pages</b>: cover, map, and your districts in the order you first visited them.${dropped?` ${dropped} extra photo${dropped===1?'':'s'} left out (up to ${TBPH} for each visit).`:''}</p>
+  <div class="kxrow"><button class="btn vi" id="tbPrintB">Print or save as PDF</button></div>
+  <div class="tbv" role="img" aria-label="Your travel book, ${TB_PAGES.length} pages">${TB_PAGES.map(p=>`<div class="pmv">${proMark(p)}</div>`).join('')}</div>
+  <p class="kxfn">A4 portrait. In the print window choose Save as PDF to keep a copy. Add notes and photos under My journal on a visited place and they appear here. The book is made on this phone and nothing is uploaded.</p>`);
+  B.scrollTop=y;
+  B.querySelectorAll('[data-tbl]').forEach(b=>b.onclick=()=>{PST.look=b.dataset.tbl;psSave();tbDraw()});
+  B.querySelectorAll('[data-tby]').forEach(b=>b.onclick=()=>{TBYEAR=b.dataset.tby;tbDraw()});
+  $('tbTitle').onchange=e=>{PST.book=e.target.value.slice(0,40).trim();psSave();tbDraw()};
+  $('tbPrintB').onclick=()=>pmPrint(TB_PAGES)}
+const tbOpen=()=>{PMODE='book';kxOpen('pm')};
+async function kxDrawPm(){if(PMODE==='poster')return psDraw();if(PMODE==='book')return tbDraw();PSSEQ++;const B=$('kxB'),plan=tpPlan();
   if(!plan){B.innerHTML=psSeg()+'<div class="kxc"><b>Printable route map</b><p>Add some stops in the Plan tab first. Then you can print the route on paper, save it as a PDF, or save it as a picture to use with no signal.</p><div class="kxrow"><button class="btn vi" id="pmPlan">Open trip planner</button></div></div>';$('pmPlan').onclick=()=>kxTab('tp');psSegWire();return}
   B.innerHTML='<div class="kxc"><b>Drawing the map…</b></div>';
   if(!BASE){try{await loadBase()}catch(e){}}
@@ -4348,7 +4463,8 @@ const TU=[
  [null,'#kxB .kxchips, #pmPlan','Pick a look','Modern is a clean A4 map. Treasure map is an old parchment map with a red X. Anime tourist is a bright illustrated map with pastel districts and balloon pins.'],
  [null,'#pmPrintB, #pmPlan','Print or save as PDF','Opens the print window.'],
  [null,'#pmImgB, #pmPlan','Save as picture','Makes a PNG that works with no signal.'],
- [null,'#psSeg','My poster','Switch here for a poster of where you have been: visited areas coloured in, your own photos beside the map, in three looks.']]},
+ [null,'#psSeg','My poster','Switch here for a poster of where you have been: visited areas coloured in, your own photos beside the map, in three looks.'],
+ [null,'#psSeg','Travel book','A printable book: a cover, your map, then pages for each district with your photos and notes, for one year or all time.']]},
 {id:'here',g:'On the trail',t:'Where am I and rescue text',d:'Your place in words',s:[
  [tuKx('he'),'.kxhero, #kxB','Your place in words','Shows the nearest village, taluk and district with your coordinates and GPS quality. It works with no internet.'],
  [null,'#khManQ','Weak GPS?','Search the nearest town or village you can read on a sign. The app uses it as your position for up to 12 hours.'],
@@ -4628,7 +4744,7 @@ function pfDraw(){const P=ptsCalc(true),s=stats(),B=badges(),bo=B.filter(b=>b.ok
   '<label>Picture colour</label><div class="pfcol" id="pfCol">'+PFC.map((c,i)=>'<button data-c="'+i+'" class="'+(i===(PF.c|0)?'on':'')+'" aria-label="Colour '+(i+1)+'" style="background:linear-gradient(135deg,'+c[0]+','+c[1]+')"></button>').join('')+'</div>'+
   '<div class="tools"><label class="btn ghost" style="display:grid;place-items:center">Choose a photo<input type="file" accept="image/*" id="pfPh" hidden></label>'+(PF.ph?'<button class="btn ghost" id="pfPhX">Remove photo</button>':'')+'</div>'+
   '<p class="muted">Your name and photo stay on this phone. They show on Home and on the cards you share, and they are included in backups.</p></div>'+
-  '<div class="tools"><button class="btn vi" data-p="share">Share my map</button><button class="btn ghost" data-p="rewards">Rewards</button><button class="btn ghost" data-p="passport">Passport</button><button class="btn ghost" data-p="poster">My poster</button></div>'}
+  '<div class="tools"><button class="btn vi" data-p="share">Share my map</button><button class="btn ghost" data-p="rewards">Rewards</button><button class="btn ghost" data-p="passport">Passport</button><button class="btn ghost" data-p="poster">My poster</button><button class="btn ghost" data-p="book">Travel book</button></div>'}
 $('proOpenS').onclick=()=>proOpen();
 proRow();
 function pfRow(){const a=$('hdAv');if(a)a.innerHTML=pfAv(34);const b=$('pfOpenS');if(b)b.innerHTML=pfAv(44)+'<span><b>'+esc(PF.n||'Your profile')+'</b><small>Name, picture and your numbers</small></span><i aria-hidden="true">›</i>'}
@@ -4644,7 +4760,7 @@ $('pfB').addEventListener('click',e=>{
   const c=e.target.closest('[data-c]');if(c){PF.c=+c.dataset.c;pfSave();pfDraw();return}
   if(e.target.closest('#pfPhX')){PF.ph='';pfSave();pfDraw();return}
   const p=e.target.closest('[data-p]');if(p){const a=p.dataset.p;pfClose();
-    if(a==='share')setTimeout(()=>{const s=document.querySelector('[data-share]');if(s)s.click()},150);else if(a==='rewards')setTimeout(()=>rewOpen(),150);else if(a==='passport')setTimeout(()=>ppOpen(0),150);else if(a==='poster')setTimeout(psOpen,150);else if(a==='settings')setTimeout(()=>$('setBtn').click(),150);return}
+    if(a==='share')setTimeout(()=>{const s=document.querySelector('[data-share]');if(s)s.click()},150);else if(a==='rewards')setTimeout(()=>rewOpen(),150);else if(a==='passport')setTimeout(()=>ppOpen(0),150);else if(a==='poster')setTimeout(psOpen,150);else if(a==='book')setTimeout(tbOpen,150);else if(a==='settings')setTimeout(()=>$('setBtn').click(),150);return}
   if(e.target.closest('[data-h=points]')){pfClose();setTimeout(ptsSheet,150)}});
 $('pfB').addEventListener('change',async e=>{if(e.target.id!=='pfPh')return;const f=e.target.files[0];if(!f)return;
   try{PF.ph=await shrink(f,240);pfSave();pfDraw()}catch(x){toast('Could not read that photo')}});
@@ -5038,7 +5154,8 @@ const GS_TOOLS=[
  ['Dialect atlas','Kannada dialects','speak dialect kannada language words',()=>kxOpen('di')],
  ['Passport','Your district stamps','passport stamps districts',()=>ppOpen(0)],
  ['SOS and check-in','Emergency call, SOS text and a “reached safely” text','sos emergency help 112 sms check in safe reached contacts rescue',()=>sosOpen()],
- ...(proOn()?[['Explored Karnataka Pro','Unlock posters, printed maps and the Anime look with your code','pro upgrade buy unlock code licence premium paid free',()=>proOpen()]]:[]),
+ ...(proOn()?[['Explored Karnataka Pro','Unlock the travel book, posters, printed maps and the Anime look','pro upgrade buy unlock code licence premium paid free',()=>proOpen()]]:[]),
+ ['Travel book','A printable book of your trips: map, districts, photos and notes','travel book diary journal photo album year pdf print memories',()=>tbOpen()],
  ['My Karnataka poster','A printable poster of where you have been, with your photos','poster print photo keepsake my karnataka wall',()=>psOpen()],
  ['Badges','Badges you can earn','badges achievements medals',()=>tab('badgeV')],
  ['Rewards','Themes, cards, rings, titles and more','rewards unlock claim level themes',()=>rewOpen('road')],

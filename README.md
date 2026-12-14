@@ -13,6 +13,7 @@ For a complete step-by-step guide to every feature, see the [user guide](docs/US
 
 
 - **Home.** The app opens on a Home screen: a progress ring (districts and taluks explored, with the percentage of Karnataka in the middle), your daily-puzzle streak, today's challenge, the nearest tourist place you have not been to (measured from your location, map spot or last visit), and tiles for passport stamps, badges, the weekly challenge and the map. Tap the app title any time to come back. **Settings > Start screen** switches the app to open on the map instead.
+- **Travel book.** A printable A4 book of your trips: a cover, your map, and a chapter for each district with dates, notes and photos, for one year or all time.
 - **My Karnataka poster.** A printable A4 poster of where you have been: visited areas coloured in, your own photos beside the map, in Modern, Treasure map or Anime looks.
 - **Treasure map and Anime tourist print.** The printable route map has two more looks besides Modern: Treasure map (old parchment with a torn edge, sepia ink, waves, a compass rose, a dotted trail and a red X on the last stop) and Anime tourist (pastel illustrated map with trees, mountains, clouds, boats and balloon pins).
 - **Anime theme and map style.** A free Anime theme (sakura pink, ink violet, an illustrated scene) and an Anime map style preset (ink outlines, a cel shadow under the land, screentone sky, cream land, drifting blossom petals). Choosing the theme turns the map style on while the map is still on Default.
