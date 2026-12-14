@@ -545,6 +545,10 @@ To unlock Pro, open **Settings**, tap **Explored Karnataka Pro** and paste your 
 
 > **Note:** If you already keep items in the wallet, it stays open. Free users can preview the travel book, poster and trip map with a watermark.
 
+### Privacy and terms
+
+In **Settings > Help and about** you will find the **Privacy policy** and **Terms of use**. Both open with no internet after your first visit.
+
 ### SOS and check-in
 
 Tap the red **SOS** button at the top of the app. You can also open it from Where am I, or search for "SOS".

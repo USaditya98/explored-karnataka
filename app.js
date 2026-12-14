@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=131,APPD='2026-12-14';   // set by tools/stamp.js
+const APPV=132,APPD='2026-12-14';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1116,6 +1116,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [132,['Privacy policy and terms of use are now in Settings.']],
  [131,['More is free now: trip planner, trail kit, compass, passport, Taste of Karnataka and the daily and weekly challenges.']],
  [130,['3D map: a new Compass button turns the map with your phone, so what is ahead of you is at the top.','Fixed: the challenge Play buttons now follow Free and Pro like the other games.']],
  [129,['Explored Karnataka now has Free and Pro. The map, marking visits, your journal, SOS, Where am I, offline use and backup are free.','Pro adds the trip planner, 3D map, travel book, poster, passport, games and more. Unlock it with a code under Settings.']],
