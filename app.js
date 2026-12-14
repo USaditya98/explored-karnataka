@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=128,APPD='2026-12-14';   // set by tools/stamp.js
+const APPV=129,APPD='2026-12-14';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -177,7 +177,7 @@ async function load(){
     if(Array.isArray(sv)&&sv.length===3&&sv.every(Number.isFinite)&&sv[2]>=.6&&sv[2]<=900&&Math.abs(sv[0])<3000&&Math.abs(sv[1])<3000){view={x:sv[0],y:sv[1],w:sv[2],h:sv[2]*(svg.clientHeight||600)/(svg.clientWidth||360)};setVB()}}catch(e){}
   paint();drawFocus();applyLY();performance.mark('ka-drawn');
   try{sunApply()}catch(e){}   // the level (and so the sky style you may use) is only known once the map data is in
-  try{const f0=localStorage.getItem('explored-ka-filter');if(f0&&FL.some(f=>f[0]===f0))setFilter(f0,true)}catch(e){}
+  try{const f0=localStorage.getItem('explored-ka-filter');if(f0&&FL.some(f=>f[0]===f0))Promise.resolve(PRW).then(()=>{if(isPro()||FREE_VIEWS.includes(f0))setFilter(f0,true)})}catch(e){}
   // lakes, rivers and railways are off by default, so they load once the map is on screen and the phone is idle
   (window.requestIdleCallback||(f=>setTimeout(f,1200)))(()=>{Promise.resolve(loadBase()).then(()=>setTimeout(tipInit,600)).catch(()=>{})},{timeout:3000});
 }
@@ -495,7 +495,7 @@ async function goVisit(id){tab('mapV');
 
 let PREVTAB='mapV';
 let LASTNB='';
-function tab(id){const pv=LASTNB;navTab(id);if(id!=='setV')PREVTAB=id;if(id==='homeV'){try{homeDraw()}catch(e){}}if(id==='foodV'){try{fdDraw()}catch(e){}}let nb=id;document.body.dataset.tab=id;try{if(id==='exV'&&XT==='game')nb='badgeV'}catch(e){}   // the puzzle panel belongs to the Rewards tab
+function tab(id){if(id==='foodV'&&needPro(false,'Taste of Karnataka'))return;const pv=LASTNB;navTab(id);if(id!=='setV')PREVTAB=id;if(id==='homeV'){try{homeDraw()}catch(e){}}if(id==='foodV'){try{fdDraw()}catch(e){}}let nb=id;document.body.dataset.tab=id;try{if(id==='exV'&&XT==='game')nb='badgeV'}catch(e){}   // the puzzle panel belongs to the Rewards tab
   if(pv!==nb)document.body.dataset.dir=navDir(pv,nb);LASTNB=nb;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===nb));document.body.dataset.tab=nb}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){try{navigator.vibrate&&navigator.vibrate(6)}catch(x){}
@@ -1116,6 +1116,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [129,['Explored Karnataka now has Free and Pro. The map, marking visits, your journal, SOS, Where am I, offline use and backup are free.','Pro adds the trip planner, 3D map, travel book, poster, passport, games and more. Unlock it with a code under Settings.']],
  [128,['New Travel book: your trips as a printable book, with a cover, your map and pages for each district with your notes and photos. Find it in the Print tool.','Fixed: the artwork in the poster header now keeps its shape when printed.']],
  [127,['Easier on your battery: the Home screen no longer keeps the phone busy when you are not touching it.','Lighter first download: the guide’s pictures now come later, and are skipped on data saver.']],
  [126,['New SOS button at the top: call 112, or text your emergency contacts your location, or tell them you reached safely. Works with phone signal and no internet.']],
@@ -1156,10 +1157,10 @@ applyLY();
 // Pro is a code signed by the maker (node tools/pro-code.js "Buyer name"). The phone checks the signature itself, so it
 // works with no internet and no server. While PRO_KEY is empty (before tools/pro-code.js setup) nothing is locked.
 // SOS, maps, visits, planning and backup are never part of Pro.
-const PRO_KEY='';
+const PRO_KEY='MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEnTE7soeyPDMRm5PZ/5rj2l0ep32+/UlOSXi6YLdgukBbxl/DRxSrwon6ZqB5pAv0Q6hWiPR+Y5YCVuMkN5Dc5A==';
 const PRO_PRICE='',PRO_BUY='';   // shown on the Pro screen, for example '₹199' and 'Pay by UPI to name@bank, then send the receipt on WhatsApp to 98…'
 const PROK='explored-ka-pro';
-let PRL=null;
+let PRL=null;var PRW;   // settles once a saved code has been checked
 const proOn=()=>!!PRO_KEY;
 const isPro=()=>!proOn()||!!PRL;
 const b64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -1168,21 +1169,32 @@ async function proRead(code){const m=/^KA1\.([\w-]+)\.([\w-]+)$/.exec(String(cod
     if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64u(m[2]),new TextEncoder().encode(m[1])))return null;
     const j=JSON.parse(new TextDecoder().decode(b64u(m[1])));
     return{n:String(j.n||'').slice(0,40),d:String(j.d||'').slice(0,10),code:m[0]}}catch(e){return null}}
-// what a free phone may not keep: the Anime theme and the Anime map style
+// The free version: the plain map with these views, marking visits and the journal, these themes, rewards up to this
+// level, SOS, Where am I, the offline check and backup. Everything else is Pro.
+const FREE_VIEWS=['','D','T','H','V','W','PL','HM','FG'],FREE_THEMES=['forest','water'],FREE_LV=2,FREE_TOOLS=['he','of','pm'];
+// tutorials that walk through a Pro feature
+const PRO_TUTS=['game','passport','taste','terrain','plan','wallet','pack','trail','compass','type','speak'];
+const thFree=id=>isPro()||FREE_THEMES.includes(id);
+// the wallet stays open to anyone who already keeps something in it, and Print shows a preview before asking
+const toolFree=t=>isPro()||FREE_TOOLS.includes(t)||(t==='wl'&&(wlHas()||WAL.items.length>0));
+const needPro=(ok,what)=>{if(ok||isPro())return false;proOpen(what);return true};
+// what a free phone may not keep switched on
 function proRevert(){if(isPro())return;
-  if(KT.id()==='anime'){KT.set('forest');animePair('anime','forest')}
-  if(MS.fx==='anime'){MS={c:{},w:{},ls:''};applyStyle();styleSave();try{drawStyle()}catch(e){}}}
-async function proLoad(){if(!proOn())return;let code='';try{code=localStorage.getItem(PROK)||''}catch(e){}
+  if(!FREE_THEMES.includes(KT.id())){const pv=KT.id();KT.set('forest');animePair(pv,'forest')}
+  if(msNorm(MS)!==msNorm(MSP[0][1])){MS={c:{},w:{},ls:''};applyStyle();styleSave();try{drawStyle()}catch(e){}}
+  if(FILTER&&!FREE_VIEWS.includes(FILTER))setFilter('',true);
+  if(XT==='game')XT='for'}
+async function proLoad(){if(!proOn())return;await 0;/* let the rest of the script set up first */let code='';try{code=localStorage.getItem(PROK)||''}catch(e){}
   PRL=code?await proRead(code):null;proRevert();proRow();try{if($('setV').classList.contains('on'))thDraw()}catch(e){}}
-function proRow(){const b=$('proOpenS');if(!b)return;b.hidden=!proOn();
-  b.innerHTML='<span><b>'+(PRL?'Pro is on':'Explored Karnataka Pro')+'</b><small>'+(PRL?'Thank you'+(PRL.n?', '+esc(PRL.n):''):'Travel book, posters, printed maps and the Anime look')+'</small></span><i aria-hidden="true">›</i>'}
+function proRow(){try{pfRow();if(!$('pf').hidden)$('pfHead').innerHTML=pfHeadHTML()}catch(e){}const b=$('proOpenS');if(!b)return;b.hidden=!proOn();
+  b.innerHTML='<span><b>'+(PRL?'Pro is on':'Explored Karnataka Pro')+'</b><small>'+(PRL?'Thank you'+(PRL.n?', '+esc(PRL.n):''):'Trip planner, 3D map, travel book, more rewards and more')+'</small></span><i aria-hidden="true">›</i>'}
 function proOpen(what){
   if(PRL){openS(`<h3 id="proSt">Pro is on</h3><p>Licensed to <b>${esc(PRL.n||'you')}</b>${PRL.d?' since '+esc(PRL.d):''}. Thank you for supporting the app.</p><p class="kxfn">Your code is included in your backups, so Pro comes with you to a new phone.</p><div class="row"><button class="btn ghost" id="proOff">Remove Pro from this phone</button><button class="btn vi" data-close>Done</button></div>`);
     let sure=false;$('proOff').onclick=()=>{if(!sure){sure=true;$('proOff').textContent='Tap again to remove';return}
       try{localStorage.removeItem(PROK)}catch(e){}PRL=null;proRevert();proRow();try{thDraw()}catch(e){}closeS();toast('Pro removed from this phone')};return}
   openS(`<h3 id="proSt">Explored Karnataka Pro</h3>${what?`<p><b>${esc(what)}</b> is part of Pro.</p>`:''}
-  <ul class="prols"><li>Travel book: your trips, photos and notes as a PDF</li><li>My Karnataka poster, to print or save</li><li>Printed trip maps, including the Treasure map and Anime tourist looks</li><li>The Anime theme and Anime map style</li></ul>
-  <p class="muted">Exploring, marking visits, trip planning, SOS, safety tools and backup stay free.</p>
+  <ul class="prols"><li>Trip planner, packing list and wallet</li><li>Travel book, poster and printed trip maps</li><li>3D map, history eras and other map views, map styles</li><li>The Anime theme, and rewards and themes above level ${FREE_LV} as you earn them</li><li>Passport, Taste of Karnataka and games</li><li>Trail kit, compass, hills and the other explorer tools</li></ul>
+  <p class="muted">The map, marking visits, your journal, SOS, Where am I, offline use and backup stay free.</p>
   <p>${PRO_PRICE?`<b>${esc(PRO_PRICE)}</b>, paid once. `:''}${esc(PRO_BUY||'Ask the person who shared this app with you for a Pro code.')}</p>
   <label class="psl">Your Pro code<textarea id="proCode" class="kxin" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="KA1.…"></textarea></label>
   <p class="kxfn">The code is checked on this phone. No internet or account is needed.</p>
@@ -1227,7 +1239,7 @@ function petalsSet(on){const mv=$('mapV');if(!mv)return;let p=$('petals');
 function cssHex(p){const e=document.createElement('i');e.style.color='var('+p+')';document.body.appendChild(e);const m=getComputedStyle(e).color.match(/[\d.]+/g)||[0,0,0];e.remove();return'#'+m.slice(0,3).map(v=>(+v|0).toString(16).padStart(2,'0')).join('')}
 const msNorm=o=>JSON.stringify([o.c,o.w,o.ls||'',o.fx||'']);
 function drawStyle(){
-  $('styP').innerHTML=MSP.map(([n,p],i)=>`<button data-sp="${i}" class="${msNorm(p)===msNorm(MS)?'on':''}">${n}${n==='Anime'&&!isPro()?' · Pro':''}</button>`).join('');
+  $('styP').innerHTML=MSP.map(([n,p],i)=>`<button data-sp="${i}" class="${msNorm(p)===msNorm(MS)?'on':''}">${n}</button>`).join('');
   const wr=k=>MS.w[k]||1,
     cp=k=>{const x=MSC.find(a=>a[0]===k);return`<input type="color" data-sc="${k}" value="${MS.c[k]||cssHex('--'+k)}" aria-label="${x[1]} colour">`},
     sl=k=>`<input type="range" min="0.4" max="3" step="0.1" value="${wr(k)}" data-sw="${k}" aria-label="Thickness"><em>${wr(k).toFixed(1)}×</em>`,
@@ -1249,9 +1261,10 @@ $('styB').addEventListener('click',e=>{const b=e.target.closest('[data-ls]');if(
 /* while a slider is held, fade the panel so the map shows */
 $('styB').addEventListener('pointerdown',e=>{if(e.target.matches('[type=range]')){$('lyr').classList.add('peek');const up=()=>{$('lyr').classList.remove('peek');removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointerup',up);addEventListener('pointercancel',up)}});
 $('styP').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;
-  if(MSP[+b.dataset.sp][0]==='Anime'&&!isPro())return proOpen('The Anime map style');
+  if(needPro(false,'Map styles'))return;
   MS=JSON.parse(JSON.stringify(MSP[+b.dataset.sp][1]));applyStyle();styleSave();drawStyle()});
 $('styR').onclick=()=>{MS={c:{},w:{},ls:''};applyStyle();styleSave();drawStyle()};
+$('sty').querySelector('summary').addEventListener('click',e=>{if(needPro(false,'Map styles'))e.preventDefault()});
 $('sty').addEventListener('toggle',()=>{if($('sty').open)drawStyle()});
 applyStyle();
 
@@ -1740,7 +1753,7 @@ async function ppShow(i,dir){if(PP.busy)return;i=Math.max(0,Math.min(ppPages()-1
   $('ppDots').innerHTML=PP.mode==='t'?'':Array.from({length:ppPages()},(_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');$('ppDots').hidden=PP.mode==='t';$('ppJump').hidden=PP.mode!=='t';setTimeout(()=>{PP.busy=false},dir&&!same?640:0)}
 function ppModeSet(m){PP.mode=m;$('ppTaste').hidden=m!=='f';document.querySelectorAll('#ppMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
   const data=m==='t'?ppTData():null;$('ppJump').innerHTML='<option value="0">Cover</option>'+(m==='t'?ppDs().map((d,k)=>{const ts=ppTs(d.n),g=ts.filter(t=>data[t.id]).length;return'<option value="'+(k+1)+'">'+esc(d.n)+' ('+g+'/'+ts.length+')</option>'}).join(''):'')}
-function ppOpen(i,m){if(!D.length){toast('The map is still loading');return}if($('pp').hidden)navOpen('pp',()=>ppClose(true));$('pp').hidden=false;document.body.classList.add('ppopen');ppModeSet(m||PP.mode);PP.i=-1;ppShow(i??0,0)}
+function ppOpen(i,m){if(needPro(false,'The passport'))return;if(!D.length){toast('The map is still loading');return}if($('pp').hidden)navOpen('pp',()=>ppClose(true));$('pp').hidden=false;document.body.classList.add('ppopen');ppModeSet(m||PP.mode);PP.i=-1;ppShow(i??0,0)}
 $('ppTaste').onclick=()=>{ppClose();tab('foodV')};
 $('ppMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||b.dataset.m===PP.mode)return;ppModeSet(b.dataset.m);PP.i=-1;ppShow(0,0)});
 $('ppJump').addEventListener('change',e=>{const k=+e.target.value;ppShow(k,k>PP.i?1:-1)});
@@ -1906,12 +1919,12 @@ const KXG=[   // [id, name, blurb, collections it counts]
 function gdOpen(){const f=$('gdF');if(!f.getAttribute('src'))f.src='docs/index.html?embed=1';if($('gd').hidden)navOpen('gd',()=>gdClose(true));$('gd').hidden=false}
 function gdClose(fp){if(!$('gd').hidden)navClose('gd',fp===true);$('gd').hidden=true}
 $('gdX').onclick=()=>gdClose();$('bkDriveOpen').addEventListener('click',e=>{if(!navigator.onLine){e.preventDefault();toast('You are offline. Google Drive needs internet.')}});$('gdOpenS').onclick=gdOpen;
-function kxOpen(t){if(!D.length){toast('The map is still loading');return}if($('kx').hidden)navOpen('kx',()=>kxClose(true));$('kx').hidden=false;kxTab(t||'ty')}
+function kxOpen(t){if(!D.length){toast('The map is still loading');return}t=t||'he';if(needPro(toolFree(t),KXT[t]))return;if($('kx').hidden)navOpen('kx',()=>kxClose(true));$('kx').hidden=false;kxTab(t)}
 const kxTop=()=>{try{const t=kxType().top;return t?esc(t.g[1]):'Not yet typed'}catch(e){return'Explorer type'}};
 function kxClose(fp){if(!$('kx').hidden)navClose('kx',fp===true);$('kx').hidden=true;kxCmpStop();khStop();trWatchStop();trChip();try{speechSynthesis.cancel()}catch(e){}}
 const KXGR={plan:['tp','wl','pk','pm'],trail:['he','tr','of','co','hi'],disc:['ty','ma','di']};
 function kxGroup(t){const g=Object.keys(KXGR).find(k=>KXGR[k].includes(t))||'plan';(KXS.lg??={})[g]=t;$('kxG').querySelectorAll('button').forEach(b=>{const on=b.dataset.g===g;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});$('kxTabs').querySelectorAll('button').forEach(b=>{b.hidden=b.dataset.g!==g;b.setAttribute('aria-selected',b.dataset.k===t)})}
-function kxTab(t){kxGroup(t);if(t!=='co'&&t!=='hi')kxCmpStop();if(t!=='he')khStop();if(t!=='tr')trWatchStop();KXS.tab=t;$('kxT').textContent=KXT[t];$('kxTabs').querySelectorAll('button').forEach(b=>{const on=b.dataset.k===t;b.classList.toggle('on',on);if(on)try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});$('kxB').scrollTop=0;
+function kxTab(t){if(needPro(toolFree(t),KXT[t]))return;kxGroup(t);if(t!=='co'&&t!=='hi')kxCmpStop();if(t!=='he')khStop();if(t!=='tr')trWatchStop();KXS.tab=t;$('kxT').textContent=KXT[t];$('kxTabs').querySelectorAll('button').forEach(b=>{const on=b.dataset.k===t;b.classList.toggle('on',on);if(on)try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});$('kxB').scrollTop=0;
   try{({ty:kxDrawType,co:kxDrawCmp,hi:kxDrawHills,ma:kxDrawMatch,di:kxDrawDial,he:kxDrawHere,tr:kxDrawTrail,pk:kxDrawPack,tp:kxDrawPlan,of:kxDrawOff,pm:kxDrawPm,wl:kxDrawWallet})[t]()}catch(e){$('kxB').innerHTML='<div class="kxc"><b>Something went wrong</b><p>Close this and try again.</p></div>'}}
 $('kxX').onclick=kxClose;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('kx').hidden)kxClose()});$('kxTabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)kxTab(b.dataset.k)});
@@ -3388,7 +3401,8 @@ $('rxBar').addEventListener('click',e=>{const c=e.target.closest('[data-rxn],[da
   if(c.dataset.rxx==='close'){setFilter('');return}
   RXMIN=!RXMIN;drawRx();rxFit()});
 
-function setFilter(k,quiet){   // quiet: restoring the saved choice on start-up, so no zooming and no tip
+function setFilter(k,quiet){
+  if(k&&!quiet&&needPro(FREE_VIEWS.includes(k),'This map view'))return;   // quiet: restoring the saved choice on start-up, so no zooming and no tip
   FILTER=k;for(const [f] of FL)if(f)svg.classList.toggle('f-'+f,f===k);svg.classList.toggle('f-on',!!k);
   try{localStorage.setItem('explored-ka-filter',k)}catch(e){}
   drawFilt();applyLY();if(k==='HM')paint();if(k==='FG'){fogTexInit();drawFog()}drawShade();drawEra();drawTn();drawRx();if(!quiet&&(k==='PD'||k==='PT'))toast('Darker means more of its places are visited. Grey: none listed.');
@@ -3401,7 +3415,7 @@ function setFilter(k,quiet){   // quiet: restoring the saved choice on start-up,
   labels();
   const msg={FG:'Dark fog covers everything you have not explored. Each place you visit lifts it.',PL:'Tap a pin for details · a white dot means you have been there',HM:'Darker taluks are more explored',H:'Tap a hobli to see its details',FO:'Tap a forest or park for details',V:'Zoom in to see village boundaries · switch on “Village names” to label them',W:'Wards of Bengaluru and 273 towns · zoom into a town',ER:'Pick a period at the bottom. Shaded areas are approximate.',TR:'Terrain: pick Elevation, Contours or Slope at the bottom',MT:'Western Ghats and Eastern Ghats (approximate) with main peaks',RV:'Major rivers and streams'}[k];if(msg)toast(msg);
 }
-$('lyr').addEventListener('click',e=>{if(!e.target.closest('#filt,#filt2'))return;const b=e.target.closest('[data-f]');if(b)setFilter(b.dataset.f===FILTER?'':b.dataset.f)});
+$('lyr').addEventListener('click',e=>{if(!e.target.closest('#filt,#filt2'))return;const b=e.target.closest('[data-f]');if(!b||needPro(FREE_VIEWS.includes(b.dataset.f),'This map view'))return;setFilter(b.dataset.f===FILTER?'':b.dataset.f)});
 // focus on a district / taluk
 function drawFocus(){
   const dn=$('fD').value;
@@ -3835,20 +3849,20 @@ $('tripList').addEventListener('click',e=>{const b=e.target.closest('[data-trip]
   if(b.dataset.trip==='show'){tab('mapV');fitB(tripBounds(t.p),1.3);if(!ST.trips)toast('Trip lines are hidden. Turn them on in Settings.')}
   if(b.dataset.trip==='play')tripReplay(i);
   if(b.dataset.trip==='del'){TRK.splice(i,1);saveTrk();drawTracks();tripsDraw()}});
-function thDraw(){const cur=KT.id();$('thGrid').innerHTML=KT.T.map(t=>`<button role="radio" aria-checked="${t.id===cur}" data-th="${t.id}" class="${t.id===cur?'on':''}${thLocked(t.id)?' lk':''}"><i class="thp" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${kiSvg(t.id,kiCol(t,kiDark()))}</i><b>${t.n}${t.id==='anime'&&!isPro()?' · Pro':''}</b><small>${thLocked(t.id)?'Reach level '+thLvl(t.id)+' ('+LVL[thLvl(t.id)-1][1]+')':t.d}</small></button>`).join('')}
+function thDraw(){const cur=KT.id();$('thGrid').innerHTML=KT.T.map(t=>`<button role="radio" aria-checked="${t.id===cur}" data-th="${t.id}" class="${t.id===cur?'on':''}${thLocked(t.id)?' lk':''}"><i class="thp" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${kiSvg(t.id,kiCol(t,kiDark()))}</i><b>${t.n}${thFree(t.id)?'':' · Pro'}</b><small>${thLocked(t.id)?'Reach level '+thLvl(t.id)+' ('+LVL[thLvl(t.id)-1][1]+')':t.d}</small></button>`).join('')}
 // the Anime theme brings the Anime map style with it when the map is still on Default, and takes it away again when you leave, if you have not changed it
 function animePair(prev,now){const an=JSON.parse(JSON.stringify(MSP.find(p=>p[0]==='Anime')[1]));
   if(now==='anime'&&msNorm(MS)===msNorm(MSP[0][1])){MS=an;applyStyle();styleSave();try{drawStyle()}catch(e){}return' and map style'}
   if(prev==='anime'&&now!=='anime'&&msNorm(MS)===msNorm(an)){MS={c:{},w:{},ls:''};applyStyle();styleSave();try{drawStyle()}catch(e){}}
   return''}
-$('thGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;if(b.dataset.th==='anime'&&!isPro())return proOpen('The Anime theme');if(thLocked(b.dataset.th)){toast('Reach level '+thLvl(b.dataset.th)+' ('+LVL[thLvl(b.dataset.th)-1][1]+') to unlock the '+thName(b.dataset.th)+' theme');return}const pv=KT.id();KT.set(b.dataset.th);const note=animePair(pv,KT.id());thDraw();try{homeDraw()}catch(e){}toast(KT.cur().n+' theme'+(note?' on, with the anime map style':''))});
+$('thGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;if(needPro(thFree(b.dataset.th),'The '+thName(b.dataset.th)+' theme'))return;if(thLocked(b.dataset.th)){toast('Reach level '+thLvl(b.dataset.th)+' ('+LVL[thLvl(b.dataset.th)-1][1]+') to unlock the '+thName(b.dataset.th)+' theme');return}const pv=KT.id();KT.set(b.dataset.th);const note=animePair(pv,KT.id());thDraw();try{homeDraw()}catch(e){}toast(KT.cur().n+' theme'+(note?' on, with the anime map style':''))});
 function stDraw(){try{pfRow();lgDraw()}catch(e){}thDraw();stModeDraw();stLayDraw();instDraw();stStartDraw();
   $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stSun').checked=ST.sun;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkAuto').checked=ST.bkAuto;$('stBkN').value=String(ST.bkEvery);bkPersist(false);
   for(const[id,key]of[['stFog','fog'],['stFogR','fogR'],['stPin','pin']])document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-ST[key])<.01));
   svg.style.setProperty('--fogo',ST.fog);bkStat();tripsDraw();
 }
 $('setBack').onclick=()=>tab(PREVTAB);
-proLoad();
+PRW=proLoad();
 $('setBtn').onclick=()=>{if($('setV').classList.contains('on')){tab(PREVTAB);return}tab('setV');stDraw()};
 $('stProof').onchange=e=>{ST.proof=PROOF=e.target.checked;stSave();toast(PROOF?'A photo is now needed to mark a place visited':'Marking a place visited is one tap again')};
 $('stSun').onchange=e=>{ST.sun=e.target.checked;stSave();sunApply();toast(ST.sun?'The map now follows the time of day':'The map keeps one look all day')};
@@ -4278,6 +4292,7 @@ function drawNear(){
 let XT='for';try{const x=localStorage.getItem('explored-ka-xtab');if(['for','near','col','wish','game'].includes(x))XT=x}catch(e){}
 const XBOX={for:'xFor',near:'xNear',col:'xCol',wish:'xWish',game:'xGame'};
 function exShow(x){
+  if(x==='game'&&needPro(false,'The map puzzle and games'))return;
   if(x){XT=x;try{localStorage.setItem('explored-ka-xtab',x)}catch(e){}if(x==='game'){const el=$('xGame');el.classList.add('intro');setTimeout(()=>el.classList.remove('intro'),1000)}}
   if(XT!=='col')selReset();
   $('exTab').querySelectorAll('[data-x]').forEach(b=>b.classList.toggle('on',b.dataset.x===XT));
@@ -4360,7 +4375,7 @@ load();
 const TUK='explored-ka-tutorials';let TUD=[];try{TUD=JSON.parse(localStorage.getItem(TUK))||[]}catch(e){}
 const tuSave=()=>{try{localStorage.setItem(TUK,JSON.stringify(TUD))}catch(e){svFail()}lvSoon();try{tuDot()}catch(e){}};
 // the red dot at a tutorial's entry points is for the four starter tutorials only; inside the list, only the next one to try is marked
-const TUCORE=['welcome','around','map','mark'];const tuLeft=()=>TUCORE.filter(id=>!TUD.includes(id)).length;const tuNext=()=>(typeof TU!=='undefined'?TU:[]).find(t=>!TUD.includes(t.id));
+const TUCORE=['welcome','around','map','mark'];const tuLeft=()=>TUCORE.filter(id=>!TUD.includes(id)).length;const tuNext=()=>(typeof TU!=='undefined'?TU:[]).find(t=>!TUD.includes(t.id)&&(isPro()||!PRO_TUTS.includes(t.id)));
 function tuDot(){const b=$('tuOpenS');if(b)b.innerHTML='Tutorials: learn each feature step by step'+(tuLeft()?'<i class="rdt" aria-label="Tutorials not finished"></i>':'')}
 let TUR=null,TUIGN=0;const tuWait=ms=>new Promise(r=>setTimeout(r,ms));
 function tuReset(keep){TUIGN=Date.now();try{if(keep!=='kx'&&!$('kx').hidden)kxClose()}catch(e){}try{if(!$('pp').hidden)ppClose()}catch(e){}try{if(!$('gm').hidden)gmClose()}catch(e){}try{if(!$('gd').hidden)gdClose()}catch(e){}try{if(!$('rw').hidden)rewClose()}catch(e){}try{if(!$('pf').hidden)pfClose()}catch(e){}try{if(!$('gs').hidden)gsClose()}catch(e){}try{if(M3&&M3.on)m3Close()}catch(e){}try{if(!$('skyM').hidden)skyMenu(false)}catch(e){}try{if($('ov').classList.contains('open'))closeS()}catch(e){}$('lyr').classList.remove('open')}
@@ -4533,7 +4548,7 @@ const TU=[
 const TUHELP={tp:'plan',wl:'wallet',pk:'pack',pm:'print',he:'here',tr:'trail',of:'offline',co:'compass',hi:'compass',ty:'type',ma:'type',di:'speak'};
 function tuList(){const gs=[],nx=tuNext();TU.forEach(t=>{let g=gs.find(x=>x[0]===t.g);if(!g)gs.push(g=[t.g,[]]);g[1].push(t)});
   openS(`<h3>Tutorials</h3><p class="muted">Short guided walkthroughs that point at the real buttons. They work with no internet. ${TUD.length} of ${TU.length} done.</p>`+gs.map(([g,ts])=>`<h4 class="tuh4">${esc(g)}</h4>`+ts.map(t=>`<button class="tur" data-tu="${t.id}"><span class="tuk2" aria-hidden="true">${ill(t.id,40)}${TUD.includes(t.id)?'<i class="tudn">✓</i>':''}</span><span><b>${esc(t.t)}${nx&&nx.id===t.id?'<i class="rdt" aria-hidden="true"></i>':''}</b><small>${esc(t.d)} · ${t.s.length} steps${nx&&nx.id===t.id?' · Up next':''}</small></span></button>`).join('')).join(''))}
-function tuStart(id){const t=TU.find(x=>x.id===id);if(!t)return;try{if($('ov').classList.contains('open'))closeS()}catch(e){}TUR={t,i:0};$('tu').hidden=false;tuShow()}
+function tuStart(id){const t=TU.find(x=>x.id===id);if(!t)return;if(PRO_TUTS.includes(id)&&needPro(id==='wallet'&&toolFree('wl'),t.t))return;try{if($('ov').classList.contains('open'))closeS()}catch(e){}TUR={t,i:0};$('tu').hidden=false;tuShow()}
 async function tuShow(){const R=TUR;if(!R)return;const{t,i}=R,s=t.s[i],n=t.s.length,ring=$('tuRing'),card=$('tuCard');
   if(s[0]){TUIGN=Date.now();try{await s[0]()}catch(e){}TUIGN=Date.now()}
   let el=null;if(s[1]){for(let k=0;k<18&&TUR===R;k++){for(const sel of s[1].split(/,\s*(?=[#.\[a-z])/)){let c=document.querySelector(sel);if(c){let dd=c.closest('details:not([open])');while(dd){dd.open=true;dd=dd.parentElement&&dd.parentElement.closest('details:not([open])')}}if(c&&c.type==='file')c=c.parentElement;if(c&&(c.offsetParent!==null||getComputedStyle(c).position==='fixed')&&c.getBoundingClientRect().width>0){el=c;break}}if(el)break;await tuWait(100)}}
@@ -4646,7 +4661,7 @@ function rewList(){const o=[];
   Object.entries(RW_FOG).forEach(([id,[c,n,d,lv]])=>o.push({k:'fog',id,n:n+' fog',d,lv,sw:[c,c]}));
   return o.sort((a,b)=>a.lv-b.lv)}
 var rewAtTxt=lv=>{const n=rewList().filter(r=>r.lv===lv).map(r=>r.n);return n.length?n.slice(0,3).join(', ')+(n.length>3?' and more':''):'a new rank'};
-function rewCur(k){const id=RSEL[k],r=rewList().find(x=>x.k===k&&x.id===id),def={stamp:'theme',frame:'none',fog:'night',design:'classic',ring:'none',title:'auto',party:'rainbow',sky:'tint'}[k];if(!r)return def;return ptsCalc().lv>=r.lv?id:def}
+function rewCur(k){const id=RSEL[k],r=rewList().find(x=>x.k===k&&x.id===id),def={stamp:'theme',frame:'none',fog:'night',design:'classic',ring:'none',title:'auto',party:'rainbow',sky:'tint'}[k];if(!r)return def;return ptsCalc().lv>=r.lv&&(r.lv<=FREE_LV||isPro())?id:def}
 function rewSave(){try{localStorage.setItem(RWK,JSON.stringify(RSEL))}catch(e){svFail()}}
 function rewFog(){document.documentElement.dataset.fog=rewCur('fog')}
 function rewFrame(x,W,H,TH){const id=rewCur('frame');if(id==='none')return;
@@ -4697,7 +4712,7 @@ function rewDraw(tab,anim){const open=anim!==false;RTAB=tab||RTAB;const P=ptsCal
     if(RWPOPL){RWPOPL.forEach((k,i)=>{const t=document.querySelector('#rwB [data-rw="'+k+'"]');if(t){t.style.animationDelay=(i*70)+'ms';t.classList.add('pop');setTimeout(()=>{t.classList.remove('pop');t.style.animationDelay=''},1400+i*70)}});RWPOPL=null}
     if(RWPOP){const t=document.querySelector('#rwB [data-rw="'+RWPOP+'"]');if(t){t.classList.add('pop');setTimeout(()=>t.classList.remove('pop'),900)}RWPOP=''}
     if(open&&RTAB==='road'&&!unc.length){const n=$('rwB').querySelector('.rwl.now');if(n)setTimeout(()=>{try{n.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},700)}}))}
-function rewUse(k,id){const r=rewList().find(x=>x.k===k&&x.id===id);if(!r)return;const t=document.querySelector('#rwB [data-rw="'+k+':'+id+'"]');
+function rewUse(k,id){const r=rewList().find(x=>x.k===k&&x.id===id);if(!r)return;if(needPro(k==='theme'?thFree(id):r.lv<=FREE_LV,r.n))return;const t=document.querySelector('#rwB [data-rw="'+k+':'+id+'"]');
   if(!(ptsCalc().lv>=r.lv||(k==='theme'&&id===KT.id()))){if(t){t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}toast('Reach level '+r.lv+' ('+LVL[r.lv-1][1]+') to unlock '+r.n);return}
   if(k==='theme'){const pv=KT.id();KT.set(id);animePair(pv,id);try{thDraw();homeDraw()}catch(e){}}else{RSEL[k]=id;rewSave();if(k==='fog')rewFog();if(k==='sky')try{sunApply()}catch(e){}}
   try{pfRow()}catch(e){}
@@ -4730,7 +4745,7 @@ function pfAv(size){const c=PFC[PF.c]||PFC[0],ini=String(PF.n||'').trim().charAt
   return'<span class="pfav" data-r="'+ring+'" style="width:'+size+'px;height:'+size+'px;padding:'+rw+'px"><span class="pfi" style="font-size:'+Math.round(size*.4)+'px;background:linear-gradient(135deg,'+c[0]+','+c[1]+')">'+(PF.ph?'<img alt="" src="'+esc(PF.ph)+'">':ini?esc(ini):'<svg viewBox="0 0 24 24" width="'+g+'" height="'+g+'" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-4 4.1-5.5 7.5-5.5s6.3 1.5 7.5 5.5"/></svg>')+'</span></span>'}
 function pfTitle(){let id='auto';try{id=rewCur('title')}catch(e){}if(id==='auto')return ptsCalc().rank;const r=rewList().find(x=>x.k==='title'&&x.id===id);return r?r.n:ptsCalc().rank}
 function pfSince(){let t=PF.t||Date.now();for(const k in V){const x=V[k]&&V[k].t;if(x&&x<t)t=x}return new Date(t).toLocaleDateString(undefined,{month:'long',year:'numeric'})}
-function pfHeadHTML(){const P=ptsCalc();return pfAv(88)+'<div class="pfm"><h2>'+esc(PF.n||'Explorer')+'</h2><b>Level '+P.lv+' · '+esc(pfTitle())+'</b><small>'+(PF.h?'From '+esc(PF.h)+' · ':'')+'Exploring since '+esc(pfSince())+'</small></div>'}
+function pfHeadHTML(){const P=ptsCalc();return pfAv(88)+'<div class="pfm"><h2>'+esc(PF.n||'Explorer')+proBadge()+'</h2><b>Level '+P.lv+' · '+esc(pfTitle())+'</b><small>'+(PF.h?'From '+esc(PF.h)+' · ':'')+'Exploring since '+esc(pfSince())+'</small></div>'}
 function pfDraw(){const P=ptsCalc(true),s=stats(),B=badges(),bo=B.filter(b=>b.ok).length;let fd={ate:0};try{fd=fdStats()}catch(e){}
   const st=[[P.total.toLocaleString(),'points'],[s.vv.length.toLocaleString(),'villages'],[String(s.tt.size),'taluks'],[s.dists.size+'/31','districts'],[bo+'/'+B.length,'badges'],[String(fd.ate),'dishes']];
   setTimeout(lgDraw,0);
@@ -4747,7 +4762,8 @@ function pfDraw(){const P=ptsCalc(true),s=stats(),B=badges(),bo=B.filter(b=>b.ok
   '<div class="tools"><button class="btn vi" data-p="share">Share my map</button><button class="btn ghost" data-p="rewards">Rewards</button><button class="btn ghost" data-p="passport">Passport</button><button class="btn ghost" data-p="poster">My poster</button><button class="btn ghost" data-p="book">Travel book</button></div>'}
 $('proOpenS').onclick=()=>proOpen();
 proRow();
-function pfRow(){const a=$('hdAv');if(a)a.innerHTML=pfAv(34);const b=$('pfOpenS');if(b)b.innerHTML=pfAv(44)+'<span><b>'+esc(PF.n||'Your profile')+'</b><small>Name, picture and your numbers</small></span><i aria-hidden="true">›</i>'}
+function proBadge(){return PRL?'<em class="probadge" title="Pro member">★ PRO</em>':''}
+function pfRow(){const a=$('hdAv');if(a)a.innerHTML=pfAv(34);const b=$('pfOpenS');if(b)b.innerHTML=pfAv(44)+'<span><b>'+esc(PF.n||'Your profile')+proBadge()+'</b><small>Name, picture and your numbers</small></span><i aria-hidden="true">›</i>'}
 function pfOpen(){if($('pf').hidden)navOpen('pf',()=>pfClose(true));$('pf').hidden=false;pfDraw();$('pfB').scrollTop=0}
 function pfClose(fp){if(!$('pf').hidden)navClose('pf',fp===true);$('pf').hidden=true;try{pfRow();if($('homeV').classList.contains('on'))homeDraw()}catch(e){}}
 $('pfX').onclick=()=>pfClose();
@@ -5067,7 +5083,7 @@ async function m3Init(){
   try{M3.riv=await getJSON('rivers.json');M3.rivL=m3RiverLabels(E,M3.riv)}catch(e){M3.riv=[]}
   M3.peaks=m3Peaks(E)}
 function m3Textures(){const gl=M3.gl,p=m3Paint();gl.activeTexture(gl.TEXTURE0);if(M3.tex.ov)gl.deleteTexture(M3.tex.ov);M3.tex.ov=m3Tex(gl,p.ov);gl.activeTexture(gl.TEXTURE1);if(M3.tex.mk)gl.deleteTexture(M3.tex.mk);M3.tex.mk=m3Tex(gl,p.mk)}
-async function m3Open(f){if(M3.busy)return;f=f&&f.lon!=null?f:null;if(!D.length){toast('The map is still loading');return}M3.busy=true;
+async function m3Open(f){if(M3.busy||needPro(false,'The 3D map'))return;f=f&&f.lon!=null?f:null;if(!D.length){toast('The map is still loading');return}M3.busy=true;
   try{$('m3').hidden=false;if(!M3.on)navOpen('m3',()=>m3Close(true));M3.on=true;M3.ftN=0;M3.ftS=0;M3.ftT=0;if(!M3.gl){$('m3Ld').hidden=false;await new Promise(r=>setTimeout(r,50));await m3Init()}
     $('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.ex===M3.ex));M3.exA=Math.max(.4,M3.ex*.08);M3.pin=null;$('m3P').hidden=true;M3.cx=M3.cz=0;M3.yaw=0;M3.pitch=.6;M3.dist=1130;
     if(f){M3.cx=(f.lon-M3_CL)*M3_KX;M3.cz=-(f.lat-M3_CT)*M3_KY;M3.dist=330;M3.pitch=.5;const el=f.el||Math.round(m3H(M3.E,f.lon,f.lat));M3.pin={x:M3.cx,z:M3.cz,y:el};$('m3P').textContent=f.n+' · '+el.toLocaleString()+' m';$('m3P').hidden=false}
@@ -5154,7 +5170,7 @@ const GS_TOOLS=[
  ['Dialect atlas','Kannada dialects','speak dialect kannada language words',()=>kxOpen('di')],
  ['Passport','Your district stamps','passport stamps districts',()=>ppOpen(0)],
  ['SOS and check-in','Emergency call, SOS text and a “reached safely” text','sos emergency help 112 sms check in safe reached contacts rescue',()=>sosOpen()],
- ...(proOn()?[['Explored Karnataka Pro','Unlock the travel book, posters, printed maps and the Anime look','pro upgrade buy unlock code licence premium paid free',()=>proOpen()]]:[]),
+ ...(proOn()?[['Explored Karnataka Pro','Unlock the trip planner, 3D map, travel book and everything else','pro upgrade buy unlock code licence premium paid free',()=>proOpen()]]:[]),
  ['Travel book','A printable book of your trips: map, districts, photos and notes','travel book diary journal photo album year pdf print memories',()=>tbOpen()],
  ['My Karnataka poster','A printable poster of where you have been, with your photos','poster print photo keepsake my karnataka wall',()=>psOpen()],
  ['Badges','Badges you can earn','badges achievements medals',()=>tab('badgeV')],
