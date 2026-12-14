@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=123,APPD='2026-12-10';   // set by tools/stamp.js
+const APPV=124,APPD='2026-12-12';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1078,7 +1078,7 @@ $('gjCopy').onclick=async()=>{const ids=Object.keys(V);if(!ids.length){toast('No
 // Clear all data wipes everything that earns points or that you made, and optionally your wallet, profile and settings. The page then restarts so nothing old
 // stays in memory, and Undo (kept for this tab only) puts every saved value back. Photos are only thrown away once Undo is dismissed or the tab is closed.
 const CLR_PROG=[KEY,'explored-ka-tracks','explored-ka-wish','explored-ka-custom','explored-ka-food','explored-ka-trails','explored-ka-crumbs','explored-ka-crumbs-meta','explored-ka-game','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew','explored-ka-rwclaim','explored-ka-rwseen','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-gsrecent','explored-ka-gs-hide','explored-ka-pinthemes','explored-ka-lastfix','explored-ka-manual','ka-theme'];
-const CLR_MORE=['explored-ka-wallet','explored-ka-profile','explored-ka-settings','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-start','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-3dq','explored-ka-3dex','explored-ka-card','explored-ka-era','explored-ka-explore','explored-ka-filter','explored-ka-layers','explored-ka-near','explored-ka-river','explored-ka-terrain','explored-ka-xtab','explored-ka-notif','explored-ka-view'];
+const CLR_MORE=['explored-ka-poster','explored-ka-wallet','explored-ka-profile','explored-ka-settings','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-start','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-3dq','explored-ka-3dex','explored-ka-card','explored-ka-era','explored-ka-explore','explored-ka-filter','explored-ka-layers','explored-ka-near','explored-ka-river','explored-ka-terrain','explored-ka-xtab','explored-ka-notif','explored-ka-view'];
 async function wlSweep(){if(clrHold())return;let has=true;try{has=localStorage.getItem(WLK)!==null}catch(e){}if(has)return;try{await WLDB.tx('readwrite',s=>s.clear())}catch(e){}}   // wallet photos when the wallet is gone
 $('clrAll').onclick=()=>{
   const have=k=>{try{return localStorage.getItem(k)!==null}catch(e){return false}};
@@ -1115,6 +1115,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [124,['New: a “My Karnataka” poster with your visited areas and your own photos, in Modern, Treasure map or Anime looks. Find it in Print, your profile or search.','Printing keeps the header colours and shading.','Printed route maps are tidier: names no longer overlap or run off the edge, big towns come first, and the Anime tourist scenery is spread out.']],
  [123,['New Anime theme, free for everyone: sakura pink and ink violet with an illustrated scene.','The printable route map has two new looks: Treasure map (old parchment, sepia ink, a dotted trail and a red X on the last stop) and Anime tourist (an illustrated map with pastel districts, trees, mountains and balloon pins).',' New Anime map style: ink outlines, a cel shadow under the land, a screentone sky and a few drifting blossom petals. Picking the Anime theme turns it on, or choose it under Layers, Map style.']],
  [122,['Settings now shows the version, with What\'s new and Check for updates.','Clear all data now really starts again from zero: points, rewards, level, puzzles and tutorials reset too. It has an Undo, and you can also clear your wallet, profile and settings.','A backup now holds every setting and choice you have made.']],
  [120,['Four new tutorials: search, 3D terrain, sun and weather, and claiming rewards.','3D terrain has a Key, a Reset button, tap a river to read its name, and it remembers how steep you like it.','Dialects: each region says whether a speaker has checked it, with a button to send the phrases to one.','All the pictures in the user guide were retaken.']],
@@ -1845,7 +1846,7 @@ fdLoad().then(()=>{try{if(D.length)paint()}catch(e){}}).catch(()=>{});
 
 // ---------- explorer tools: type card, live compass, map match and dialect atlas ----------
 const KXS={tab:'ty',inc:null,rg:'south'};
-const KXT={ty:'Explorer type',co:'Live compass',hi:'Hills',ma:'Map match',di:'Dialect atlas',he:'Where am I',tr:'Trail kit',pk:'Packing list',tp:'Trip planner',of:'Offline check',pm:'Printable route map',wl:'Trip wallet'};
+const KXT={ty:'Explorer type',co:'Live compass',hi:'Hills',ma:'Map match',di:'Dialect atlas',he:'Where am I',tr:'Trail kit',pk:'Packing list',tp:'Trip planner',of:'Offline check',pm:'Print',wl:'Trip wallet'};
 const KXG=[   // [id, name, blurb, collections it counts]
   ['coast','Coast Hugger','Salt air, sand and sunsets. You follow the Arabian Sea.',['coast','islands']],
   ['ghat','Ghat Wanderer','Mist, waterfalls and winding hill roads are your idea of a good day.',['falls','hills','peaks','caves','adventure']],
@@ -2504,9 +2505,8 @@ function pmBuild(plan){
   if(BASE&&BASE.lk)g.push(`<g fill="${K.lake}" stroke="${K.lakeS}" stroke-width=".6">${BASE.lk.filter(l=>l.r&&inV(l.r.flat?l.r.flat():l.r)).map(l=>`<path d="${l.r.map(r=>lineD(r,1)).join('')}"/>`).join('')}</g>`);
   g.push(`<g fill="none" stroke="${K.dist}" stroke-width="${an?2.2:.9}"${tr?' stroke-dasharray="3 3"':''}${an?' stroke-linejoin="round"':''}>${D.map(d=>d.r.filter(r=>r.length>2&&inV(r)).map(r=>`<path d="${lineD(r,1)}"/>`).join('')).join('')}</g>`);
   if(an)g.push(`<path d="${STATE.map(r=>lineD(r,1)).join('')}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-opacity=".75"/><path d="${STATE.map(r=>lineD(r,1)).join('')}" fill="none" stroke="${K.frame}" stroke-width="2.8" stroke-linejoin="round"/>`);
-  // district names, faint
-  const dl=[];D.forEach(d=>{let best=null;for(const r of d.r)if(!best||r.length>best.length)best=r;if(!best)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of best){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}const[x,y]=X([(x0+x1)/2,(y0+y1)/2]);if(inF(x,y,50))dl.push(`<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="middle">${esc(d.n.toUpperCase())}</text>`)});
-  g.push(`<g font-size="12" fill="${K.distT}" letter-spacing="1.6" font-weight="700"${tr?' font-style="italic"':''}>${dl.join('')}</g>`);
+  // district names go under the rivers and roads, but are placed after the stops so pins do not cover them
+  const dAt=g.push('')-1;
   // rivers, rail, highways
   const rk=sc<1.2?150:sc<3?60:20;
   g.push(`<g fill="none" stroke="${K.river}" stroke-linecap="round" stroke-linejoin="round">${RIV.filter(r=>r.km>=rk).map(r=>r.l.filter(inV).map(l=>`<path stroke-width="${r.km>=150?2.2:1.4}" d="${lineD(l)}"/>`).join('')).join('')}</g>`);
@@ -2518,41 +2518,64 @@ function pmBuild(plan){
   for(let lo=Math.ceil(vloL/st)*st;lo<=vloR;lo+=st){const x=X([lo,vlaT])[0];gr.push('M'+x.toFixed(1)+' '+my+'V'+(my+fh));gt.push(`<text x="${(x+3).toFixed(1)}" y="${my+fh-5}">${pmFmt(lo,2)}°E</text>`)}
   for(let la=Math.ceil(vlaB/st)*st;la<=vlaT;la+=st){const y=X([vloL,la])[1];gr.push('M'+mx+' '+y.toFixed(1)+'H'+(mx+fw));gt.push(`<text x="${mx+4}" y="${(y-3).toFixed(1)}">${pmFmt(la,2)}°N</text>`)}
   g.push(`<path d="${gr.join('')}" fill="none" stroke="${K.grat}" stroke-width=".7" stroke-dasharray="1 5"/><g font-size="11" fill="${K.gratT}">${gt.join('')}</g>`);
+  let nk=200;for(const k of[1,2,5,10,20,25,50,100,200])if(k*sc>=100&&k*sc<=250){nk=k;break}
+  if(tr)take(mx+fw-104,my+28,90,92);else if(an)take(mx+fw-86,my+16,68,86);else take(mx+fw-66,my+10,50,68);
+  take(mx+10,my+fh-66,nk*sc+60,60);
   // route and numbers
-  const route=[],mark=[],lab=[];let sx=0;
+  const route=[],mark=[],lab=[],dist=[];
   plan.days.forEach((d,di)=>{const col=DAYC[di%DAYC.length];d.legs.forEach(l=>{const p=X(l.from.ll),q=X(l.to.ll);
     route.push(tr?'':`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="${K.halo}" stroke-width="${an?10.5:8}" stroke-linecap="round"/>`,`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="${col}" stroke-width="${tr?4.4:an?5.5:4}" stroke-linecap="round" stroke-dasharray="${tr?(l.to.back?'1 10':'1 8'):an?(l.to.back?'0.1 12':'0.1 9'):(l.to.back?'9 6':'0')}"/>`);
     const len=Math.hypot(q[0]-p[0],q[1]-p[1]);if(len>46){const mxp=(p[0]+q[0])/2,myp=(p[1]+q[1])/2,ang=Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI;route.push(`<path transform="translate(${mxp.toFixed(1)} ${myp.toFixed(1)}) rotate(${ang.toFixed(1)})" d="M6 0L-5 -6V6Z" fill="${col}" stroke="${K.halo}" stroke-width="1.5" stroke-linejoin="round"/>`);
-      if(len>130){const nx=-(q[1]-p[1])/len,ny=(q[0]-p[0])/len,lx=mxp+nx*13,ly=myp+ny*13+4,s=Math.round(l.km)+' km';lab.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700"${tr?' font-style="italic"':''} fill="${col}" ${halo}>${s}</text>`)}}})});
+      if(len>130)dist.push({p,q,len,col,s:Math.round(l.km)+' km'})}})});
   // stop markers first, so they keep their labels
-  const pin=s=>{const last=s.num===plan.n,x=s.x.toFixed(1),y=s.y.toFixed(1);return`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="2" rx="9" ry="3.2" fill="#2b1d3f" fill-opacity=".28"/><path d="M0 0C-5-10-15-15-15-26A15 15 0 1 1 15-26C15-15 5-10 0 0Z" fill="${s.col}" stroke="${K.frame}" stroke-width="2.4" stroke-linejoin="round"/><circle cy="-26" r="10.5" fill="#fff" stroke="${K.frame}" stroke-width="1.6"/><text y="${s.num>9?-21.6:-21}" text-anchor="middle" font-size="${s.num>9?12:14}" font-weight="800" fill="${K.frame}">${s.num}</text>${last?'<g transform="translate(14 -46) rotate(14)">'+sparkle(0,0,13,'#ffd23f').replace('<path','<path stroke="#2b1d3f" stroke-width="1.8" stroke-linejoin="round"')+'</g>':''}</g>`};
+  const pin=s=>{const last=s.num===plan.n,x=s.x.toFixed(1),y=s.y.toFixed(1);return`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="2" rx="9" ry="3.2" fill="#2b1d3f" fill-opacity=".28"/><path d="M0 0C-5-10-15-15-15-26A15 15 0 1 1 15-26C15-15 5-10 0 0Z" fill="${s.col}" stroke="${K.frame}" stroke-width="2.4" stroke-linejoin="round"/><circle cy="-26" r="10.5" fill="#fff" stroke="${K.frame}" stroke-width="1.6"/><text y="${s.num>9?-21.6:-21}" text-anchor="middle" font-size="${s.num>9?12:14}" font-weight="800" fill="${K.frame}">${s.num}</text>${last?'<g transform="translate(11 -37) rotate(14)">'+sparkle(0,0,11,'#ffd23f').replace('<path','<path stroke="#2b1d3f" stroke-width="1.8" stroke-linejoin="round"')+'</g>':''}</g>`};
   const stopPts=[];let sn=0;const startNm=tpStartName()==='your location'?'Start':tpStartName();
   const s0=X(plan.days[0].legs[0].from.ll);stopPts.push({x:s0[0],y:s0[1],start:1,n:startNm});
   plan.days.forEach((d,di)=>d.legs.forEach(l=>{if(l.to.back)return;const q=X(l.to.ll);stopPts.push({x:q[0],y:q[1],n:l.to.n,num:++sn,col:DAYC[di%DAYC.length]})}));
-  stopPts.forEach(s=>an&&!s.start?take(s.x-17,s.y-46,34,60):take(s.x-15,s.y-15,30,30));
-  stopPts.forEach(s=>{const fs=15,w=tw(s.n,fs)+4,cands=an&&!s.start?[[s.x+21,s.y-14,'start'],[s.x-21-w,s.y-14,'start'],[s.x-w/2,s.y-50,'start'],[s.x-w/2,s.y+24,'start']]:[[s.x+19,s.y+5,'start'],[s.x-19-w,s.y+5,'start'],[s.x-w/2,s.y-21,'start'],[s.x-w/2,s.y+30,'start']];
-    let pos=cands.find(([x,y])=>free(x,y-fs,w,fs+4)&&x>mx+2&&x+w<mx+fw-2)||cands[0];take(pos[0],pos[1]-fs,w,fs+4);
+  stopPts.forEach(s=>an&&!s.start?take(s.x-17,s.y-44,s.num===plan.n?42:34,58):take(s.x-15,s.y-15,30,30));
+  stopPts.forEach(s=>{const fs=15,w=tw(s.n,fs)+4;let cands=an&&!s.start?[[s.x+21,s.y-14,'start'],[s.x-21-w,s.y-14,'start'],[s.x-w/2,s.y-50,'start'],[s.x-w/2,s.y+24,'start']]:[[s.x+19,s.y+5,'start'],[s.x-19-w,s.y+5,'start'],[s.x-w/2,s.y-21,'start'],[s.x-w/2,s.y+30,'start']];
+    const more=[[s.x+14,s.y-18,'start'],[s.x+14,s.y+28,'start'],[s.x-14-w,s.y-18,'start'],[s.x-14-w,s.y+28,'start'],[s.x-w/2,s.y+48,'start'],[s.x+19,s.y+40,'start'],[s.x-19-w,s.y+40,'start']];cands=cands.concat(an&&!s.start?more.map(([x,y,a])=>[x,y-10,a]):more);const fits=([x,y])=>x>mx+3&&x+w<mx+fw-3&&y-fs>my+2&&y<my+fh-3;let pos=cands.find(c=>fits(c)&&free(c[0],c[1]-fs,w,fs+4))||cands.find(fits)||cands[0];take(pos[0],pos[1]-fs,w,fs+4);
     lab.push(`<text x="${pos[0].toFixed(1)}" y="${pos[1].toFixed(1)}" font-size="${fs}" font-weight="700"${tr?' font-style="italic"':''} fill="${K.txt}" ${halo}>${esc(s.n)}</text>`);
     mark.push(s.start?`<path d="M${s.x.toFixed(1)} ${(s.y-14).toFixed(1)}L${(s.x+14).toFixed(1)} ${s.y.toFixed(1)}L${s.x.toFixed(1)} ${(s.y+14).toFixed(1)}L${(s.x-14).toFixed(1)} ${s.y.toFixed(1)}Z" fill="${K.pin}" stroke="${K.halo}" stroke-width="2.5"/><text x="${s.x.toFixed(1)}" y="${(s.y+5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="700" fill="${K.halo}">S</text>`
       :an?pin(s):(tr&&s.num===plan.n?`<g transform="translate(${s.x.toFixed(1)} ${s.y.toFixed(1)})"><path d="M-13 -13L13 13M13 -13L-13 13" stroke="${K.halo}" stroke-width="11" stroke-linecap="round"/><path d="M-13 -13L13 13M13 -13L-13 13" stroke="${K.red}" stroke-width="6.5" stroke-linecap="round"/></g>`:`<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="13" fill="${s.col}" stroke="${K.halo}" stroke-width="2.5"/><text x="${s.x.toFixed(1)}" y="${(s.y+5).toFixed(1)}" text-anchor="middle" font-size="${s.num>9?12:14}" font-weight="700" fill="${K.halo}">${s.num}</text>`))});
-  // towns
-  const tl=[];[...TWN].sort((p,q)=>q.rank-p.rank).forEach(t=>{if(t.rank<(sc>5?1:sc>1.2?2:3))return;const[x,y]=X(t.l);if(!inF(x,y,12))return;const fs=11,w=tw(t.n,fs);if(!free(x-4,y-fs,w+14,fs+6))return;take(x-4,y-fs,w+14,fs+6);tl.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="${K.txt2}" stroke="${K.halo}" stroke-width="1"/><text x="${(x+6).toFixed(1)}" y="${(y+4).toFixed(1)}" font-size="${fs}"${tr?' font-style="italic"':''} fill="${K.txt2}" ${halo}>${esc(t.n)}</text>`)});
+  // distances: slide along the line, on either side, until clear of names and pins
+  dist.forEach(d=>{const{p,q,len}=d,nx=-(q[1]-p[1])/len,ny=(q[0]-p[0])/len,w=tw(d.s,12)+4,off=9+Math.abs(nx)*w/2+Math.abs(ny)*3;
+    const at=(t,side)=>[p[0]+(q[0]-p[0])*t+nx*off*side,p[1]+(q[1]-p[1])*t+ny*off*side+4];
+    let pos=null;for(const t of[.5,.38,.62,.26,.74]){for(const side of[1,-1]){const[x,y]=at(t,side);if(inF(x,y,w/2+3)&&free(x-w/2,y-11,w,15)){pos=[x,y];break}}if(pos)break}
+    if(!pos)return;take(pos[0]-w/2,pos[1]-11,w,15);
+    lab.push(`<text x="${pos[0].toFixed(1)}" y="${pos[1].toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700"${tr?' font-style="italic"':''} fill="${d.col}" ${halo}>${d.s}</text>`)});
+  // towns: the big ones claim their place before district names, smaller ones fill what is left
+  const tl=[],TS=[...TWN].sort((p,q)=>q.rank-p.rank),town=t=>{if(t.rank<(sc>5?1:sc>1.2?2:3))return;const[x,y]=X(t.l);if(!inF(x,y,12))return;const fs=11,w=tw(t.n,fs)+3,left=x+6+w>mx+fw-4,bx=left?x-10-w:x-4;if(!free(bx,y-fs,w+14,fs+6))return;take(bx,y-fs,w+14,fs+6);tl.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="${K.txt2}" stroke="${K.halo}" stroke-width="1"/><text x="${(left?x-6:x+6).toFixed(1)}" y="${(y+4).toFixed(1)}"${left?' text-anchor="end"':''} font-size="${fs}"${tr?' font-style="italic"':''} fill="${K.txt2}" ${halo}>${esc(t.n)}</text>`)};
+  TS.filter(t=>t.rank>=3).forEach(town);
+  // district names: near the middle, nudged clear; left out where there is no room
+  const onWay=[];plan.days.forEach(d=>d.legs.forEach(l=>{const p=X(l.from.ll),q=X(l.to.ll),m=Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/7)||1;for(let i=0;i<=m;i++)onWay.push([p[0]+(q[0]-p[0])*i/m,p[1]+(q[1]-p[1])*i/m])}));
+  const crossed=(x,y,w,h)=>onWay.some(([px,py])=>px>x-3&&px<x+w+3&&py>y-3&&py<y+h+3);
+  const dl=[];D.forEach(dd=>{let best=null;for(const r of dd.r)if(!best||r.length>best.length)best=r;if(!best)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of best){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
+    const[x,y]=X([(x0+x1)/2,(y0+y1)/2]);if(!inF(x,y,12))return;const nm=dd.n.toUpperCase(),w=nm.length*10.2;
+    const spots=[[0,0],[0,-19],[0,19],[0,-36],[0,36],[-34,0],[34,0],[-34,22],[34,-22]].map(([ox,oy])=>[x+ox,y+oy]).filter(([a,b])=>a-w/2>=mx+4&&a+w/2<=mx+fw-4&&b-11>=my+4&&b<=my+fh-6&&free(a-w/2,b-11,w,15));
+    const hit=spots.find(([a,b])=>!crossed(a-w/2,b-11,w,15))||spots[0];if(!hit)return;const[cx2,cy2]=hit;
+      take(cx2-w/2,cy2-11,w,15);dl.push(`<text x="${cx2.toFixed(0)}" y="${cy2.toFixed(0)}" text-anchor="middle">${esc(nm)}</text>`)});
+  g[dAt]=`<g font-size="12" fill="${K.distT}" letter-spacing="1.6" font-weight="700"${tr?' font-style="italic"':''}>${dl.join('')}</g>`;
+  TS.filter(t=>t.rank<3).forEach(town);
   // highway numbers
   const hl=[];if(!tr&&!an&&BASE&&BASE.nh)BASE.nh.forEach(r=>{let best=null;for(const l of r.l){const vis=l.filter(p=>{const[x,y]=X(p);return inF(x,y,20)});if(vis.length&&(!best||vis.length>best.length))best=vis}if(!best)return;const[x,y]=X(best[Math.floor(best.length/2)]),w=tw(r.n,10)+8;if(!free(x-w/2,y-8,w,16))return;take(x-w/2,y-8,w,16);hl.push(`<rect x="${(x-w/2).toFixed(1)}" y="${(y-8).toFixed(1)}" width="${w.toFixed(1)}" height="16" rx="4" fill="#d98a1e" stroke="#fff" stroke-width="1.4"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${esc(r.n)}</text>`)});
   const dec=[];
   if(an){let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
     const inSt=(x,y)=>{const lo=LON0+(cx+(x-mx-fw/2)/sc)/KX,la=LAT0-(cy+(y-my-fh/2)/sc)/KY;let ins=false;for(const r of STATE){let o=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>la)!==(b[1]>la)&&lo<(b[0]-a[0])*(la-a[1])/(b[1]-a[1])+a[0])o=!o}if(o)ins=!ins}return{ins,lo}};
-    let nT=0,nM=0,nC=0,nB=0;const cap=sc>2.2?14:sc>1.2?26:34;
-    for(let gy=my+30;gy<my+fh-26;gy+=44)for(let gx=mx+26;gx<mx+fw-26;gx+=44){const x=gx+rnd()*30-8,y=gy+rnd()*30-8,rr=rnd();if(rr<.42)continue;const{ins,lo}=inSt(x,y);
-      if(ins){if(lo<75.7&&nM<10&&rr<.8&&free(x-18,y-26,36,32)){nM++;take(x-18,y-26,36,32);dec.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M-17 0L-3-22L5-10L9-17L19 0Z" fill="#9fc9a2" stroke="${K.frame}" stroke-width="1.6" stroke-linejoin="round"/><path d="M-3-22L-8-13L-3-15L1-11L5-10Z" fill="#fff" stroke="${K.frame}" stroke-width="1.2" stroke-linejoin="round"/></g>`)}
-        else if(nT<cap&&free(x-9,y-22,18,26)){nT++;take(x-9,y-22,18,26);dec.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-1.6" y="-6" width="3.2" height="7" fill="#8a5a3c" stroke="${K.frame}" stroke-width="1"/><circle cy="-13" r="8.5" fill="#8fd694" stroke="${K.frame}" stroke-width="1.6"/><circle cx="-3" cy="-15" r="2.2" fill="#fff" fill-opacity=".6"/></g>`)}}
-      else if(lo<77&&gx<mx+fw-70){if(nC<8&&rr<.7&&free(x-26,y-14,52,24)){nC++;take(x-26,y-14,52,24);dec.push(`<g fill="#fff" stroke="${K.frame}" stroke-width="1.5" fill-opacity=".95"><path d="M${(x-22).toFixed(1)} ${y.toFixed(1)}a9 9 0 0 1 9-9a11 11 0 0 1 20-3a9 9 0 0 1 11 12Z"/></g>`)}
-        else if(nB<3&&free(x-16,y-26,32,34)){nB++;take(x-16,y-26,32,34);dec.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M-14 0H14L9 8H-9Z" fill="#ffd9a8" stroke="${K.frame}" stroke-width="1.5" stroke-linejoin="round"/><path d="M0-22V-1L12-3Z" fill="#fff" stroke="${K.frame}" stroke-width="1.5" stroke-linejoin="round"/><path d="M-3-18L-12-3H-3Z" fill="#ff9ec0" stroke="${K.frame}" stroke-width="1.5" stroke-linejoin="round"/><path d="M-16 12q4-3 8 0t8 0t8 0t8 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>`)}}}
+    let nT=0,nM=0,nC=0,nB=0;const cap=sc>2.2?14:sc>1.2?24:30;
+    // shuffled spots, each kept well away from the last ones, so nothing bunches in a corner
+    const spots=[],put=[];for(let gy=my+30;gy<my+fh-26;gy+=30)for(let gx=mx+26;gx<mx+fw-26;gx+=30)spots.push([gx+rnd()*22-11,gy+rnd()*22-11]);
+    for(let i=spots.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[spots[i],spots[j]]=[spots[j],spots[i]]}
+    const room=(x,y,d)=>!put.some(q=>Math.hypot(q[0]-x,q[1]-y)<d);
+    for(const[x,y]of spots){const{ins,lo}=inSt(x,y);
+      if(ins){if(lo<75.7&&nM<8&&room(x,y,84)&&free(x-18,y-26,36,32)){nM++;put.push([x,y]);take(x-18,y-26,36,32);dec.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M-17 0L-3-22L5-10L9-17L19 0Z" fill="#9fc9a2" stroke="${K.frame}" stroke-width="1.6" stroke-linejoin="round"/><path d="M-3-22L-8-13L-3-15L1-11L5-10Z" fill="#fff" stroke="${K.frame}" stroke-width="1.2" stroke-linejoin="round"/></g>`)}
+        else if(nT<cap&&room(x,y,88)&&free(x-9,y-22,18,26)){nT++;put.push([x,y]);take(x-9,y-22,18,26);dec.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-1.6" y="-6" width="3.2" height="7" fill="#8a5a3c" stroke="${K.frame}" stroke-width="1"/><circle cy="-13" r="8.5" fill="#8fd694" stroke="${K.frame}" stroke-width="1.6"/><circle cx="-3" cy="-15" r="2.2" fill="#fff" fill-opacity=".6"/></g>`)}}
+      else if(lo<77&&x<mx+fw-70){if(nC<7&&room(x,y,96)&&free(x-26,y-14,52,24)){nC++;put.push([x,y]);take(x-26,y-14,52,24);dec.push(`<g fill="#fff" stroke="${K.frame}" stroke-width="1.5" fill-opacity=".95"><path d="M${(x-22).toFixed(1)} ${y.toFixed(1)}a9 9 0 0 1 9-9a11 11 0 0 1 20-3a9 9 0 0 1 11 12Z"/></g>`)}
+        else if(nB<3&&room(x,y,110)&&free(x-16,y-26,32,34)){nB++;put.push([x,y]);take(x-16,y-26,32,34);dec.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M-14 0H14L9 8H-9Z" fill="#ffd9a8" stroke="${K.frame}" stroke-width="1.5" stroke-linejoin="round"/><path d="M0-22V-1L12-3Z" fill="#fff" stroke="${K.frame}" stroke-width="1.5" stroke-linejoin="round"/><path d="M-3-18L-12-3H-3Z" fill="#ff9ec0" stroke="${K.frame}" stroke-width="1.5" stroke-linejoin="round"/><path d="M-16 12q4-3 8 0t8 0t8 0t8 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>`)}}}
     for(let i=0;i<14;i++){const x=mx+30+rnd()*(fw-60),y=my+24+rnd()*(fh-48);if(!inSt(x,y).ins&&free(x-8,y-8,16,16)){take(x-8,y-8,16,16);dec.push(sparkle(+x.toFixed(1),+y.toFixed(1),+(5+rnd()*4).toFixed(1),'#fff'))}}}
   g.push(...(an?['<g>'+dec.join('')+'</g>']:[]),`<g>${route.join('')}</g>`,`<g>${hl.join('')}</g>`,`<g>${tl.join('')}</g>`,`<g>${mark.join('')}</g>`,`<g>${lab.join('')}</g>`);
   // north arrow, scale bar
   g.push(tr?rose(mx+fw-60,my+74,28):an?compA(mx+fw-52,my+68):`<g transform="translate(${mx+fw-42} ${my+54})"><circle r="21" fill="#fff" fill-opacity=".92" stroke="#444" stroke-width="1.2"/><path d="M0 -15L7 9L0 4L-7 9Z" fill="#222"/><text y="-26" text-anchor="middle" font-size="14" font-weight="700" fill="#222">N</text></g>`);
-  let nk=200;for(const k of[1,2,5,10,20,25,50,100,200])if(k*sc>=100&&k*sc<=250){nk=k;break}
   const bw2=nk*sc,sx0=mx+22,sy0=my+fh-44;
   g.push(`<g><rect x="${sx0-10}" y="${sy0-20}" width="${(bw2+54).toFixed(1)}" height="46" rx="6" fill="${K.card}" fill-opacity=".9"/><rect x="${sx0}" y="${sy0}" width="${bw2.toFixed(1)}" height="8" fill="${K.land}" stroke="${K.pin}" stroke-width="1.2"/><rect x="${sx0}" y="${sy0}" width="${(bw2/2).toFixed(1)}" height="8" fill="${K.pin}"/><g font-size="12" fill="${K.pin}"><text x="${sx0}" y="${sy0-5}" text-anchor="middle">0</text><text x="${(sx0+bw2).toFixed(1)}" y="${sy0-5}" text-anchor="middle">${nk} km</text><text x="${sx0}" y="${sy0+22}" font-size="10" fill="${K.txt3}">Straight-line distance</text></g></g>`);
   // overview inset
@@ -2604,27 +2627,143 @@ function pmBuild(plan){
     overT=`<g>${pet.join('')}</g><rect x="${mx+5}" y="${my+5}" width="${fw-10}" height="${fh-10}" rx="12" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>`;pageT=`<rect width="${W}" height="${H}" fill="${K.page}"/><rect width="${W}" height="${H}" fill="url(#pmd)"/>`}
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${FONT}">${tr||an?pageT:`<rect width="${W}" height="${H}" fill="#fff"/>`}${tr?hdT:an?hdA:hd}<g clip-path="url(#pmc)">${g.join('')}</g>${overT}<rect x="${mx}" y="${my}" width="${fw}" height="${fh}" rx="${an?16:0}" fill="none" stroke="${K.frame}" stroke-width="${an?3.6:2}"/>${tb.join('')}${ft}</svg>`}
 
-function pmPrint(svg){let d=$('pmPrint');if(!d){d=document.createElement('div');d.id='pmPrint';document.body.appendChild(d)}d.innerHTML=svg;
+function pmPrint(svg){let d=$('pmPrint');if(!d){d=document.createElement('div');d.id='pmPrint';document.body.appendChild(d)}
+  // the preview on screen is hidden while printing and uses the same ids: a copy that pointed at its clip paths and gradients would lose them
+  d.innerHTML=svg.replace(/ id="([\w-]+)"/g,' id="$1-pr"').replace(/url\(#([\w-]+)\)/g,'url(#$1-pr)');
   const done=()=>{d.remove();removeEventListener('afterprint',done)};addEventListener('afterprint',done);setTimeout(()=>window.print(),60)}
 async function pmImage(svg,fn){try{const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
   const c=document.createElement('canvas');c.width=1654;c.height=2339;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
   const file=await new Promise(r=>c.toBlob(b=>r(b&&new File([b],fn,{type:'image/png'})),'image/png'));
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')toast('Sharing failed')}}
-  else if(file){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Map saved as a picture')}
+  else if(file){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Saved as a picture')}
  }catch(e){toast('Could not make the picture')}}
 let PM_SVG='';
-async function kxDrawPm(){const B=$('kxB'),plan=tpPlan();
-  if(!plan){B.innerHTML='<div class="kxc"><b>Printable route map</b><p>Add some stops in the Plan tab first. Then you can print the route on paper, save it as a PDF, or save it as a picture to use with no signal.</p><div class="kxrow"><button class="btn vi" id="pmPlan">Open trip planner</button></div></div>';$('pmPlan').onclick=()=>kxTab('tp');return}
+// ---------- "My Karnataka" poster: what you have explored, with your own photos ----------
+const PSK='explored-ka-poster',PSMAX=8;let PST={look:'modern',title:'My Karnataka',pick:null},PMODE='route',PSSEQ=0,PSSVG='',PSOPEN=false;
+try{const x=JSON.parse(localStorage.getItem(PSK));if(x&&typeof x==='object')PST={look:['modern','treasure','anime'].includes(x.look)?x.look:'modern',title:String(x.title||'My Karnataka').slice(0,30),pick:Array.isArray(x.pick)?x.pick.filter(i=>typeof i==='string'):null}}catch(e){}
+const psSave=()=>{try{localStorage.setItem(PSK,JSON.stringify(PST))}catch(e){}};
+const psPhotoIds=()=>Object.keys(V).filter(i=>V[i].ph).sort((a,b)=>(V[b].t||0)-(V[a].t||0));
+const psPicked=all=>(PST.pick?PST.pick.filter(i=>all.includes(i)):all).slice(0,PSMAX);
+const psDay=t=>t?new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+function psBuild(d){
+  const W=1000,H=1414,M=40,FW=920,tr=PST.look==='treasure',an=PST.look==='anime',th=KT.cur(),s=d.s,n=d.photos.length;
+  const K=tr?{page:'#efdcae',card:'#f6ebcb',ink:'#3a2714',ink2:'#5a4228',mute:'#745a38',land:'#f3e4bb',line:'#a98f5f',edge:'#3a2714',full:'#8e1b1b',part:'#d39a6a',sea:'#dcc590'}
+   :an?{page:'#f6f0ff',card:'#ffffff',ink:'#2b1d3f',ink2:'#4b3472',mute:'#6e5a99',land:'#fff7ea',line:'#c9b8e8',edge:'#2b1d3f',full:'#ff4f87',part:'#ffc1d8',sea:'#c6e9ff'}
+   :{page:'#ffffff',card:'#ffffff',ink:'#15201c',ink2:'#3f4d48',mute:'#66756f',land:'#eef1ef',line:'#cbd3cf',edge:'#2a2a2a',full:th.g1,part:th.g2,sea:'#eaf2f5'};
+  const FONT=tr?"Palatino Linotype,Book Antiqua,Palatino,Georgia,'Noto Sans Kannada',serif":an?"Trebuchet MS,Segoe UI,Verdana,'Noto Sans Kannada',sans-serif":"Arial,Helvetica,'Noto Sans Kannada',sans-serif";
+  const it=tr?' font-style="italic"':'';
+  const clip=(v,fs,w)=>{v=String(v);const m=Math.max(4,Math.floor(w/(fs*.55)));return v.length>m?v.slice(0,m-1)+'…':v};
+  const o=[];let defs='';
+  const star=(x,y,r,f,st)=>`<path d="M${x} ${y-r}Q${x+r*.16} ${y-r*.16} ${x+r} ${y}Q${x+r*.16} ${y+r*.16} ${x} ${y+r}Q${x-r*.16} ${y+r*.16} ${x-r} ${y}Q${x-r*.16} ${y-r*.16} ${x} ${y-r}Z" fill="${f}"${st?` stroke="${st}" stroke-width="1.6"`:''}/>`;
+  let sd=17;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+  // the sheet
+  if(tr){let ed='';const J=()=>4+rnd()*8;for(let x=14;x<=W-14;x+=16)ed+=(ed?'L':'M')+x+' '+J().toFixed(1);for(let y=14;y<=H-14;y+=16)ed+='L'+(W-J()).toFixed(1)+' '+y;for(let x=W-14;x>=14;x-=16)ed+='L'+x+' '+(H-J()).toFixed(1);for(let y=H-14;y>=14;y-=16)ed+='L'+J().toFixed(1)+' '+y;ed+='Z';
+    defs+=`<filter id="psn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 .32  0 0 0 0 .22  0 0 0 0 .08  0 0 0 .55 -.12"/><feComposite in2="SourceAlpha" operator="in"/></filter><radialGradient id="psv" cx="50%" cy="50%" r="72%"><stop offset=".55" stop-color="#6b4416" stop-opacity="0"/><stop offset="1" stop-color="#6b4416" stop-opacity=".42"/></radialGradient>`;
+    o.push(`<rect width="${W}" height="${H}" fill="#fff"/><path d="${ed}" fill="${K.page}"/><path d="${ed}" fill="url(#psv)"/><path d="${ed}" fill="#000" filter="url(#psn)" opacity=".5"/><path d="${ed}" fill="none" stroke="#6b4416" stroke-opacity=".5" stroke-width="2"/>`)}
+  else{o.push(`<rect width="${W}" height="${H}" fill="${K.page}"/>`);
+    if(an){defs+=`<pattern id="psd" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.4" fill="#ff7fb5" fill-opacity=".22"/><circle cx="23" cy="23" r="1.6" fill="#7a63e8" fill-opacity=".2"/></pattern>`;o.push(`<rect width="${W}" height="${H}" fill="url(#psd)"/>`)}}
+  // header: title, name and the headline figure
+  const title=PST.title.trim()||'My Karnataka',hh=170,who=[d.name,d.month].filter(Boolean).join(' · ');
+  const tfs=w=>Math.max(30,Math.min(62,w/(title.length*.56))).toFixed(0);
+  if(tr){o.push(`<rect x="${M}" y="${M}" width="${FW}" height="${hh}" rx="6" fill="${K.card}" fill-opacity=".55" stroke="${K.edge}" stroke-width="2.4"/><rect x="${M+7}" y="${M+7}" width="${FW-14}" height="${hh-14}" rx="3" fill="none" stroke="${K.edge}" stroke-width=".9"/>`)}
+  else{defs+=`<linearGradient id="psg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${an?'#3b2a73':th.g1}"/><stop offset="1" stop-color="${an?'#ff7fb5':th.g2}"/></linearGradient><clipPath id="psh"><rect x="${M}" y="${M}" width="${FW}" height="${hh}" rx="22"/></clipPath>`;
+    if(an)o.push(`<rect x="${M+4}" y="${M+7}" width="${FW}" height="${hh}" rx="22" fill="#2b1d3f" fill-opacity=".28"/>`);
+    o.push(`<rect x="${M}" y="${M}" width="${FW}" height="${hh}" rx="22" fill="url(#psg)"/><g clip-path="url(#psh)"><svg x="${M+380}" y="${M}" width="540" height="${hh}" viewBox="0 0 240 100" preserveAspectRatio="xMaxYMax slice" opacity=".55">${KI[an?'anime':th.id](an?{...kiCol(th,false),gl:'#ffe27a'}:kiCol(th,false))}</svg></g>`);
+    if(an)o.push(`<rect x="${M}" y="${M}" width="${FW}" height="${hh}" rx="22" fill="none" stroke="${K.edge}" stroke-width="3.4"/>`)}
+  const hc=tr?K.ink:'#fff',ol=an?' paint-order="stroke" stroke="#2b1d3f" stroke-width="6" stroke-linejoin="round"':'',ol2=an?' paint-order="stroke" stroke="#2b1d3f" stroke-width="4" stroke-linejoin="round"':'';
+  o.push(`<text x="${M+32}" y="${M+84}" font-size="${tfs(600)}" font-weight="800"${it} fill="${hc}"${ol}>${esc(title)}</text><text x="${M+32}" y="${M+122}" font-size="21" font-weight="700"${it} fill="${hc}"${ol2}>${esc(clip(who,21,600))}</text><text x="${M+32}" y="${M+150}" font-size="15" fill="${hc}"${ol2}>${esc(d.rank)}</text>`);
+  const big=s.dists.size+' / 31';o.push(`<text x="${M+FW-32}" y="${M+100}" text-anchor="end" font-size="${Math.min(78,330/(big.length*.6)).toFixed(0)}" font-weight="800" fill="${tr?K.full:'#fff'}"${ol}>${esc(big)}</text><text x="${M+FW-32}" y="${M+134}" text-anchor="end" font-size="17" font-weight="700"${it} fill="${hc}"${ol2}>districts explored</text>`);
+  // the figures
+  const sy=M+hh+16,sh=86,st=[[s.vv.length.toLocaleString('en-IN'),'Villages'],[s.tt.size+' / 234','Taluks'],[d.pc+'%','Of the area'],[String(d.seen),'Places seen'],[String(d.badges),'Badges']],bw=(FW-4*12)/5;
+  st.forEach(([v,l],i)=>{const x=M+i*(bw+12);o.push(`<rect x="${x.toFixed(1)}" y="${sy}" width="${bw.toFixed(1)}" height="${sh}" rx="${tr?5:14}" fill="${K.card}" fill-opacity="${tr?.6:1}" stroke="${an?K.edge:K.line}" stroke-width="${an?2.4:1.2}"/><text x="${(x+bw/2).toFixed(1)}" y="${sy+44}" text-anchor="middle" font-size="32" font-weight="800" fill="${K.ink}">${esc(v)}</text><text x="${(x+bw/2).toFixed(1)}" y="${sy+68}" text-anchor="middle" font-size="14"${it} fill="${K.mute}">${l}</text>`)});
+  // the map: full width with no photos, otherwise on the left with the photos beside it
+  const top=sy+sh+18,bot=H-M-54,mw=n?(n<=3?540:520):FW,mh=bot-top,mx=M;
+  o.push(`<rect x="${mx}" y="${top}" width="${mw}" height="${mh}" rx="${tr?5:18}" fill="${K.sea}" fill-opacity="${tr?.55:1}" stroke="${K.edge}" stroke-width="${an?3:tr?1.6:0}"/>`);
+  const pts=STATE.flat().map(p=>[(p[0]-LON0)*KX,-(p[1]-LAT0)*KY]);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of pts){if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1]}
+  const sc=Math.min((mw-36)/(x1-x0),(mh-44)/(y1-y0)),ox=mx+(mw-(x1-x0)*sc)/2,oy=top+(mh-(y1-y0)*sc)/2;
+  const X=p=>[ox+((p[0]-LON0)*KX-x0)*sc,oy+(-(p[1]-LAT0)*KY-y0)*sc];
+  const line=(l,close)=>{let out='',px=-1e9,py=-1e9;for(const p of l){const[x,y]=X(p);if(Math.abs(x-px)+Math.abs(y-py)<1.1)continue;out+=(out?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);px=x;py=y}return out&&close?out+'Z':out};
+  const area=rs=>rs.map(r=>line(r,1)).join(''),state=area(STATE);
+  if(an)o.push(`<path transform="translate(0 8)" d="${state}" fill="#2b1d3f" fill-opacity=".22"/>`);
+  o.push(`<path d="${state}" fill="${K.land}"/>`);
+  const vt=T.filter(t=>s.vt.has(t.id)),pv=T.filter(t=>!s.vt.has(t.id)&&s.pv.has(t.id));
+  o.push(`<path d="${pv.map(t=>area(t.r)).join('')}" fill="${K.part}" fill-opacity="${tr||an?.85:.42}"/><path d="${vt.map(t=>area(t.r)).join('')}" fill="${K.full}"/>`);
+  if(d.units.length)o.push(`<path d="${d.units.map(u=>area(u.r)).join('')}" fill="${K.full}"/>`);
+  o.push(`<path d="${T.map(t=>area(t.r)).join('')}" fill="none" stroke="${K.line}" stroke-width=".55" stroke-opacity=".8"/><path d="${D.map(x=>area(x.r.filter(r=>r.length>2))).join('')}" fill="none" stroke="${tr?K.ink2:an?K.ink2:'#8b9691'}" stroke-width="1.1" stroke-linejoin="round"${tr?' stroke-dasharray="4 3"':''}/><path d="${state}" fill="none" stroke="${K.edge}" stroke-width="${an?3:2}" stroke-linejoin="round"/>`);
+  // a dot for every visited village or ward, so the small ones show
+  o.push(`<g fill="${K.full}" stroke="${K.card}" stroke-width="1.6">${d.units.map(u=>{const[x,y]=X(u.l);return`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/>`}).join('')}</g>`);
+  // names of the districts you have been to
+  const occ=[],names=[];D.filter(x=>s.dists.has(x.n)).forEach(dd=>{let best=null;for(const r of dd.r)if(!best||r.length>best.length)best=r;if(!best)return;let a=1e9,b=-1e9,c=1e9,e=-1e9;for(const p of best){a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);e=Math.max(e,p[1])}
+    const[x,y]=X([(a+b)/2,(c+e)/2]),w=dd.n.length*8.2,fit=[0,-16,16,-32,32].find(dy=>x-w/2>mx+4&&x+w/2<mx+mw-4&&!occ.some(q=>x-w/2<q[0]+q[2]&&x+w/2>q[0]&&y+dy-11<q[1]+q[3]&&y+dy+3>q[1]));
+    if(fit===undefined)return;occ.push([x-w/2,y+fit-11,w,14]);names.push(`<text x="${x.toFixed(0)}" y="${(y+fit).toFixed(0)}">${esc(dd.n)}</text>`)});
+  o.push(`<g font-size="13" font-weight="700"${it} text-anchor="middle" fill="${K.ink}" paint-order="stroke" stroke="${K.card}" stroke-width="3.4" stroke-linejoin="round">${names.join('')}</g>`);
+  // key
+  o.push(`<g font-size="13" fill="${K.ink2}"${it}><rect x="${mx+16}" y="${bot-50}" width="14" height="14" rx="3" fill="${K.full}"/><text x="${mx+38}" y="${bot-38}">Explored</text><rect x="${mx+16}" y="${bot-28}" width="14" height="14" rx="3" fill="${K.part}" fill-opacity="${tr||an?.85:.42}"/><text x="${mx+38}" y="${bot-16}">Partly explored</text></g>`);
+  if(an){for(const[x,y,r]of[[mx+34,top+34,11],[mx+mw-38,top+60,8],[mx+mw-60,bot-42,13],[mx+52,top+150,6]])o.push(star(x,y,r,'#ffd23f',K.edge))}
+  // photos, as prints stuck beside the map
+  if(n){const cx0=mx+mw+18,cw=M+FW-cx0,cols=n<=3?1:2,rows=Math.ceil(n/cols),gap=14,pw=(cw-(cols-1)*gap)/cols,ph=Math.min(cols===1?340:272,(mh-(rows-1)*gap)/rows),y00=top+(mh-rows*ph-(rows-1)*gap)/2;
+    d.photos.forEach((p,i)=>{const lone=cols===2&&n%2&&i===n-1,x=lone?cx0+(cw-pw)/2:cx0+(i%cols)*(pw+gap),y=y00+Math.floor(i/cols)*(ph+gap),rot=(i%2?1.6:-1.6),fs=cols===1?16:13,iw=pw-16,ih=ph-62;
+      o.push(`<g transform="rotate(${rot} ${(x+pw/2).toFixed(1)} ${(y+ph/2).toFixed(1)})"><rect x="${(x+3).toFixed(1)}" y="${(y+5).toFixed(1)}" width="${pw.toFixed(1)}" height="${ph.toFixed(1)}" rx="3" fill="#000" fill-opacity=".18"/><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${pw.toFixed(1)}" height="${ph.toFixed(1)}" rx="3" fill="${tr?'#fbf3dc':'#fff'}" stroke="${an?K.edge:K.line}" stroke-width="${an?2.4:1}"/><image x="${(x+8).toFixed(1)}" y="${(y+8).toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}" preserveAspectRatio="xMidYMid slice" href="${p.src}"/>`
+        +(tr?`<rect x="${(x+8).toFixed(1)}" y="${(y+8).toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}" fill="#8a5a1c" fill-opacity=".14"/>`:'')
+        +`<text x="${(x+pw/2).toFixed(1)}" y="${(y+ph-31).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="700"${it} fill="#1f1a14">${esc(clip(p.name,fs,iw))}</text><text x="${(x+pw/2).toFixed(1)}" y="${(y+ph-12).toFixed(1)}" text-anchor="middle" font-size="${fs-2}" fill="#6b625a">${esc(p.date)}</text>`
+        +(an?`<rect x="${(x+pw/2-24).toFixed(1)}" y="${(y-8).toFixed(1)}" width="48" height="16" fill="${i%2?'#ffd23f':'#ff9ec0'}" fill-opacity=".85"/>`:tr?`<circle cx="${(x+pw/2).toFixed(1)}" cy="${(y+2).toFixed(1)}" r="6" fill="#8e1b1b"/>`:'')+`</g>`)})}
+  // footer
+  o.push(`<rect x="${M}" y="${H-M-36}" width="${FW}" height="1.2" fill="${K.line}"/><text x="${M}" y="${H-M-10}" font-size="16" font-weight="700"${it} fill="${tr?K.ink:an?K.ink:th.g1}">Explored Karnataka</text><text x="${M+FW}" y="${H-M-10}" text-anchor="end" font-size="12" fill="${K.mute}">${esc(d.printed)}</text>`);
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${FONT}"><defs>${defs}</defs>${o.join('')}</svg>`}
+const psSeg=()=>`<div class="seg" id="psSeg"><button data-m="route" class="${PMODE==='route'?'on':''}">Route map</button><button data-m="poster" class="${PMODE==='poster'?'on':''}">My poster</button></div>`;
+const psSegWire=()=>{const e=$('psSeg');if(e)e.onclick=ev=>{const b=ev.target.closest('[data-m]');if(!b||b.dataset.m===PMODE)return;PMODE=b.dataset.m;kxDrawPm()}};
+const psOpen=()=>{PMODE='poster';kxOpen('pm')};
+async function psDraw(){
+  const B=$('kxB'),seq=++PSSEQ,live=()=>seq===PSSEQ&&KXS.tab==='pm'&&PMODE==='poster';
+  const show=h=>{B.innerHTML=psSeg()+h;psSegWire()};
+  const s=stats();
+  if(!s.ids.length&&!s.vk.length){show('<div class="kxc"><b>Your poster starts with your first visit</b><p>Mark a village, taluk or place as visited. The poster colours in where you have been and puts your photos beside the map.</p><div class="kxrow"><button class="btn vi" id="psMap">Open the map</button></div></div>');$('psMap').onclick=()=>{kxClose();tab('mapV')};return}
+  if(!B.querySelector('.pmv'))show('<div class="kxc"><b>Making your poster…</b></div>');
+  try{await Promise.all([...new Set(s.vv.map(i=>V[i].tk))].map(t=>loadTile(t)))}catch(e){}
+  const all=psPhotoIds(),photos=[];
+  for(const id of psPicked(all)){try{const src=await PH.get(id);if(typeof src==='string'&&/^data:image\/[a-z+]+;base64,[A-Za-z0-9+/=]+$/.test(src))photos.push({src,name:visitName(id),date:psDay(V[id]&&V[id].t)})}catch(e){}}
+  if(!live())return;
+  const pc=TOTAL?s.a/TOTAL*100:0;
+  try{PSSVG=psBuild({s,photos,units:[...s.vv,...s.vw].map(i=>byId[i]).filter(Boolean),pc:pc>0&&pc<.1?pc.toFixed(3):pc<1?pc.toFixed(2):pc.toFixed(1),
+    seen:UNIQ.filter(p=>itemDone(p.it)).length,badges:badges().filter(b=>b.ok).length,name:PF.n||'',rank:'Level '+ptsCalc(true).lv+' · '+pfTitle(),
+    month:new Date().toLocaleDateString('en-GB',{month:'long',year:'numeric'}),printed:'Made '+psDay(Date.now())})}
+  catch(e){show('<div class="kxc"><b>Could not draw the poster</b><p>Try again, or reload the app.</p></div>');return}
+  const y=B.scrollTop,chip=(v,l)=>`<button data-ps="${v}" class="${PST.look===v?'on':''}">${l}</button>`,picked=psPicked(all);
+  show(`<div class="kxchips">${chip('modern','Modern')}${chip('treasure','Treasure map')}${chip('anime','Anime')}</div>
+  <label class="psl">Poster title<input id="psTitle" class="kxin" maxlength="30" value="${esc(PST.title)}" autocomplete="off"></label>
+  <div class="pmv" role="img" aria-label="Your Karnataka poster">${PSSVG}</div>
+  <div class="kxrow"><button class="btn vi" id="psPrint">Print or save as PDF</button><button class="btn" id="psImg">Save as picture</button></div>
+  ${all.length?`<details class="psph" id="psPh"${PSOPEN?' open':''}><summary>Choose photos (${picked.length} of ${PSMAX})</summary><div class="psgrid" id="psGrid"></div></details>`:'<p class="kxfn">Add a photo when you mark a visit and it will appear beside the map.</p>'}
+  <p class="kxfn">A4 portrait; choose A3 in the print window for a bigger one. Your name comes from your profile. The poster is made on this phone and nothing is uploaded.</p>`);
+  B.scrollTop=y;
+  B.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{PST.look=b.dataset.ps;psSave();psDraw()});
+  $('psTitle').onchange=e=>{PST.title=e.target.value.slice(0,30).trim()||'My Karnataka';psSave();psDraw()};
+  $('psPrint').onclick=()=>pmPrint(PSSVG);
+  $('psImg').onclick=()=>pmImage(PSSVG,'my-karnataka-poster.png');
+  const det=$('psPh');if(!det)return;
+  const fill=async()=>{const g=$('psGrid');if(!g||g.childElementCount)return;
+    for(const id of[...new Set([...picked,...all])].slice(0,60)){let src=null;try{src=await PH.get(id)}catch(e){}if(!src||!live()||!g.isConnected)continue;
+      const b=document.createElement('button');b.type='button';b.dataset.id=id;b.className=picked.includes(id)?'on':'';b.setAttribute('aria-pressed',picked.includes(id));b.setAttribute('aria-label',visitName(id));
+      const im=document.createElement('img');im.src=src;im.alt='';b.appendChild(im);g.appendChild(b)}};
+  det.ontoggle=()=>{PSOPEN=det.open;if(det.open)fill()};
+  if(PSOPEN)fill();
+  $('psGrid').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const cur=psPicked(all),id=b.dataset.id,i=cur.indexOf(id);
+    if(i>=0)cur.splice(i,1);else{if(cur.length>=PSMAX){toast('Up to '+PSMAX+' photos. Tap one to remove it first');return}cur.push(id)}
+    PST.pick=cur;psSave();psDraw()};
+}
+async function kxDrawPm(){if(PMODE==='poster')return psDraw();PSSEQ++;const B=$('kxB'),plan=tpPlan();
+  if(!plan){B.innerHTML=psSeg()+'<div class="kxc"><b>Printable route map</b><p>Add some stops in the Plan tab first. Then you can print the route on paper, save it as a PDF, or save it as a picture to use with no signal.</p><div class="kxrow"><button class="btn vi" id="pmPlan">Open trip planner</button></div></div>';$('pmPlan').onclick=()=>kxTab('tp');psSegWire();return}
   B.innerHTML='<div class="kxc"><b>Drawing the map…</b></div>';
   if(!BASE){try{await loadBase()}catch(e){}}
   if(KXS.tab!=='pm')return;
   let svg='';try{svg=pmBuild(plan)}catch(e){B.innerHTML='<div class="kxc"><b>Could not draw the map</b><p>Try again, or reload the app.</p></div>';return}
   PM_SVG=svg;
   const chip=(k,v,l)=>`<button data-pm="${k}:${v}" class="${PMS[k]===v?'on':''}">${l}</button>`;
-  B.innerHTML=`<div class="kxchips">${chip('look','modern','Modern')}${chip('look','treasure','Treasure map')}${chip('look','anime','Anime tourist')}${chip('scope','route','Zoom to route')}${chip('scope','state','Whole of Karnataka')}${PMS.look!=='modern'?'':chip('ink','full','Full colour')+chip('ink','light','Light ink')}${wlHas()?chip('emerg','off','No emergency card')+chip('emerg','on','Emergency card'):''}</div>
+  B.innerHTML=psSeg()+`<div class="kxchips">${chip('look','modern','Modern')}${chip('look','treasure','Treasure map')}${chip('look','anime','Anime tourist')}${chip('scope','route','Zoom to route')}${chip('scope','state','Whole of Karnataka')}${PMS.look!=='modern'?'':chip('ink','full','Full colour')+chip('ink','light','Light ink')}${wlHas()?chip('emerg','off','No emergency card')+chip('emerg','on','Emergency card'):''}</div>
   <div class="pmv" role="img" aria-label="Route map of ${esc(TP.name)}">${svg}</div>
   <div class="kxrow"><button class="btn vi" id="pmPrintB">Print or save as PDF</button><button class="btn" id="pmImgB">Save as picture</button></div>
   <p class="kxfn">A4 portrait. <b>Treasure map</b> prints the route on old parchment with a dotted trail and a red X. <b>Anime tourist</b> is a bright illustrated map with pastel districts, little trees and mountains, and balloon pins. In the print window choose Save as PDF to keep a copy on your phone. The picture works with no signal and can be shared or printed later. Stops, lines and distances come from your trip in the Plan tab.</p>`;
+  psSegWire();
   B.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.pm.split(':');PMS[k]=v;pmSave();kxDrawPm()});
   $('pmPrintB').onclick=()=>pmPrint(PM_SVG);
   $('pmImgB').onclick=()=>pmImage(PM_SVG,(TP.name||'trip').replace(/[^\w]+/g,'-').toLowerCase()+'-route-map.png')}
@@ -2632,7 +2771,7 @@ async function kxDrawPm(){const B=$('kxB'),plan=tpPlan();
 
 // ----- 12. settings and preferences inside backup files -----
 try{localStorage.removeItem('explored-ka-sync');localStorage.removeItem('explored-ka-gcid')}catch(e){}   // leftovers from the removed Google Drive auto-sync
-const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-pinthemes','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew','explored-ka-rwclaim','explored-ka-3dq','explored-ka-3dex','explored-ka-gsrecent','explored-ka-profile','explored-ka-card','explored-ka-era','explored-ka-explore','explored-ka-filter','explored-ka-layers','explored-ka-near','explored-ka-river','explored-ka-terrain','explored-ka-xtab','explored-ka-gs-hide','explored-ka-tu-seen','explored-ka-rwseen','explored-ka-notif',SK];
+const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-poster','explored-ka-pinthemes','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew','explored-ka-rwclaim','explored-ka-3dq','explored-ka-3dex','explored-ka-gsrecent','explored-ka-profile','explored-ka-card','explored-ka-era','explored-ka-explore','explored-ka-filter','explored-ka-layers','explored-ka-near','explored-ka-river','explored-ka-terrain','explored-ka-xtab','explored-ka-gs-hide','explored-ka-tu-seen','explored-ka-rwseen','explored-ka-notif',SK];
 const PRP=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-start','explored-ka-sosnum','explored-ka-nick','explored-ka-3dq','explored-ka-3dex','explored-ka-card','explored-ka-era','explored-ka-filter','explored-ka-river','explored-ka-terrain','explored-ka-xtab','explored-ka-gs-hide','explored-ka-tu-seen','explored-ka-rwseen','explored-ka-lvl'];   // plain text, the rest is JSON
 const STSYNC=['proof','dbl','sun','trips','fog','fogR','pin','bkAuto','bkRemind','bkEvery'];   // the settings that are about taste, not about this phone's backups
 function bkPrefs(){const p={};for(const k of PRK){let v=null;try{v=localStorage.getItem(k)}catch(e){}
@@ -4093,10 +4232,11 @@ const TU=[
  [null,'#pkAdd','Add your own items','The trip-length stepper changes the clothing counts. Your ticks are saved for each trip type.'],
  [null,'#pkShare','Share or reset','Share the list as text, or untick everything.']]},
 {id:'print',g:'Trip tools',t:'Printable route map',d:'An A4 map for no signal',s:[
- [tuKx('pm'),'#pmc, #pmPlan, #kxB','Choose the look','The route map needs a trip. Add stops in the trip planner, then come back here to zoom to your route or show all of Karnataka, in full colour or light ink, with your emergency card if you like.'],
+ [()=>{PMODE='route';tuKx('pm')()},'#pmc, #pmPlan, #kxB','Choose the look','The route map needs a trip. Add stops in the trip planner, then come back here to zoom to your route or show all of Karnataka, in full colour or light ink, with your emergency card if you like.'],
  [null,'#kxB .kxchips, #pmPlan','Pick a look','Modern is a clean A4 map. Treasure map is an old parchment map with a red X. Anime tourist is a bright illustrated map with pastel districts and balloon pins.'],
  [null,'#pmPrintB, #pmPlan','Print or save as PDF','Opens the print window.'],
- [null,'#pmImgB, #pmPlan','Save as picture','Makes a PNG that works with no signal.']]},
+ [null,'#pmImgB, #pmPlan','Save as picture','Makes a PNG that works with no signal.'],
+ [null,'#psSeg','My poster','Switch here for a poster of where you have been: visited areas coloured in, your own photos beside the map, in three looks.']]},
 {id:'here',g:'On the trail',t:'Where am I and rescue text',d:'Your place in words',s:[
  [tuKx('he'),'.kxhero, #kxB','Your place in words','Shows the nearest village, taluk and district with your coordinates and GPS quality. It works with no internet.'],
  [null,'#khManQ','Weak GPS?','Search the nearest town or village you can read on a sign. The app uses it as your position for up to 12 hours.'],
@@ -4375,7 +4515,7 @@ function pfDraw(){const P=ptsCalc(true),s=stats(),B=badges(),bo=B.filter(b=>b.ok
   '<label>Picture colour</label><div class="pfcol" id="pfCol">'+PFC.map((c,i)=>'<button data-c="'+i+'" class="'+(i===(PF.c|0)?'on':'')+'" aria-label="Colour '+(i+1)+'" style="background:linear-gradient(135deg,'+c[0]+','+c[1]+')"></button>').join('')+'</div>'+
   '<div class="tools"><label class="btn ghost" style="display:grid;place-items:center">Choose a photo<input type="file" accept="image/*" id="pfPh" hidden></label>'+(PF.ph?'<button class="btn ghost" id="pfPhX">Remove photo</button>':'')+'</div>'+
   '<p class="muted">Your name and photo stay on this phone. They show on Home and on the cards you share, and they are included in backups.</p></div>'+
-  '<div class="tools"><button class="btn vi" data-p="share">Share my map</button><button class="btn ghost" data-p="rewards">Rewards</button><button class="btn ghost" data-p="passport">Passport</button></div>'}
+  '<div class="tools"><button class="btn vi" data-p="share">Share my map</button><button class="btn ghost" data-p="rewards">Rewards</button><button class="btn ghost" data-p="passport">Passport</button><button class="btn ghost" data-p="poster">My poster</button></div>'}
 function pfRow(){const a=$('hdAv');if(a)a.innerHTML=pfAv(34);const b=$('pfOpenS');if(b)b.innerHTML=pfAv(44)+'<span><b>'+esc(PF.n||'Your profile')+'</b><small>Name, picture and your numbers</small></span><i aria-hidden="true">›</i>'}
 function pfOpen(){if($('pf').hidden)navOpen('pf',()=>pfClose(true));$('pf').hidden=false;pfDraw();$('pfB').scrollTop=0}
 function pfClose(fp){if(!$('pf').hidden)navClose('pf',fp===true);$('pf').hidden=true;try{pfRow();if($('homeV').classList.contains('on'))homeDraw()}catch(e){}}
@@ -4389,7 +4529,7 @@ $('pfB').addEventListener('click',e=>{
   const c=e.target.closest('[data-c]');if(c){PF.c=+c.dataset.c;pfSave();pfDraw();return}
   if(e.target.closest('#pfPhX')){PF.ph='';pfSave();pfDraw();return}
   const p=e.target.closest('[data-p]');if(p){const a=p.dataset.p;pfClose();
-    if(a==='share')setTimeout(()=>{const s=document.querySelector('[data-share]');if(s)s.click()},150);else if(a==='rewards')setTimeout(()=>rewOpen(),150);else if(a==='passport')setTimeout(()=>ppOpen(0),150);else if(a==='settings')setTimeout(()=>$('setBtn').click(),150);return}
+    if(a==='share')setTimeout(()=>{const s=document.querySelector('[data-share]');if(s)s.click()},150);else if(a==='rewards')setTimeout(()=>rewOpen(),150);else if(a==='passport')setTimeout(()=>ppOpen(0),150);else if(a==='poster')setTimeout(psOpen,150);else if(a==='settings')setTimeout(()=>$('setBtn').click(),150);return}
   if(e.target.closest('[data-h=points]')){pfClose();setTimeout(ptsSheet,150)}});
 $('pfB').addEventListener('change',async e=>{if(e.target.id!=='pfPh')return;const f=e.target.files[0];if(!f)return;
   try{PF.ph=await shrink(f,240);pfSave();pfDraw()}catch(x){toast('Could not read that photo')}});
@@ -4782,6 +4922,7 @@ const GS_TOOLS=[
  ['Map match','Match places on the map','match game quiz map',()=>kxOpen('ma')],
  ['Dialect atlas','Kannada dialects','speak dialect kannada language words',()=>kxOpen('di')],
  ['Passport','Your district stamps','passport stamps districts',()=>ppOpen(0)],
+ ['My Karnataka poster','A printable poster of where you have been, with your photos','poster print photo keepsake my karnataka wall',()=>psOpen()],
  ['Badges','Badges you can earn','badges achievements medals',()=>tab('badgeV')],
  ['Rewards','Themes, cards, rings, titles and more','rewards unlock claim level themes',()=>rewOpen('road')],
  ['Taste of Karnataka','Dishes to try','food taste dishes eat cuisine',()=>tab('foodV')],

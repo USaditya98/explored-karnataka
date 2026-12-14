@@ -492,6 +492,19 @@ An A4 map of the trip with districts, rivers, highways with their numbers, railw
 
 > **Note:** Lines between stops are straight, showing the order, not the road.
 
+### Print: My Karnataka poster
+
+Switch to **My poster** at the top of the Print tool. You can also open it from your profile, or search for "poster".
+
+The poster is an A4 sheet with your name, the number of districts you have explored, your villages, taluks, area, places and badges, a map with visited areas coloured in, and up to 8 photos from your visits.
+
+- Choose **Modern**, **Treasure map** or **Anime**.
+- Type your own **Poster title** (up to 30 characters).
+- Open **Choose photos** to pick which ones appear. The latest 8 are used until you choose.
+- **Print or save as PDF** or **Save as picture**. For a bigger poster, choose A3 in the print window.
+
+> **Note:** The poster is made on your phone. Nothing is uploaded.
+
 ### Here: where am I
 
 - Says where you are in words: nearest village (or town if village names are not saved), taluk and district, with your coordinates and accuracy. The last fix is saved, so you still see where you were if the signal drops.
