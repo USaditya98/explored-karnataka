@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=133,APPD='2026-12-14';   // set by tools/stamp.js
+const APPV=134,APPD='2026-12-14';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1116,6 +1116,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [134,['More minimal: a barer Home, fewer buttons on the map and shorter Settings. Choose the Full layout to get everything back.']],
  [133,['A simpler Home: your map, mark a visit, the nearest place and trips. Everything else is under All features.']],
  [132,['Privacy policy and terms of use are now in Settings.']],
  [131,['More is free now: trip planner, trail kit, compass, passport, Taste of Karnataka and the daily and weekly challenges.']],
@@ -1803,8 +1804,11 @@ function homeDraw(){const el=$('homeV');if(!el||!D.length||!T.length)return;
   ${min?'':`<div class="hw hslim"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge${dd?'':'<i class="rdt" aria-label="Not played today"></i>'}</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>`}
   <div class="hw"><div class="hlab">Nearest place you have not been to</div>${near?`<div class="hrow"><div class="hm"><b>${esc(exName(near.p.it))}</b><small>${esc(placeWhere(near.p.it))} · ${near.km<10?near.km.toFixed(1):Math.round(near.km)} km from ${esc(near.from)}</small></div><button class="btn vi sm" data-h="place">See place</button></div><div class="hlinks"><button data-h="near">More near me</button></div>`:'<p class="muted">You have been to every place on the list. Wow.</p>'}</div>
   <div class="htiles"><button class="hw tile wide" data-h="kxp"><b class="kxs">Trip planner</b><span>Pick places, get a route split into days with honest estimates</span></button><button class="hw tile wide" data-h="kxo"><b class="kxs">No signal or weak GPS</b><span>Check what is saved offline, and set your position by hand</span></button><button class="hw tile wide" data-h="kxw"><b class="kxs">Trip wallet</b><span>Bookings, permits, host numbers and an emergency card, all usable with no signal</span></button><button class="hw tile wide" data-h="kxr"><b class="kxs">Hiker's trail kit</b><span>Turn-back timer, a way back along your path, checklist and offline tips</span></button><button class="hw tile wide" data-h="kxh"><b class="kxs">Where am I</b><span>Your spot in words, and a rescue message that works with no signal</span></button><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass &amp; hills</b><span>Next place, and hills near you</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile wide" data-h="rewards"><b class="kxs">Rewards</b><span>Themes, stamp inks, card frames and fog looks you unlock as you level up</span></button><button class="hw tile wide" data-h="settings"><b class="kxs">Settings</b><span>Theme, layout, backups, place names and help</span></button><button class="hw tile wide" data-h="tutorials"><b class="kxs">Tutorials</b><span>Step-by-step walkthroughs of every feature</span></button><button class="hw tile wide" data-h="guide"><b class="kxs">User guide</b><span>How to use every feature, with screenshots</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
-  HOME_NEAR=near;if(min){const ht=el.querySelector('.htiles');if(ht)ht.outerHTML=`<div class="hw hslim"><div class="hrow"><div class="hm"><b>Trips</b><small>Planner, wallet, packing and route map</small></div><button class="btn vi sm" data-h="kxp">Open</button></div></div>
-  <button class="btn ghost hall" data-h="all" aria-expanded="${HALL}">${HALL?'Show less':'All features'}</button>${HALL?homeMin(bo,B.length,wk):''}`}
+  HOME_NEAR=near;if(min){const pad=el.querySelector('.pad'),ring=pad.querySelector('.hhero'),mk=pad.querySelector('.hmark'),
+    line=(h,t,d)=>`<button class="hw hline" data-h="${h}"><span><b>${t}</b><small>${d}</small></span><em aria-hidden="true">›</em></button>`,inst=instCard();
+    ring.querySelector('.hlv')?.remove();pad.textContent='';pad.append(ring,mk);
+    pad.insertAdjacentHTML('beforeend',inst+(near?line('place',esc(exName(near.p.it)),(near.km<10?near.km.toFixed(1):Math.round(near.km))+' km · not visited yet'):'')+line('kxp','Trips','Plan, wallet, packing, route map')
+      +`<button class="hall" data-h="all" aria-expanded="${HALL}">${HALL?'Show less':'All features'}</button>`+(HALL?homeMin(bo,B.length,wk):''))}
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('circle[data-t]').forEach(c=>c.style.strokeDashoffset=c.dataset.t)))}
 let HOME_NEAR=null,HALL=false;
 function instCard(){try{if(!matchMedia('(max-width:959px)').matches||isInstalled()||$('instBtn').hidden||localStorage.getItem('explored-ka-inst-hide'))return'';
@@ -3806,7 +3810,7 @@ nfDraw();
 const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function tipPick(){const s=[EX.range,EX.season];EX.range=150;EX.season=true;try{const r=exItems();return r.find(x=>x.pk)||r[0]||null}finally{[EX.range,EX.season]=s}}
 function tipInit(){
-  if(!NF.tip||NF.tipDay===todayKey()||!D.length||!$('tip'))return;
+  if(layNow()==='min'||!NF.tip||NF.tipDay===todayKey()||!D.length||!$('tip'))return;
   const r=tipPick();if(!r)return;
   $('tipT').innerHTML=`<b>${r.pk?'Peak season':'In season'} near ${esc(exOrigin().name)}</b><br>${esc(exName(r.it))} <small>· ${Math.round(r.km)} km</small>`;
   $('tipGo').textContent='See place';$('tipGo').onclick=()=>{$('tip').hidden=true;goPlace(r.it)};
@@ -4410,7 +4414,7 @@ const TU=[
  [tuSeq(tuNv('mapV'),tuLy(false)),'#lyrBtn','Layers','This opens the layers panel.'],
  [tuSeq(tuNv('mapV'),tuLy(true)),'#filt','Quick views','None, Districts, Taluks, Villages, Places, Progress and Fog. Progress shades each district by how much you have explored.'],
  [tuLy(true),'#moreV','More views','Hoblis, wards, history eras, terrain, the river explorer, forests and mountains are in here.'],
- [tuSeq(tuNv('mapV'),tuLy(false)),'#zin','Zoom','Use + and -, pinch with two fingers, or double-tap. Villages appear when you zoom in.'],
+ [tuSeq(tuNv('mapV'),tuLy(false)),'#map','Zoom','Pinch with two fingers or double-tap. Villages appear when you zoom in. On a computer, use + and -.'],
  [null,'#locBtn','Show my location','Centres the map on you, using GPS. GPS works without internet.']]},
 {id:'mark',g:'The map',t:'Mark places as visited',d:'Four ways to colour the map',s:[
  [tuNv('mapV'),null,'Tap a place','Tap any village or ward on the map to open its details, then tap Mark as visited. Double-tap marks it straight away (you can turn that off in Settings).'],
@@ -4453,13 +4457,13 @@ const TU=[
  [null,'#badgeV [data-share]','Share my map','Makes a progress card in post or story size, in your theme colours.'],
  [null,'#goCol','Collections','Finishing a collection of famous places earns badges too.']]},
 {id:'points',g:'Explore and play',t:'Points and levels',d:'Earn points, rank up, unlock themes',s:[
- [tuNv('homeV'),'.hlv','Your level','Everything you do earns points: places visited, notes and photos, badges, dishes, puzzles and tutorials. Points add up to a level and a rank. Tap this card to see more.'],
+ [tuNv('homeV'),'.hlv, #hdAv','Your level','Everything you do earns points: places visited, notes and photos, badges, dishes, puzzles and tutorials. Points add up to a level and a rank. Tap this card to see more.'],
  [tuSeq(tuNv('homeV'),()=>ptsSheet()),'#ptsBar','Progress to the next level','The bar shows how close you are to the next rank, and which theme it unlocks.'],
  [null,'#ptsBrk','Where points come from','Villages 10, wards 15, badges 100, dishes 5, and more. Removing a place removes its points, and a backup restores them.'],
  [null,'#ptsLad','All the levels','Twelve ranks from Newcomer to Legend. Levels 2 to 8 each unlock a theme.'],
  [tuNv('setV'),'#thGrid','Locked themes','Themes you have not unlocked yet are dimmed and say which level they need. The theme you are using always stays.']]},
 {id:'rewards',g:'Explore and play',t:'Rewards',d:'Unlock themes, stamps, frames and fog',s:[
- [tuNv('homeV'),'.hlv','Rewards come with levels','Each level you reach unlocks something new. The card tells you what the next level unlocks.'],
+ [tuNv('homeV'),'.hlv, #hdAv','Rewards come with levels','Each level you reach unlocks something new. The card tells you what the next level unlocks.'],
  [()=>{tuReset();rewOpen('theme')},'#rwSum','Your progress','Your level and points, and the next reward with how many points you still need.'],
  [()=>{tuReset();rewOpen('road')},'#rwTabs','Lots to unlock','Roadmap shows every level. The other tabs hold Themes, share Cards and Frames, Stamps, Fog, picture Rings, profile Titles, Confetti and map Weather.'],
  [null,'#rwB','Locked and unlocked','Each reward shows its level and the points it needs. Tap an unlocked one to use it. New ones have a red dot until you claim them. Locked ones show a bar with the points to go.']]},
@@ -4546,7 +4550,7 @@ const TU=[
  [()=>{tuReset();rewOpen('sky')},'#rwB','Weather is a reward','Mist, haze and rain over the map unlock as you level up. They set a mood, they are not a forecast.'],
  [tuNv('setV'),'#stSun','Switch it off','Map follows the time of day can be turned off in Settings, under Map and sky.']]},
 {id:'claim',g:'Explore and play',t:'Claiming rewards',d:'Red dots and Claim all',s:[
- [tuNv('homeV'),'.hlv','Red dots','A red dot on Rewards, your level card or a row on Home means something is waiting: new rewards, a starter tutorial or an unplayed challenge.'],
+ [tuNv('homeV'),'.hlv, #hdAv','Red dots','A red dot on Rewards, your level card or a row on Home means something is waiting: new rewards, a starter tutorial or an unplayed challenge.'],
  [()=>{tuReset();rewOpen('road')},'#rwTabs','Find the new ones','Each tab with a new reward has a dot. Open it to see what you unlocked.'],
  [null,'#rwB','Tap to claim','New rewards say Tap to claim. Tapping one claims it and starts using it.'],
  [null,'#rwSum','Claim all','When several are waiting, a Claim all button appears at the top and claims them in one tap, with confetti.']]}

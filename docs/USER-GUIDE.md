@@ -108,7 +108,7 @@ The phone's **Back button or swipe-back goes back one screen at a time**. It clo
 
 **Settings > Layout** has two choices:
 
-- **Minimal** (default): Home shows your progress circle (tap it for the map), **Mark a visit**, the nearest place you have not been to and **Trips**. **All features** opens the rest in four groups (Plan a trip, On the trail, Your progress, More) with counts on the right. It has flat cards with thin lines, and underlined tabs.
+- **Minimal** (default): Home shows your progress circle (tap it for the map), **Mark a visit**, the nearest place you have not been to and **Trips**. It also hides the zoom buttons on phones (pinch instead), the seasonal suggestion on the map and the small explanations in Settings. **All features** opens the rest in four groups (Plan a trip, On the trail, Your progress, More) with counts on the right. It has flat cards with thin lines, and underlined tabs.
 - **Full**: big tiles, gradients and the theme picture behind the progress ring.
 
 Every tool is on Home in both layouts. Nothing is removed.
