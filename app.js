@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=130,APPD='2026-12-14';   // set by tools/stamp.js
+const APPV=131,APPD='2026-12-14';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -495,7 +495,7 @@ async function goVisit(id){tab('mapV');
 
 let PREVTAB='mapV';
 let LASTNB='';
-function tab(id){if(id==='foodV'&&needPro(false,'Taste of Karnataka'))return;const pv=LASTNB;navTab(id);if(id!=='setV')PREVTAB=id;if(id==='homeV'){try{homeDraw()}catch(e){}}if(id==='foodV'){try{fdDraw()}catch(e){}}let nb=id;document.body.dataset.tab=id;try{if(id==='exV'&&XT==='game')nb='badgeV'}catch(e){}   // the puzzle panel belongs to the Rewards tab
+function tab(id){const pv=LASTNB;navTab(id);if(id!=='setV')PREVTAB=id;if(id==='homeV'){try{homeDraw()}catch(e){}}if(id==='foodV'){try{fdDraw()}catch(e){}}let nb=id;document.body.dataset.tab=id;try{if(id==='exV'&&XT==='game')nb='badgeV'}catch(e){}   // the puzzle panel belongs to the Rewards tab
   if(pv!==nb)document.body.dataset.dir=navDir(pv,nb);LASTNB=nb;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===nb));document.body.dataset.tab=nb}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){try{navigator.vibrate&&navigator.vibrate(6)}catch(x){}
@@ -1116,6 +1116,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [131,['More is free now: trip planner, trail kit, compass, passport, Taste of Karnataka and the daily and weekly challenges.']],
  [130,['3D map: a new Compass button turns the map with your phone, so what is ahead of you is at the top.','Fixed: the challenge Play buttons now follow Free and Pro like the other games.']],
  [129,['Explored Karnataka now has Free and Pro. The map, marking visits, your journal, SOS, Where am I, offline use and backup are free.','Pro adds the trip planner, 3D map, travel book, poster, passport, games and more. Unlock it with a code under Settings.']],
  [128,['New Travel book: your trips as a printable book, with a cover, your map and pages for each district with your notes and photos. Find it in the Print tool.','Fixed: the artwork in the poster header now keeps its shape when printed.']],
@@ -1172,9 +1173,9 @@ async function proRead(code){const m=/^KA1\.([\w-]+)\.([\w-]+)$/.exec(String(cod
     return{n:String(j.n||'').slice(0,40),d:String(j.d||'').slice(0,10),code:m[0]}}catch(e){return null}}
 // The free version: the plain map with these views, marking visits and the journal, these themes, rewards up to this
 // level, SOS, Where am I, the offline check and backup. Everything else is Pro.
-const FREE_VIEWS=['','D','T','H','V','W','PL','HM','FG'],FREE_THEMES=['forest','water'],FREE_LV=2,FREE_TOOLS=['he','of','pm'];
+const FREE_VIEWS=['','D','T','H','V','W','PL','HM','FG'],FREE_THEMES=['forest','water'],FREE_LV=2,FREE_TOOLS=['he','of','pm','tr','co','tp'];
 // tutorials that walk through a Pro feature
-const PRO_TUTS=['game','passport','taste','terrain','plan','wallet','pack','trail','compass','type','speak'];
+const PRO_TUTS=['terrain','wallet','pack','type','speak'];
 const thFree=id=>isPro()||FREE_THEMES.includes(id);
 // the wallet stays open to anyone who already keeps something in it, and Print shows a preview before asking
 const toolFree=t=>isPro()||FREE_TOOLS.includes(t)||(t==='wl'&&(wlHas()||WAL.items.length>0));
@@ -1183,19 +1184,18 @@ const needPro=(ok,what)=>{if(ok||isPro())return false;proOpen(what);return true}
 function proRevert(){if(isPro())return;
   if(!FREE_THEMES.includes(KT.id())){const pv=KT.id();KT.set('forest');animePair(pv,'forest')}
   if(msNorm(MS)!==msNorm(MSP[0][1])){MS={c:{},w:{},ls:''};applyStyle();styleSave();try{drawStyle()}catch(e){}}
-  if(FILTER&&!FREE_VIEWS.includes(FILTER))setFilter('',true);
-  if(XT==='game')XT='for'}
+  if(FILTER&&!FREE_VIEWS.includes(FILTER))setFilter('',true);}
 async function proLoad(){if(!proOn())return;await 0;/* let the rest of the script set up first */let code='';try{code=localStorage.getItem(PROK)||''}catch(e){}
   PRL=code?await proRead(code):null;proRevert();proRow();try{if($('setV').classList.contains('on'))thDraw()}catch(e){}}
 function proRow(){try{pfRow();if(!$('pf').hidden)$('pfHead').innerHTML=pfHeadHTML()}catch(e){}const b=$('proOpenS');if(!b)return;b.hidden=!proOn();
-  b.innerHTML='<span><b>'+(PRL?'Pro is on':'Explored Karnataka Pro')+'</b><small>'+(PRL?'Thank you'+(PRL.n?', '+esc(PRL.n):''):'Trip planner, 3D map, travel book, more rewards and more')+'</small></span><i aria-hidden="true">›</i>'}
+  b.innerHTML='<span><b>'+(PRL?'Pro is on':'Explored Karnataka Pro')+'</b><small>'+(PRL?'Thank you'+(PRL.n?', '+esc(PRL.n):''):'3D map, travel book, posters, more rewards and more')+'</small></span><i aria-hidden="true">›</i>'}
 function proOpen(what){
   if(PRL){openS(`<h3 id="proSt">Pro is on</h3><p>Licensed to <b>${esc(PRL.n||'you')}</b>${PRL.d?' since '+esc(PRL.d):''}. Thank you for supporting the app.</p><p class="kxfn">Your code is included in your backups, so Pro comes with you to a new phone.</p><div class="row"><button class="btn ghost" id="proOff">Remove Pro from this phone</button><button class="btn vi" data-close>Done</button></div>`);
     let sure=false;$('proOff').onclick=()=>{if(!sure){sure=true;$('proOff').textContent='Tap again to remove';return}
       try{localStorage.removeItem(PROK)}catch(e){}PRL=null;proRevert();proRow();try{thDraw()}catch(e){}closeS();toast('Pro removed from this phone')};return}
   openS(`<h3 id="proSt">Explored Karnataka Pro</h3>${what?`<p><b>${esc(what)}</b> is part of Pro.</p>`:''}
-  <ul class="prols"><li>Trip planner, packing list and wallet</li><li>Travel book, poster and printed trip maps</li><li>3D map, history eras and other map views, map styles</li><li>The Anime theme, and rewards and themes above level ${FREE_LV} as you earn them</li><li>Passport, Taste of Karnataka and games</li><li>Trail kit, compass, hills and the other explorer tools</li></ul>
-  <p class="muted">The map, marking visits, your journal, SOS, Where am I, offline use and backup stay free.</p>
+  <ul class="prols"><li>Packing list and wallet</li><li>Travel book, poster and printed trip maps</li><li>3D map, history eras and other map views, map styles</li><li>The Anime theme, and rewards and themes above level ${FREE_LV} as you earn them</li><li>Jigsaw and map puzzles beyond the daily and weekly challenges</li><li>Hills, dialects, map match and explorer type</li></ul>
+  <p class="muted">The map, marking visits, your journal, trip planner, passport, food pages, daily and weekly challenges, trail kit, compass, SOS and backup stay free.</p>
   <p>${PRO_PRICE?`<b>${esc(PRO_PRICE)}</b>, paid once. `:''}${esc(PRO_BUY||'Ask the person who shared this app with you for a Pro code.')}</p>
   <label class="psl">Your Pro code<textarea id="proCode" class="kxin" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="KA1.…"></textarea></label>
   <p class="kxfn">The code is checked on this phone. No internet or account is needed.</p>
@@ -1362,7 +1362,7 @@ function gmGeo(ps){
 const gmD=(p,ox,oy,s)=>p.pr.map(r=>'M'+r.map(([x,y])=>((x-ox)*s).toFixed(1)+' '+((y-oy)*s).toFixed(1)).join('L')+'Z').join('');
 function gmShow(m){$('gmB').hidden=m!=='jig';$('gmQ').hidden=m==='jig';$('gmR').hidden=true;$('gmHi').hidden=m!=='jig';$('gmTl').hidden=true;$('gmKb').hidden=m!=='jig';$('gmKeys').hidden=true;$('gmSt').hidden=m!=='jig';$('gmNm').hidden=m!=='jig'}
 function gmClose(fp){if(!$('gm').hidden)navClose('gm',fp===true);clearInterval(gmIv);if(G&&!G.over&&!$('gm').hidden){gmSaveProg();if(G.total-G.left>0)toast('Progress saved. Continue it from Explore > Puzzle.')}G=null;Q=null;$('gm').hidden=true}
-async function gmGo(c){if(needPro(false,'The map puzzle and games'))return;
+async function gmGo(c){if(needPro(!!(c.daily||c.week),'This puzzle'))return;
   if(!D.length||!T.length){toast('The map is still loading. Try again in a moment.');return}
   if(GEOM.includes(c.mode))return gmGeoStart(c);
   clearInterval(gmIv);if($('gm').hidden)navOpen('gm',()=>{gmClose(true);try{gmMenu()}catch(e){}});$('gm').hidden=false;gmShow(c.mode);$('gmTi').textContent='Loading…';$('gmSu').textContent='';$('gmTm').textContent='';
@@ -1754,7 +1754,7 @@ async function ppShow(i,dir){if(PP.busy)return;i=Math.max(0,Math.min(ppPages()-1
   $('ppDots').innerHTML=PP.mode==='t'?'':Array.from({length:ppPages()},(_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');$('ppDots').hidden=PP.mode==='t';$('ppJump').hidden=PP.mode!=='t';setTimeout(()=>{PP.busy=false},dir&&!same?640:0)}
 function ppModeSet(m){PP.mode=m;$('ppTaste').hidden=m!=='f';document.querySelectorAll('#ppMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
   const data=m==='t'?ppTData():null;$('ppJump').innerHTML='<option value="0">Cover</option>'+(m==='t'?ppDs().map((d,k)=>{const ts=ppTs(d.n),g=ts.filter(t=>data[t.id]).length;return'<option value="'+(k+1)+'">'+esc(d.n)+' ('+g+'/'+ts.length+')</option>'}).join(''):'')}
-function ppOpen(i,m){if(needPro(false,'The passport'))return;if(!D.length){toast('The map is still loading');return}if($('pp').hidden)navOpen('pp',()=>ppClose(true));$('pp').hidden=false;document.body.classList.add('ppopen');ppModeSet(m||PP.mode);PP.i=-1;ppShow(i??0,0)}
+function ppOpen(i,m){if(!D.length){toast('The map is still loading');return}if($('pp').hidden)navOpen('pp',()=>ppClose(true));$('pp').hidden=false;document.body.classList.add('ppopen');ppModeSet(m||PP.mode);PP.i=-1;ppShow(i??0,0)}
 $('ppTaste').onclick=()=>{ppClose();tab('foodV')};
 $('ppMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||b.dataset.m===PP.mode)return;ppModeSet(b.dataset.m);PP.i=-1;ppShow(0,0)});
 $('ppJump').addEventListener('change',e=>{const k=+e.target.value;ppShow(k,k>PP.i?1:-1)});
@@ -4293,7 +4293,6 @@ function drawNear(){
 let XT='for';try{const x=localStorage.getItem('explored-ka-xtab');if(['for','near','col','wish','game'].includes(x))XT=x}catch(e){}
 const XBOX={for:'xFor',near:'xNear',col:'xCol',wish:'xWish',game:'xGame'};
 function exShow(x){
-  if(x==='game'&&needPro(false,'The map puzzle and games'))return;
   if(x){XT=x;try{localStorage.setItem('explored-ka-xtab',x)}catch(e){}if(x==='game'){const el=$('xGame');el.classList.add('intro');setTimeout(()=>el.classList.remove('intro'),1000)}}
   if(XT!=='col')selReset();
   $('exTab').querySelectorAll('[data-x]').forEach(b=>b.classList.toggle('on',b.dataset.x===XT));
@@ -4550,7 +4549,8 @@ const TU=[
 const TUHELP={tp:'plan',wl:'wallet',pk:'pack',pm:'print',he:'here',tr:'trail',of:'offline',co:'compass',hi:'compass',ty:'type',ma:'type',di:'speak'};
 function tuList(){const gs=[],nx=tuNext();TU.forEach(t=>{let g=gs.find(x=>x[0]===t.g);if(!g)gs.push(g=[t.g,[]]);g[1].push(t)});
   openS(`<h3>Tutorials</h3><p class="muted">Short guided walkthroughs that point at the real buttons. They work with no internet. ${TUD.length} of ${TU.length} done.</p>`+gs.map(([g,ts])=>`<h4 class="tuh4">${esc(g)}</h4>`+ts.map(t=>`<button class="tur" data-tu="${t.id}"><span class="tuk2" aria-hidden="true">${ill(t.id,40)}${TUD.includes(t.id)?'<i class="tudn">✓</i>':''}</span><span><b>${esc(t.t)}${nx&&nx.id===t.id?'<i class="rdt" aria-hidden="true"></i>':''}</b><small>${esc(t.d)} · ${t.s.length} steps${nx&&nx.id===t.id?' · Up next':''}</small></span></button>`).join('')).join(''))}
-function tuStart(id){const t=TU.find(x=>x.id===id);if(!t)return;if(PRO_TUTS.includes(id)&&needPro(id==='wallet'&&toolFree('wl'),t.t))return;try{if($('ov').classList.contains('open'))closeS()}catch(e){}TUR={t,i:0};$('tu').hidden=false;tuShow()}
+function tuStart(id){let t=TU.find(x=>x.id===id);if(!t)return;if(PRO_TUTS.includes(id)&&needPro(id==='wallet'&&toolFree('wl'),t.t))return;
+  if(id==='compass'&&!isPro())t={...t,s:t.s.slice(0,1)};try{if($('ov').classList.contains('open'))closeS()}catch(e){}TUR={t,i:0};$('tu').hidden=false;tuShow()}
 async function tuShow(){const R=TUR;if(!R)return;const{t,i}=R,s=t.s[i],n=t.s.length,ring=$('tuRing'),card=$('tuCard');
   if(s[0]){TUIGN=Date.now();try{await s[0]()}catch(e){}TUIGN=Date.now()}
   let el=null;if(s[1]){for(let k=0;k<18&&TUR===R;k++){for(const sel of s[1].split(/,\s*(?=[#.\[a-z])/)){let c=document.querySelector(sel);if(c){let dd=c.closest('details:not([open])');while(dd){dd.open=true;dd=dd.parentElement&&dd.parentElement.closest('details:not([open])')}}if(c&&c.type==='file')c=c.parentElement;if(c&&(c.offsetParent!==null||getComputedStyle(c).position==='fixed')&&c.getBoundingClientRect().width>0){el=c;break}}if(el)break;await tuWait(100)}}
@@ -5194,7 +5194,7 @@ const GS_TOOLS=[
  ['Dialect atlas','Kannada dialects','speak dialect kannada language words',()=>kxOpen('di')],
  ['Passport','Your district stamps','passport stamps districts',()=>ppOpen(0)],
  ['SOS and check-in','Emergency call, SOS text and a “reached safely” text','sos emergency help 112 sms check in safe reached contacts rescue',()=>sosOpen()],
- ...(proOn()?[['Explored Karnataka Pro','Unlock the trip planner, 3D map, travel book and everything else','pro upgrade buy unlock code licence premium paid free',()=>proOpen()]]:[]),
+ ...(proOn()?[['Explored Karnataka Pro','Unlock the 3D map, travel book and everything else','pro upgrade buy unlock code licence premium paid free',()=>proOpen()]]:[]),
  ['Travel book','A printable book of your trips: map, districts, photos and notes','travel book diary journal photo album year pdf print memories',()=>tbOpen()],
  ['My Karnataka poster','A printable poster of where you have been, with your photos','poster print photo keepsake my karnataka wall',()=>psOpen()],
  ['Badges','Badges you can earn','badges achievements medals',()=>tab('badgeV')],

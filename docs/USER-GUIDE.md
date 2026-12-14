@@ -535,9 +535,11 @@ The book is an A4 PDF of your trips: a cover, your map, and pages for each distr
 | Free | Pro |
 |---|---|
 | The map with its main views, marking visits, notes and photos | 3D map, history eras and other map views, map styles |
-| SOS, check-in texts, Where am I, offline check | Trip planner, packing list, wallet, trail kit, compass and the other explorer tools |
+| SOS, check-in texts, Where am I, offline check | Packing list, wallet, hills, dialects, map match and explorer type |
+| Trip planner, trail kit, compass, passport and Taste of Karnataka | Jigsaw and map puzzles beyond the challenges |
+| Daily and weekly challenges | |
 | Forest and Water themes, rewards up to level 2 | The Anime theme, and higher rewards and themes as you earn them |
-| Backup and restore | Travel book, poster, printed trip maps, passport, Taste of Karnataka and games |
+| Backup and restore | Travel book, poster and printed trip maps |
 
 To unlock Pro, open **Settings**, tap **Explored Karnataka Pro** and paste your code. It is checked on your phone, so no internet or account is needed. Your code is included in backups.
 
