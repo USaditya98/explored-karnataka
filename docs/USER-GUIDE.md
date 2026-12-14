@@ -496,7 +496,7 @@ An A4 map of the trip with districts, rivers, highways with their numbers, railw
 
 Switch to **My poster** at the top of the Print tool. You can also open it from your profile, or search for "poster".
 
-The poster is an A4 sheet with your name, the number of districts you have explored, your villages, taluks, area, places and badges, a map with visited areas coloured in, and up to 8 photos from your visits.
+The poster is an A4 sheet with your name, the number of districts you have explored, your villages, taluks, area, places and badges, a map with visited areas coloured in, and up to 8 photos from your visits. To add photos, open a place you have visited and use **Add photos** under **My journal**.
 
 - Choose **Modern**, **Treasure map** or **Anime**.
 - Type your own **Poster title** (up to 30 characters).

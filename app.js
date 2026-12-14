@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=124,APPD='2026-12-12';   // set by tools/stamp.js
+const APPV=125,APPD='2026-12-14';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1115,6 +1115,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [125,['The My Karnataka poster now picks up the photos you add in a visit’s journal.']],
  [124,['New: a “My Karnataka” poster with your visited areas and your own photos, in Modern, Treasure map or Anime looks. Find it in Print, your profile or search.','Printing keeps the header colours and shading.','Printed route maps are tidier: names no longer overlap or run off the edge, big towns come first, and the Anime tourist scenery is spread out.']],
  [123,['New Anime theme, free for everyone: sakura pink and ink violet with an illustrated scene.','The printable route map has two new looks: Treasure map (old parchment, sepia ink, a dotted trail and a red X on the last stop) and Anime tourist (an illustrated map with pastel districts, trees, mountains and balloon pins).',' New Anime map style: ink outlines, a cel shadow under the land, a screentone sky and a few drifting blossom petals. Picking the Anime theme turns it on, or choose it under Layers, Map style.']],
  [122,['Settings now shows the version, with What\'s new and Check for updates.','Clear all data now really starts again from zero: points, rewards, level, puzzles and tutorials reset too. It has an Undo, and you can also clear your wallet, profile and settings.','A backup now holds every setting and choice you have made.']],
@@ -2642,7 +2643,10 @@ let PM_SVG='';
 const PSK='explored-ka-poster',PSMAX=8;let PST={look:'modern',title:'My Karnataka',pick:null},PMODE='route',PSSEQ=0,PSSVG='',PSOPEN=false;
 try{const x=JSON.parse(localStorage.getItem(PSK));if(x&&typeof x==='object')PST={look:['modern','treasure','anime'].includes(x.look)?x.look:'modern',title:String(x.title||'My Karnataka').slice(0,30),pick:Array.isArray(x.pick)?x.pick.filter(i=>typeof i==='string'):null}}catch(e){}
 const psSave=()=>{try{localStorage.setItem(PSK,JSON.stringify(PST))}catch(e){}};
-const psPhotoIds=()=>Object.keys(V).filter(i=>V[i].ph).sort((a,b)=>(V[b].t||0)-(V[a].t||0));
+// every photo of every visit (the proof photo and the journal ones): one per place first, newest visit first, then the rest
+const psPhotoIds=()=>{const lists=Object.keys(V).sort((a,b)=>(V[b].t||0)-(V[a].t||0)).map(photoKeys).filter(l=>l.length),out=[];
+  for(let r=0;lists.some(l=>l.length>r);r++)for(const l of lists)if(l[r])out.push(l[r]);return out};
+const psVisit=k=>k.split('#')[0];
 const psPicked=all=>(PST.pick?PST.pick.filter(i=>all.includes(i)):all).slice(0,PSMAX);
 const psDay=t=>t?new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
 function psBuild(d){
@@ -2721,7 +2725,7 @@ async function psDraw(){
   if(!B.querySelector('.pmv'))show('<div class="kxc"><b>Making your poster…</b></div>');
   try{await Promise.all([...new Set(s.vv.map(i=>V[i].tk))].map(t=>loadTile(t)))}catch(e){}
   const all=psPhotoIds(),photos=[];
-  for(const id of psPicked(all)){try{const src=await PH.get(id);if(typeof src==='string'&&/^data:image\/[a-z+]+;base64,[A-Za-z0-9+/=]+$/.test(src))photos.push({src,name:visitName(id),date:psDay(V[id]&&V[id].t)})}catch(e){}}
+  for(const id of psPicked(all)){try{const src=await PH.get(id);if(typeof src==='string'&&/^data:image\/[a-z+]+;base64,[A-Za-z0-9+/=]+$/.test(src))photos.push({src,name:visitName(psVisit(id)),date:psDay(V[psVisit(id)]&&V[psVisit(id)].t)})}catch(e){}}
   if(!live())return;
   const pc=TOTAL?s.a/TOTAL*100:0;
   try{PSSVG=psBuild({s,photos,units:[...s.vv,...s.vw].map(i=>byId[i]).filter(Boolean),pc:pc>0&&pc<.1?pc.toFixed(3):pc<1?pc.toFixed(2):pc.toFixed(1),
@@ -2733,7 +2737,7 @@ async function psDraw(){
   <label class="psl">Poster title<input id="psTitle" class="kxin" maxlength="30" value="${esc(PST.title)}" autocomplete="off"></label>
   <div class="pmv" role="img" aria-label="Your Karnataka poster">${PSSVG}</div>
   <div class="kxrow"><button class="btn vi" id="psPrint">Print or save as PDF</button><button class="btn" id="psImg">Save as picture</button></div>
-  ${all.length?`<details class="psph" id="psPh"${PSOPEN?' open':''}><summary>Choose photos (${picked.length} of ${PSMAX})</summary><div class="psgrid" id="psGrid"></div></details>`:'<p class="kxfn">Add a photo when you mark a visit and it will appear beside the map.</p>'}
+  ${all.length?`<details class="psph" id="psPh"${PSOPEN?' open':''}><summary>Choose photos (${picked.length} of ${PSMAX})</summary><div class="psgrid" id="psGrid"></div></details>`:'<p class="kxfn">To add photos, open a place you have visited and use <b>Add photos</b> under My journal. They will appear beside the map.</p>'}
   <p class="kxfn">A4 portrait; choose A3 in the print window for a bigger one. Your name comes from your profile. The poster is made on this phone and nothing is uploaded.</p>`);
   B.scrollTop=y;
   B.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{PST.look=b.dataset.ps;psSave();psDraw()});
@@ -2743,7 +2747,7 @@ async function psDraw(){
   const det=$('psPh');if(!det)return;
   const fill=async()=>{const g=$('psGrid');if(!g||g.childElementCount)return;
     for(const id of[...new Set([...picked,...all])].slice(0,60)){let src=null;try{src=await PH.get(id)}catch(e){}if(!src||!live()||!g.isConnected)continue;
-      const b=document.createElement('button');b.type='button';b.dataset.id=id;b.className=picked.includes(id)?'on':'';b.setAttribute('aria-pressed',picked.includes(id));b.setAttribute('aria-label',visitName(id));
+      const b=document.createElement('button');b.type='button';b.dataset.id=id;b.className=picked.includes(id)?'on':'';b.setAttribute('aria-pressed',picked.includes(id));b.setAttribute('aria-label',visitName(psVisit(id)));
       const im=document.createElement('img');im.src=src;im.alt='';b.appendChild(im);g.appendChild(b)}};
   det.ontoggle=()=>{PSOPEN=det.open;if(det.open)fill()};
   if(PSOPEN)fill();
