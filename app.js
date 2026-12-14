@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=135,APPD='2026-12-14';   // set by tools/stamp.js
+const APPV=136,APPD='2026-12-14';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1116,6 +1116,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [136,['Explore, Visited, Rewards and Settings now match the new Home.']],
  [135,['Home shows your next goal: the district closest to being finished. Your streak and level are back in the top card.','The app starts faster.']],
  [134,['More minimal: a barer Home, fewer buttons on the map and shorter Settings. Choose the Full layout to get everything back.']],
  [133,['A simpler Home: your map, mark a visit, the nearest place and trips. Everything else is under All features.']],
