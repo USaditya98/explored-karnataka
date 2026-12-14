@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=134,APPD='2026-12-14';   // set by tools/stamp.js
+const APPV=135,APPD='2026-12-14';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -230,8 +230,8 @@ function paint(){
   if(listHtml!==paint.lh){paint.lh=listHtml;   // redraw the Visited list only when it really changed (paint runs often)
     $('list').innerHTML=listHtml;
     document.querySelectorAll('#list img[data-ph]').forEach(i=>PH.get(i.dataset.ph).then(s=>{if(s)i.src=s}).catch(()=>{}))}
-  if($('bgrid'))drawBadges();
-  drawDistricts();
+  if($('bgrid'))soon(drawBadges,'bgrid');
+  soon(drawDistricts,'dlist');
   labels();
 }
 const fa=a=>(a<100?a.toFixed(2):Math.round(a).toLocaleString())+' km²';
@@ -342,7 +342,7 @@ svg.addEventListener('wheel',e=>{e.preventDefault();wheelM=toMap(e.clientX,e.cli
 function entry(u,t){return isV(u)?{t,a:u.a,tk:u.tk,n:u.n,k:u.k,pop:u.pop,b:u.b,h:u.h}:u.id[0]==='k'?{t,a:u.a,n:u.n,no:u.no,town:u.town,tk:u.tkk,b:u.b}:{t}}
 // PROOF: set to true to require a photo for every manual visit (photo storage, location check and proof tags are all built)
 let PROOF=ST.proof;   // now a setting (Settings → Visits)
-function mark(u,p){if(!V[u.id]&&(p||!PROOF)){FOGNEW=u.id;setTimeout(()=>{FOGNEW=null},1600);const before=earned();V[u.id]={...entry(u,p?.t||Date.now()),...(p?{ph:1,pf:p.pf}:{})};save();const nb=badges().filter(b=>b.ok&&!before.has(b.id));if(nb.length){toast(`Explored ${u.n}!`);setTimeout(()=>badgeParty(nb),700)}else toast(`Explored ${u.n}! +${fa(u.a)}`);try{setTimeout(()=>ppNewStamp(u.id),nb.length?5400:1300)}catch(e){}}}
+function mark(u,p){if(!V[u.id]&&(p||!PROOF)){FOGNEW=u.id;setTimeout(()=>{FOGNEW=null},1600);const before=earned();V[u.id]={...entry(u,p?.t||Date.now()),...(p?{ph:1,pf:p.pf}:{})};save();const nb=badges().filter(b=>b.ok&&!before.has(b.id));if(nb.length){toast(`Explored ${u.n}!`);setTimeout(()=>badgeParty(nb),700)}else{const dn=ppDist(u.id),d=D.find(x=>x.n===dn),g=d&&distProg(d,stats().tt);toast(g?(g.have===g.n?`${dn} complete! All ${g.n} taluks`:`Explored ${u.n}! ${g.have} of ${g.n} taluks in ${dn}`):`Explored ${u.n}! +${fa(u.a)}`);}try{setTimeout(()=>ppNewStamp(u.id),nb.length?5400:1300)}catch(e){}}}
 async function findAt(lo,la){let u=hit(Wd,lo,la);
   if(!u){const t=hit(T,lo,la);if(t){try{u=hit(await loadTile(t.id),lo,la)}catch(e){}u??=t}}return u}
 async function visitAt(lo,la){
@@ -546,7 +546,7 @@ const MEM=new Map(),UNIQ=[];Object.entries(COLS).forEach(([k,c])=>c.items.forEac
 const itemDone=it=>!!(V[it.v]||(it.w&&V[it.w])||(it.t&&V[it.t]));
 function stats(keys){const s=totals(keys);const tt=new Set([...s.vt,...s.pv].filter(Boolean));return{...s,tt}}
 // river, terrain and history badges use badgedata.json (villages along each river, villages near the five highest peaks, the places each era page lists)
-let BDATA=null;getJSON('badgedata.json').then(d=>{BDATA=d;if($('bgrid'))drawBadges()}).catch(()=>{});
+let BDATA=null;getJSON('badgedata.json').then(d=>{BDATA=d;if($('bgrid'))soon(drawBadges,'bgrid')}).catch(()=>{});
 const UBY=new Map(UNIQ.map(p=>[pid(p.it),p.it]));
 function trailBadges(){
   const bd=BDATA||{rv:{},pk:{},er:{}},vis=l=>l.filter(i=>V[i]).length,rn=Object.entries(bd.rv),on=rn.filter(([,l])=>vis(l)>0).length;
@@ -611,7 +611,7 @@ function drawBadges(){
   const B=badges(),n=B.filter(b=>b.ok).length;
   $('bTitle').textContent=`Badges · ${n} of ${B.length}`;
   $('bgrid').innerHTML=B.map((b,i)=>`<div class="bd ${b.ok?'':'lock'}">${medal(b.g,i)}<b>${esc(b.t)}</b>${esc(b.d)}${b.ok?'':`<div class="pb"><i style="width:${b.have/b.need*100}%"></i></div>${b.need>=1000?'':b.have+' / '+b.need}`}</div>`).join('');
-  drawCols();
+  soon(drawCols,'exV');
 }
 let COLMODE='theme';try{COLMODE=localStorage.getItem('explored-ka-colmode')||'theme'}catch(e){}
 // search every place in one go; while a search is typed the tiles step aside
@@ -1116,6 +1116,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [135,['Home shows your next goal: the district closest to being finished. Your streak and level are back in the top card.','The app starts faster.']],
  [134,['More minimal: a barer Home, fewer buttons on the map and shorter Settings. Choose the Full layout to get everything back.']],
  [133,['A simpler Home: your map, mark a visit, the nearest place and trips. Everything else is under All features.']],
  [132,['Privacy policy and terms of use are now in Settings.']],
@@ -1798,7 +1799,7 @@ function homeDraw(){const el=$('homeV');if(!el||!D.length||!T.length)return;
   el.querySelector('.pad').innerHTML=`<p class="hhi">${hi}${pfFirst()?', '+esc(pfFirst()):''}</p><h2 class="hh">Where to next?</h2>
   <div class="hw hhero"><div class="hscene">${kiSvg(KT.id(),kiHero())}</div><div class="hring"${min?' data-h="map" role="button" tabindex="0" aria-label="Open the map"':''}><svg viewBox="0 0 140 140" role="img" aria-label="${nd} of 31 districts and ${nt} of ${T.length} taluks explored"><circle cx="70" cy="70" r="60" class="tr"/><circle cx="70" cy="70" r="60" class="a1" style="stroke-dasharray:${C1};stroke-dashoffset:${C1}" data-t="${C1*(1-f1)}"/><circle cx="70" cy="70" r="44" class="tr"/><circle cx="70" cy="70" r="44" class="a2" style="stroke-dasharray:${C2};stroke-dashoffset:${C2}" data-t="${C2*(1-f2)}"/></svg><div class="hpc"><b>${pcs}%</b><small>explored</small></div></div>
     <div class="hleg"><div><i style="background:var(--gl)"></i><b>${nd}<small> / 31</small></b><span>districts</span></div><div><i style="background:#fff"></i><b>${nt}<small> / ${T.length}</small></b><span>taluks</span></div>
-    ${min?'':`<button class="hstreak ${st?'on':''}" data-h="daily">${HFLAME}<span>${st?st+'-day streak':'Start a streak'}</span></button>`}</div>${lvStrip()}</div>
+    <button class="hstreak ${st?'on':''}" data-h="daily">${HFLAME}<span>${st?st+'-day streak':'Start a streak'}</span></button></div>${lvStrip()}</div>
   ${min?`<button class="btn vi hmark" data-h="mark">${Object.keys(V).length?'Mark a visit':'Mark your first place'}</button>`:homeNextCard(st,dd,wk)+gsCard()}
   ${instCard()}
   ${min?'':`<div class="hw hslim"><div class="hrow"><span class="hic">${ICONS_G||''}</span><div class="hm"><b>Today's challenge${dd?'':'<i class="rdt" aria-label="Not played today"></i>'}</b><small>${GLV[lv][0]}: put together ${GLV[lv][1]}</small></div>${dd?`<span class="gmdone">${'★'.repeat(dd.s)} ${gmFmt(dd.t)}</span>`:'<button class="btn vi sm" data-h="daily">Play</button>'}</div></div>`}
@@ -1806,11 +1807,20 @@ function homeDraw(){const el=$('homeV');if(!el||!D.length||!T.length)return;
   <div class="htiles"><button class="hw tile wide" data-h="kxp"><b class="kxs">Trip planner</b><span>Pick places, get a route split into days with honest estimates</span></button><button class="hw tile wide" data-h="kxo"><b class="kxs">No signal or weak GPS</b><span>Check what is saved offline, and set your position by hand</span></button><button class="hw tile wide" data-h="kxw"><b class="kxs">Trip wallet</b><span>Bookings, permits, host numbers and an emergency card, all usable with no signal</span></button><button class="hw tile wide" data-h="kxr"><b class="kxs">Hiker's trail kit</b><span>Turn-back timer, a way back along your path, checklist and offline tips</span></button><button class="hw tile wide" data-h="kxh"><b class="kxs">Where am I</b><span>Your spot in words, and a rescue message that works with no signal</span></button><button class="hw tile" data-h="pp"><b>${Object.keys(ppData()).length}<small> / 31</small></b><span>Passport stamps</span></button><button class="hw tile" data-h="badges"><b>${bo}<small> / ${B.length}</small></b><span>Badges</span></button><button class="hw tile" data-h="week"><b>${wk.plays?wk.best:'New'}<small>${wk.plays?' / 1000':''}</small></b><span>Weekly challenge</span></button><button class="hw tile" data-h="food"><b>${fdStats().ate}<small> / ${fdStats().tot||74}</small></b><span>Taste of Karnataka</span></button><button class="hw tile" data-h="fog"><b>${FOGPCT<10?FOGPCT.toFixed(1):Math.round(FOGPCT)}<small>%</small></b><span>Fog of war cleared</span></button><button class="hw tile" data-h="kxt"><b class="kxs">${kxTop()}</b><span>Your explorer type</span></button><button class="hw tile" data-h="kxc"><b class="kxs">Compass &amp; hills</b><span>Next place, and hills near you</span></button><button class="hw tile" data-h="kxm"><b class="kxs">Map match</b><span>Compare with a friend</span></button><button class="hw tile" data-h="kxd"><b class="kxs">Dialects</b><span>Hear how regions speak</span></button><button class="hw tile wide" data-h="rewards"><b class="kxs">Rewards</b><span>Themes, stamp inks, card frames and fog looks you unlock as you level up</span></button><button class="hw tile wide" data-h="settings"><b class="kxs">Settings</b><span>Theme, layout, backups, place names and help</span></button><button class="hw tile wide" data-h="tutorials"><b class="kxs">Tutorials</b><span>Step-by-step walkthroughs of every feature</span></button><button class="hw tile wide" data-h="guide"><b class="kxs">User guide</b><span>How to use every feature, with screenshots</span></button><button class="hw tile" data-h="map"><b>Map</b><span>Open the map</span></button></div>`;
   HOME_NEAR=near;if(min){const pad=el.querySelector('.pad'),ring=pad.querySelector('.hhero'),mk=pad.querySelector('.hmark'),
     line=(h,t,d)=>`<button class="hw hline" data-h="${h}"><span><b>${t}</b><small>${d}</small></span><em aria-hidden="true">›</em></button>`,inst=instCard();
-    ring.querySelector('.hlv')?.remove();pad.textContent='';pad.append(ring,mk);
+    g=nextGoal(s.tt,near),goal=g?`<button class="hw hgoal" data-h="goal" data-dn="${esc(g.d.n)}"><small>NEXT GOAL</small><b>${g.have?'Finish':'Start'} ${esc(g.d.n)}</b><i class="hgb" aria-hidden="true"><u style="width:${Math.max(4,g.have/g.n*100)}%"></u></i><span>${g.have?g.have+' of '+g.n+' taluks · '+(g.n-g.have)+' to go':g.n+' taluks to explore'}</span></button>`:'';
+    pad.textContent='';pad.append(ring);pad.insertAdjacentHTML('beforeend',goal);pad.append(mk);
     pad.insertAdjacentHTML('beforeend',inst+(near?line('place',esc(exName(near.p.it)),(near.km<10?near.km.toFixed(1):Math.round(near.km))+' km · not visited yet'):'')+line('kxp','Trips','Plan, wallet, packing, route map')
       +`<button class="hall" data-h="all" aria-expanded="${HALL}">${HALL?'Show less':'All features'}</button>`+(HALL?homeMin(bo,B.length,wk):''))}
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('circle[data-t]').forEach(c=>c.style.strokeDashoffset=c.dataset.t)))}
 let HOME_NEAR=null,HALL=false;
+// taluks explored in one district, and the district that is closest to being finished (for a new user: the one around them)
+function distProg(d,tt){const ts=T.filter(t=>t.dt===d.n);return{d,n:ts.length,have:ts.filter(t=>tt.has(t.id)).length}}
+function nextGoal(tt,near){const all=D.map(d=>distProg(d,tt)),open=all.filter(g=>g.have<g.n),
+  going=open.filter(g=>g.have).sort((a,b)=>b.have/b.n-a.have/a.n||(a.n-a.have)-(b.n-b.have))[0],
+  here=near&&byId[near.p.it.t]?.dt;
+  return going||open.find(g=>g.d.n===here)||open.find(g=>g.d.n==='Bengaluru Urban')||open[0]||null}
+// screens that are not showing are drawn when the phone is idle, so starting up and marking stay quick
+function soon(fn,id){if($(id)?.closest('.view.on')){fn();return}if(fn.queued)return;fn.queued=1;const run=()=>{fn.queued=0;fn()};window.requestIdleCallback?requestIdleCallback(run,{timeout:2000}):setTimeout(run,200)}
 function instCard(){try{if(!matchMedia('(max-width:959px)').matches||isInstalled()||$('instBtn').hidden||localStorage.getItem('explored-ka-inst-hide'))return'';
   return`<div class="hw hslim" id="hInst"><div class="hrow"><span class="hic"><svg viewBox="0 0 24 24"><path d="M12 3v11m0 0-4-4m4 4 4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="hm"><b>Install the app</b><small>Its own icon, full screen, works offline</small></div><button class="btn vi sm" data-h="inst">Install</button><button class="hgsx" data-h="insthide" aria-label="Dismiss">✕</button></div></div>`}catch(e){return''}}
 // getting started: four first steps for a new user, with the points each is worth; hides itself when done or when dismissed
@@ -1837,6 +1847,7 @@ $('badgeV').addEventListener('click',e=>{const b=e.target.closest('[data-gl]');i
 $('homeV').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const a=b.dataset.h;
   if(a==='next'){if(HNX)HNX.go();return}
   if(a==='all'){HALL=!HALL;homeDraw();return}
+  if(a==='goal'){const d=D.find(x=>x.n===b.dataset.dn);if(d){tab('mapV');fitB(d.b,1.15);toast('Zoom in to a village and double-tap it')}return}
   if(a==='mark'){tab('mapV');toast(ST.dbl?'Zoom in to your village or ward, then double-tap it':'Zoom in to your village or ward, tap it, then mark it visited');return}
   if(a==='settings'){$('setBtn').click();return}
   if(a==='inst'){$('instBtn').click();return}
