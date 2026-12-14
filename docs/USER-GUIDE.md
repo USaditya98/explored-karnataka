@@ -35,7 +35,7 @@ Explored Karnataka colours in every district, taluk, village and Bengaluru ward 
 - It is a **web app that installs like an app** (a PWA). No account, no sign-in, no server.
 - Your visits stay **on your phone**. Nothing is uploaded unless you press a share or backup button.
 - Most of it **works with no internet or mobile signal** once the data is saved on the phone.
-- **Layers** (top right) shows temples, waterfalls, forts, beaches, wildlife, lakes, dams and more, with how many of each you have visited. It also turns visits, peak names, rivers and borders on or off.
+- **Layers** (top right) shows temples, waterfalls, forts, beaches, wildlife, lakes, dams and more, with how many of each you have visited. It can add towns, forests, parks, and highways with rail (from OpenStreetMap). It also turns district names, visits, peak names, rivers and borders on or off. Zoom in and the district names become taluk names; the ones you have visited are in gold.
 - **Controls:** **Fly over**, **My spot** and **Photo** are at the bottom. **More** has the height (Flat, Relief, Dramatic), Compass, Tilt, Reset, the Key, detail level and the time of day.
 - **Your places:** gold dots show what you have visited; **My visits** (under **Layers**) hides them. **My spot** shows where you are, **Fly over** tours your places, and **Photo** saves the view. Tap a peak or a dot for its name, height and distance.
 - It has an English and a Kannada place-name switch, ten themes and more rewards that unlock as you level up, light and dark modes, and a minimal or full layout.

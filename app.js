@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=139,APPD='2026-12-14';   // set by tools/stamp.js
+const APPV=140,APPD='2026-12-14';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1117,6 +1117,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [140,['3D map: district names, and taluk names when you zoom in. The ones you have visited are in gold.','3D map: new layers for towns, forests, parks, and highways with rail, from OpenStreetMap. Turn them on under Layers.']],
  [139,['3D map: the whole state fills the screen, night is brighter, visited areas are edged in gold, names no longer overlap, and the controls are one row with More.','3D map: a Layers button shows temples, waterfalls, forts, beaches and more, with how many you have visited.']],
  [138,['3D map: your visits as gold dots, your own position, a fly-over of your places, tap a peak or a dot for details, and save the view as a picture.']],
  [137,['New: Where have you been? Tick past visits and your map fills in at once.','A celebration when you finish a district or a taluk.','Share my map is on Home.']],
@@ -5049,6 +5050,8 @@ function m3Paint(){const W=1280,H=Math.round(W*(M3_LAT[1]-M3_LAT[0])/(M3_LON[1]-
   const c=ov.getContext('2d'),m=mk.getContext('2d');m.fillStyle='#000';m.fillRect(0,0,mk.width,mk.height);m.save();m.scale(mk.width/W,mk.width/W);m.fillStyle='#fff';path(m,STATE);m.fill();m.restore();
   const tc={};for(const id in V){const e=V[id];if(id[0]==='v'&&e.tk)tc[e.tk]=(tc[e.tk]||0)+1}
   let col='#14b8a6';try{col=KT.cur().g2||col}catch(e){}
+  if(OSM&&M3LY.forests){c.fillStyle='rgba(20,92,46,.78)';for(const r of OSM.forests){path(c,[r]);c.fill()}}
+  if(OSM&&M3LY.parks){c.fillStyle='rgba(163,230,53,.28)';c.strokeStyle='#a3e635';c.lineWidth=2.4;c.setLineDash([9,6]);for(const p of OSM.parks){path(c,p.r);c.fill('evenodd');c.stroke()}c.setLineDash([])}
   if(M3LY.vis)for(const t of T){const f=V[t.id]?1:t.nv?Math.min(1,(tc[t.id]||0)/t.nv*6):0;if(f>0){path(c,t.r);c.globalAlpha=Math.min(.95,.62+f*.33);c.fillStyle=col;c.fill('evenodd');c.globalAlpha=1}}
   c.lineJoin='round';if(M3LY.borders){c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=.8;for(const t of T){path(c,t.r);c.stroke()}
   c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1.8;for(const d of D){path(c,d.r);c.stroke()}}
@@ -5056,6 +5059,9 @@ function m3Paint(){const W=1280,H=Math.round(W*(M3_LAT[1]-M3_LAT[0])/(M3_LON[1]-
   c.lineCap='round';c.lineJoin='round';
   for(const r of M3LY.rivers&&M3.riv||[]){const w=r.km>=300?2.6:r.km>=120?1.9:r.km>=40?1.3:.85,a=r.km>=300?.95:r.km>=120?.9:r.km>=40?.75:.55;c.strokeStyle='rgba(88,178,248,'+a+')';c.lineWidth=w;
     for(const l of r.l){c.beginPath();l.forEach((p,i)=>{const q=px(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke()}}
+  if(M3LY.ways){const line=(ls,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash||[]);for(const l of ls){c.beginPath();l.forEach((p,i)=>{const q=px(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke()}};
+    if(OSM){line(OSM.rail,'rgba(30,30,40,.95)',3);line(OSM.rail,'#fff',1.4,[7,7])}
+    if(BASE&&BASE.nh){const nh=BASE.nh.flatMap(r=>r.l);line(nh,'rgba(70,30,5,.85)',4.4);line(nh,'#f97316',2.6)}c.setLineDash([])}
   return{ov,mk}}
 // cast shadows and soft penumbra: march from every point towards the sun and see how far it clears the terrain in between
 function m3Shadow(){const nx=M3_SX,ny=M3_SY,L=M3.sun,hh=Math.hypot(L[0],L[2]),D=M3.gData,AO=M3.gAO;M3.shDirty=false;M3.shAt=performance.now();
@@ -5121,15 +5127,29 @@ function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl;
   const bar=($('m3W').querySelector('.m3b').offsetHeight+16)*dpr;used.push([0,0,205*dpr,(M3.pin||!$('m3P').hidden?88:46)*dpr],[W-62*dpr,0,W,62*dpr],[0,H-bar,W,H]);
   const free=(x0,y0,x1,y1)=>{if(x0<2*dpr||x1>W-2*dpr||y0<0||y1>H||used.some(u=>x0<u[2]&&x1>u[0]&&y0<u[3]&&y1>u[1]))return false;used.push([x0,y0,x1,y1]);return true};
   const far=M3.dist>700,hh=8*dpr;let n=0;
+  const said=new Set();   // names already on screen, so a town does not repeat its district or taluk
+  if(M3LY.names){const mark=q=>{const a=pr(q.x,q.y/1000*EX+1.5,q.z);if(a)used.push([a[0]-5*dpr,a[1]-5*dpr,a[0]+5*dpr,a[1]+5*dpr])};   // names keep clear of your dots
+    if(M3LY.vis)for(const q of M3.vis||[])mark(q);if(M3.me)mark(M3.me);c.textAlign='center';c.font='800 '+(11*dpr)+'px Inter,sans-serif';
+    for(const q of m3Names(M3.dist<420)){const a=pr(q.x,q.y/1000*EX+2,q.z);if(!a)continue;const w=c.measureText(q.n).width/2+4*dpr;const dy=[0,14,-14].find(d=>free(a[0]-w,a[1]+d*dpr-hh,a[0]+w,a[1]+d*dpr+hh));if(dy===undefined)continue;const y=a[1]+(dy+4)*dpr;
+      c.lineWidth=3.5*dpr;c.strokeStyle=dark?'rgba(5,10,25,.85)':'rgba(255,255,255,.92)';said.add(q.n);c.strokeText(q.n,a[0],y);c.fillStyle=q.done?(dark?'#ffd25e':'#c2560a'):(dark?'#e8eefc':'#23332d');c.fillText(q.n,a[0],y)}}
   c.font='600 '+(11.5*dpr)+'px Inter,sans-serif';
   M3.hits=[];
-  for(const p of M3LY.peaks?M3.peaks:[]){if(far&&n>=6)break;const y=p.y/1000*EX,a=pr(p.x,y,p.z),b=pr(p.x,y+Math.max(16+EX*.4,M3.dist*.032),p.z);if(!a||!b)continue;
+  if(OSM){c.textAlign='center';
+    const spot=(q,col,fill)=>{if(said.has(q.n))return;const a=pr(q.x,q.y/1000*EX+1.5,q.z);if(!a||a[0]<0||a[0]>W||a[1]<0||a[1]>H||used.some(u=>a[0]>u[0]&&a[0]<u[2]&&a[1]>u[1]&&a[1]<u[3]))return;   // never a dot on top of a name
+      const w=c.measureText(q.n).width/2+3*dpr,y=a[1]-11*dpr,named=free(a[0]-w,y-hh,a[0]+w,y+hh);if(!named&&far)return;
+      c.fillStyle=fill;c.strokeStyle=dark?'#050a19':'#fff';c.lineWidth=1.2*dpr;c.beginPath();c.arc(a[0],a[1],2.8*dpr,0,7);c.fill();c.stroke();M3.hits.push([a[0]/dpr,a[1]/dpr,q]);
+      if(!named)return;c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.85)':'rgba(255,255,255,.92)';c.strokeText(q.n,a[0],y+4*dpr);c.fillStyle=col;c.fillText(q.n,a[0],y+4*dpr)};
+    c.font='600 '+(10.5*dpr)+'px Inter,sans-serif';
+    if(M3LY.parks&&M3.dist<700)for(const q of m3OsmPts('parks'))spot(q,dark?'#bef264':'#3f6212','#84cc16');
+    let towns=0;if(M3LY.towns)for(const q of m3OsmPts('towns')){if(far&&!q.c)continue;if(M3.dist>330&&towns>=35)break;towns++;spot(q,dark?'#f1f5f9':'#1f2937',dark?'#f1f5f9':'#374151')}
+    c.font='600 '+(11.5*dpr)+'px Inter,sans-serif'}
+  for(const p of M3LY.peaks?M3.peaks:[]){if(far&&n>=(M3LY.names?3:6))break;const y=p.y/1000*EX,a=pr(p.x,y,p.z),b=pr(p.x,y+Math.max(16+EX*.4,M3.dist*.032),p.z);if(!a||!b)continue;
     const tw=c.measureText(p.n).width,s=b[0]+9*dpr+tw>W-4*dpr?-1:1;   // name to the left of the pin when the right has no room
     if(!free(s>0?b[0]-4*dpr:b[0]-9*dpr-tw,b[1]-hh,s>0?b[0]+9*dpr+tw:b[0]+4*dpr,b[1]+hh))continue;n++;M3.hits.push([b[0]/dpr,b[1]/dpr,p]);
     c.strokeStyle=dark?'rgba(255,255,255,.6)':'rgba(20,35,30,.65)';c.lineWidth=1.2*dpr;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();
     c.textAlign=s>0?'left':'right';c.fillStyle=dark?'#fff':'#1b2b25';c.beginPath();c.arc(b[0],b[1],2.6*dpr,0,7);c.fill();c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.75)':'rgba(255,255,255,.88)';c.strokeText(p.n,b[0]+6*dpr*s,b[1]+4*dpr);c.fillText(p.n,b[0]+6*dpr*s,b[1]+4*dpr)}
   c.font='italic 600 '+(11*dpr)+'px Inter,sans-serif';c.textAlign='center';n=0;
-  for(const r of M3LY.rivers?M3.rivL:[]){if(far&&n>=4)break;const a=pr(r.x,r.y/1000*EX+.6,r.z);if(!a)continue;const w=c.measureText(r.n).width/2+4*dpr;if(!free(a[0]-w,a[1]-hh,a[0]+w,a[1]+hh))continue;n++;
+  for(const r of M3LY.rivers?M3.rivL:[]){if(far&&n>=(M3LY.names?2:4))break;const a=pr(r.x,r.y/1000*EX+.6,r.z);if(!a)continue;const w=c.measureText(r.n).width/2+4*dpr;if(!free(a[0]-w,a[1]-hh,a[0]+w,a[1]+hh))continue;n++;
     c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.8)':'rgba(255,255,255,.9)';c.strokeText(r.n,a[0],a[1]);c.fillStyle=dark?'#8fd0ff':'#1d6fb3';c.fillText(r.n,a[0],a[1])}
   const dot=(q,fill,edge,rad)=>{const a=pr(q.x,q.y/1000*EX+1.5,q.z);if(!a)return;c.fillStyle=fill;c.strokeStyle=edge;c.lineWidth=1.5*dpr;c.beginPath();c.arc(a[0],a[1],rad*dpr,0,7);c.fill();c.stroke();return a};
   if(M3LY.vis)for(const q of M3.vis||[]){const a=dot(q,'#ffd25e','#5b3b00',3.8);if(a)M3.hits.push([a[0]/dpr,a[1]/dpr,q])}
@@ -5171,7 +5191,7 @@ async function m3Open(f){if(M3.busy||needPro(false,'The 3D map'))return;f=f&&f.l
   try{$('m3').hidden=false;if(!M3.on)navOpen('m3',()=>m3Close(true));M3.on=true;M3.ftN=0;M3.ftS=0;M3.ftT=0;if(!M3.gl){$('m3Ld').hidden=false;await new Promise(r=>setTimeout(r,50));await m3Init()}
     $('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.ex===M3.ex));M3.exA=Math.max(.4,M3.ex*.08);M3.pin=null;$('m3P').hidden=true;M3.cx=M3.cz=0;M3.yaw=0;M3.pitch=.6;M3.dist=1130;
     if(f){M3.cx=(f.lon-M3_CL)*M3_KX;M3.cz=-(f.lat-M3_CT)*M3_KY;M3.dist=330;M3.pitch=.5;const el=f.el||Math.round(m3H(M3.E,f.lon,f.lat));M3.pin={x:M3.cx,z:M3.cz,y:el};$('m3P').textContent=f.n+' · '+el.toLocaleString()+' m';$('m3P').hidden=false}
-    m3Size();M3PTS={};m3More(false);m3LyOpen(false);if(!f)m3Frame();m3Textures();m3Light();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height);M3.sway=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);M3.t0=performance.now();m3Kick();$('m3Ld').hidden=true;M3.cmpStart&&M3.cmpStart();
+    m3Size();M3PTS={};m3More(false);m3LyOpen(false);if(!f)m3Frame();m3Textures();if(m3OsmOn())osmLoad().then(()=>{if(M3.on){m3Textures();m3Kick()}}).catch(()=>{});m3Light();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height);M3.sway=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);M3.t0=performance.now();m3Kick();$('m3Ld').hidden=true;M3.cmpStart&&M3.cmpStart();
     m3FlyStop();M3.me=null;M3.vis=[];m3Visits();navigator.permissions?.query({name:'geolocation'}).then(r=>{if(r.state==='granted')m3Locate(false)}).catch(()=>{})}
   catch(e){$('m3Ld').hidden=true;M3.on=false;$('m3').hidden=true;try{navClose('m3',false)}catch(err){}toast('3D needs WebGL, which this browser does not offer')}
   M3.busy=false}
@@ -5271,22 +5291,33 @@ async function m3Photo(){if(!M3.on||!M3.gl)return;m3Draw(performance.now());   /
 $('m3Me').onclick=()=>m3Locate(true);$('m3Fly').onclick=m3Fly;$('m3Pho').onclick=m3Photo;
 $('m3W').addEventListener('pointerdown',e=>{if(!e.target.closest('button'))m3FlyStop()});$('m3W').addEventListener('wheel',m3FlyStop,{passive:true});$('m3Rs').addEventListener('click',m3FlyStop);
 // ---------- 3D layers: the flat map's place themes, and what is drawn on the land ----------
-const M3LK='explored-ka-3dly',M3LY={p:[],vis:true,peaks:true,rivers:true,borders:true};
-try{const a=JSON.parse(localStorage.getItem(M3LK));if(a){if(Array.isArray(a.p))M3LY.p=a.p.filter(k=>COLS[k]);for(const k of ['vis','peaks','rivers','borders'])if(typeof a[k]==='boolean')M3LY[k]=a[k]}}catch(e){}
+const M3LK='explored-ka-3dly',M3LY={p:[],towns:false,forests:false,parks:false,ways:false,names:true,vis:true,peaks:true,rivers:true,borders:true};
+try{const a=JSON.parse(localStorage.getItem(M3LK));if(a){if(Array.isArray(a.p))M3LY.p=a.p.filter(k=>COLS[k]);for(const k of ['towns','forests','parks','ways','names','vis','peaks','rivers','borders'])if(typeof a[k]==='boolean')M3LY[k]=a[k]}}catch(e){}
 const m3LyName=k=>k==='rivers'?'River spots':k==='hills'?'Hill towns':COLS[k].title.split(/[,&]/)[0].trim(),m3LyCol=k=>'hsl('+(SCH[k]??260)+' 78% 56%)',m3LyDone=k=>COLS[k].items.filter(itemDone).length;
 let M3PTS={};
+// ---------- OpenStreetMap layers for 3D: towns, forests, parks, highways and rail ----------
+// osm.json holds whole numbers of 1/10,000 degree, each the step from the point before
+let OSM=null,OSMP=null;
+const osmLoad=()=>OSMP??=getJSON('osm.json').then(j=>{const un=a=>{let x=0,y=0;const r=[];for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];r.push([x/1e4,y/1e4])}return r};
+  return OSM={towns:j.towns.map(([n,k,x,y,c])=>({n,k,c,l:[x/1e4,y/1e4]})),parks:j.parks.map(p=>({n:p.n,k:p.k,l:p.l,r:p.r.map(un)})),forests:j.forests.map(un),rail:j.rail.map(un)}}).catch(e=>{OSMP=null;throw e});
+const M3OSM=['towns','forests','parks','ways'],m3OsmOn=()=>M3OSM.some(k=>M3LY[k]);
+const m3OsmPts=k=>M3PTS['#'+k]??=OSM[k].map(q=>({...m3XZ(q.l[0],q.l[1]),n:LANG==='kn'&&q.k?q.k:q.n,c:q.c}));
+// district names, or taluk names once you are close; the ones you have been to are in gold
+const m3Names=close=>M3PTS[close?'#t':'#d']??=(()=>{const s=stats(),seen=close?s.tt:s.dists;return(close?T:D).filter(u=>u.l).map(u=>({...m3XZ(u.l[0],u.l[1]),n:nm(u),done:seen.has(close?u.id:u.n)}))})();   // taluks point to their district by name
 const m3LyPts=k=>M3PTS[k]??=COLS[k].items.filter(it=>it.ll).map(it=>({...m3XZ(it.ll[0],it.ll[1]),n:it.n,done:itemDone(it)}));
 function m3LyDraw(){const chip=(attr,on,dot,name,count)=>'<button '+attr+' aria-pressed="'+on+'"><i style="background:'+dot+'"></i><span>'+esc(name)+'</span>'+(count?'<small>'+count+'</small>':'')+'</button>';
   const el=$('m3Ly'),at=[...el.querySelectorAll('.m3lg')].map(g=>g.scrollLeft);
   el.innerHTML='<div class="m3lg m3pls">'+Object.keys(COLS).map(k=>chip('data-p="'+k+'"',M3LY.p.includes(k),m3LyCol(k),m3LyName(k),m3LyDone(k)+'/'+COLS[k].items.length)).join('')+'</div><div class="m3lg m3ons">'+(M3LY.p.length?'<button id="m3LyX">Clear places</button>':'')
-    +[['vis','My visits','#ffd25e'],['peaks','Peak names','#fff'],['rivers','Rivers','#58b2f8'],['borders','Borders','#94a3b8']].map(([k,n,c])=>chip((k==='vis'?'id="m3Vis" ':'')+'data-m="'+k+'"',M3LY[k],c,n)).join('')+'</div>';
+    +[['towns','Towns','#f1f5f9'],['forests','Forests','#22c55e'],['parks','Parks','#a3e635'],['ways','Highways & rail','#f97316'],['names','District names','#e2e8f0'],['vis','My visits','#ffd25e'],['peaks','Peak names','#fff'],['rivers','Rivers','#58b2f8'],['borders','Borders','#94a3b8']].map(([k,n,c])=>chip((k==='vis'?'id="m3Vis" ':'')+'data-m="'+k+'"',M3LY[k],c,n)).join('')+'</div>';
   el.querySelectorAll('.m3lg').forEach((g,i)=>g.scrollLeft=at[i]||0)}
 function m3LyOpen(o){if(o){m3More(false);$('m3Key').hidden=true;$('m3Kb').setAttribute('aria-expanded','false');m3LyDraw()}$('m3Ly').hidden=!o;$('m3Lb').setAttribute('aria-expanded',String(o))}
 $('m3Lb').onclick=()=>m3LyOpen($('m3Ly').hidden);
-$('m3Ly').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+$('m3Ly').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='m3LyX'){M3LY.p=[];$('m3P').hidden=true}
   else if(b.dataset.p){const k=b.dataset.p,i=M3LY.p.indexOf(k);M3.pin=null;if(i<0){M3LY.p.push(k);m3Say(m3LyName(k)+' · '+m3LyDone(k)+' of '+COLS[k].items.length+' visited')}else{M3LY.p.splice(i,1);$('m3P').hidden=true}}
-  else{const k=b.dataset.m;M3LY[k]=!M3LY[k];if(k!=='peaks'&&M3.gl)m3Textures()}   // lines on the land are painted into the texture
+  else{const k=b.dataset.m;M3LY[k]=!M3LY[k];
+    if(M3LY[k]&&M3OSM.includes(k)){try{await osmLoad()}catch(x){M3LY[k]=false;toast('This layer needs signal the first time')}}
+    if(k!=='peaks'&&k!=='names'&&k!=='towns'&&M3.gl)m3Textures()}   // lines on the land are painted into the texture
   try{localStorage.setItem(M3LK,JSON.stringify(M3LY))}catch(x){}m3LyDraw();m3Kick()});
 $('m3Ly').addEventListener('wheel',e=>{const g=e.target.closest('.m3lg');if(g){g.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 // the 3D map turns with the phone: what is ahead of you is at the top. Camera yaw 0 looks north, so yaw = -heading.

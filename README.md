@@ -143,6 +143,7 @@ saved copy, change the cache names at the top of `sw.js` (`ka-shell-v3`, `ka-dat
   notified November 2025), from OpenCity under CC0 (CC0 1.0), via bharatlas. Visits saved against the older 243 BBMP wards move to the
   new ward that holds the old ward's centre (see `ward_migrate.json`). Population: 2011 census, where it matches the village.
 - Roads: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), simplified for this app.
+- Towns, forests, protected areas and railways in the 3D view (`osm.json`): © OpenStreetMap contributors, available under the Open Database Licence (ODbL), queried in December 2026, filtered to the larger areas and simplified.
 - Dams and waterfalls on the river explorer: OpenStreetMap contributors (ODbL), queried in December 2026 and filtered to named features near the rivers.
 - Terrain heights: Open-Meteo elevation service (SRTM-based), sampled on a 0.1 degree grid, for the elevation tools. Peak heights are rounded published figures.
 - 3D terrain: AWS Terrain Tiles (Terrarium), built from NASA SRTM and other open elevation sources, resampled to `terrain.png` at about 900 m.
