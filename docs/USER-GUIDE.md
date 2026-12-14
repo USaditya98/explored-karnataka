@@ -35,6 +35,7 @@ Explored Karnataka colours in every district, taluk, village and Bengaluru ward 
 - It is a **web app that installs like an app** (a PWA). No account, no sign-in, no server.
 - Your visits stay **on your phone**. Nothing is uploaded unless you press a share or backup button.
 - Most of it **works with no internet or mobile signal** once the data is saved on the phone.
+- **Your places:** gold dots show what you have visited; **Visits** hides them. **My spot** shows where you are, **Fly over** tours your places, and **Photo** saves the view. Tap a peak or a dot for its name, height and distance.
 - It has an English and a Kannada place-name switch, ten themes and more rewards that unlock as you level up, light and dark modes, and a minimal or full layout.
 
 ---

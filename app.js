@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=137,APPD='2026-12-14';   // set by tools/stamp.js
+const APPV=138,APPD='2026-12-14';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1117,6 +1117,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [138,['3D map: your visits as gold dots, your own position, a fly-over of your places, tap a peak or a dot for details, and save the view as a picture.']],
  [137,['New: Where have you been? Tick past visits and your map fills in at once.','A celebration when you finish a district or a taluk.','Share my map is on Home.']],
  [136,['Explore, Visited, Rewards and Settings now match the new Home.']],
  [135,['Home shows your next goal: the district closest to being finished. Your streak and level are back in the top card.','The app starts faster.']],
@@ -5107,11 +5108,15 @@ function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl;
   const pr=(x,y,z)=>{const cx=mat[0]*x+mat[4]*y+mat[8]*z+mat[12],cy=mat[1]*x+mat[5]*y+mat[9]*z+mat[13],cw=mat[3]*x+mat[7]*y+mat[11]*z+mat[15];return cw<=0?null:[(cx/cw*.5+.5)*W,(1-(cy/cw*.5+.5))*H]};
   const ok=(sx,sy,t)=>{const bw=c.measureText(t).width+14*dpr;if(sx<0||sx>W||sy<0||sy>H||used.some(u=>Math.abs(u[0]-sx)<(u[2]+bw)/2&&Math.abs(u[1]-sy)<15*dpr))return false;used.push([sx,sy,bw]);return true};
   c.font='600 '+(11.5*dpr)+'px Inter,sans-serif';
-  for(const p of M3.peaks){const y=p.y/1000*EX,a=pr(p.x,y,p.z),b=pr(p.x,y+16+EX*.4,p.z);if(!a||!b||!ok(b[0],b[1],p.n))continue;
+  M3.hits=[];
+  for(const p of M3.peaks){const y=p.y/1000*EX,a=pr(p.x,y,p.z),b=pr(p.x,y+16+EX*.4,p.z);if(!a||!b||!ok(b[0],b[1],p.n))continue;M3.hits.push([b[0]/dpr,b[1]/dpr,p]);
     c.strokeStyle=dark?'rgba(255,255,255,.6)':'rgba(20,35,30,.65)';c.lineWidth=1.2*dpr;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();
     c.fillStyle=dark?'#fff':'#1b2b25';c.beginPath();c.arc(b[0],b[1],2.6*dpr,0,7);c.fill();c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.75)':'rgba(255,255,255,.88)';c.strokeText(p.n,b[0]+6*dpr,b[1]+4*dpr);c.fillText(p.n,b[0]+6*dpr,b[1]+4*dpr)}
   c.font='italic 600 '+(11*dpr)+'px Inter,sans-serif';c.textAlign='center';
   for(const r of M3.rivL){const a=pr(r.x,r.y/1000*EX+.6,r.z);if(!a||!ok(a[0],a[1],r.n))continue;c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.8)':'rgba(255,255,255,.9)';c.strokeText(r.n,a[0],a[1]);c.fillStyle=dark?'#8fd0ff':'#1d6fb3';c.fillText(r.n,a[0],a[1])}
+  const dot=(q,fill,edge,rad)=>{const a=pr(q.x,q.y/1000*EX+1.5,q.z);if(!a)return;c.fillStyle=fill;c.strokeStyle=edge;c.lineWidth=1.5*dpr;c.beginPath();c.arc(a[0],a[1],rad*dpr,0,7);c.fill();c.stroke();return a};
+  if(M3.showVis!==false)for(const q of M3.vis||[]){const a=dot(q,'#ffd25e','#5b3b00',3.8);if(a)M3.hits.push([a[0]/dpr,a[1]/dpr,q])}
+  if(M3.me){const a=pr(M3.me.x,M3.me.y/1000*EX+1.5,M3.me.z);if(a){c.fillStyle='rgba(37,99,235,.25)';c.beginPath();c.arc(a[0],a[1],13*dpr,0,7);c.fill();dot(M3.me,'#2563eb','#fff',6)}}
   if(M3.pin){const q=M3.pin,a=pr(q.x,q.y/1000*EX,q.z),b=pr(q.x,q.y/1000*EX+14+EX*.3,q.z);if(a&&b){c.strokeStyle='#fff';c.lineWidth=1.6*dpr;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.fillStyle='#ef4444';c.strokeStyle='#fff';c.lineWidth=2*dpr;c.beginPath();c.arc(b[0],b[1],5*dpr,0,7);c.fill();c.stroke()}}
   if(swaying||M3.shDirty||anim)m3Kick()}
 const m3Kick=()=>{if(M3.q)return;M3.q=true;requestAnimationFrame(t=>{M3.q=false;m3Draw(t)})};   // at most one draw queued per frame
@@ -5145,16 +5150,17 @@ async function m3Open(f){if(M3.busy||needPro(false,'The 3D map'))return;f=f&&f.l
   try{$('m3').hidden=false;if(!M3.on)navOpen('m3',()=>m3Close(true));M3.on=true;M3.ftN=0;M3.ftS=0;M3.ftT=0;if(!M3.gl){$('m3Ld').hidden=false;await new Promise(r=>setTimeout(r,50));await m3Init()}
     $('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.ex===M3.ex));M3.exA=Math.max(.4,M3.ex*.08);M3.pin=null;$('m3P').hidden=true;M3.cx=M3.cz=0;M3.yaw=0;M3.pitch=.6;M3.dist=1130;
     if(f){M3.cx=(f.lon-M3_CL)*M3_KX;M3.cz=-(f.lat-M3_CT)*M3_KY;M3.dist=330;M3.pitch=.5;const el=f.el||Math.round(m3H(M3.E,f.lon,f.lat));M3.pin={x:M3.cx,z:M3.cz,y:el};$('m3P').textContent=f.n+' · '+el.toLocaleString()+' m';$('m3P').hidden=false}
-    m3Size();m3Textures();m3Light();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height);M3.sway=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);M3.t0=performance.now();m3Kick();$('m3Ld').hidden=true;M3.cmpStart&&M3.cmpStart()}
+    m3Size();m3Textures();m3Light();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height);M3.sway=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);M3.t0=performance.now();m3Kick();$('m3Ld').hidden=true;M3.cmpStart&&M3.cmpStart();
+    m3FlyStop();M3.me=null;M3.vis=[];m3Visits();navigator.permissions?.query({name:'geolocation'}).then(r=>{if(r.state==='granted')m3Locate(false)}).catch(()=>{})}
   catch(e){$('m3Ld').hidden=true;M3.on=false;$('m3').hidden=true;try{navClose('m3',false)}catch(err){}toast('3D needs WebGL, which this browser does not offer')}
   M3.busy=false}
-function m3Close(fp){if(!M3.on)return;if(M3.cmpStop)M3.cmpStop();if(M3.tiltOn&&M3.tiltOff)M3.tiltOff();navClose('m3',fp===true);M3.on=false;$('m3').hidden=true}
+function m3Close(fp){if(!M3.on)return;m3FlyStop();if(M3.cmpStop)M3.cmpStop();if(M3.tiltOn&&M3.tiltOff)M3.tiltOff();navClose('m3',fp===true);M3.on=false;$('m3').hidden=true}
 $('m3Btn').addEventListener('click',()=>{try{skyMenu(false)}catch(e){}});$('m3Btn').addEventListener('click',m3Open);$('m3X').onclick=()=>m3Close();
 $('m3Ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;M3.ex=+b.dataset.ex;try{localStorage.setItem('explored-ka-3dex',String(M3.ex))}catch(err){}$('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));M3.shDirty=true;m3Kick()});
 $('m3S').oninput=e=>{SUN.over=+e.target.value;sunApply();m3Light();m3Kick()};
 $('m3Live').onclick=()=>{SUN.over=null;sunApply();m3Light();m3Kick()};
 {const w=$('m3W');
-  w.addEventListener('pointerdown',e=>{if(e.target.closest('.m3b'))return;try{w.setPointerCapture(e.pointerId)}catch(err){}M3.ptrs.set(e.pointerId,[e.clientX,e.clientY]);M3.sway=false});
+  w.addEventListener('pointerdown',e=>{if(e.target.closest('.m3b,button'))return;try{w.setPointerCapture(e.pointerId)}catch(err){}M3.ptrs.set(e.pointerId,[e.clientX,e.clientY]);M3.sway=false});
   w.addEventListener('pointermove',e=>{const p=M3.ptrs.get(e.pointerId);if(!p)return;const n=[e.clientX,e.clientY];
     if(M3.ptrs.size===1){if(M3.cmpOn&&Math.abs(n[0]-p[0])>2){M3.cmpStop();toast('Compass off. Tap Compass to turn it on again')}M3.yaw-=(n[0]-p[0])*.006;M3.pitch=Math.max(.22,Math.min(1.45,M3.pitch+(n[1]-p[1])*.005))}
     else if(M3.ptrs.size===2){const o=[...M3.ptrs.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(n[0]-o[0],n[1]-o[1]);if(d0>8&&d1>8)M3.dist=Math.max(160,Math.min(1700,M3.dist*d0/d1))}
@@ -5183,15 +5189,65 @@ function m3NearRiver(lon,lat){const kx=Math.cos(lat*Math.PI/180)*111.2,ky=111.2,
       if(i<l.length-1){const bx=(l[i+1][0]-lon)*kx,by=(l[i+1][1]-lat)*ky,dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/L)):0;d=Math.hypot(ax+t*dx,ay+t*dy)}else d=Math.hypot(ax,ay);
       if(d<bd){bd=d;best=[r.n,r.km,d,l[i][0],l[i][1]]}}}}
   return best}
-function m3Tap(cx,cy){const p=m3Pick(cx,cy);if(!p){M3.pin=null;$('m3P').hidden=true;m3Kick();return}
+function m3Tap(cx,cy){if(m3Hit(cx,cy))return;const p=m3Pick(cx,cy);if(!p){M3.pin=null;$('m3P').hidden=true;m3Kick();return}
   const rv=m3NearRiver(p.lon,p.lat);
   if(rv){const hm=Math.round(m3H(M3.E,rv[3],rv[4]));M3.pin={x:(rv[3]-M3_CL)*M3_KX,z:-(rv[4]-M3_CT)*M3_KY,y:hm};const el=$('m3P');el.textContent=rv[0]+' · river'+(rv[1]?' · '+Math.round(rv[1]).toLocaleString()+' km':'')+' · '+hm.toLocaleString()+' m here';el.hidden=false;m3Kick();return}
   const u=hit(T,p.lon,p.lat);if(!u){M3.pin=null;$('m3P').hidden=true;m3Kick();return}
   const hm=Math.round(m3H(M3.E,p.lon,p.lat)),dt=u.dt?', '+(LANG==='kn'?u.dt:u.dt)+' district':'';M3.pin={x:p.x,z:p.z,y:hm};
   const el=$('m3P');el.textContent=hm.toLocaleString()+' m · '+nm(u)+' taluk'+dt;el.hidden=false;m3Kick()}
 {const w=$('m3W');let d0=null;
-  w.addEventListener('pointerdown',e=>{if(!e.target.closest('.m3b'))d0={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId}});
+  w.addEventListener('pointerdown',e=>{if(!e.target.closest('.m3b,button'))d0={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId}});
   w.addEventListener('pointerup',e=>{if(d0&&d0.id===e.pointerId&&Math.hypot(e.clientX-d0.x,e.clientY-d0.y)<7&&performance.now()-d0.t<450&&M3.ptrs.size<=1)m3Tap(e.clientX,e.clientY);d0=null})}
+// ---------- 3D extras: where you are, your visits, a fly-over and a picture ----------
+let M3FLY=0;
+const m3XZ=(lon,lat)=>({x:(lon-M3_CL)*M3_KX,z:-(lat-M3_CT)*M3_KY,y:Math.round(m3H(M3.E,lon,lat))||0,lon,lat});
+const m3Say=t=>{const el=$('m3P');el.textContent=t;el.hidden=false};
+// named places first, then every other village, ward or taluk you marked
+async function m3Visits(){try{await Promise.all([...new Set(Object.keys(V).filter(i=>i[0]==='v').map(i=>V[i].tk))].filter(Boolean).map(t=>loadTile(t)))}catch(e){}
+  const out=[],seen=new Set(),add=(ll,n)=>{if(!ll)return;const k=ll[0].toFixed(2)+','+ll[1].toFixed(2);if(seen.has(k))return;seen.add(k);out.push({...m3XZ(ll[0],ll[1]),n})};
+  for(const p of UNIQ)if(p.it.ll&&itemDone(p.it))add(p.it.ll,p.it.n);
+  for(const k in V){const u=byId[k];if(u&&u.l)add(u.l,nm(u))}
+  M3.vis=out;m3Kick()}
+function m3Locate(go){if(!navigator.geolocation){if(go)toast('This device does not share its location');return}
+  navigator.geolocation.getCurrentPosition(p=>{if(!M3.on)return;const lon=p.coords.longitude,lat=p.coords.latitude;
+    if(lon<M3_LON[0]||lon>M3_LON[1]||lat<M3_LAT[0]||lat>M3_LAT[1]){if(go)toast('You are outside Karnataka');return}
+    M3.me=m3XZ(lon,lat);if(go){m3FlyStop();M3.sway=false;M3.cx=M3.me.x;M3.cz=M3.me.z;M3.dist=330;M3.pin=null;m3Say('You are here · '+M3.me.y.toLocaleString()+' m')}m3Kick()},
+    ()=>{if(go)toast('Could not get your location')},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}
+function m3FlyStop(){if(!M3FLY)return;cancelAnimationFrame(M3FLY);M3FLY=0;$('m3Fly').textContent='Fly over'}
+function m3Fly(){if(M3FLY){m3FlyStop();return}
+  const pts=(M3.vis||[]).slice(),km=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+  if(pts.length<2){toast('Mark at least two places to fly over them');return}
+  // up to ten stops, south to north by the nearest next one, skipping places within 25 km of the last
+  let cur=pts.reduce((a,b)=>b.z>a.z?b:a),rest=pts.filter(p=>p!==cur);const path=[cur];
+  while(path.length<10){const far=rest.filter(p=>km(p,cur)>25);if(!far.length)break;cur=far.reduce((a,b)=>km(b,cur)<km(a,cur)?b:a);path.push(cur);rest=rest.filter(p=>p!==cur)}
+  if(path.length<2){toast('Your places are all close together');return}
+  if(M3.cmpOn&&M3.cmpStop)M3.cmpStop();M3.sway=false;M3.pin=null;$('m3P').hidden=true;$('m3Fly').textContent='Stop';
+  const LEG=3200,from={x:M3.cx,z:M3.cz,d:M3.dist};let t0=0,shown=-1;
+  const step=now=>{if(!M3.on){m3FlyStop();return}t0=t0||now;const t=(now-t0)/LEG,i=Math.floor(t);
+    if(i>=path.length){m3FlyStop();M3.pin=null;$('m3P').hidden=true;M3.cx=M3.cz=0;M3.dist=1130;M3.pitch=.6;m3Kick();return}
+    const a=i?path[i-1]:from,b=path[i],f=Math.min(1,(t-i)/.7),e=f<.5?2*f*f:1-Math.pow(2-2*f,2)/2;
+    M3.cx=a.x+(b.x-a.x)*e;M3.cz=a.z+(b.z-a.z)*e;M3.pitch=.55;M3.yaw+=.0018;
+    M3.dist=i?240+Math.sin(Math.PI*e)*Math.min(520,km(a,b)*1.4):from.d+(240-from.d)*e;
+    if(f>=1&&shown!==i){shown=i;M3.pin={x:b.x,z:b.z,y:b.y};m3Say(b.n+' · '+(i+1)+' of '+path.length)}
+    m3Kick();M3FLY=requestAnimationFrame(step)};
+  M3FLY=requestAnimationFrame(step)}
+// a tapped peak or visit: its name, its height and how far it is
+function m3Hit(cx,cy){const r=$('m3W').getBoundingClientRect(),x=cx-r.left,y=cy-r.top;let best=null,bd=22;
+  for(const h of M3.hits||[]){const d=Math.hypot(h[0]-x,h[1]-y);if(d<bd){bd=d;best=h[2]}}
+  if(!best)return false;const lon=M3_CL+best.x/M3_KX,lat=M3_CT-best.z/M3_KY,o=nearOrigin(),km=dkm(o.ll,[lon,lat]);
+  M3.pin={x:best.x,z:best.z,y:best.y};m3Say(best.n+' · '+Math.round(best.y).toLocaleString()+' m · '+(km<10?km.toFixed(1):Math.round(km))+' km from '+o.name);m3Kick();return true}
+async function m3Photo(){if(!M3.on||!M3.gl)return;m3Draw(performance.now());   // draw and copy in the same turn, or the 3D canvas reads back empty
+  const c=M3.cv,W=c.width,H=c.height,bar=Math.round(W*.11),o=document.createElement('canvas');o.width=W;o.height=H+bar;const x=o.getContext('2d'),night=M3.S&&M3.S.ph==='night',g=x.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,night?'#0b1633':'#2b9bd6');g.addColorStop(1,night?'#1d2a55':'#7fd0f2');x.fillStyle=g;x.fillRect(0,0,W,H);x.drawImage(c,0,0);x.drawImage(M3.lb,0,0,W,H);
+  x.fillStyle='#0b4f45';x.fillRect(0,H,W,bar);x.fillStyle='#fff';x.textBaseline='middle';x.font='800 '+Math.round(bar*.34)+'px Outfit,Inter,sans-serif';x.fillText('Explored Karnataka',bar*.3,H+bar/2);
+  x.textAlign='right';x.font='600 '+Math.round(bar*.27)+'px Inter,sans-serif';x.fillText(stats().dists.size+' of 31 districts explored',W-bar*.3,H+bar/2);
+  const file=await new Promise(r=>o.toBlob(b=>r(b&&new File([b],'karnataka-3d.png',{type:'image/png'})),'image/png'));
+  if(!file){toast('Could not make the picture');return}
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')toast('Sharing failed')}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('3D view saved as a picture')}}
+$('m3Me').onclick=()=>m3Locate(true);$('m3Fly').onclick=m3Fly;$('m3Pho').onclick=m3Photo;
+$('m3Vis').onclick=()=>{M3.showVis=M3.showVis===false;$('m3Vis').setAttribute('aria-pressed',String(M3.showVis));m3Kick()};
+$('m3W').addEventListener('pointerdown',e=>{if(!e.target.closest('button'))m3FlyStop()});$('m3W').addEventListener('wheel',m3FlyStop,{passive:true});$('m3Rs').addEventListener('click',m3FlyStop);
 // the 3D map turns with the phone: what is ahead of you is at the top. Camera yaw 0 looks north, so yaw = -heading.
 {let head=null,got=false,tm=0;
   const ori=e=>{let h=null;
