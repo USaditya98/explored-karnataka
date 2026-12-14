@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=126,APPD='2026-12-14';   // set by tools/stamp.js
+const APPV=127,APPD='2026-12-14';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1040,6 +1040,7 @@ async function bkRestore(j,opt){
   if(Array.isArray(j.trails))tlMerge(j.trails);
   if(j.wallet)await wlMerge(j.wallet);
   const pr=j.prefs&&typeof j.prefs==='object'?bkApplyPrefs(j.prefs,!!(opt&&opt.prefs)):0;
+  proLoad();
   migRefs();wishSave();TRK.sort((a,b)=>a.d-b.d);saveTrk();save();
   ST.bkAt=ST.bkAsk=Object.keys(V).length;stSave();   // what you just restored counts as backed up
   paint();drawTracks();tripsDraw();bkStat();return{n,ph,tn,pr};
@@ -1115,6 +1116,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [127,['Easier on your battery: the Home screen no longer keeps the phone busy when you are not touching it.','Lighter first download: the guide’s pictures now come later, and are skipped on data saver.']],
  [126,['New SOS button at the top: call 112, or text your emergency contacts your location, or tell them you reached safely. Works with phone signal and no internet.']],
  [125,['The My Karnataka poster now picks up the photos you add in a visit’s journal.']],
  [124,['New: a “My Karnataka” poster with your visited areas and your own photos, in Modern, Treasure map or Anime looks. Find it in Print, your profile or search.','Printing keeps the header colours and shading.','Printed route maps are tidier: names no longer overlap or run off the edge, big towns come first, and the Anime tourist scenery is spread out.']],
@@ -1149,6 +1151,47 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#lyr,#lyrBtn')
 applyLY();
 
 // ---------- map style: colours, line thickness and soft borders (saved on this phone) ----------
+// ---------- free and Pro ----------
+// Pro is a code signed by the maker (node tools/pro-code.js "Buyer name"). The phone checks the signature itself, so it
+// works with no internet and no server. While PRO_KEY is empty (before tools/pro-code.js setup) nothing is locked.
+// SOS, maps, visits, planning and backup are never part of Pro.
+const PRO_KEY='';
+const PRO_PRICE='',PRO_BUY='';   // shown on the Pro screen, for example '₹199' and 'Pay by UPI to name@bank, then send the receipt on WhatsApp to 98…'
+const PROK='explored-ka-pro';
+let PRL=null;
+const proOn=()=>!!PRO_KEY;
+const isPro=()=>!proOn()||!!PRL;
+const b64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function proRead(code){const m=/^KA1\.([\w-]+)\.([\w-]+)$/.exec(String(code||'').replace(/\s+/g,''));if(!m||!PRO_KEY)return null;
+  try{const key=await crypto.subtle.importKey('spki',b64u(PRO_KEY),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+    if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64u(m[2]),new TextEncoder().encode(m[1])))return null;
+    const j=JSON.parse(new TextDecoder().decode(b64u(m[1])));
+    return{n:String(j.n||'').slice(0,40),d:String(j.d||'').slice(0,10),code:m[0]}}catch(e){return null}}
+// what a free phone may not keep: the Anime theme and the Anime map style
+function proRevert(){if(isPro())return;
+  if(KT.id()==='anime'){KT.set('forest');animePair('anime','forest')}
+  if(MS.fx==='anime'){MS={c:{},w:{},ls:''};applyStyle();styleSave();try{drawStyle()}catch(e){}}}
+async function proLoad(){if(!proOn())return;let code='';try{code=localStorage.getItem(PROK)||''}catch(e){}
+  PRL=code?await proRead(code):null;proRevert();proRow();try{if($('setV').classList.contains('on'))thDraw()}catch(e){}}
+function proRow(){const b=$('proOpenS');if(!b)return;b.hidden=!proOn();
+  b.innerHTML='<span><b>'+(PRL?'Pro is on':'Explored Karnataka Pro')+'</b><small>'+(PRL?'Thank you'+(PRL.n?', '+esc(PRL.n):''):'Posters, printed trip maps and the Anime look')+'</small></span><i aria-hidden="true">›</i>'}
+function proOpen(what){
+  if(PRL){openS(`<h3 id="proSt">Pro is on</h3><p>Licensed to <b>${esc(PRL.n||'you')}</b>${PRL.d?' since '+esc(PRL.d):''}. Thank you for supporting the app.</p><p class="kxfn">Your code is included in your backups, so Pro comes with you to a new phone.</p><div class="row"><button class="btn ghost" id="proOff">Remove Pro from this phone</button><button class="btn vi" data-close>Done</button></div>`);
+    let sure=false;$('proOff').onclick=()=>{if(!sure){sure=true;$('proOff').textContent='Tap again to remove';return}
+      try{localStorage.removeItem(PROK)}catch(e){}PRL=null;proRevert();proRow();try{thDraw()}catch(e){}closeS();toast('Pro removed from this phone')};return}
+  openS(`<h3 id="proSt">Explored Karnataka Pro</h3>${what?`<p><b>${esc(what)}</b> is part of Pro.</p>`:''}
+  <ul class="prols"><li>My Karnataka poster, to print or save</li><li>Printed trip maps, including the Treasure map and Anime tourist looks</li><li>The Anime theme and Anime map style</li></ul>
+  <p class="muted">Exploring, marking visits, trip planning, SOS, safety tools and backup stay free.</p>
+  <p>${PRO_PRICE?`<b>${esc(PRO_PRICE)}</b>, paid once. `:''}${esc(PRO_BUY||'Ask the person who shared this app with you for a Pro code.')}</p>
+  <label class="psl">Your Pro code<textarea id="proCode" class="kxin" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="KA1.…"></textarea></label>
+  <p class="kxfn">The code is checked on this phone. No internet or account is needed.</p>
+  <div class="row"><button class="btn ghost" data-close>Not now</button><button class="btn vi" id="proGo">Unlock Pro</button></div>`);
+  $('proGo').onclick=async()=>{if(!(window.crypto&&crypto.subtle)){toast('Open the app from its https address to unlock Pro');return}
+    const got=await proRead($('proCode').value);if(!got){toast('That code did not work. Copy the whole code and paste it again');return}
+    PRL=got;try{localStorage.setItem(PROK,got.code)}catch(e){}proRow();try{thDraw()}catch(e){}closeS();toast('Pro is on. Thank you!');
+    try{if(!$('kx').hidden&&KXS.tab==='pm')kxDrawPm()}catch(e){}}}
+// a free phone sees its poster or map with this across it
+const proMark=svg=>isPro()?svg:svg.replace(/<\/svg>\s*$/,()=>'<g transform="rotate(-32 500 707)" font-family="Inter,sans-serif" font-weight="800" font-size="62" text-anchor="middle" fill="#000" fill-opacity=".16" stroke="#fff" stroke-opacity=".3" stroke-width="2" paint-order="stroke" pointer-events="none">'+[180,520,860,1200].map(y=>'<text x="500" y="'+y+'">PREVIEW · PRO</text>').join('')+'</g></svg>');
 const MSK='explored-ka-style';let MS={c:{},w:{},ls:''};try{const x=JSON.parse(localStorage.getItem(MSK));if(x&&x.c&&x.w)MS={ls:'',...x}}catch(e){}
 const MSC=[['vt','State outline'],['cD','District border'],['cT','Taluk border'],['vi2','Visited fill'],['ward','Land, not visited'],['rv','Rivers and lakes']];
 const MSW=[['kS','State outline','vt'],['kD','District borders','cD'],['kT','Taluk borders','cT'],['kO','Village and ward lines',null]];
@@ -1183,7 +1226,7 @@ function petalsSet(on){const mv=$('mapV');if(!mv)return;let p=$('petals');
 function cssHex(p){const e=document.createElement('i');e.style.color='var('+p+')';document.body.appendChild(e);const m=getComputedStyle(e).color.match(/[\d.]+/g)||[0,0,0];e.remove();return'#'+m.slice(0,3).map(v=>(+v|0).toString(16).padStart(2,'0')).join('')}
 const msNorm=o=>JSON.stringify([o.c,o.w,o.ls||'',o.fx||'']);
 function drawStyle(){
-  $('styP').innerHTML=MSP.map(([n,p],i)=>`<button data-sp="${i}" class="${msNorm(p)===msNorm(MS)?'on':''}">${n}</button>`).join('');
+  $('styP').innerHTML=MSP.map(([n,p],i)=>`<button data-sp="${i}" class="${msNorm(p)===msNorm(MS)?'on':''}">${n}${n==='Anime'&&!isPro()?' · Pro':''}</button>`).join('');
   const wr=k=>MS.w[k]||1,
     cp=k=>{const x=MSC.find(a=>a[0]===k);return`<input type="color" data-sc="${k}" value="${MS.c[k]||cssHex('--'+k)}" aria-label="${x[1]} colour">`},
     sl=k=>`<input type="range" min="0.4" max="3" step="0.1" value="${wr(k)}" data-sw="${k}" aria-label="Thickness"><em>${wr(k).toFixed(1)}×</em>`,
@@ -1205,6 +1248,7 @@ $('styB').addEventListener('click',e=>{const b=e.target.closest('[data-ls]');if(
 /* while a slider is held, fade the panel so the map shows */
 $('styB').addEventListener('pointerdown',e=>{if(e.target.matches('[type=range]')){$('lyr').classList.add('peek');const up=()=>{$('lyr').classList.remove('peek');removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointerup',up);addEventListener('pointercancel',up)}});
 $('styP').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;
+  if(MSP[+b.dataset.sp][0]==='Anime'&&!isPro())return proOpen('The Anime map style');
   MS=JSON.parse(JSON.stringify(MSP[+b.dataset.sp][1]));applyStyle();styleSave();drawStyle()});
 $('styR').onclick=()=>{MS={c:{},w:{},ls:''};applyStyle();styleSave();drawStyle()};
 $('sty').addEventListener('toggle',()=>{if($('sty').open)drawStyle()});
@@ -2691,11 +2735,11 @@ function pmBuild(plan){
     overT=`<g>${pet.join('')}</g><rect x="${mx+5}" y="${my+5}" width="${fw-10}" height="${fh-10}" rx="12" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>`;pageT=`<rect width="${W}" height="${H}" fill="${K.page}"/><rect width="${W}" height="${H}" fill="url(#pmd)"/>`}
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${FONT}">${tr||an?pageT:`<rect width="${W}" height="${H}" fill="#fff"/>`}${tr?hdT:an?hdA:hd}<g clip-path="url(#pmc)">${g.join('')}</g>${overT}<rect x="${mx}" y="${my}" width="${fw}" height="${fh}" rx="${an?16:0}" fill="none" stroke="${K.frame}" stroke-width="${an?3.6:2}"/>${tb.join('')}${ft}</svg>`}
 
-function pmPrint(svg){let d=$('pmPrint');if(!d){d=document.createElement('div');d.id='pmPrint';document.body.appendChild(d)}
+function pmPrint(svg){if(!isPro())return proOpen('Printing this');let d=$('pmPrint');if(!d){d=document.createElement('div');d.id='pmPrint';document.body.appendChild(d)}
   // the preview on screen is hidden while printing and uses the same ids: a copy that pointed at its clip paths and gradients would lose them
   d.innerHTML=svg.replace(/ id="([\w-]+)"/g,' id="$1-pr"').replace(/url\(#([\w-]+)\)/g,'url(#$1-pr)');
   const done=()=>{d.remove();removeEventListener('afterprint',done)};addEventListener('afterprint',done);setTimeout(()=>window.print(),60)}
-async function pmImage(svg,fn){try{const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+async function pmImage(svg,fn){if(!isPro())return proOpen('Saving this picture');try{const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
   const c=document.createElement('canvas');c.width=1654;c.height=2339;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
   const file=await new Promise(r=>c.toBlob(b=>r(b&&new File([b],fn,{type:'image/png'})),'image/png'));
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')toast('Sharing failed')}}
@@ -2798,7 +2842,7 @@ async function psDraw(){
   const y=B.scrollTop,chip=(v,l)=>`<button data-ps="${v}" class="${PST.look===v?'on':''}">${l}</button>`,picked=psPicked(all);
   show(`<div class="kxchips">${chip('modern','Modern')}${chip('treasure','Treasure map')}${chip('anime','Anime')}</div>
   <label class="psl">Poster title<input id="psTitle" class="kxin" maxlength="30" value="${esc(PST.title)}" autocomplete="off"></label>
-  <div class="pmv" role="img" aria-label="Your Karnataka poster">${PSSVG}</div>
+  <div class="pmv" role="img" aria-label="Your Karnataka poster">${proMark(PSSVG)}</div>
   <div class="kxrow"><button class="btn vi" id="psPrint">Print or save as PDF</button><button class="btn" id="psImg">Save as picture</button></div>
   ${all.length?`<details class="psph" id="psPh"${PSOPEN?' open':''}><summary>Choose photos (${picked.length} of ${PSMAX})</summary><div class="psgrid" id="psGrid"></div></details>`:'<p class="kxfn">To add photos, open a place you have visited and use <b>Add photos</b> under My journal. They will appear beside the map.</p>'}
   <p class="kxfn">A4 portrait; choose A3 in the print window for a bigger one. Your name comes from your profile. The poster is made on this phone and nothing is uploaded.</p>`);
@@ -2827,7 +2871,7 @@ async function kxDrawPm(){if(PMODE==='poster')return psDraw();PSSEQ++;const B=$(
   PM_SVG=svg;
   const chip=(k,v,l)=>`<button data-pm="${k}:${v}" class="${PMS[k]===v?'on':''}">${l}</button>`;
   B.innerHTML=psSeg()+`<div class="kxchips">${chip('look','modern','Modern')}${chip('look','treasure','Treasure map')}${chip('look','anime','Anime tourist')}${chip('scope','route','Zoom to route')}${chip('scope','state','Whole of Karnataka')}${PMS.look!=='modern'?'':chip('ink','full','Full colour')+chip('ink','light','Light ink')}${wlHas()?chip('emerg','off','No emergency card')+chip('emerg','on','Emergency card'):''}</div>
-  <div class="pmv" role="img" aria-label="Route map of ${esc(TP.name)}">${svg}</div>
+  <div class="pmv" role="img" aria-label="Route map of ${esc(TP.name)}">${proMark(svg)}</div>
   <div class="kxrow"><button class="btn vi" id="pmPrintB">Print or save as PDF</button><button class="btn" id="pmImgB">Save as picture</button></div>
   <p class="kxfn">A4 portrait. <b>Treasure map</b> prints the route on old parchment with a dotted trail and a red X. <b>Anime tourist</b> is a bright illustrated map with pastel districts, little trees and mountains, and balloon pins. In the print window choose Save as PDF to keep a copy on your phone. The picture works with no signal and can be shared or printed later. Stops, lines and distances come from your trip in the Plan tab.</p>`;
   psSegWire();
@@ -2838,7 +2882,7 @@ async function kxDrawPm(){if(PMODE==='poster')return psDraw();PSSEQ++;const B=$(
 
 // ----- 12. settings and preferences inside backup files -----
 try{localStorage.removeItem('explored-ka-sync');localStorage.removeItem('explored-ka-gcid')}catch(e){}   // leftovers from the removed Google Drive auto-sync
-const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-poster','explored-ka-sos','explored-ka-pinthemes','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew','explored-ka-rwclaim','explored-ka-3dq','explored-ka-3dex','explored-ka-gsrecent','explored-ka-profile','explored-ka-card','explored-ka-era','explored-ka-explore','explored-ka-filter','explored-ka-layers','explored-ka-near','explored-ka-river','explored-ka-terrain','explored-ka-xtab','explored-ka-gs-hide','explored-ka-tu-seen','explored-ka-rwseen','explored-ka-notif',SK];
+const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-poster','explored-ka-sos','explored-ka-pro','explored-ka-pinthemes','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew','explored-ka-rwclaim','explored-ka-3dq','explored-ka-3dex','explored-ka-gsrecent','explored-ka-profile','explored-ka-card','explored-ka-era','explored-ka-explore','explored-ka-filter','explored-ka-layers','explored-ka-near','explored-ka-river','explored-ka-terrain','explored-ka-xtab','explored-ka-gs-hide','explored-ka-tu-seen','explored-ka-rwseen','explored-ka-notif',SK];
 const PRP=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-start','explored-ka-sosnum','explored-ka-nick','explored-ka-3dq','explored-ka-3dex','explored-ka-card','explored-ka-era','explored-ka-filter','explored-ka-river','explored-ka-terrain','explored-ka-xtab','explored-ka-gs-hide','explored-ka-tu-seen','explored-ka-rwseen','explored-ka-lvl'];   // plain text, the rest is JSON
 const STSYNC=['proof','dbl','sun','trips','fog','fogR','pin','bkAuto','bkRemind','bkEvery'];   // the settings that are about taste, not about this phone's backups
 function bkPrefs(){const p={};for(const k of PRK){let v=null;try{v=localStorage.getItem(k)}catch(e){}
@@ -3676,19 +3720,20 @@ $('tripList').addEventListener('click',e=>{const b=e.target.closest('[data-trip]
   if(b.dataset.trip==='show'){tab('mapV');fitB(tripBounds(t.p),1.3);if(!ST.trips)toast('Trip lines are hidden. Turn them on in Settings.')}
   if(b.dataset.trip==='play')tripReplay(i);
   if(b.dataset.trip==='del'){TRK.splice(i,1);saveTrk();drawTracks();tripsDraw()}});
-function thDraw(){const cur=KT.id();$('thGrid').innerHTML=KT.T.map(t=>`<button role="radio" aria-checked="${t.id===cur}" data-th="${t.id}" class="${t.id===cur?'on':''}${thLocked(t.id)?' lk':''}"><i class="thp" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${kiSvg(t.id,kiCol(t,kiDark()))}</i><b>${t.n}</b><small>${thLocked(t.id)?'Reach level '+thLvl(t.id)+' ('+LVL[thLvl(t.id)-1][1]+')':t.d}</small></button>`).join('')}
+function thDraw(){const cur=KT.id();$('thGrid').innerHTML=KT.T.map(t=>`<button role="radio" aria-checked="${t.id===cur}" data-th="${t.id}" class="${t.id===cur?'on':''}${thLocked(t.id)?' lk':''}"><i class="thp" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${kiSvg(t.id,kiCol(t,kiDark()))}</i><b>${t.n}${t.id==='anime'&&!isPro()?' · Pro':''}</b><small>${thLocked(t.id)?'Reach level '+thLvl(t.id)+' ('+LVL[thLvl(t.id)-1][1]+')':t.d}</small></button>`).join('')}
 // the Anime theme brings the Anime map style with it when the map is still on Default, and takes it away again when you leave, if you have not changed it
 function animePair(prev,now){const an=JSON.parse(JSON.stringify(MSP.find(p=>p[0]==='Anime')[1]));
   if(now==='anime'&&msNorm(MS)===msNorm(MSP[0][1])){MS=an;applyStyle();styleSave();try{drawStyle()}catch(e){}return' and map style'}
   if(prev==='anime'&&now!=='anime'&&msNorm(MS)===msNorm(an)){MS={c:{},w:{},ls:''};applyStyle();styleSave();try{drawStyle()}catch(e){}}
   return''}
-$('thGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;if(thLocked(b.dataset.th)){toast('Reach level '+thLvl(b.dataset.th)+' ('+LVL[thLvl(b.dataset.th)-1][1]+') to unlock the '+thName(b.dataset.th)+' theme');return}const pv=KT.id();KT.set(b.dataset.th);const note=animePair(pv,KT.id());thDraw();try{homeDraw()}catch(e){}toast(KT.cur().n+' theme'+(note?' on, with the anime map style':''))});
+$('thGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;if(b.dataset.th==='anime'&&!isPro())return proOpen('The Anime theme');if(thLocked(b.dataset.th)){toast('Reach level '+thLvl(b.dataset.th)+' ('+LVL[thLvl(b.dataset.th)-1][1]+') to unlock the '+thName(b.dataset.th)+' theme');return}const pv=KT.id();KT.set(b.dataset.th);const note=animePair(pv,KT.id());thDraw();try{homeDraw()}catch(e){}toast(KT.cur().n+' theme'+(note?' on, with the anime map style':''))});
 function stDraw(){try{pfRow();lgDraw()}catch(e){}thDraw();stModeDraw();stLayDraw();instDraw();stStartDraw();
   $('stProof').checked=ST.proof;$('stDbl').checked=ST.dbl;$('stSun').checked=ST.sun;$('stTrips').checked=ST.trips;$('stBk').checked=ST.bkRemind;$('stBkAuto').checked=ST.bkAuto;$('stBkN').value=String(ST.bkEvery);bkPersist(false);
   for(const[id,key]of[['stFog','fog'],['stFogR','fogR'],['stPin','pin']])document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-ST[key])<.01));
   svg.style.setProperty('--fogo',ST.fog);bkStat();tripsDraw();
 }
 $('setBack').onclick=()=>tab(PREVTAB);
+proLoad();
 $('setBtn').onclick=()=>{if($('setV').classList.contains('on')){tab(PREVTAB);return}tab('setV');stDraw()};
 $('stProof').onchange=e=>{ST.proof=PROOF=e.target.checked;stSave();toast(PROOF?'A photo is now needed to mark a place visited':'Marking a place visited is one tap again')};
 $('stSun').onchange=e=>{ST.sun=e.target.checked;stSave();sunApply();toast(ST.sun?'The map now follows the time of day':'The map keeps one look all day')};
@@ -4584,6 +4629,8 @@ function pfDraw(){const P=ptsCalc(true),s=stats(),B=badges(),bo=B.filter(b=>b.ok
   '<div class="tools"><label class="btn ghost" style="display:grid;place-items:center">Choose a photo<input type="file" accept="image/*" id="pfPh" hidden></label>'+(PF.ph?'<button class="btn ghost" id="pfPhX">Remove photo</button>':'')+'</div>'+
   '<p class="muted">Your name and photo stay on this phone. They show on Home and on the cards you share, and they are included in backups.</p></div>'+
   '<div class="tools"><button class="btn vi" data-p="share">Share my map</button><button class="btn ghost" data-p="rewards">Rewards</button><button class="btn ghost" data-p="passport">Passport</button><button class="btn ghost" data-p="poster">My poster</button></div>'}
+$('proOpenS').onclick=()=>proOpen();
+proRow();
 function pfRow(){const a=$('hdAv');if(a)a.innerHTML=pfAv(34);const b=$('pfOpenS');if(b)b.innerHTML=pfAv(44)+'<span><b>'+esc(PF.n||'Your profile')+'</b><small>Name, picture and your numbers</small></span><i aria-hidden="true">›</i>'}
 function pfOpen(){if($('pf').hidden)navOpen('pf',()=>pfClose(true));$('pf').hidden=false;pfDraw();$('pfB').scrollTop=0}
 function pfClose(fp){if(!$('pf').hidden)navClose('pf',fp===true);$('pf').hidden=true;try{pfRow();if($('homeV').classList.contains('on'))homeDraw()}catch(e){}}
@@ -4991,6 +5038,7 @@ const GS_TOOLS=[
  ['Dialect atlas','Kannada dialects','speak dialect kannada language words',()=>kxOpen('di')],
  ['Passport','Your district stamps','passport stamps districts',()=>ppOpen(0)],
  ['SOS and check-in','Emergency call, SOS text and a “reached safely” text','sos emergency help 112 sms check in safe reached contacts rescue',()=>sosOpen()],
+ ...(proOn()?[['Explored Karnataka Pro','Unlock posters, printed maps and the Anime look with your code','pro upgrade buy unlock code licence premium paid free',()=>proOpen()]]:[]),
  ['My Karnataka poster','A printable poster of where you have been, with your photos','poster print photo keepsake my karnataka wall',()=>psOpen()],
  ['Badges','Badges you can earn','badges achievements medals',()=>tab('badgeV')],
  ['Rewards','Themes, cards, rings, titles and more','rewards unlock claim level themes',()=>rewOpen('road')],

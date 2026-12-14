@@ -3,8 +3,8 @@
 // Major update: raise FORCE here AND APPF in index.html together. Apps older than FORCE show an "Update required" screen that cannot be dismissed.
 // WHATSNEW is an optional one-line note shown on that screen.
 const FORCE = 1, WHATSNEW = '';
-const SHELL = 'ka-shell-v126', DATA = 'ka-data-v2', FONTS = 'ka-fonts-v1', DOCS = 'ka-docs-v1';
-const SHELL_FILES = ['./', './index.html', './styles.css?v=126', './app.js?v=126', './manifest.webmanifest', './icon-192.png', './icon-512.png',
+const SHELL = 'ka-shell-v127', DATA = 'ka-data-v2', FONTS = 'ka-fonts-v1', DOCS = 'ka-docs-v1';
+const SHELL_FILES = ['./', './index.html', './styles.css?v=127', './app.js?v=127', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './ka.json', './ward_migrate.json', './base.json', './rivers.json', './mountains.json'];
 const SHELL_PATHS = new Set(SHELL_FILES.map(f => new URL(f, self.location).pathname));
 
@@ -13,12 +13,17 @@ self.addEventListener('install', e => {
 });
 // The user guide (docs/) is saved too, so it opens with no signal. docs/files.json lists its files.
 const docsKey = u => { const p = new URL(u).pathname; return new URL(p.endsWith('/') ? p + 'index.html' : p, self.location).href; };
-async function docsPrecache() {
+// The guide's screenshots (about 3 MB) are not downloaded during install: they come with the background download
+// (background = true), which skips slow and data-saving connections. After an update, saved ones are refreshed.
+async function docsPrecache(background) {
   try {
     const list = await (await fetch('./docs/files.json', { cache: 'no-cache' })).json();
     const c = await caches.open(DOCS);
-    await Promise.all(list.concat(['files.json']).map(f => fetch(new URL('./docs/' + f, self.location).href, { cache: 'no-cache' })
-      .then(r => r.ok && c.put(docsKey(new URL('./docs/' + f, self.location).href), r)).catch(() => {})));
+    await Promise.all(list.concat(['files.json']).map(async f => {
+      const u = new URL('./docs/' + f, self.location).href, have = await c.match(docsKey(u));
+      if (f.startsWith('img/') ? (background ? have : !have) : background) return;
+      try { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) await c.put(docsKey(u), r); } catch (e) { /* offline now */ }
+    }));
   } catch (e) { /* the guide is saved the first time it is opened instead */ }
 }
 self.addEventListener('activate', e => {
@@ -43,6 +48,7 @@ async function corePrecache() {
   }
   const cs = await self.clients.matchAll();
   cs.forEach(x => x.postMessage({ type: 'core-ready', n, of: CORE.length }));
+  await docsPrecache(true); // after the map data, which matters more
 }
 
 // Tapping a notification brings the app back to the front
