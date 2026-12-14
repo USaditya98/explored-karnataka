@@ -523,7 +523,7 @@ input.f:focus,textarea.f:focus,.exrow select:focus,.focus select:focus{outline:0
 .res,.tip,.erbar,.lyr,.lvl,.hint{border-radius:18px}
 .tip,.erbar,.lyr,.res{box-shadow:0 2px 6px var(--shc),0 14px 36px var(--shc);border:0}
 .lyr{border:1px solid var(--line)}
-.toast{border-radius:99px;padding:11px 20px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.toast{z-index:60;border-radius:99px;padding:11px 20px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
 .toast.show{animation:toastIn .42s var(--spring) backwards}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,-18px) scale(.94)}}
 .load{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
@@ -829,6 +829,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .hw.hhero{position:relative;overflow:hidden}.hhero>*{position:relative}.hhero>.hscene{position:absolute;left:0;right:0;bottom:0;height:70%;opacity:.62;pointer-events:none}.hscene svg{display:block;width:100%;height:100%}
 .pmv{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 4px 14px var(--shc);margin-bottom:12px}.pmv svg{display:block;width:100%;height:auto}
 #pmPrint{display:none}
+header .lang.sosb{background:#c1121f;border-color:#fff!important;font:800 12px Inter,sans-serif;letter-spacing:.3px}header .lang.sosb:hover{background:#a50f1a}
+.sobig{width:100%;box-sizing:border-box;min-height:52px;margin:0 0 10px;font-size:16px}a.btn.sored{background:#c1121f;color:#fff}a.btn.sored2{background:transparent;color:var(--ink);border:2px solid #c1121f}
+#soSt{margin:0 0 12px}#soSt.ok{color:var(--vt)}.soct li{gap:8px}.soct .btn.sm{min-height:40px;padding:0 12px;width:auto;margin:0}#ov:has(#soSt){z-index:45}.soprev{white-space:pre-wrap;word-break:break-word;font:13px/1.5 Inter,sans-serif;background:var(--line);border-radius:12px;padding:12px;margin:8px 0 0}
 .psl{display:block;font:600 13px Inter,sans-serif;color:var(--mute);margin:0 0 10px}.psl input{display:block;width:100%;margin-top:4px}
 .psph{margin:12px 0}.psph summary{cursor:pointer;font:600 14px Inter,sans-serif;padding:10px 0}
 .psgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.psgrid button{padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;background:var(--line);cursor:pointer;aspect-ratio:1;opacity:.55}.psgrid button.on{border-color:var(--vt);opacity:1}.psgrid img{display:block;width:100%;height:100%;object-fit:cover}

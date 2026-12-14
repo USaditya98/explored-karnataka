@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=125,APPD='2026-12-14';   // set by tools/stamp.js
+const APPV=126,APPD='2026-12-14';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1078,7 +1078,7 @@ $('gjCopy').onclick=async()=>{const ids=Object.keys(V);if(!ids.length){toast('No
 // Clear all data wipes everything that earns points or that you made, and optionally your wallet, profile and settings. The page then restarts so nothing old
 // stays in memory, and Undo (kept for this tab only) puts every saved value back. Photos are only thrown away once Undo is dismissed or the tab is closed.
 const CLR_PROG=[KEY,'explored-ka-tracks','explored-ka-wish','explored-ka-custom','explored-ka-food','explored-ka-trails','explored-ka-crumbs','explored-ka-crumbs-meta','explored-ka-game','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew','explored-ka-rwclaim','explored-ka-rwseen','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-gsrecent','explored-ka-gs-hide','explored-ka-pinthemes','explored-ka-lastfix','explored-ka-manual','ka-theme'];
-const CLR_MORE=['explored-ka-poster','explored-ka-wallet','explored-ka-profile','explored-ka-settings','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-start','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-3dq','explored-ka-3dex','explored-ka-card','explored-ka-era','explored-ka-explore','explored-ka-filter','explored-ka-layers','explored-ka-near','explored-ka-river','explored-ka-terrain','explored-ka-xtab','explored-ka-notif','explored-ka-view'];
+const CLR_MORE=['explored-ka-sos','explored-ka-poster','explored-ka-wallet','explored-ka-profile','explored-ka-settings','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-start','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-3dq','explored-ka-3dex','explored-ka-card','explored-ka-era','explored-ka-explore','explored-ka-filter','explored-ka-layers','explored-ka-near','explored-ka-river','explored-ka-terrain','explored-ka-xtab','explored-ka-notif','explored-ka-view'];
 async function wlSweep(){if(clrHold())return;let has=true;try{has=localStorage.getItem(WLK)!==null}catch(e){}if(has)return;try{await WLDB.tx('readwrite',s=>s.clear())}catch(e){}}   // wallet photos when the wallet is gone
 $('clrAll').onclick=()=>{
   const have=k=>{try{return localStorage.getItem(k)!==null}catch(e){return false}};
@@ -1115,6 +1115,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [126,['New SOS button at the top: call 112, or text your emergency contacts your location, or tell them you reached safely. Works with phone signal and no internet.']],
  [125,['The My Karnataka poster now picks up the photos you add in a visit’s journal.']],
  [124,['New: a “My Karnataka” poster with your visited areas and your own photos, in Modern, Treasure map or Anime looks. Find it in Print, your profile or search.','Printing keeps the header colours and shading.','Printed route maps are tidier: names no longer overlap or run off the edge, big towns come first, and the Anime tourist scenery is spread out.']],
  [123,['New Anime theme, free for everyone: sakura pink and ink violet with an illustrated scene.','The printable route map has two new looks: Treasure map (old parchment, sepia ink, a dotted trail and a red X on the last stop) and Anime tourist (an illustrated map with pastel districts, trees, mountains and balloon pins).',' New Anime map style: ink outlines, a cel shadow under the land, a screentone sky and a few drifting blossom petals. Picking the Anime theme turns it on, or choose it under Layers, Map style.']],
@@ -2095,7 +2096,68 @@ async function khPrepDraw(){const el=$('khVi');if(!el)return;
   if(cached){el.textContent='Loading saved village names…';if(await khLoadV()){khPrepDraw();khPaint()}return}
   el.innerHTML='<b>Village names are not saved yet.</b> Without them you get the nearest town, taluk and district. Save them once while you have signal (about 3 MB).<div class="kxrow"><button class="btn" id="khSave">Save village names</button></div>';
   $('khSave').onclick=async()=>{$('khSave').disabled=true;$('khSave').textContent='Saving…';const ok=await khLoadV();if(ok){toast('Village names saved for offline use');khPrepDraw();khPaint()}else{$('khSave').disabled=false;$('khSave').textContent='Try again';toast('Could not download. Check your connection.')}}}
-function kxDrawHere(){const B=$('kxB');let num='';try{num=localStorage.getItem(KHN)||''}catch(e){}
+// ---------- SOS and check-in: a ready-written text and a call, for places with signal but no internet ----------
+// The app cannot send anything itself: the buttons open the phone's messaging app with the text filled in.
+const SOK='explored-ka-sos',SOMAX=3,SO={w:null,tick:0,fix:null,live:false,err:0,touched:false};
+const soClean=a=>(Array.isArray(a)?a:[]).filter(c=>c&&typeof c.p==='string').map(c=>({n:String(c.n||'').slice(0,24),p:c.p.replace(/[^0-9+]/g,'').slice(0,16)})).filter(c=>c.p.length>=3).slice(0,SOMAX);
+function soList(){try{const s=localStorage.getItem(SOK);if(s!=null)return soClean(JSON.parse(s))}catch(e){}
+  let old='';try{old=localStorage.getItem(KHN)||''}catch(e){}return soClean(old?[{n:'',p:old}]:[])}   // a number typed earlier in Where am I
+const soSave=l=>khStore(SOK,JSON.stringify(soClean(l)));
+const soHref=(nums,body)=>{const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),b='body='+encodeURIComponent(body);
+  return ios&&nums.length>1?'sms:/open?addresses='+nums.join(',')+'&'+b:'sms:'+nums.join(',')+(ios?'&':'?')+b};
+// live GPS first, then a position set by hand, then the last one saved
+function soFix(){if(SO.live&&SO.fix)return SO.fix;const m=manLL();if(m)return{lo:m[0],la:m[1],acc:0,t:MANP.t,man:MANP.name};return SO.fix}
+const soTime=t=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+function soWhere(f){if(!f)return[];const w=khWhere(f),at=f.la.toFixed(5)+', '+f.lo.toFixed(5);
+  return[w.place+'. '+w.area+'.',
+    f.man?`Position set by hand, near ${f.man}: ${at}`:SO.live?`GPS: ${at}${f.acc?' (about '+Math.round(f.acc)+' m)':''}`:`Last GPS fix ${soTime(f.t)}: ${at}`,
+    'Map: https://www.google.com/maps?q='+f.la.toFixed(5)+','+f.lo.toFixed(5)]}
+function soSosText(){const L=['SOS: I need help.'+(PF.n?' This is '+PF.n+'.':''),...soWhere(soFix())];
+  if(!soFix())L.push('My location is not available.');
+  L.push('Sent '+soTime(Date.now())+(KH.bat!=null?', battery '+KH.bat+'%':''));
+  {const wr=wlRescue();if(wr)L.push('About me: '+wr)}
+  return L.join('\n')}
+function soOkText(){const f=soFix(),p=(($('soPlace')&&$('soPlace').value)||'').trim();
+  return[`I reached ${p||'my stop'} safely, ${soTime(Date.now())}.`+(PF.n?' '+PF.n:''),...soWhere(f).slice(1)].join('\n')}
+function soPaint(){
+  if(!$('soSt'))return;const f=soFix(),l=soList(),nums=l.map(c=>c.p);
+  $('soSt').textContent=f?(f.man?'Using the position you set near '+f.man:SO.live?'Location found'+(f.acc?', about '+Math.round(f.acc)+' m':''):'Last known position, saved '+khAge(f.t))
+    :SO.err===1?'Location is blocked. The text will go without it. Allow location for this site.':SO.err?'No GPS signal yet. Move to open sky.':'Finding your location…';
+  $('soSt').classList.toggle('ok',!!(f&&SO.live));
+  if(f&&!SO.touched&&$('soPlace')&&document.activeElement!==$('soPlace')){const w=khWhere(f);$('soPlace').value=w.vs[0]?w.vs[0].n:w.town?w.town.n:''}
+  const sos=soSosText(),ok=soOkText();
+  $('soSos').href=soHref(nums,sos);$('soOk').href=soHref(nums,ok);
+  $('soSosL').textContent=nums.length?`Text SOS to ${l.length===1?(l[0].n||l[0].p):l.length+' contacts'}`:'Text SOS';
+  $('soPrev').textContent=sos+'\n\n— check-in —\n'+ok}
+function soRows(){const l=soList(),u=$('soCt');if(!u)return;
+  u.innerHTML=l.map((c,i)=>`<li><div><b>${esc(c.n||'Contact '+(i+1))}</b><small>${esc(c.p)}</small></div><a class="btn sm" href="tel:${esc(c.p)}">Call</a><button class="btn sm" data-so="${i}" aria-label="Remove ${esc(c.n||c.p)}">Remove</button></li>`).join('')||'<li><div><small>No contacts yet. Without one, you pick who to send to in your messaging app.</small></div></li>';
+  $('soAdd').hidden=l.length>=SOMAX}
+function soStop(){if(SO.w!=null){try{navigator.geolocation.clearWatch(SO.w)}catch(e){}SO.w=null}clearInterval(SO.tick)}
+function sosOpen(){
+  soStop();SO.fix=khLoadFix();SO.live=false;SO.err=0;SO.touched=false;
+  openS(`<h3>SOS and check-in</h3><p class="muted" id="soSt" role="status"></p>
+  <a class="btn sobig sored" href="tel:112">Call 112 (emergency)</a>
+  <a class="btn sobig sored2" id="soSos" href="sms:"><span id="soSosL">Text SOS</span></a>
+  <div class="kxc"><b>Reached safely?</b><label class="psl">Where you are<input id="soPlace" class="kxin" maxlength="60" list="soStops" autocomplete="off" placeholder="Name of the place"></label><datalist id="soStops">${tpStops().map(s=>`<option value="${esc(s.n)}">`).join('')}</datalist><a class="btn vi sobig" id="soOk" href="sms:">Text “I reached safely”</a></div>
+  <div class="kxc"><b>Emergency contacts</b><ul class="kxl tpl soct" id="soCt"></ul><div id="soAdd"><input id="soN" class="kxin" maxlength="24" placeholder="Name, for example Amma" autocomplete="off"><input id="soP" class="kxin" inputmode="tel" maxlength="20" placeholder="Phone number" autocomplete="off"><button class="btn" id="soAddB">Add contact</button></div></div>
+  <details class="trtip"><summary>See the messages</summary><pre class="soprev" id="soPrev"></pre></details>
+  <p class="kxfn">The app cannot send by itself: your messaging app opens with the text filled in, and you press send. Calls and texts need phone signal but no internet, and normal SMS charges apply. Contacts stay on this phone and in your backups.</p>`);
+  soRows();
+  $('soPlace').oninput=()=>{SO.touched=true;soPaint()};
+  $('soAddB').onclick=()=>{const p=$('soP').value.replace(/[^0-9+]/g,'');if(p.length<3){toast('Type a phone number');return}
+    const l=soList();if(l.some(c=>c.p===p)){toast('That number is already added');return}
+    soSave([...l,{n:$('soN').value.trim(),p}]);$('soN').value=$('soP').value='';soRows();soPaint()};
+  $('soCt').onclick=e=>{const b=e.target.closest('[data-so]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Remove?';return}
+    const l=soList();l.splice(+b.dataset.so,1);soSave(l);soRows();soPaint()};
+  soPaint();
+  try{if(navigator.getBattery)navigator.getBattery().then(b=>{KH.bat=Math.round(b.level*100);soPaint()}).catch(()=>{})}catch(e){}
+  // village names are used only if they are already on the phone: nothing is downloaded from here
+  if(!VI)(async()=>{try{if(await caches.match('vindex.json')&&await caches.match('gindex.json')&&await khLoadV())soPaint()}catch(e){}})();
+  if(navigator.geolocation){try{SO.w=navigator.geolocation.watchPosition(p=>{SO.fix={lo:p.coords.longitude,la:p.coords.latitude,acc:p.coords.accuracy,t:p.timestamp||Date.now()};SO.live=true;SO.err=0;khStore(KHK,JSON.stringify(SO.fix));soPaint()},
+    e=>{SO.err=(e&&e.code)||2;soPaint()},{enableHighAccuracy:true,maximumAge:5000,timeout:30000})}catch(e){SO.err=2;soPaint()}}else{SO.err=2;soPaint()}
+  SO.tick=setInterval(()=>{if(!document.querySelector('#ov.open:not(.closing) #soSt'))soStop()},1000)}
+$('hdSos').onclick=sosOpen;
+function kxDrawHere(){const B=$('kxB');let num='';try{num=localStorage.getItem(KHN)||(soList()[0]||{}).p||''}catch(e){}
   B.innerHTML=`<div class="kxc kxhero khhero"><small id="khSt">Finding you…</small><b class="khpl" id="khPl">Waiting for GPS</b><span id="khAd"></span><code id="khCo"></code><small id="khAc"></small></div>
   <div class="kxc"><b>Nearest villages</b><ul class="kxl" id="khNv"></ul><p class="kxfn" id="khVi" style="margin:8px 0 0"></p></div>
   <div class="kxc"><b>Weak GPS?</b><p id="khMan"></p><input id="khManQ" class="kxin" placeholder="Search a town or village" aria-label="Search a town or village"><ul class="kxl tpl" id="khManR"></ul>
@@ -2105,8 +2167,9 @@ function kxDrawHere(){const B=$('kxB');let num='';try{num=localStorage.getItem(K
   <input id="khNum" class="kxin" inputmode="tel" maxlength="20" placeholder="Number to text (optional, stays on this phone)" value="${esc(num)}">
   <textarea id="khMsg" class="kxin" rows="7" readonly aria-label="Rescue message"></textarea>
   <div class="kxrow"><button class="btn vi" id="khSms">Text it</button><button class="btn" id="khShare">Share</button><button class="btn" id="khCopy">Copy</button></div>
-  <div class="kxrow"><a class="btn khcall" href="tel:112">Call 112 (emergency)</a></div></div>
+  <div class="kxrow"><a class="btn khcall" href="tel:112">Call 112 (emergency)</a></div><div class="kxrow"><button class="btn" id="khSos">SOS contacts and check-in</button></div></div>
   <p class="kxfn">GPS works without internet, but it can be weak under thick tree cover or in a deep valley. If the position looks old, move to open ground and wait a minute. In an emergency call 112 first. A fix saved earlier is shown as the last known position.</p>`;
+  $('khSos').onclick=sosOpen;
   $('khNote').oninput=()=>{if(khCur())$('khMsg').value=khMsg()};
   $('khNum').oninput=()=>khStore(KHN,$('khNum').value.trim()||null);
   const need=()=>{if(!khCur()||!$('khMsg').value){toast('No position yet');return false}return true};
@@ -2775,7 +2838,7 @@ async function kxDrawPm(){if(PMODE==='poster')return psDraw();PSSEQ++;const B=$(
 
 // ----- 12. settings and preferences inside backup files -----
 try{localStorage.removeItem('explored-ka-sync');localStorage.removeItem('explored-ka-gcid')}catch(e){}   // leftovers from the removed Google Drive auto-sync
-const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-poster','explored-ka-pinthemes','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew','explored-ka-rwclaim','explored-ka-3dq','explored-ka-3dex','explored-ka-gsrecent','explored-ka-profile','explored-ka-card','explored-ka-era','explored-ka-explore','explored-ka-filter','explored-ka-layers','explored-ka-near','explored-ka-river','explored-ka-terrain','explored-ka-xtab','explored-ka-gs-hide','explored-ka-tu-seen','explored-ka-rwseen','explored-ka-notif',SK];
+const PRK=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-style','explored-ka-game','explored-ka-start','explored-ka-trip','explored-ka-pack','explored-ka-checklist','explored-ka-sosnum','explored-ka-nick','explored-ka-printmap','explored-ka-poster','explored-ka-sos','explored-ka-pinthemes','explored-ka-tutorials','explored-ka-lvl','explored-ka-rew','explored-ka-rwclaim','explored-ka-3dq','explored-ka-3dex','explored-ka-gsrecent','explored-ka-profile','explored-ka-card','explored-ka-era','explored-ka-explore','explored-ka-filter','explored-ka-layers','explored-ka-near','explored-ka-river','explored-ka-terrain','explored-ka-xtab','explored-ka-gs-hide','explored-ka-tu-seen','explored-ka-rwseen','explored-ka-notif',SK];
 const PRP=['ka-theme','ka-mode','ka-layout','explored-ka-lang','explored-ka-labels','explored-ka-colmode','explored-ka-start','explored-ka-sosnum','explored-ka-nick','explored-ka-3dq','explored-ka-3dex','explored-ka-card','explored-ka-era','explored-ka-filter','explored-ka-river','explored-ka-terrain','explored-ka-xtab','explored-ka-gs-hide','explored-ka-tu-seen','explored-ka-rwseen','explored-ka-lvl'];   // plain text, the rest is JSON
 const STSYNC=['proof','dbl','sun','trips','fog','fogR','pin','bkAuto','bkRemind','bkEvery'];   // the settings that are about taste, not about this phone's backups
 function bkPrefs(){const p={};for(const k of PRK){let v=null;try{v=localStorage.getItem(k)}catch(e){}
@@ -4245,7 +4308,8 @@ const TU=[
  [tuKx('he'),'.kxhero, #kxB','Your place in words','Shows the nearest village, taluk and district with your coordinates and GPS quality. It works with no internet.'],
  [null,'#khManQ','Weak GPS?','Search the nearest town or village you can read on a sign. The app uses it as your position for up to 12 hours.'],
  [null,'#khMsg','Rescue message','Contains your place, coordinates, time, a map link and battery. Send it with Text it, Share or Copy. Nothing is sent unless you press a button.'],
- [null,'#khSms','Text it','Opens your messaging app. Text messages often get through when data does not.']]},
+ [null,'#khSms','Text it','Opens your messaging app. Text messages often get through when data does not.'],
+ [null,'#khSos','SOS and check-in','Save up to three emergency contacts, then send an SOS or a “reached safely” text with your location. The red SOS button at the top opens this from anywhere.']]},
 {id:'trail',g:'On the trail',t:'Trail kit and recording',d:'Turn-back time and a way home',s:[
  [tuKx('tr'),'#trDown, #trTb','Turn-back time','Worked out from sunset, how long the walk down takes and a 30 minute margin. Also set a phone alarm.'],
  [null,'#trRec','Record your trail','Saves a point about every 15 metres. Keep the app open and lower the brightness.'],
@@ -4926,6 +4990,7 @@ const GS_TOOLS=[
  ['Map match','Match places on the map','match game quiz map',()=>kxOpen('ma')],
  ['Dialect atlas','Kannada dialects','speak dialect kannada language words',()=>kxOpen('di')],
  ['Passport','Your district stamps','passport stamps districts',()=>ppOpen(0)],
+ ['SOS and check-in','Emergency call, SOS text and a “reached safely” text','sos emergency help 112 sms check in safe reached contacts rescue',()=>sosOpen()],
  ['My Karnataka poster','A printable poster of where you have been, with your photos','poster print photo keepsake my karnataka wall',()=>psOpen()],
  ['Badges','Badges you can earn','badges achievements medals',()=>tab('badgeV')],
  ['Rewards','Themes, cards, rings, titles and more','rewards unlock claim level themes',()=>rewOpen('road')],

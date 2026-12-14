@@ -516,6 +516,17 @@ The poster is an A4 sheet with your name, the number of districts you have explo
 
 > **Important:** This does not replace a guide, a paper map or telling someone your route.
 
+### SOS and check-in
+
+Tap the red **SOS** button at the top of the app. You can also open it from Where am I, or search for "SOS".
+
+- **Call 112** starts an emergency call.
+- **Text SOS** opens your messaging app with a message to your emergency contacts: your place, coordinates, a map link, the time and your battery level.
+- **Text "I reached safely"** does the same for a check-in. Change the place name if you like.
+- **Emergency contacts:** add up to 3. They stay on your phone and are included in backups.
+
+> **Note:** Calls and texts need phone signal, but no internet. GPS works without either. The app cannot send by itself: you press send in your messaging app. Normal SMS charges apply.
+
 ### Trail: hiker's trail kit
 
 - **Turn-back time**: worked out from sunset at your position, the time you say the walk down takes, and a 30-minute margin, with an in-app reminder.
