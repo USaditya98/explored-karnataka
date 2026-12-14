@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=138,APPD='2026-12-14';   // set by tools/stamp.js
+const APPV=139,APPD='2026-12-14';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1117,6 +1117,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [139,['3D map: the whole state fills the screen, night is brighter, visited areas are edged in gold, names no longer overlap, and the controls are one row with More.','3D map: a Layers button shows temples, waterfalls, forts, beaches and more, with how many you have visited.']],
  [138,['3D map: your visits as gold dots, your own position, a fly-over of your places, tap a peak or a dot for details, and save the view as a picture.']],
  [137,['New: Where have you been? Tick past visits and your map fills in at once.','A celebration when you finish a district or a taluk.','Share my map is on Home.']],
  [136,['Explore, Visited, Rewards and Settings now match the new Home.']],
@@ -4586,10 +4587,10 @@ const TU=[
 {id:'terrain',g:'Explore and play',t:'3D terrain',d:'Karnataka as a 3D model',s:[
  [tuNv('mapV'),'#sunBtn','Sun, moon and 3D','This map button opens a small menu with Sun and moon, and 3D terrain.'],
  [()=>{tuReset();tab('mapV');$('m3Btn').click()},'#m3c','Karnataka in 3D','The Western Ghats rise from the coast and the plateau spreads east. Rivers are drawn on the land and the big ones are named. Taluks you have visited are coloured in.'],
- [null,'#m3Ex','How steep','Flat, Relief and Dramatic change how tall the hills look.'],
- [null,'#m3S','Move the sun','Slide through the day and the shadows move across the hills, from dawn to night. Live brings you back to now.'],
- [null,'#m3Cmp','Follow the compass','On a phone the map turns as you turn, so what is ahead of you is at the top. Drag to turn it by hand instead.'],
- [null,'#m3Tilt','Look around','Drag to turn it, pinch to zoom and tap any spot to read its height. Tilt lets you look around by tilting your phone, or by moving your pointer on a computer.']]},
+ [()=>m3More(true),'#m3Ex','How steep','Flat, Relief and Dramatic change how tall the hills look.'],
+ [()=>m3More(true),'#m3S','Move the sun','Slide through the day and the shadows move across the hills, from dawn to night. Live brings you back to now.'],
+ [()=>m3More(true),'#m3Cmp','Follow the compass','On a phone the map turns as you turn, so what is ahead of you is at the top. Drag to turn it by hand instead.'],
+ [()=>m3More(true),'#m3Tilt','Look around','Drag to turn it, pinch to zoom and tap any spot to read its height. Tilt lets you look around by tilting your phone, or by moving your pointer on a computer.']]},
 {id:'sky',g:'Explore and play',t:'Sun, moon and weather',d:'The map follows the day',s:[
  [tuNv('mapV'),'#sunBtn','The map follows the sun','The map changes with the real time: warm in the morning, amber at golden hour, dark at night. The sun button turns into a moon after sunset.'],
  [()=>{tuReset();tab('mapV');setTimeout(()=>skyMenu(true),60)},'#skyM','Sun and moon','Open Sun and moon for sunrise, sunset, golden hour, daylight, the moon phase and a time to be off the trail.'],
@@ -5048,11 +5049,12 @@ function m3Paint(){const W=1280,H=Math.round(W*(M3_LAT[1]-M3_LAT[0])/(M3_LON[1]-
   const c=ov.getContext('2d'),m=mk.getContext('2d');m.fillStyle='#000';m.fillRect(0,0,mk.width,mk.height);m.save();m.scale(mk.width/W,mk.width/W);m.fillStyle='#fff';path(m,STATE);m.fill();m.restore();
   const tc={};for(const id in V){const e=V[id];if(id[0]==='v'&&e.tk)tc[e.tk]=(tc[e.tk]||0)+1}
   let col='#14b8a6';try{col=KT.cur().g2||col}catch(e){}
-  for(const t of T){const f=V[t.id]?1:t.nv?Math.min(1,(tc[t.id]||0)/t.nv*6):0;if(f>0){path(c,t.r);c.globalAlpha=Math.min(.9,.35+f*.55);c.fillStyle=col;c.fill('evenodd');c.globalAlpha=1}}
-  c.lineJoin='round';c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=.8;for(const t of T){path(c,t.r);c.stroke()}
-  c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1.8;for(const d of D){path(c,d.r);c.stroke()}
+  if(M3LY.vis)for(const t of T){const f=V[t.id]?1:t.nv?Math.min(1,(tc[t.id]||0)/t.nv*6):0;if(f>0){path(c,t.r);c.globalAlpha=Math.min(.95,.62+f*.33);c.fillStyle=col;c.fill('evenodd');c.globalAlpha=1}}
+  c.lineJoin='round';if(M3LY.borders){c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=.8;for(const t of T){path(c,t.r);c.stroke()}
+  c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1.8;for(const d of D){path(c,d.r);c.stroke()}}
+  c.strokeStyle='#ffd25e';c.lineWidth=6;for(const t of T)if(M3LY.vis&&(V[t.id]||tc[t.id])){path(c,t.r);c.stroke()}
   c.lineCap='round';c.lineJoin='round';
-  for(const r of M3.riv||[]){const w=r.km>=300?2.6:r.km>=120?1.9:r.km>=40?1.3:.85,a=r.km>=300?.95:r.km>=120?.9:r.km>=40?.75:.55;c.strokeStyle='rgba(88,178,248,'+a+')';c.lineWidth=w;
+  for(const r of M3LY.rivers&&M3.riv||[]){const w=r.km>=300?2.6:r.km>=120?1.9:r.km>=40?1.3:.85,a=r.km>=300?.95:r.km>=120?.9:r.km>=40?.75:.55;c.strokeStyle='rgba(88,178,248,'+a+')';c.lineWidth=w;
     for(const l of r.l){c.beginPath();l.forEach((p,i)=>{const q=px(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke()}}
   return{ov,mk}}
 // cast shadows and soft penumbra: march from every point towards the sun and see how far it clears the terrain in between
@@ -5069,17 +5071,27 @@ function m3Shadow(){const nx=M3_SX,ny=M3_SY,L=M3.sun,hh=Math.hypot(L[0],L[2]),D=
   const gl=M3.gl;gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,M3.tex.sh);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,nx,ny,gl.RGBA,gl.UNSIGNED_BYTE,D)}
 function m3Peaks(E){return(window.__m3p||[]).map(p=>({n:p.n,x:(p.l[0]-M3_CL)*M3_KX,y:m3H(E,p.l[0],p.l[1]),z:-(p.l[1]-M3_CT)*M3_KY}))}
 // the big named rivers get a label, set where the longest stretch of the river is
-function m3RiverLabels(E,rv){const by={};for(const r of rv)if(typeof RIVER_NAMES!=='undefined'&&RIVER_NAMES.includes(r.n)&&r.km>=60)for(const l of r.l)if(l.length>6&&(!by[r.n]||l.length>by[r.n].length))by[r.n]=l;
-  return Object.entries(by).map(([n,l])=>{const p=l[l.length>>1];return{n,x:(p[0]-M3_CL)*M3_KX,y:m3H(E,p[0],p[1]),z:-(p[1]-M3_CT)*M3_KY}})}
+function m3RiverLabels(E,rv){const by={},km={};for(const r of rv)if(typeof RIVER_NAMES!=='undefined'&&RIVER_NAMES.includes(r.n)&&r.km>=60){km[r.n]=Math.max(km[r.n]||0,r.km);for(const l of r.l)if(l.length>6&&(!by[r.n]||l.length>by[r.n].length))by[r.n]=l}
+  return Object.entries(by).sort((a,b)=>km[b[0]]-km[a[0]]).map(([n,l])=>{const p=l[l.length>>1];return{n,x:(p[0]-M3_CL)*M3_KX,y:m3H(E,p[0],p[1]),z:-(p[1]-M3_CT)*M3_KY}})}
 function m3Light(){const lc=sunLoc(),ms=sunNow(),S=sunPhase(ms,lc.la,lc.lo),d=sunDir(ms,lc.la,lc.lo),nt=S.ph==='night',p=S.ph;
-  const sc=nt?[.2,.24,.4]:p==='golden'?[1,.68,.4]:p==='dawn'?[.95,.6,.6]:p==='dusk'?[.85,.45,.6]:p==='morning'?[1,.88,.7]:[1,.95,.88],
-    am=nt?[.3,.34,.5]:p==='day'?[.42,.46,.52]:p==='golden'?[.52,.46,.42]:[.46,.44,.48],
+  const sc=nt?[.4,.48,.7]:p==='golden'?[1,.68,.4]:p==='dawn'?[.95,.6,.6]:p==='dusk'?[.85,.45,.6]:p==='morning'?[1,.88,.7]:[1,.95,.88],
+    am=nt?[.62,.68,.88]:p==='day'?[.42,.46,.52]:p==='golden'?[.52,.46,.42]:[.46,.44,.48],
     fog={day:[.78,.87,.93],morning:[.96,.88,.74],golden:[.97,.74,.5],dawn:[.93,.74,.8],dusk:[.58,.42,.64],night:[.04,.07,.15]}[p];
   const up=Math.max(.0,d[1]),k=nt?1:Math.min(1,.25+up*2.2);
   {const L=nt?[-.4,.8,-.3]:[d[0],Math.max(d[1],.3),d[2]],n=Math.hypot(L[0],L[1],L[2]);M3.sun=L.map(v=>v/n)}   // keep the light high enough that hills always read
   M3.sc=sc.map(v=>v*Math.max(k,.62)*.95);M3.am=am;M3.fog=fog;M3.S=S;M3.shDirty=true;
   $('m3W').style.background=SKYG[p];$('m3N').textContent=SKYN[p]+' · '+sunFmt(ms)+(SUN.over!=null?' (preview)':'');
   const mins=SUN.over!=null?SUN.over:Math.round((ms-istStart(ms))/6e4);$('m3S').value=mins;$('m3T').textContent=sunFmt(istStart(ms)+mins*6e4);$('m3Live').disabled=SUN.over==null}
+// fit the whole state between the chip at the top and the buttons at the bottom, whatever the screen's shape
+function m3Frame(){const cv=M3.cv;if(!cv||!M3.E)return;const h=$('m3W').clientHeight||1,asp=cv.width/Math.max(1,cv.height),th=Math.tan(.45),top=1-2*52/h,bot=-1+2*82/h,
+    pts=STATE[0].filter((p,i)=>i%3===0).map(p=>[(p[0]-M3_CL)*M3_KX,m3H(M3.E,p[0],p[1])/1000*M3.ex,-(p[1]-M3_CT)*M3_KY]),exA=M3.exA;
+  M3.yaw=0;M3.pitch=asp<.9?.95:.65;M3.dist=1130;M3.cx=M3.cz=0;M3.exA=M3.ex;
+  for(let k=0;k<9;k++){const m=m3Cam(0,M3.pitch);let x0=9,x1=-9,y0=9,y1=-9;
+    for(const[x,y,z]of pts){const w=m[3]*x+m[7]*y+m[11]*z+m[15],a=(m[0]*x+m[4]*y+m[8]*z+m[12])/w,b=(m[1]*x+m[5]*y+m[9]*z+m[13])/w;x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b)}
+    M3.cx+=(x0+x1)/2*M3.dist*th*asp;M3.cz-=((y0+y1)/2-(top+bot)/2)*M3.dist*th/Math.sin(M3.pitch);
+    M3.dist=Math.max(300,Math.min(1700,M3.dist*Math.max((x1-x0)/1.92,(y1-y0)/(top-bot))))}
+  M3.exA=exA}
+function m3More(o){$('m3More').hidden=!o;$('m3Mo').setAttribute('aria-expanded',String(o));if(o){$('m3Key').hidden=true;$('m3Kb').setAttribute('aria-expanded','false');$('m3Ly').hidden=true;$('m3Lb').setAttribute('aria-expanded','false')}m3Kick()}
 function m3Size(){const cv=M3.cv,w=$('m3W'),dpr=Math.min(M3.ql==='smooth'?1.5:2,window.devicePixelRatio||1),W=Math.max(2,Math.round(w.clientWidth*dpr)),H=Math.max(2,Math.round(w.clientHeight*dpr));
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;M3.lb.width=W;M3.lb.height=H;if(M3.gl)M3.gl.viewport(0,0,W,H)}}
 function m3Bind(gl,buf,spec,stride){gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(const[loc,sz,off]of spec){gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,sz,gl.FLOAT,false,stride,off*4)}}
@@ -5106,16 +5118,25 @@ function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl;
   // peak pins, river names
   const c=M3.lb.getContext('2d'),W=M3.lb.width,H=M3.lb.height,dpr=W/$('m3W').clientWidth,dark=M3.S&&M3.S.ph==='night',used=[];c.clearRect(0,0,W,H);c.lineJoin='round';c.textAlign='left';
   const pr=(x,y,z)=>{const cx=mat[0]*x+mat[4]*y+mat[8]*z+mat[12],cy=mat[1]*x+mat[5]*y+mat[9]*z+mat[13],cw=mat[3]*x+mat[7]*y+mat[11]*z+mat[15];return cw<=0?null:[(cx/cw*.5+.5)*W,(1-(cy/cw*.5+.5))*H]};
-  const ok=(sx,sy,t)=>{const bw=c.measureText(t).width+14*dpr;if(sx<0||sx>W||sy<0||sy>H||used.some(u=>Math.abs(u[0]-sx)<(u[2]+bw)/2&&Math.abs(u[1]-sy)<15*dpr))return false;used.push([sx,sy,bw]);return true};
+  const bar=($('m3W').querySelector('.m3b').offsetHeight+16)*dpr;used.push([0,0,205*dpr,(M3.pin||!$('m3P').hidden?88:46)*dpr],[W-62*dpr,0,W,62*dpr],[0,H-bar,W,H]);
+  const free=(x0,y0,x1,y1)=>{if(x0<2*dpr||x1>W-2*dpr||y0<0||y1>H||used.some(u=>x0<u[2]&&x1>u[0]&&y0<u[3]&&y1>u[1]))return false;used.push([x0,y0,x1,y1]);return true};
+  const far=M3.dist>700,hh=8*dpr;let n=0;
   c.font='600 '+(11.5*dpr)+'px Inter,sans-serif';
   M3.hits=[];
-  for(const p of M3.peaks){const y=p.y/1000*EX,a=pr(p.x,y,p.z),b=pr(p.x,y+16+EX*.4,p.z);if(!a||!b||!ok(b[0],b[1],p.n))continue;M3.hits.push([b[0]/dpr,b[1]/dpr,p]);
+  for(const p of M3LY.peaks?M3.peaks:[]){if(far&&n>=6)break;const y=p.y/1000*EX,a=pr(p.x,y,p.z),b=pr(p.x,y+Math.max(16+EX*.4,M3.dist*.032),p.z);if(!a||!b)continue;
+    const tw=c.measureText(p.n).width,s=b[0]+9*dpr+tw>W-4*dpr?-1:1;   // name to the left of the pin when the right has no room
+    if(!free(s>0?b[0]-4*dpr:b[0]-9*dpr-tw,b[1]-hh,s>0?b[0]+9*dpr+tw:b[0]+4*dpr,b[1]+hh))continue;n++;M3.hits.push([b[0]/dpr,b[1]/dpr,p]);
     c.strokeStyle=dark?'rgba(255,255,255,.6)':'rgba(20,35,30,.65)';c.lineWidth=1.2*dpr;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();
-    c.fillStyle=dark?'#fff':'#1b2b25';c.beginPath();c.arc(b[0],b[1],2.6*dpr,0,7);c.fill();c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.75)':'rgba(255,255,255,.88)';c.strokeText(p.n,b[0]+6*dpr,b[1]+4*dpr);c.fillText(p.n,b[0]+6*dpr,b[1]+4*dpr)}
-  c.font='italic 600 '+(11*dpr)+'px Inter,sans-serif';c.textAlign='center';
-  for(const r of M3.rivL){const a=pr(r.x,r.y/1000*EX+.6,r.z);if(!a||!ok(a[0],a[1],r.n))continue;c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.8)':'rgba(255,255,255,.9)';c.strokeText(r.n,a[0],a[1]);c.fillStyle=dark?'#8fd0ff':'#1d6fb3';c.fillText(r.n,a[0],a[1])}
+    c.textAlign=s>0?'left':'right';c.fillStyle=dark?'#fff':'#1b2b25';c.beginPath();c.arc(b[0],b[1],2.6*dpr,0,7);c.fill();c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.75)':'rgba(255,255,255,.88)';c.strokeText(p.n,b[0]+6*dpr*s,b[1]+4*dpr);c.fillText(p.n,b[0]+6*dpr*s,b[1]+4*dpr)}
+  c.font='italic 600 '+(11*dpr)+'px Inter,sans-serif';c.textAlign='center';n=0;
+  for(const r of M3LY.rivers?M3.rivL:[]){if(far&&n>=4)break;const a=pr(r.x,r.y/1000*EX+.6,r.z);if(!a)continue;const w=c.measureText(r.n).width/2+4*dpr;if(!free(a[0]-w,a[1]-hh,a[0]+w,a[1]+hh))continue;n++;
+    c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.8)':'rgba(255,255,255,.9)';c.strokeText(r.n,a[0],a[1]);c.fillStyle=dark?'#8fd0ff':'#1d6fb3';c.fillText(r.n,a[0],a[1])}
   const dot=(q,fill,edge,rad)=>{const a=pr(q.x,q.y/1000*EX+1.5,q.z);if(!a)return;c.fillStyle=fill;c.strokeStyle=edge;c.lineWidth=1.5*dpr;c.beginPath();c.arc(a[0],a[1],rad*dpr,0,7);c.fill();c.stroke();return a};
-  if(M3.showVis!==false)for(const q of M3.vis||[]){const a=dot(q,'#ffd25e','#5b3b00',3.8);if(a)M3.hits.push([a[0]/dpr,a[1]/dpr,q])}
+  if(M3LY.vis)for(const q of M3.vis||[]){const a=dot(q,'#ffd25e','#5b3b00',3.8);if(a)M3.hits.push([a[0]/dpr,a[1]/dpr,q])}
+  {const near=M3.dist<460,names=[];
+    for(const k of M3LY.p){const col=m3LyCol(k);for(const q of m3LyPts(k)){const a=dot(q,col,q.done?'#ffd25e':'#fff',near?(q.done?5.5:4.5):(q.done?4.2:3));if(!a)continue;M3.hits.push([a[0]/dpr,a[1]/dpr,q]);if(near)names.push([a,q.n])}}
+    c.font='600 '+(11*dpr)+'px Inter,sans-serif';c.textAlign='center';
+    for(const[a,nm]of names){const w=c.measureText(nm).width/2+3*dpr,y=a[1]-12*dpr;if(!free(a[0]-w,y-hh,a[0]+w,y+hh))continue;c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.8)':'rgba(255,255,255,.9)';c.strokeText(nm,a[0],y+4*dpr);c.fillStyle=dark?'#fff':'#1b2b25';c.fillText(nm,a[0],y+4*dpr)}}
   if(M3.me){const a=pr(M3.me.x,M3.me.y/1000*EX+1.5,M3.me.z);if(a){c.fillStyle='rgba(37,99,235,.25)';c.beginPath();c.arc(a[0],a[1],13*dpr,0,7);c.fill();dot(M3.me,'#2563eb','#fff',6)}}
   if(M3.pin){const q=M3.pin,a=pr(q.x,q.y/1000*EX,q.z),b=pr(q.x,q.y/1000*EX+14+EX*.3,q.z);if(a&&b){c.strokeStyle='#fff';c.lineWidth=1.6*dpr;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.fillStyle='#ef4444';c.strokeStyle='#fff';c.lineWidth=2*dpr;c.beginPath();c.arc(b[0],b[1],5*dpr,0,7);c.fill();c.stroke()}}
   if(swaying||M3.shDirty||anim)m3Kick()}
@@ -5128,7 +5149,7 @@ function m3MeshGL(gl,E){const me=m3Mesh(E,M3.GX,M3.GY);if(M3.vbT)gl.deleteBuffer
   M3.vbT=M3.mkb(gl.ARRAY_BUFFER,me.vb);M3.ibT=M3.mkb(gl.ELEMENT_ARRAY_BUFFER,me.ib);M3.nT=me.ib.length;M3.big=me.big}
 async function m3SetQ(q,auto){if(M3.ql===q||!M3.gl)return;M3.ql=q;if(!auto){M3.qAuto=false;try{localStorage.setItem('explored-ka-3dq',q)}catch(e){}}
   $('m3Ld').hidden=false;await new Promise(r=>setTimeout(r,60));try{m3Dims(M3.E);m3MeshGL(M3.gl,M3.E);M3.cv.width=1;m3Size();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height)}catch(e){}
-  $('m3Ld').hidden=true;$('m3Q').textContent=q==='smooth'?'Smooth':'Detailed';M3.shDirty=true;m3Kick();toast(auto?'Switched to Smooth 3D to keep it fluid. You can change it at the top right.':(q==='smooth'?'Smooth 3D: lighter and faster':'Detailed 3D: finer hills'))}
+  $('m3Ld').hidden=true;$('m3Q').textContent=q==='smooth'?'Smooth':'Detailed';M3.shDirty=true;m3Kick();toast(auto?'Switched to Smooth 3D to keep it fluid. Change it under More.':(q==='smooth'?'Smooth 3D: lighter and faster':'Detailed 3D: finer hills'))}
 $('m3Q').addEventListener('click',()=>m3SetQ(M3.ql==='smooth'?'detail':'smooth'));
 async function m3Init(){
   const E=await m3Terrain();if(!E||!E.z){M3T=null;throw new Error('no elevation')}
@@ -5150,7 +5171,7 @@ async function m3Open(f){if(M3.busy||needPro(false,'The 3D map'))return;f=f&&f.l
   try{$('m3').hidden=false;if(!M3.on)navOpen('m3',()=>m3Close(true));M3.on=true;M3.ftN=0;M3.ftS=0;M3.ftT=0;if(!M3.gl){$('m3Ld').hidden=false;await new Promise(r=>setTimeout(r,50));await m3Init()}
     $('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.ex===M3.ex));M3.exA=Math.max(.4,M3.ex*.08);M3.pin=null;$('m3P').hidden=true;M3.cx=M3.cz=0;M3.yaw=0;M3.pitch=.6;M3.dist=1130;
     if(f){M3.cx=(f.lon-M3_CL)*M3_KX;M3.cz=-(f.lat-M3_CT)*M3_KY;M3.dist=330;M3.pitch=.5;const el=f.el||Math.round(m3H(M3.E,f.lon,f.lat));M3.pin={x:M3.cx,z:M3.cz,y:el};$('m3P').textContent=f.n+' · '+el.toLocaleString()+' m';$('m3P').hidden=false}
-    m3Size();m3Textures();m3Light();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height);M3.sway=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);M3.t0=performance.now();m3Kick();$('m3Ld').hidden=true;M3.cmpStart&&M3.cmpStart();
+    m3Size();M3PTS={};m3More(false);m3LyOpen(false);if(!f)m3Frame();m3Textures();m3Light();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height);M3.sway=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);M3.t0=performance.now();m3Kick();$('m3Ld').hidden=true;M3.cmpStart&&M3.cmpStart();
     m3FlyStop();M3.me=null;M3.vis=[];m3Visits();navigator.permissions?.query({name:'geolocation'}).then(r=>{if(r.state==='granted')m3Locate(false)}).catch(()=>{})}
   catch(e){$('m3Ld').hidden=true;M3.on=false;$('m3').hidden=true;try{navClose('m3',false)}catch(err){}toast('3D needs WebGL, which this browser does not offer')}
   M3.busy=false}
@@ -5160,16 +5181,18 @@ $('m3Ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(
 $('m3S').oninput=e=>{SUN.over=+e.target.value;sunApply();m3Light();m3Kick()};
 $('m3Live').onclick=()=>{SUN.over=null;sunApply();m3Light();m3Kick()};
 {const w=$('m3W');
-  w.addEventListener('pointerdown',e=>{if(e.target.closest('.m3b,button'))return;try{w.setPointerCapture(e.pointerId)}catch(err){}M3.ptrs.set(e.pointerId,[e.clientX,e.clientY]);M3.sway=false});
+  w.addEventListener('pointerdown',e=>{if(e.target.closest('.m3b,.m3key,button'))return;try{w.setPointerCapture(e.pointerId)}catch(err){}M3.ptrs.set(e.pointerId,[e.clientX,e.clientY]);M3.sway=false});
   w.addEventListener('pointermove',e=>{const p=M3.ptrs.get(e.pointerId);if(!p)return;const n=[e.clientX,e.clientY];
     if(M3.ptrs.size===1){if(M3.cmpOn&&Math.abs(n[0]-p[0])>2){M3.cmpStop();toast('Compass off. Tap Compass to turn it on again')}M3.yaw-=(n[0]-p[0])*.006;M3.pitch=Math.max(.22,Math.min(1.45,M3.pitch+(n[1]-p[1])*.005))}
     else if(M3.ptrs.size===2){const o=[...M3.ptrs.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(n[0]-o[0],n[1]-o[1]);if(d0>8&&d1>8)M3.dist=Math.max(160,Math.min(1700,M3.dist*d0/d1))}
     M3.ptrs.set(e.pointerId,n);m3Kick()});
   const up=e=>{M3.ptrs.delete(e.pointerId)};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
-  w.addEventListener('wheel',e=>{e.preventDefault();M3.sway=false;M3.dist=Math.max(160,Math.min(1700,M3.dist*Math.exp(e.deltaY*.0012)));m3Kick()},{passive:false});
-  function m3Home(){M3.yaw=0;M3.pitch=.6;M3.dist=1130;M3.cx=M3.cz=0;M3.sway=false;M3.pin=null;$('m3P').hidden=true;m3Kick()}
-  w.addEventListener('dblclick',m3Home);$('m3Rs').addEventListener('click',m3Home);
-  $('m3Kb').addEventListener('click',()=>{const k=$('m3Key'),o=k.hidden;k.hidden=!o;$('m3Kb').setAttribute('aria-expanded',o?'true':'false')});
+  w.addEventListener('wheel',e=>{if(e.target.closest('.m3key'))return;e.preventDefault();M3.sway=false;M3.dist=Math.max(160,Math.min(1700,M3.dist*Math.exp(e.deltaY*.0012)));m3Kick()},{passive:false});
+  function m3Home(){m3Frame();M3.sway=false;M3.pin=null;$('m3P').hidden=true;m3Kick()}
+  w.addEventListener('dblclick',e=>{if(!e.target.closest('button,.m3key'))m3Home()});$('m3Rs').addEventListener('click',m3Home);
+  $('m3Mo').onclick=()=>m3More($('m3More').hidden);
+  w.addEventListener('pointerdown',e=>{if(e.target.tagName==='CANVAS'){m3LyOpen(false);m3More(false);$('m3Key').hidden=true;$('m3Kb').setAttribute('aria-expanded','false')}});
+  $('m3Kb').addEventListener('click',()=>{const k=$('m3Key'),o=k.hidden;if(o){m3More(false);m3LyOpen(false)}k.hidden=!o;$('m3Kb').setAttribute('aria-expanded',o?'true':'false')});
   window.addEventListener('resize',()=>{if(M3.on)m3Kick()})}
 
 // tap the terrain to read its height: cast a ray from the camera and find where it meets the ground
@@ -5196,7 +5219,7 @@ function m3Tap(cx,cy){if(m3Hit(cx,cy))return;const p=m3Pick(cx,cy);if(!p){M3.pin
   const hm=Math.round(m3H(M3.E,p.lon,p.lat)),dt=u.dt?', '+(LANG==='kn'?u.dt:u.dt)+' district':'';M3.pin={x:p.x,z:p.z,y:hm};
   const el=$('m3P');el.textContent=hm.toLocaleString()+' m · '+nm(u)+' taluk'+dt;el.hidden=false;m3Kick()}
 {const w=$('m3W');let d0=null;
-  w.addEventListener('pointerdown',e=>{if(!e.target.closest('.m3b,button'))d0={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId}});
+  w.addEventListener('pointerdown',e=>{if(!e.target.closest('.m3b,.m3key,button'))d0={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId}});
   w.addEventListener('pointerup',e=>{if(d0&&d0.id===e.pointerId&&Math.hypot(e.clientX-d0.x,e.clientY-d0.y)<7&&performance.now()-d0.t<450&&M3.ptrs.size<=1)m3Tap(e.clientX,e.clientY);d0=null})}
 // ---------- 3D extras: where you are, your visits, a fly-over and a picture ----------
 let M3FLY=0;
@@ -5224,7 +5247,7 @@ function m3Fly(){if(M3FLY){m3FlyStop();return}
   if(M3.cmpOn&&M3.cmpStop)M3.cmpStop();M3.sway=false;M3.pin=null;$('m3P').hidden=true;$('m3Fly').textContent='Stop';
   const LEG=3200,from={x:M3.cx,z:M3.cz,d:M3.dist};let t0=0,shown=-1;
   const step=now=>{if(!M3.on){m3FlyStop();return}t0=t0||now;const t=(now-t0)/LEG,i=Math.floor(t);
-    if(i>=path.length){m3FlyStop();M3.pin=null;$('m3P').hidden=true;M3.cx=M3.cz=0;M3.dist=1130;M3.pitch=.6;m3Kick();return}
+    if(i>=path.length){m3FlyStop();M3.pin=null;$('m3P').hidden=true;m3Frame();m3Kick();return}
     const a=i?path[i-1]:from,b=path[i],f=Math.min(1,(t-i)/.7),e=f<.5?2*f*f:1-Math.pow(2-2*f,2)/2;
     M3.cx=a.x+(b.x-a.x)*e;M3.cz=a.z+(b.z-a.z)*e;M3.pitch=.55;M3.yaw+=.0018;
     M3.dist=i?240+Math.sin(Math.PI*e)*Math.min(520,km(a,b)*1.4):from.d+(240-from.d)*e;
@@ -5235,7 +5258,7 @@ function m3Fly(){if(M3FLY){m3FlyStop();return}
 function m3Hit(cx,cy){const r=$('m3W').getBoundingClientRect(),x=cx-r.left,y=cy-r.top;let best=null,bd=22;
   for(const h of M3.hits||[]){const d=Math.hypot(h[0]-x,h[1]-y);if(d<bd){bd=d;best=h[2]}}
   if(!best)return false;const lon=M3_CL+best.x/M3_KX,lat=M3_CT-best.z/M3_KY,o=nearOrigin(),km=dkm(o.ll,[lon,lat]);
-  M3.pin={x:best.x,z:best.z,y:best.y};m3Say(best.n+' · '+Math.round(best.y).toLocaleString()+' m · '+(km<10?km.toFixed(1):Math.round(km))+' km from '+o.name);m3Kick();return true}
+  M3.pin={x:best.x,z:best.z,y:best.y};m3Say(best.n+' · '+Math.round(best.y).toLocaleString()+' m · '+(km<10?km.toFixed(1):Math.round(km))+' km from '+o.name+(best.done?' · visited':''));m3Kick();return true}
 async function m3Photo(){if(!M3.on||!M3.gl)return;m3Draw(performance.now());   // draw and copy in the same turn, or the 3D canvas reads back empty
   const c=M3.cv,W=c.width,H=c.height,bar=Math.round(W*.11),o=document.createElement('canvas');o.width=W;o.height=H+bar;const x=o.getContext('2d'),night=M3.S&&M3.S.ph==='night',g=x.createLinearGradient(0,0,W,H);
   g.addColorStop(0,night?'#0b1633':'#2b9bd6');g.addColorStop(1,night?'#1d2a55':'#7fd0f2');x.fillStyle=g;x.fillRect(0,0,W,H);x.drawImage(c,0,0);x.drawImage(M3.lb,0,0,W,H);
@@ -5246,8 +5269,26 @@ async function m3Photo(){if(!M3.on||!M3.gl)return;m3Draw(performance.now());   /
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')toast('Sharing failed')}}
   else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('3D view saved as a picture')}}
 $('m3Me').onclick=()=>m3Locate(true);$('m3Fly').onclick=m3Fly;$('m3Pho').onclick=m3Photo;
-$('m3Vis').onclick=()=>{M3.showVis=M3.showVis===false;$('m3Vis').setAttribute('aria-pressed',String(M3.showVis));m3Kick()};
 $('m3W').addEventListener('pointerdown',e=>{if(!e.target.closest('button'))m3FlyStop()});$('m3W').addEventListener('wheel',m3FlyStop,{passive:true});$('m3Rs').addEventListener('click',m3FlyStop);
+// ---------- 3D layers: the flat map's place themes, and what is drawn on the land ----------
+const M3LK='explored-ka-3dly',M3LY={p:[],vis:true,peaks:true,rivers:true,borders:true};
+try{const a=JSON.parse(localStorage.getItem(M3LK));if(a){if(Array.isArray(a.p))M3LY.p=a.p.filter(k=>COLS[k]);for(const k of ['vis','peaks','rivers','borders'])if(typeof a[k]==='boolean')M3LY[k]=a[k]}}catch(e){}
+const m3LyName=k=>k==='rivers'?'River spots':k==='hills'?'Hill towns':COLS[k].title.split(/[,&]/)[0].trim(),m3LyCol=k=>'hsl('+(SCH[k]??260)+' 78% 56%)',m3LyDone=k=>COLS[k].items.filter(itemDone).length;
+let M3PTS={};
+const m3LyPts=k=>M3PTS[k]??=COLS[k].items.filter(it=>it.ll).map(it=>({...m3XZ(it.ll[0],it.ll[1]),n:it.n,done:itemDone(it)}));
+function m3LyDraw(){const chip=(attr,on,dot,name,count)=>'<button '+attr+' aria-pressed="'+on+'"><i style="background:'+dot+'"></i><span>'+esc(name)+'</span>'+(count?'<small>'+count+'</small>':'')+'</button>';
+  const el=$('m3Ly'),at=[...el.querySelectorAll('.m3lg')].map(g=>g.scrollLeft);
+  el.innerHTML='<div class="m3lg m3pls">'+Object.keys(COLS).map(k=>chip('data-p="'+k+'"',M3LY.p.includes(k),m3LyCol(k),m3LyName(k),m3LyDone(k)+'/'+COLS[k].items.length)).join('')+'</div><div class="m3lg m3ons">'+(M3LY.p.length?'<button id="m3LyX">Clear places</button>':'')
+    +[['vis','My visits','#ffd25e'],['peaks','Peak names','#fff'],['rivers','Rivers','#58b2f8'],['borders','Borders','#94a3b8']].map(([k,n,c])=>chip((k==='vis'?'id="m3Vis" ':'')+'data-m="'+k+'"',M3LY[k],c,n)).join('')+'</div>';
+  el.querySelectorAll('.m3lg').forEach((g,i)=>g.scrollLeft=at[i]||0)}
+function m3LyOpen(o){if(o){m3More(false);$('m3Key').hidden=true;$('m3Kb').setAttribute('aria-expanded','false');m3LyDraw()}$('m3Ly').hidden=!o;$('m3Lb').setAttribute('aria-expanded',String(o))}
+$('m3Lb').onclick=()=>m3LyOpen($('m3Ly').hidden);
+$('m3Ly').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='m3LyX'){M3LY.p=[];$('m3P').hidden=true}
+  else if(b.dataset.p){const k=b.dataset.p,i=M3LY.p.indexOf(k);M3.pin=null;if(i<0){M3LY.p.push(k);m3Say(m3LyName(k)+' · '+m3LyDone(k)+' of '+COLS[k].items.length+' visited')}else{M3LY.p.splice(i,1);$('m3P').hidden=true}}
+  else{const k=b.dataset.m;M3LY[k]=!M3LY[k];if(k!=='peaks'&&M3.gl)m3Textures()}   // lines on the land are painted into the texture
+  try{localStorage.setItem(M3LK,JSON.stringify(M3LY))}catch(x){}m3LyDraw();m3Kick()});
+$('m3Ly').addEventListener('wheel',e=>{const g=e.target.closest('.m3lg');if(g){g.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 // the 3D map turns with the phone: what is ahead of you is at the top. Camera yaw 0 looks north, so yaw = -heading.
 {let head=null,got=false,tm=0;
   const ori=e=>{let h=null;
