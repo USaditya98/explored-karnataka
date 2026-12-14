@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=129,APPD='2026-12-14';   // set by tools/stamp.js
+const APPV=130,APPD='2026-12-14';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1116,6 +1116,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [130,['3D map: a new Compass button turns the map with your phone, so what is ahead of you is at the top.','Fixed: the challenge Play buttons now follow Free and Pro like the other games.']],
  [129,['Explored Karnataka now has Free and Pro. The map, marking visits, your journal, SOS, Where am I, offline use and backup are free.','Pro adds the trip planner, 3D map, travel book, poster, passport, games and more. Unlock it with a code under Settings.']],
  [128,['New Travel book: your trips as a printable book, with a cover, your map and pages for each district with your notes and photos. Find it in the Print tool.','Fixed: the artwork in the poster header now keeps its shape when printed.']],
  [127,['Easier on your battery: the Home screen no longer keeps the phone busy when you are not touching it.','Lighter first download: the guide’s pictures now come later, and are skipped on data saver.']],
@@ -1361,7 +1362,7 @@ function gmGeo(ps){
 const gmD=(p,ox,oy,s)=>p.pr.map(r=>'M'+r.map(([x,y])=>((x-ox)*s).toFixed(1)+' '+((y-oy)*s).toFixed(1)).join('L')+'Z').join('');
 function gmShow(m){$('gmB').hidden=m!=='jig';$('gmQ').hidden=m==='jig';$('gmR').hidden=true;$('gmHi').hidden=m!=='jig';$('gmTl').hidden=true;$('gmKb').hidden=m!=='jig';$('gmKeys').hidden=true;$('gmSt').hidden=m!=='jig';$('gmNm').hidden=m!=='jig'}
 function gmClose(fp){if(!$('gm').hidden)navClose('gm',fp===true);clearInterval(gmIv);if(G&&!G.over&&!$('gm').hidden){gmSaveProg();if(G.total-G.left>0)toast('Progress saved. Continue it from Explore > Puzzle.')}G=null;Q=null;$('gm').hidden=true}
-async function gmGo(c){
+async function gmGo(c){if(needPro(false,'The map puzzle and games'))return;
   if(!D.length||!T.length){toast('The map is still loading. Try again in a moment.');return}
   if(GEOM.includes(c.mode))return gmGeoStart(c);
   clearInterval(gmIv);if($('gm').hidden)navOpen('gm',()=>{gmClose(true);try{gmMenu()}catch(e){}});$('gm').hidden=false;gmShow(c.mode);$('gmTi').textContent='Loading…';$('gmSu').textContent='';$('gmTm').textContent='';
@@ -4531,6 +4532,7 @@ const TU=[
  [()=>{tuReset();tab('mapV');$('m3Btn').click()},'#m3c','Karnataka in 3D','The Western Ghats rise from the coast and the plateau spreads east. Rivers are drawn on the land and the big ones are named. Taluks you have visited are coloured in.'],
  [null,'#m3Ex','How steep','Flat, Relief and Dramatic change how tall the hills look.'],
  [null,'#m3S','Move the sun','Slide through the day and the shadows move across the hills, from dawn to night. Live brings you back to now.'],
+ [null,'#m3Cmp','Follow the compass','On a phone the map turns as you turn, so what is ahead of you is at the top. Drag to turn it by hand instead.'],
  [null,'#m3Tilt','Look around','Drag to turn it, pinch to zoom and tap any spot to read its height. Tilt lets you look around by tilting your phone, or by moving your pointer on a computer.']]},
 {id:'sky',g:'Explore and play',t:'Sun, moon and weather',d:'The map follows the day',s:[
  [tuNv('mapV'),'#sunBtn','The map follows the sun','The map changes with the real time: warm in the morning, amber at golden hour, dark at night. The sun button turns into a moon after sunset.'],
@@ -5087,10 +5089,10 @@ async function m3Open(f){if(M3.busy||needPro(false,'The 3D map'))return;f=f&&f.l
   try{$('m3').hidden=false;if(!M3.on)navOpen('m3',()=>m3Close(true));M3.on=true;M3.ftN=0;M3.ftS=0;M3.ftT=0;if(!M3.gl){$('m3Ld').hidden=false;await new Promise(r=>setTimeout(r,50));await m3Init()}
     $('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.ex===M3.ex));M3.exA=Math.max(.4,M3.ex*.08);M3.pin=null;$('m3P').hidden=true;M3.cx=M3.cz=0;M3.yaw=0;M3.pitch=.6;M3.dist=1130;
     if(f){M3.cx=(f.lon-M3_CL)*M3_KX;M3.cz=-(f.lat-M3_CT)*M3_KY;M3.dist=330;M3.pitch=.5;const el=f.el||Math.round(m3H(M3.E,f.lon,f.lat));M3.pin={x:M3.cx,z:M3.cz,y:el};$('m3P').textContent=f.n+' · '+el.toLocaleString()+' m';$('m3P').hidden=false}
-    m3Size();m3Textures();m3Light();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height);M3.sway=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);M3.t0=performance.now();m3Kick();$('m3Ld').hidden=true}
+    m3Size();m3Textures();m3Light();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height);M3.sway=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);M3.t0=performance.now();m3Kick();$('m3Ld').hidden=true;M3.cmpStart&&M3.cmpStart()}
   catch(e){$('m3Ld').hidden=true;M3.on=false;$('m3').hidden=true;try{navClose('m3',false)}catch(err){}toast('3D needs WebGL, which this browser does not offer')}
   M3.busy=false}
-function m3Close(fp){if(!M3.on)return;if(M3.tiltOn&&M3.tiltOff)M3.tiltOff();navClose('m3',fp===true);M3.on=false;$('m3').hidden=true}
+function m3Close(fp){if(!M3.on)return;if(M3.cmpStop)M3.cmpStop();if(M3.tiltOn&&M3.tiltOff)M3.tiltOff();navClose('m3',fp===true);M3.on=false;$('m3').hidden=true}
 $('m3Btn').addEventListener('click',()=>{try{skyMenu(false)}catch(e){}});$('m3Btn').addEventListener('click',m3Open);$('m3X').onclick=()=>m3Close();
 $('m3Ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;M3.ex=+b.dataset.ex;try{localStorage.setItem('explored-ka-3dex',String(M3.ex))}catch(err){}$('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));M3.shDirty=true;m3Kick()});
 $('m3S').oninput=e=>{SUN.over=+e.target.value;sunApply();m3Light();m3Kick()};
@@ -5098,7 +5100,7 @@ $('m3Live').onclick=()=>{SUN.over=null;sunApply();m3Light();m3Kick()};
 {const w=$('m3W');
   w.addEventListener('pointerdown',e=>{if(e.target.closest('.m3b'))return;try{w.setPointerCapture(e.pointerId)}catch(err){}M3.ptrs.set(e.pointerId,[e.clientX,e.clientY]);M3.sway=false});
   w.addEventListener('pointermove',e=>{const p=M3.ptrs.get(e.pointerId);if(!p)return;const n=[e.clientX,e.clientY];
-    if(M3.ptrs.size===1){M3.yaw-=(n[0]-p[0])*.006;M3.pitch=Math.max(.22,Math.min(1.45,M3.pitch+(n[1]-p[1])*.005))}
+    if(M3.ptrs.size===1){if(M3.cmpOn&&Math.abs(n[0]-p[0])>2){M3.cmpStop();toast('Compass off. Tap Compass to turn it on again')}M3.yaw-=(n[0]-p[0])*.006;M3.pitch=Math.max(.22,Math.min(1.45,M3.pitch+(n[1]-p[1])*.005))}
     else if(M3.ptrs.size===2){const o=[...M3.ptrs.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(n[0]-o[0],n[1]-o[1]);if(d0>8&&d1>8)M3.dist=Math.max(160,Math.min(1700,M3.dist*d0/d1))}
     M3.ptrs.set(e.pointerId,n);m3Kick()});
   const up=e=>{M3.ptrs.delete(e.pointerId)};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
@@ -5134,6 +5136,27 @@ function m3Tap(cx,cy){const p=m3Pick(cx,cy);if(!p){M3.pin=null;$('m3P').hidden=t
 {const w=$('m3W');let d0=null;
   w.addEventListener('pointerdown',e=>{if(!e.target.closest('.m3b'))d0={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId}});
   w.addEventListener('pointerup',e=>{if(d0&&d0.id===e.pointerId&&Math.hypot(e.clientX-d0.x,e.clientY-d0.y)<7&&performance.now()-d0.t<450&&M3.ptrs.size<=1)m3Tap(e.clientX,e.clientY);d0=null})}
+// the 3D map turns with the phone: what is ahead of you is at the top. Camera yaw 0 looks north, so yaw = -heading.
+{let head=null,got=false,tm=0;
+  const ori=e=>{let h=null;
+    if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;
+    else if(e.alpha!=null&&(e.type==='deviceorientationabsolute'||e.absolute===true))h=((360-e.alpha)+((screen.orientation&&screen.orientation.angle)||0)+360)%360;
+    if(h==null||!M3.cmpOn)return;got=true;
+    head=head==null?h:(head+(((h-head+540)%360)-180)*.25+360)%360;
+    if(M3.ptrs.size)return;const yaw=-head*Math.PI/180;
+    if(Math.abs(Math.atan2(Math.sin(yaw-M3.yaw),Math.cos(yaw-M3.yaw)))<.01)return;   // under half a degree: do not redraw
+    M3.yaw=yaw;M3.sway=false;m3Kick()};
+  const off=()=>{M3.cmpOn=false;removeEventListener('deviceorientationabsolute',ori,true);removeEventListener('deviceorientation',ori,true);clearTimeout(tm);head=null;const b=$('m3Cmp');b.classList.remove('on');b.setAttribute('aria-pressed','false')};
+  // quiet: started by opening the map, so a phone without a compass says nothing
+  const on=async quiet=>{const D0=window.DeviceOrientationEvent,ask=D0&&typeof D0.requestPermission==='function';
+    if(ask){if(quiet)return;let r='';try{r=await D0.requestPermission()}catch(e){}if(r!=='granted'){toast('The compass needs motion access. You can allow it in the browser settings');return}}
+    if(!M3.on||M3.cmpOn)return;if(M3.tiltOn&&M3.tiltOff)M3.tiltOff();
+    M3.cmpOn=true;got=false;head=null;const b=$('m3Cmp');b.classList.add('on');b.setAttribute('aria-pressed','true');
+    addEventListener('deviceorientationabsolute',ori,true);addEventListener('deviceorientation',ori,true);
+    if(!quiet)toast('Turn with your phone: what is ahead of you is at the top');
+    tm=setTimeout(()=>{if(M3.cmpOn&&!got){off();if(!quiet)toast('No compass found on this device')}},2500)};
+  $('m3Cmp').onclick=()=>M3.cmpOn?off():on(false);
+  M3.cmpStart=()=>{if(matchMedia('(pointer:coarse)').matches)on(true)};M3.cmpStop=off}
 // look around the model: tilt the phone (it asks permission first on an iPhone), or on a computer move the pointer over it
 {let base=null,got=0,tm=0;
   const sens=e=>{if(e.gamma==null||e.beta==null)return;got++;if(!base)base=[e.gamma,e.beta];
@@ -5143,6 +5166,7 @@ function m3Tap(cx,cy){const p=m3Pick(cx,cy);if(!p){M3.pin=null;$('m3P').hidden=t
   $('m3W').addEventListener('pointermove',hover);
   const off=()=>{M3.tiltOn=false;window.removeEventListener('deviceorientation',sens);window.removeEventListener('deviceorientationabsolute',sens);M3.tY=M3.tP=0;base=null;got=0;clearTimeout(tm);const b=$('m3Tilt');b.classList.remove('on');b.setAttribute('aria-pressed','false');m3Kick()};
   $('m3Tilt').onclick=async()=>{const b=$('m3Tilt');if(M3.tiltOn){off();return}
+    if(M3.cmpOn&&M3.cmpStop)M3.cmpStop();
     try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){toast('Tilt needs motion access. You can allow it in the browser settings');return}}}catch(err){toast('Tilt needs motion access');return}
     M3.tiltOn=true;base=null;got=0;b.classList.add('on');b.setAttribute('aria-pressed','true');
     window.addEventListener('deviceorientation',sens);window.addEventListener('deviceorientationabsolute',sens);
