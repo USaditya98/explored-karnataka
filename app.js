@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=152,APPD='2026-12-23';   // set by tools/stamp.js
+const APPV=153,APPD='2026-12-23';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1133,6 +1133,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [153,['3D looks like real landscape: forests of all three states in green and natural colours for grassland and rock.','Taller hills by default, with a new Dramatic setting.','New 3D button on the map opens the 3D view right where you are looking.']],
  [152,['Trip planner: a ready-made Bengaluru to Ooty trip via Mysuru, Bandipur and Mudumalai.','Saving a district for offline now also saves the 3D terrain and hills.','Corrected best seasons for Ooty and the Nilgiris: winter is a good time to go.']],
  [151,['3D terrain: sharper mountains with real ridges and valleys, hill names with heights, and smoother on phones.']],
  [150,['Tamil Nadu and Kerala are on the map: 52 districts, 376 taluks and about 19,700 villages, with Tamil and Malayalam names. Search, mark and GPS work there.','Progress, passport, puzzles and badges count all three states. New badges: All of Tamil Nadu, All of Kerala, Three states.','3D terrain covers all three states with the Nilgiris, Anamalai and Kerala ghats, and every hill has a marker.','Hills near me and the collections have 137 hills, including Doddabetta, Anamudi, Ooty, Kodaikanal and Munnar, plus Ooty sights.','Rivers, forests, parks, highways and railways for Tamil Nadu and Kerala. Taste of the South adds 36 dishes.']],
@@ -5002,7 +5003,7 @@ function skyPrev(id){const rain=id==='rain'||id==='monsoon'||id==='living',dk=id
 // Karnataka cut out as a floating slab, from a real elevation model (terrain.png, about 900 m cells), with the rivers drawn on it. It is
 // drawn with WebGL and no libraries, lit by the real sun for the chosen time of day with cast shadows and shaded valleys, with your
 // visited taluks painted on it. Works offline.
-let M3EX=11;try{const e=+localStorage.getItem('explored-ka-3dex');if([5,11,18].includes(e))M3EX=e}catch(err){}
+let M3EX=18;try{const e=+localStorage.getItem('explored-ka-3dex');if([5,11,18,28].includes(e))M3EX=e}catch(err){}
 const M3={ftN:0,ftS:0,ftT:0,on:false,gl:null,P:null,W:null,yaw:0,pitch:.6,dist:1700,ex:M3EX,exA:M3EX,tiltY:0,tiltP:0,tY:0,tP:0,tiltOn:false,pin:null,dirty:false,ptrs:new Map(),peaks:[],busy:false,sway:false,t0:0,shDirty:false,shAt:0,tex:{},GX:200,GY:300,rivL:[]};
 const M3_LON=[74,80.4],M3_LAT=[8,18.5],M3_CL=77.2,M3_CT=13.25,M3_KX=107.5,M3_KY=110.6,M3_SX=230,M3_SY=390;
 // the 3D slab is cut to Karnataka, Tamil Nadu and Kerala together (south.json m3); Karnataka's outline is the fallback
@@ -5047,7 +5048,7 @@ const M3_VS=['attribute vec3 aP;','attribute vec2 aS;','attribute vec2 aUV;','un
   'void main(){vec3 p=vec3(aP.x,aP.y/1000.*uEx,aP.z);gl_Position=uM*vec4(p,1.);vUV=aUV;vH=aP.y;vSl=length(aS);vW=gl_Position.w;vN=normalize(vec3(-uEx*aS.x/1000.,1.,-uEx*aS.y/1000.));vD=clamp((gl_Position.w-uFN)/uFR,0.,1.);}'].join(' ');
 const M3_FS=['precision mediump float;','varying vec2 vUV;','varying float vH;','varying vec3 vN;','varying float vD;','varying float vSl;','varying float vW;','uniform float uPx;',
   'uniform sampler2D uOv;','uniform sampler2D uMk;','uniform sampler2D uSh;','uniform sampler2D uNm;','uniform float uND;','uniform float uEf;','uniform vec3 uSun;','uniform vec3 uSC;','uniform vec3 uAm;','uniform vec3 uFog;',
-  'vec3 hy(float h){vec3 c=mix(vec3(.30,.50,.31),vec3(.55,.60,.34),smoothstep(0.,300.,h));c=mix(c,vec3(.68,.60,.40),smoothstep(300.,800.,h));c=mix(c,vec3(.56,.47,.38),smoothstep(800.,1400.,h));c=mix(c,vec3(.88,.86,.82),smoothstep(1500.,2300.,h));return c;}',
+  'vec3 hy(float h){vec3 c=mix(vec3(.36,.55,.30),vec3(.62,.64,.38),smoothstep(0.,250.,h));c=mix(c,vec3(.70,.63,.43),smoothstep(250.,700.,h));c=mix(c,vec3(.55,.50,.36),smoothstep(700.,1200.,h));c=mix(c,vec3(.47,.56,.38),smoothstep(1300.,1900.,h));c=mix(c,vec3(.64,.62,.55),smoothstep(2100.,2600.,h));return c;}',
   'void main(){float m=texture2D(uMk,vUV).r;if(m<.45)discard;vec4 ov=texture2D(uOv,vUV);vec2 sa=texture2D(uSh,vUV).rg;vec3 b=hy(vH);b=mix(b,ov.rgb,ov.a);float bw=max(vSl,2.)*vW*uPx*1.1;float c1=1.-smoothstep(bw*.5,bw*1.3,abs(fract(vH/100.+.5)-.5)*100.);float c5=1.-smoothstep(bw*.7,bw*1.9,abs(fract(vH/500.+.5)-.5)*500.);b*=1.-clamp(c1*.13+c5*.2,0.,.32)*step(5.,vH)*(1.-smoothstep(25.,60.,bw))*(1.-vD);',
   'vec3 nn=normalize(vN);if(uND>.5){vec2 s=(texture2D(uNm,vUV).rg-.5)*2040.;nn=normalize(vec3(-uEf*s.x/1000.,1.,-uEf*s.y/1000.));}float l=max(dot(nn,uSun),0.)*sa.r;vec3 col=b*(uAm*sa.g+uSC*l);col=mix(col,uFog,vD*.92);gl_FragColor=vec4(col,1.);}'].join(' ');
 const M3_WV=['attribute vec3 aW;','attribute float aT;','attribute vec2 aNm;','uniform mat4 uM;','uniform float uEx;','uniform float uBase;','uniform float uFN;','uniform float uFR;',
@@ -5079,7 +5080,7 @@ function m3Paint(){const W=1600,H=Math.round(W*(M3_LAT[1]-M3_LAT[0])/(M3_LON[1]-
   const c=ov.getContext('2d'),m=mk.getContext('2d');m.fillStyle='#000';m.fillRect(0,0,mk.width,mk.height);m.save();m.scale(mk.width/W,mk.width/W);m.fillStyle='#fff';path(m,m3Ring());m.fill();m.restore();
   const tc={};for(const id in V){const e=V[id];if(id[0]==='v'&&e.tk)tc[e.tk]=(tc[e.tk]||0)+1}
   let col='#14b8a6';try{col=KT.cur().g2||col}catch(e){}
-  if(OSM&&M3LY.forests){c.fillStyle='rgba(20,92,46,.78)';for(const r of OSM.forests){path(c,[r]);c.fill()}}
+  if(M3LY.forests){c.fillStyle='rgba(28,98,48,.62)';for(const f of M3.fo||[]){path(c,f.r);c.fill('evenodd')}if(OSM)for(const r of OSM.forests){path(c,[r]);c.fill()}}
   if(OSM&&M3LY.parks){c.fillStyle='rgba(163,230,53,.28)';c.strokeStyle='#a3e635';c.lineWidth=2.4;c.setLineDash([9,6]);for(const p of OSM.parks){path(c,p.r);c.fill('evenodd');c.stroke()}c.setLineDash([])}
   if(M3LY.vis)for(const t of [...T,...SXT]){const f=V[t.id]?1:t.nv?Math.min(1,(tc[t.id]||0)/t.nv*6):0;if(f>0){path(c,t.r);c.globalAlpha=Math.min(.95,.62+f*.33);c.fillStyle=col;c.fill('evenodd');c.globalAlpha=1}}
   c.lineJoin='round';if(M3LY.borders){c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=.8;for(const t of [...T,...SXT]){path(c,t.r);c.stroke()}
@@ -5205,6 +5206,7 @@ async function m3SetQ(q,auto){if(M3.ql===q||!M3.gl)return;M3.ql=q;if(!auto){M3.q
 $('m3Q').addEventListener('click',()=>m3SetQ(M3.ql==='smooth'?'detail':'smooth'));
 async function m3Init(){
   if(!M3R){try{M3R=(await getJSON('south.json')).m3||null}catch(e){}}
+  try{M3.fo=(await getJSON('forests.json')).filter(f=>f.r&&f.a>=.3)}catch(e){M3.fo=[]}   // forests of all three states paint the land green
   const E=await m3Terrain();if(!E||!E.z){M3T=null;throw new Error('no elevation')}
   const cv=M3.cv=$('m3c');M3.lb=$('m3l');M3.ql=m3QDef();$('m3Q').textContent=M3.ql==='smooth'?'Smooth':'Detailed';
   const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false})||cv.getContext('experimental-webgl');if(!gl)throw new Error('no webgl');
@@ -5232,7 +5234,8 @@ async function m3Open(f){if(M3.busy||needPro(false,'The 3D map'))return;f=f&&f.l
   catch(e){$('m3Ld').hidden=true;M3.on=false;$('m3').hidden=true;try{navClose('m3',false)}catch(err){}toast('3D needs WebGL, which this browser does not offer')}
   M3.busy=false}
 function m3Close(fp){if(!M3.on)return;m3FlyStop();if(M3.cmpStop)M3.cmpStop();if(M3.tiltOn&&M3.tiltOff)M3.tiltOff();navClose('m3',fp===true);M3.on=false;$('m3').hidden=true}
-$('m3Btn').addEventListener('click',()=>{try{skyMenu(false)}catch(e){}});$('m3Btn').addEventListener('click',m3Open);$('m3X').onclick=()=>m3Close();
+$('m3Btn').addEventListener('click',()=>{try{skyMenu(false)}catch(e){}});$('m3Btn').addEventListener('click',m3Open);
+{const b=$('m3Here');if(b)b.addEventListener('click',()=>{if(view.w<320){const[lo,la]=L(view.x+view.w/2,view.y+view.h/2);m3Open({lon:lo,lat:la,n:'This spot'})}else m3Open()})}   // 3D of what the map shows$('m3X').onclick=()=>m3Close();
 $('m3Ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;M3.ex=+b.dataset.ex;try{localStorage.setItem('explored-ka-3dex',String(M3.ex))}catch(err){}$('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));M3.shDirty=true;m3Kick()});
 $('m3S').oninput=e=>{SUN.over=+e.target.value;sunApply();m3Light();m3Kick()};
 $('m3Live').onclick=()=>{SUN.over=null;sunApply();m3Light();m3Kick()};
@@ -5327,8 +5330,8 @@ async function m3Photo(){if(!M3.on||!M3.gl)return;m3Draw(performance.now());   /
 $('m3Me').onclick=()=>m3Locate(true);$('m3Fly').onclick=m3Fly;$('m3Pho').onclick=m3Photo;
 $('m3W').addEventListener('pointerdown',e=>{if(!e.target.closest('button'))m3FlyStop()});$('m3W').addEventListener('wheel',m3FlyStop,{passive:true});$('m3Rs').addEventListener('click',m3FlyStop);
 // ---------- 3D layers: the flat map's place themes, and what is drawn on the land ----------
-const M3LK='explored-ka-3dly',M3LY={p:[],towns:false,forests:false,parks:false,ways:false,names:true,vis:true,peaks:true,rivers:true,borders:true};
-try{const a=JSON.parse(localStorage.getItem(M3LK));if(a){if(Array.isArray(a.p))M3LY.p=a.p.filter(k=>COLS[k]);for(const k of ['towns','forests','parks','ways','names','vis','peaks','rivers','borders'])if(typeof a[k]==='boolean')M3LY[k]=a[k]}}catch(e){}
+const M3LK='explored-ka-3dly',M3LY={lv2:true,p:[],towns:false,forests:true,parks:false,ways:false,names:true,vis:true,peaks:true,rivers:true,borders:true};
+try{const a=JSON.parse(localStorage.getItem(M3LK));if(a){if(Array.isArray(a.p))M3LY.p=a.p.filter(k=>COLS[k]);for(const k of ['towns','forests','parks','ways','names','vis','peaks','rivers','borders'])if(typeof a[k]==='boolean')M3LY[k]=a[k];if(!a.lv2)M3LY.forests=true}}catch(e){}   // forests turn on once for everyone with the landscape update
 const m3LyName=k=>k==='rivers'?'River spots':k==='hills'?'Hill towns':COLS[k].title.split(/[,&]/)[0].trim(),m3LyCol=k=>'hsl('+(SCH[k]??260)+' 78% 56%)',m3LyDone=k=>COLS[k].items.filter(itemDone).length;
 let M3PTS={};
 // ---------- OpenStreetMap layers for 3D: towns, forests, parks, highways and rail ----------
