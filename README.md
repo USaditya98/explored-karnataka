@@ -148,3 +148,10 @@ saved copy, change the cache names at the top of `sw.js` (`ka-shell-v3`, `ka-dat
 - Terrain heights: Open-Meteo elevation service (SRTM-based), sampled on a 0.1 degree grid, for the elevation tools. Peak heights are rounded published figures.
 - 3D terrain: AWS Terrain Tiles (Terrarium), built from NASA SRTM and other open elevation sources, resampled to `terrain.png` at about 900 m.
 - Tourist places came from a Karnataka places sheet and were located using OpenStreetMap; some pins are approximate (see review-places.csv). Descriptions, district profiles and best-season notes were compiled for this app; please report mistakes.
+
+## Tamil Nadu and Kerala (v141)
+
+The map now also covers Tamil Nadu and Kerala: 52 districts, 376 taluks and about 19,700 villages (LGD boundaries). You can search, tap and mark places there, and GPS tracking and track import colour them in automatically. Progress, passport, puzzles and badges still count Karnataka only.
+
+- `south.json`: districts, taluks and the state outline
+- `v/d<district LGD code>.json`: one village file per district
