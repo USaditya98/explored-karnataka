@@ -181,3 +181,7 @@ Added Tamil Nadu and Kerala entries to the existing layer files (Karnataka entri
 ## Tamil and Malayalam names (v146)
 
 Places in Tamil Nadu and Kerala have a local-script name in the `lk` field (`south.json` districts and taluks, and every village in `v/d*.json`), shown under the English name on the place page. District names and the main Nilgiris, Dindigul and Idukki taluks are set by hand; the rest come from IndicXlit (AI4Bharat) transliteration, so some village spellings may be off.
+
+## All hills of Tamil Nadu and Kerala in collections (v147)
+
+29 hills and treks and 27 hill stations in Tamil Nadu and Kerala are now in the Hills & treks and Hill stations collections (so they can be marked, appear in Explore and in Hills near me), plus 14 Ooty and Nilgiris sights (Ooty Lake, Botanical and Rose gardens, Pykara falls and lake, Avalanche and Emerald lakes, Kalhatty Falls, Sim's Park, Mudumalai, the Nilgiri Mountain Railway, Pine Forest, Doddabetta tea museum). Each place was checked against the Copernicus heights and placed in its LGD village; peaks whose summit could not be confirmed have no height.
