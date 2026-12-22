@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=153,APPD='2026-12-23';   // set by tools/stamp.js
+const APPV=154,APPD='2026-12-23';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1133,6 +1133,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [154,['3D: your planned trip is drawn on the terrain, with a height profile along it (More > Route and height).','3D: your GPS trails in pink, growing live while you track a drive.','3D: lakes in blue.']],
  [153,['3D looks like real landscape: forests of all three states in green and natural colours for grassland and rock.','Taller hills by default, with a new Dramatic setting.','New 3D button on the map opens the 3D view right where you are looking.']],
  [152,['Trip planner: a ready-made Bengaluru to Ooty trip via Mysuru, Bandipur and Mudumalai.','Saving a district for offline now also saves the 3D terrain and hills.','Corrected best seasons for Ooty and the Nilgiris: winter is a good time to go.']],
  [151,['3D terrain: sharper mountains with real ridges and valleys, hill names with heights, and smoother on phones.']],
@@ -5073,6 +5074,9 @@ function m3Prog(gl,vs,fs,attrs){const mk=(t,s)=>{const o=gl.createShader(t);gl.s
 function m3Tex(gl,src,w,h){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);if(w)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,src);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t}
 // the flat map becomes two textures: rivers, your visited taluks and the boundary lines; and a mask of the state outline
+// the trip planner's route (start and stops in order) and your GPS trails, for drawing on the terrain
+function m3Route(){try{const p=tpPlan();if(!p)return null;const pts=[p.days[0].legs[0].from];p.days.forEach(d=>d.legs.forEach(l=>pts.push(l.to)));return pts}catch(e){return null}}
+function m3Trails(){const L=[];try{for(const t of TRK)if(t.p&&t.p.length>1)L.push(t.p)}catch(e){}try{if(LIVE&&LIVE.st&&LIVE.st.pts.length>1)L.push(LIVE.st.pts)}catch(e){}return L}
 function m3Paint(){const W=1600,H=Math.round(W*(M3_LAT[1]-M3_LAT[0])/(M3_LON[1]-M3_LON[0])*(M3_KY/M3_KX)),
     px=(lo,la)=>[(lo-M3_LON[0])/(M3_LON[1]-M3_LON[0])*W,(M3_LAT[1]-la)/(M3_LAT[1]-M3_LAT[0])*H],
     path=(c,rs)=>{c.beginPath();for(const r of rs){r.forEach((p,i)=>{const q=px(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.closePath()}},
@@ -5089,6 +5093,10 @@ function m3Paint(){const W=1600,H=Math.round(W*(M3_LAT[1]-M3_LAT[0])/(M3_LON[1]-
   c.lineCap='round';c.lineJoin='round';
   for(const r of M3LY.rivers&&M3.riv||[]){const w=r.km>=300?2.6:r.km>=120?1.9:r.km>=40?1.3:.85,a=r.km>=300?.95:r.km>=120?.9:r.km>=40?.75:.55;c.strokeStyle='rgba(88,178,248,'+a+')';c.lineWidth=w;
     for(const l of r.l){c.beginPath();l.forEach((p,i)=>{const q=px(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke()}}
+  try{if(BASE&&BASE.lk){c.fillStyle='rgba(56,150,230,.85)';for(const l of BASE.lk)if(l.r){path(c,l.r);c.fill('evenodd')}}}catch(e){}
+  if(M3.trk!==false){c.lineCap='round';c.lineJoin='round';for(const l of m3Trails()){c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=11;c.beginPath();l.forEach((p,i)=>{const q=px(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke();c.strokeStyle='#ff3d7f';c.lineWidth=6.5;c.stroke()}}
+  {const R=m3Route();if(R&&R.length>1){c.lineCap='round';c.lineJoin='round';c.strokeStyle='rgba(20,20,20,.6)';c.lineWidth=15;c.beginPath();R.forEach((p,i)=>{const q=px(p.ll[0],p.ll[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke();c.strokeStyle='#ffb020';c.lineWidth=9;c.stroke();
+    for(const p of R){const q=px(p.ll[0],p.ll[1]);c.fillStyle='#fff';c.beginPath();c.arc(q[0],q[1],7,0,7);c.fill();c.fillStyle='#e8590c';c.beginPath();c.arc(q[0],q[1],4.5,0,7);c.fill()}}}
   if(M3LY.ways){const line=(ls,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash||[]);for(const l of ls){c.beginPath();l.forEach((p,i)=>{const q=px(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke()}};
     if(OSM){line(OSM.rail,'rgba(30,30,40,.95)',3);line(OSM.rail,'#fff',1.4,[7,7])}
     if(BASE&&BASE.nh){const nh=BASE.nh.flatMap(r=>r.l);line(nh,'rgba(70,30,5,.85)',4.4);line(nh,'#f97316',2.6)}c.setLineDash([])}
@@ -5233,9 +5241,29 @@ async function m3Open(f){if(M3.busy||needPro(false,'The 3D map'))return;f=f&&f.l
     m3FlyStop();M3.me=null;M3.vis=[];m3Visits();navigator.permissions?.query({name:'geolocation'}).then(r=>{if(r.state==='granted')m3Locate(false)}).catch(()=>{})}
   catch(e){$('m3Ld').hidden=true;M3.on=false;$('m3').hidden=true;try{navClose('m3',false)}catch(err){}toast('3D needs WebGL, which this browser does not offer')}
   M3.busy=false}
+// route and height: the planned trip drawn on the terrain, framed in view, with a height profile along it
+function m3Profile(){const box=$('m3Prof'),R=m3Route();if(!box)return;
+  if(!R||R.length<2){box.hidden=false;box.innerHTML='<button class="px" data-x aria-label="Close">✕</button><b>No trip yet</b><br><small>Plan one in Trail kit > Trip planner, or tap "Ready-made: Bengaluru → Ooty" there.</small>';box.querySelector('[data-x]').onclick=()=>box.hidden=true;return}
+  const S=[];let km=0;
+  for(let i=1;i<R.length;i++){const a=R[i-1].ll,b=R[i].ll,d=dkm(a,b),n=Math.max(1,Math.ceil(d));for(let k=(i===1?0:1);k<=n;k++){const t=k/n,lo=a[0]+(b[0]-a[0])*t,la=a[1]+(b[1]-a[1])*t;S.push({km:km+d*t,h:m3H(M3.E,lo,la),lo,la})}km+=d}
+  const sm=S.map((p,i)=>{let a=0,n=0;for(let k=Math.max(0,i-4);k<=Math.min(S.length-1,i+4);k++){a+=S[k].h;n++}return a/n});   // smoothed over about 8 km, so small bumps do not add up
+  let up=0,dn=0,mx=S[0];for(let i=1;i<S.length;i++){const d=sm[i]-sm[i-1];if(d>0)up+=d;else dn-=d;if(S[i].h>mx.h)mx=S[i]}
+  const W=340,H=96,hm=Math.max(...S.map(x=>x.h)),hl=Math.min(...S.map(x=>x.h)),y=h=>H-6-(h-hl)/Math.max(1,hm-hl)*(H-20),x=k=>k/km*W;
+  const line=S.map((p,i)=>(i?'L':'M')+x(p.km).toFixed(1)+' '+y(p.h).toFixed(1)).join('');
+  let ac=0;const stops=R.map((p,i)=>{if(i)ac+=dkm(R[i-1].ll,p.ll);return`<circle cx="${x(ac).toFixed(1)}" cy="${y(m3H(M3.E,p.ll[0],p.ll[1])).toFixed(1)}" r="3.2" fill="#e8590c" stroke="#fff" stroke-width="1"/>`}).join('');
+  const nr=(p=>{let b=null,bd=1e9;for(const q of window.__m3p||[]){const d=dkm(q.l,[p.lo,p.la]);if(d<bd){bd=d;b=q}}return b&&bd<8?' near '+b.n:''})(mx);
+  box.hidden=false;box.innerHTML=`<button class="px" data-x aria-label="Close">✕</button><b>${esc(TP.name)}</b> · about ${Math.round(km)} km in a straight line<br><small>Highest ${Math.round(mx.h).toLocaleString()} m${esc(nr)} · about ${(Math.round(up/50)*50).toLocaleString()} m of climbing</small>
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Height along the route"><path d="${line}L${W} ${H}L0 ${H}Z" fill="rgba(255,176,32,.28)"/><path d="${line}" fill="none" stroke="#ffb020" stroke-width="2"/>${stops}<text x="2" y="11" fill="#fff" font-size="10">${Math.round(hm).toLocaleString()} m</text><text x="2" y="${H-2}" fill="#fff" font-size="10">${Math.round(hl).toLocaleString()} m</text></svg>`;
+  box.querySelector('[data-x]').onclick=()=>box.hidden=true;
+  // frame the whole route
+  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const p of R){const X=(p.ll[0]-M3_CL)*M3_KX,Z=-(p.ll[1]-M3_CT)*M3_KY;x0=Math.min(x0,X);x1=Math.max(x1,X);z0=Math.min(z0,Z);z1=Math.max(z1,Z)}
+  M3.cx=(x0+x1)/2;M3.cz=(z0+z1)/2+Math.max(20,(z1-z0)*.12);M3.dist=Math.max(260,Math.min(2600,Math.max(x1-x0,z1-z0)*1.6));M3.pitch=.75;m3Kick()}
 function m3Close(fp){if(!M3.on)return;m3FlyStop();if(M3.cmpStop)M3.cmpStop();if(M3.tiltOn&&M3.tiltOff)M3.tiltOff();navClose('m3',fp===true);M3.on=false;$('m3').hidden=true}
 $('m3Btn').addEventListener('click',()=>{try{skyMenu(false)}catch(e){}});$('m3Btn').addEventListener('click',m3Open);
-{const b=$('m3Here');if(b)b.addEventListener('click',()=>{if(view.w<320){const[lo,la]=L(view.x+view.w/2,view.y+view.h/2);m3Open({lon:lo,lat:la,n:'This spot'})}else m3Open()})}   // 3D of what the map shows$('m3X').onclick=()=>m3Close();
+{const b=$('m3Here');if(b)b.addEventListener('click',()=>{if(view.w<320){const[lo,la]=L(view.x+view.w/2,view.y+view.h/2);m3Open({lon:lo,lat:la,n:'This spot'})}else m3Open()})}   // 3D of what the map shows
+{const b=$('m3Rt');if(b)b.addEventListener('click',()=>{try{m3Textures();m3Profile()}catch(e){}});
+ const t=$('m3Trk');if(t)t.addEventListener('click',()=>{M3.trk=M3.trk===false;t.setAttribute('aria-pressed',String(M3.trk!==false));try{m3Textures();m3Kick()}catch(e){}})}
+setInterval(()=>{try{if(M3.on&&M3.gl&&LIVE&&M3.trk!==false){m3Textures();m3Kick()}}catch(e){}},15000);   // a live GPS trail grows on the terrain while you drive$('m3X').onclick=()=>m3Close();
 $('m3Ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;M3.ex=+b.dataset.ex;try{localStorage.setItem('explored-ka-3dex',String(M3.ex))}catch(err){}$('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));M3.shDirty=true;m3Kick()});
 $('m3S').oninput=e=>{SUN.over=+e.target.value;sunApply();m3Light();m3Kick()};
 $('m3Live').onclick=()=>{SUN.over=null;sunApply();m3Light();m3Kick()};
