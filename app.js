@@ -4996,8 +4996,12 @@ function skyPrev(id){const rain=id==='rain'||id==='monsoon'||id==='living',dk=id
 // drawn with WebGL and no libraries, lit by the real sun for the chosen time of day with cast shadows and shaded valleys, with your
 // visited taluks painted on it. Works offline.
 let M3EX=11;try{const e=+localStorage.getItem('explored-ka-3dex');if([5,11,18].includes(e))M3EX=e}catch(err){}
-const M3={ftN:0,ftS:0,ftT:0,on:false,gl:null,P:null,W:null,yaw:0,pitch:.6,dist:1130,ex:M3EX,exA:M3EX,tiltY:0,tiltP:0,tY:0,tP:0,tiltOn:false,pin:null,dirty:false,ptrs:new Map(),peaks:[],busy:false,sway:false,t0:0,shDirty:false,shAt:0,tex:{},GX:200,GY:300,rivL:[]};
-const M3_LON=[74,78.7],M3_LAT=[11.5,18.5],M3_CL=76.35,M3_CT=15.0,M3_KX=107.5,M3_KY=110.6,M3_SX=200,M3_SY=300;
+const M3={ftN:0,ftS:0,ftT:0,on:false,gl:null,P:null,W:null,yaw:0,pitch:.6,dist:1700,ex:M3EX,exA:M3EX,tiltY:0,tiltP:0,tY:0,tP:0,tiltOn:false,pin:null,dirty:false,ptrs:new Map(),peaks:[],busy:false,sway:false,t0:0,shDirty:false,shAt:0,tex:{},GX:200,GY:300,rivL:[]};
+const M3_LON=[74,80.4],M3_LAT=[8,18.5],M3_CL=77.2,M3_CT=13.25,M3_KX=107.5,M3_KY=110.6,M3_SX=230,M3_SY=390;
+// the 3D slab is cut to Karnataka, Tamil Nadu and Kerala together (south.json m3); Karnataka's outline is the fallback
+let M3R=null;const m3Ring=()=>M3R||STATE;
+// peaks outside Karnataka that mountains.json does not have
+const M3_PX=[{n:'Doddabetta',l:[76.7377,11.4017]},{n:'Mukurthi',l:[76.512,11.383]},{n:'Anamudi',l:[77.061,10.1693]},{n:'Chembra',l:[76.0865,11.5158]},{n:'Agasthyamala',l:[77.2427,8.6164]},{n:'Vellingiri',l:[76.694,10.99]}];
 function sunDir(ms,la,lo){const d=sDays(ms),s=sSolar(d),H=SR*(280.16+360.9856235*d)+SR*lo-s.ra,phi=SR*la,
     alt=Math.asin(Math.sin(phi)*Math.sin(s.dec)+Math.cos(phi)*Math.cos(s.dec)*Math.cos(H)),az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(phi)-Math.tan(s.dec)*Math.cos(phi));
   return[-Math.cos(alt)*Math.sin(az),Math.sin(alt),Math.cos(alt)*Math.cos(az)]}   // east, up, south (south is +z in the 3D world)
@@ -5009,7 +5013,7 @@ let M3T=null;
 async function m3Terrain(){return M3T??=await m3TerrainLoad()}
 async function m3TerrainLoad(){try{const im=new Image();im.src='terrain.png';await im.decode();const cv=document.createElement('canvas'),nx=cv.width=im.naturalWidth,ny=cv.height=im.naturalHeight,c=cv.getContext('2d',{willReadFrequently:true});c.drawImage(im,0,0);
     const d=c.getImageData(0,0,nx,ny).data,z=new Float32Array(nx*ny);for(let r=0;r<ny;r++)for(let q=0;q<nx;q++){const o=(r*nx+q)*4;z[(ny-1-r)*nx+q]=d[o]*256+d[o+1]}
-    return{lon0:74,lat0:11.5,step:.008,nx,ny,z}}catch(e){return loadElev()}}   // the coarse 0.1 degree grid is the fallback
+    return{lon0:74,lat0:8,step:.008,nx,ny,z}}catch(e){return loadElev()}}   // the coarse 0.1 degree grid is the fallback
 function m3Mesh(E,GX,GY){const nv=GX*GY,vb=new Float32Array(nv*7),H=new Float32Array(nv),dx=(M3_LON[1]-M3_LON[0])*M3_KX/(GX-1),dz=(M3_LAT[1]-M3_LAT[0])*M3_KY/(GY-1);let k=0;
   for(let j=0;j<GY;j++){const lat=M3_LAT[1]-(M3_LAT[1]-M3_LAT[0])*j/(GY-1);for(let i=0;i<GX;i++)H[j*GX+i]=m3H(E,M3_LON[0]+(M3_LON[1]-M3_LON[0])*i/(GX-1),lat)}
   for(let j=0;j<GY;j++){const lat=M3_LAT[1]-(M3_LAT[1]-M3_LAT[0])*j/(GY-1);
@@ -5025,7 +5029,7 @@ function m3Grid(E){const nx=M3_SX,ny=M3_SY,H=new Float32Array(nx*ny),ao=new Uint
     ao[j*nx+i]=Math.round(255*(1-Math.max(0,Math.min(1,(s/n-H[j*nx+i])/520))*.42))}
   M3.gH=H;M3.gAO=ao;M3.gData=new Uint8Array(nx*ny*4);M3.gdx=(M3_LON[1]-M3_LON[0])*M3_KX/(nx-1);M3.gdz=(M3_LAT[1]-M3_LAT[0])*M3_KY/(ny-1);M3.gx0=(M3_LON[0]-M3_CL)*M3_KX;M3.gz0=-(M3_LAT[1]-M3_CT)*M3_KY}
 // the cut-out edge: a wall around the state outline, with earth-coloured layers, from the surface down to the base
-function m3Walls(E){const R=STATE[0],N=R.length,pts=R.map(p=>[(p[0]-M3_CL)*M3_KX,m3H(E,p[0],p[1]),-(p[1]-M3_CT)*M3_KY]);let A=0;
+function m3Walls(E){const R=m3Ring()[0],N=R.length,pts=R.map(p=>[(p[0]-M3_CL)*M3_KX,m3H(E,p[0],p[1]),-(p[1]-M3_CT)*M3_KY]);let A=0;
   for(let i=0;i<N-1;i++)A+=pts[i][0]*pts[i+1][2]-pts[i+1][0]*pts[i][2];const sg=A>0?1:-1,vb=new Float32Array((N-1)*4*6),ib=new Uint16Array((N-1)*6);let k=0,q=0;
   for(let i=0;i<N-1;i++){const a=pts[i],b=pts[i+1],ex=b[0]-a[0],ez=b[2]-a[2],l=Math.hypot(ex,ez)||1,nx=sg*ez/l,nz=-sg*ex/l,v0=i*4;
     for(const[p,t]of[[a,0],[b,0],[a,1],[b,1]]){vb[k++]=p[0];vb[k++]=p[1];vb[k++]=p[2];vb[k++]=t;vb[k++]=nx;vb[k++]=nz}
@@ -5061,19 +5065,19 @@ function m3Prog(gl,vs,fs,attrs){const mk=(t,s)=>{const o=gl.createShader(t);gl.s
 function m3Tex(gl,src,w,h){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);if(w)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,src);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t}
 // the flat map becomes two textures: rivers, your visited taluks and the boundary lines; and a mask of the state outline
-function m3Paint(){const W=1280,H=Math.round(W*(M3_LAT[1]-M3_LAT[0])/(M3_LON[1]-M3_LON[0])*(M3_KY/M3_KX)),
+function m3Paint(){const W=1600,H=Math.round(W*(M3_LAT[1]-M3_LAT[0])/(M3_LON[1]-M3_LON[0])*(M3_KY/M3_KX)),
     px=(lo,la)=>[(lo-M3_LON[0])/(M3_LON[1]-M3_LON[0])*W,(M3_LAT[1]-la)/(M3_LAT[1]-M3_LAT[0])*H],
     path=(c,rs)=>{c.beginPath();for(const r of rs){r.forEach((p,i)=>{const q=px(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.closePath()}},
     ov=document.createElement('canvas'),mk=document.createElement('canvas');ov.width=W;ov.height=H;mk.width=768;mk.height=Math.round(768*H/W);
-  const c=ov.getContext('2d'),m=mk.getContext('2d');m.fillStyle='#000';m.fillRect(0,0,mk.width,mk.height);m.save();m.scale(mk.width/W,mk.width/W);m.fillStyle='#fff';path(m,STATE);m.fill();m.restore();
+  const c=ov.getContext('2d'),m=mk.getContext('2d');m.fillStyle='#000';m.fillRect(0,0,mk.width,mk.height);m.save();m.scale(mk.width/W,mk.width/W);m.fillStyle='#fff';path(m,m3Ring());m.fill();m.restore();
   const tc={};for(const id in V){const e=V[id];if(id[0]==='v'&&e.tk)tc[e.tk]=(tc[e.tk]||0)+1}
   let col='#14b8a6';try{col=KT.cur().g2||col}catch(e){}
   if(OSM&&M3LY.forests){c.fillStyle='rgba(20,92,46,.78)';for(const r of OSM.forests){path(c,[r]);c.fill()}}
   if(OSM&&M3LY.parks){c.fillStyle='rgba(163,230,53,.28)';c.strokeStyle='#a3e635';c.lineWidth=2.4;c.setLineDash([9,6]);for(const p of OSM.parks){path(c,p.r);c.fill('evenodd');c.stroke()}c.setLineDash([])}
-  if(M3LY.vis)for(const t of T){const f=V[t.id]?1:t.nv?Math.min(1,(tc[t.id]||0)/t.nv*6):0;if(f>0){path(c,t.r);c.globalAlpha=Math.min(.95,.62+f*.33);c.fillStyle=col;c.fill('evenodd');c.globalAlpha=1}}
-  c.lineJoin='round';if(M3LY.borders){c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=.8;for(const t of T){path(c,t.r);c.stroke()}
-  c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1.8;for(const d of D){path(c,d.r);c.stroke()}}
-  c.strokeStyle='#ffd25e';c.lineWidth=6;for(const t of T)if(M3LY.vis&&(V[t.id]||tc[t.id])){path(c,t.r);c.stroke()}
+  if(M3LY.vis)for(const t of [...T,...SXT]){const f=V[t.id]?1:t.nv?Math.min(1,(tc[t.id]||0)/t.nv*6):0;if(f>0){path(c,t.r);c.globalAlpha=Math.min(.95,.62+f*.33);c.fillStyle=col;c.fill('evenodd');c.globalAlpha=1}}
+  c.lineJoin='round';if(M3LY.borders){c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=.8;for(const t of [...T,...SXT]){path(c,t.r);c.stroke()}
+  c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1.8;for(const d of [...D,...SXD]){path(c,d.r);c.stroke()}}
+  c.strokeStyle='#ffd25e';c.lineWidth=6;for(const t of [...T,...SXT])if(M3LY.vis&&(V[t.id]||tc[t.id])){path(c,t.r);c.stroke()}
   c.lineCap='round';c.lineJoin='round';
   for(const r of M3LY.rivers&&M3.riv||[]){const w=r.km>=300?2.6:r.km>=120?1.9:r.km>=40?1.3:.85,a=r.km>=300?.95:r.km>=120?.9:r.km>=40?.75:.55;c.strokeStyle='rgba(88,178,248,'+a+')';c.lineWidth=w;
     for(const l of r.l){c.beginPath();l.forEach((p,i)=>{const q=px(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke()}}
@@ -5108,12 +5112,12 @@ function m3Light(){const lc=sunLoc(),ms=sunNow(),S=sunPhase(ms,lc.la,lc.lo),d=su
   const mins=SUN.over!=null?SUN.over:Math.round((ms-istStart(ms))/6e4);$('m3S').value=mins;$('m3T').textContent=sunFmt(istStart(ms)+mins*6e4);$('m3Live').disabled=SUN.over==null}
 // fit the whole state between the chip at the top and the buttons at the bottom, whatever the screen's shape
 function m3Frame(){const cv=M3.cv;if(!cv||!M3.E)return;const h=$('m3W').clientHeight||1,asp=cv.width/Math.max(1,cv.height),th=Math.tan(.45),top=1-2*52/h,bot=-1+2*82/h,
-    pts=STATE[0].filter((p,i)=>i%3===0).map(p=>[(p[0]-M3_CL)*M3_KX,m3H(M3.E,p[0],p[1])/1000*M3.ex,-(p[1]-M3_CT)*M3_KY]),exA=M3.exA;
-  M3.yaw=0;M3.pitch=asp<.9?.95:.65;M3.dist=1130;M3.cx=M3.cz=0;M3.exA=M3.ex;
+    pts=m3Ring()[0].filter((p,i)=>i%3===0).map(p=>[(p[0]-M3_CL)*M3_KX,m3H(M3.E,p[0],p[1])/1000*M3.ex,-(p[1]-M3_CT)*M3_KY]),exA=M3.exA;
+  M3.yaw=0;M3.pitch=asp<.9?.95:.65;M3.dist=1700;M3.cx=M3.cz=0;M3.exA=M3.ex;
   for(let k=0;k<9;k++){const m=m3Cam(0,M3.pitch);let x0=9,x1=-9,y0=9,y1=-9;
     for(const[x,y,z]of pts){const w=m[3]*x+m[7]*y+m[11]*z+m[15],a=(m[0]*x+m[4]*y+m[8]*z+m[12])/w,b=(m[1]*x+m[5]*y+m[9]*z+m[13])/w;x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b)}
     M3.cx+=(x0+x1)/2*M3.dist*th*asp;M3.cz-=((y0+y1)/2-(top+bot)/2)*M3.dist*th/Math.sin(M3.pitch);
-    M3.dist=Math.max(300,Math.min(1700,M3.dist*Math.max((x1-x0)/1.92,(y1-y0)/(top-bot))))}
+    M3.dist=Math.max(300,Math.min(2600,M3.dist*Math.max((x1-x0)/1.92,(y1-y0)/(top-bot))))}
   M3.exA=exA}
 function m3More(o){$('m3More').hidden=!o;$('m3Mo').setAttribute('aria-expanded',String(o));if(o){$('m3Key').hidden=true;$('m3Kb').setAttribute('aria-expanded','false');$('m3Ly').hidden=true;$('m3Lb').setAttribute('aria-expanded','false')}m3Kick()}
 function m3Size(){const cv=M3.cv,w=$('m3W'),dpr=Math.min(M3.ql==='smooth'?1.5:2,window.devicePixelRatio||1),W=Math.max(2,Math.round(w.clientWidth*dpr)),H=Math.max(2,Math.round(w.clientHeight*dpr));
@@ -5182,7 +5186,7 @@ const m3Kick=()=>{if(M3.q)return;M3.q=true;requestAnimationFrame(t=>{M3.q=false;
 // Smooth uses a lighter mesh and fewer pixels, Detailed a finer mesh where 32-bit indices exist. The first run picks one from the phone, and
 // switches to Smooth by itself if the first frames are slow. Your own choice is remembered.
 function m3QDef(){let q=null;try{q=localStorage.getItem('explored-ka-3dq')}catch(e){}M3.qAuto=!(q==='smooth'||q==='detail');if(!M3.qAuto)return q;return((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3)?'smooth':'detail'}
-function m3Dims(E){if(M3.ql==='detail'&&M3.u32&&E.step<.05){M3.GX=330;M3.GY=490}else{M3.GX=200;M3.GY=300}}
+function m3Dims(E){if(M3.ql==='detail'&&M3.u32&&E.step<.05){M3.GX=380;M3.GY=640}else{M3.GX=190;M3.GY=330}}
 function m3MeshGL(gl,E){const me=m3Mesh(E,M3.GX,M3.GY);if(M3.vbT)gl.deleteBuffer(M3.vbT);if(M3.ibT)gl.deleteBuffer(M3.ibT);
   M3.vbT=M3.mkb(gl.ARRAY_BUFFER,me.vb);M3.ibT=M3.mkb(gl.ELEMENT_ARRAY_BUFFER,me.ib);M3.nT=me.ib.length;M3.big=me.big}
 async function m3SetQ(q,auto){if(M3.ql===q||!M3.gl)return;M3.ql=q;if(!auto){M3.qAuto=false;try{localStorage.setItem('explored-ka-3dq',q)}catch(e){}}
@@ -5190,6 +5194,7 @@ async function m3SetQ(q,auto){if(M3.ql===q||!M3.gl)return;M3.ql=q;if(!auto){M3.q
   $('m3Ld').hidden=true;$('m3Q').textContent=q==='smooth'?'Smooth':'Detailed';M3.shDirty=true;m3Kick();toast(auto?'Switched to Smooth 3D to keep it fluid. Change it under More.':(q==='smooth'?'Smooth 3D: lighter and faster':'Detailed 3D: finer hills'))}
 $('m3Q').addEventListener('click',()=>m3SetQ(M3.ql==='smooth'?'detail':'smooth'));
 async function m3Init(){
+  if(!M3R){try{M3R=(await getJSON('south.json')).m3||null}catch(e){}}
   const E=await m3Terrain();if(!E||!E.z){M3T=null;throw new Error('no elevation')}
   const cv=M3.cv=$('m3c');M3.lb=$('m3l');M3.ql=m3QDef();$('m3Q').textContent=M3.ql==='smooth'?'Smooth':'Detailed';
   const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false})||cv.getContext('experimental-webgl');if(!gl)throw new Error('no webgl');
@@ -5201,13 +5206,13 @@ async function m3Init(){
   const loc=(P,names)=>{const o={};for(const n of names)o[n]=gl.getUniformLocation(P,n);return o};
   M3.uT=loc(M3.P,['uM','uEx','uFN','uFR','uSun','uSC','uAm','uFog','uOv','uMk','uSh','uPx']);M3.uW=loc(M3.W,['uM','uEx','uBase','uFN','uFR','uSun','uSC','uAm','uFog']);
   gl.enable(gl.DEPTH_TEST);M3.gl=gl;M3.E=E;
-  try{const mt=await getJSON('mountains.json');window.__m3p=mt.p||[]}catch(e){window.__m3p=[]}
+  try{const mt=await getJSON('mountains.json');window.__m3p=(mt.p||[]).concat(M3_PX)}catch(e){window.__m3p=M3_PX.slice()}
   try{M3.riv=await getJSON('rivers.json');M3.rivL=m3RiverLabels(E,M3.riv)}catch(e){M3.riv=[]}
   M3.peaks=m3Peaks(E)}
 function m3Textures(){const gl=M3.gl,p=m3Paint();gl.activeTexture(gl.TEXTURE0);if(M3.tex.ov)gl.deleteTexture(M3.tex.ov);M3.tex.ov=m3Tex(gl,p.ov);gl.activeTexture(gl.TEXTURE1);if(M3.tex.mk)gl.deleteTexture(M3.tex.mk);M3.tex.mk=m3Tex(gl,p.mk)}
 async function m3Open(f){if(M3.busy||needPro(false,'The 3D map'))return;f=f&&f.lon!=null?f:null;if(!D.length){toast('The map is still loading');return}M3.busy=true;
   try{$('m3').hidden=false;if(!M3.on)navOpen('m3',()=>m3Close(true));M3.on=true;M3.ftN=0;M3.ftS=0;M3.ftT=0;if(!M3.gl){$('m3Ld').hidden=false;await new Promise(r=>setTimeout(r,50));await m3Init()}
-    $('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.ex===M3.ex));M3.exA=Math.max(.4,M3.ex*.08);M3.pin=null;$('m3P').hidden=true;M3.cx=M3.cz=0;M3.yaw=0;M3.pitch=.6;M3.dist=1130;
+    $('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.ex===M3.ex));M3.exA=Math.max(.4,M3.ex*.08);M3.pin=null;$('m3P').hidden=true;M3.cx=M3.cz=0;M3.yaw=0;M3.pitch=.6;M3.dist=1700;
     if(f){M3.cx=(f.lon-M3_CL)*M3_KX;M3.cz=-(f.lat-M3_CT)*M3_KY;M3.dist=330;M3.pitch=.5;const el=f.el||Math.round(m3H(M3.E,f.lon,f.lat));M3.pin={x:M3.cx,z:M3.cz,y:el};$('m3P').textContent=f.n+' · '+el.toLocaleString()+' m';$('m3P').hidden=false}
     m3Size();M3PTS={};m3More(false);m3LyOpen(false);if(!f)m3Frame();m3Textures();if(m3OsmOn())osmLoad().then(()=>{if(M3.on){m3Textures();m3Kick()}}).catch(()=>{});m3Light();M3.gl.viewport(0,0,M3.cv.width,M3.cv.height);M3.sway=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);M3.t0=performance.now();m3Kick();$('m3Ld').hidden=true;M3.cmpStart&&M3.cmpStart();
     m3FlyStop();M3.me=null;M3.vis=[];m3Visits();navigator.permissions?.query({name:'geolocation'}).then(r=>{if(r.state==='granted')m3Locate(false)}).catch(()=>{})}
@@ -5222,10 +5227,10 @@ $('m3Live').onclick=()=>{SUN.over=null;sunApply();m3Light();m3Kick()};
   w.addEventListener('pointerdown',e=>{if(e.target.closest('.m3b,.m3key,button'))return;try{w.setPointerCapture(e.pointerId)}catch(err){}M3.ptrs.set(e.pointerId,[e.clientX,e.clientY]);M3.sway=false});
   w.addEventListener('pointermove',e=>{const p=M3.ptrs.get(e.pointerId);if(!p)return;const n=[e.clientX,e.clientY];
     if(M3.ptrs.size===1){if(M3.cmpOn&&Math.abs(n[0]-p[0])>2){M3.cmpStop();toast('Compass off. Tap Compass to turn it on again')}M3.yaw-=(n[0]-p[0])*.006;M3.pitch=Math.max(.22,Math.min(1.45,M3.pitch+(n[1]-p[1])*.005))}
-    else if(M3.ptrs.size===2){const o=[...M3.ptrs.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(n[0]-o[0],n[1]-o[1]);if(d0>8&&d1>8)M3.dist=Math.max(160,Math.min(1700,M3.dist*d0/d1))}
+    else if(M3.ptrs.size===2){const o=[...M3.ptrs.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(n[0]-o[0],n[1]-o[1]);if(d0>8&&d1>8)M3.dist=Math.max(160,Math.min(2600,M3.dist*d0/d1))}
     M3.ptrs.set(e.pointerId,n);m3Kick()});
   const up=e=>{M3.ptrs.delete(e.pointerId)};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
-  w.addEventListener('wheel',e=>{if(e.target.closest('.m3key'))return;e.preventDefault();M3.sway=false;M3.dist=Math.max(160,Math.min(1700,M3.dist*Math.exp(e.deltaY*.0012)));m3Kick()},{passive:false});
+  w.addEventListener('wheel',e=>{if(e.target.closest('.m3key'))return;e.preventDefault();M3.sway=false;M3.dist=Math.max(160,Math.min(2600,M3.dist*Math.exp(e.deltaY*.0012)));m3Kick()},{passive:false});
   function m3Home(){m3Frame();M3.sway=false;M3.pin=null;$('m3P').hidden=true;m3Kick()}
   w.addEventListener('dblclick',e=>{if(!e.target.closest('button,.m3key'))m3Home()});$('m3Rs').addEventListener('click',m3Home);
   $('m3Mo').onclick=()=>m3More($('m3More').hidden);
@@ -5271,7 +5276,7 @@ async function m3Visits(){try{await Promise.all([...new Set(Object.keys(V).filte
   M3.vis=out;m3Kick()}
 function m3Locate(go){if(!navigator.geolocation){if(go)toast('This device does not share its location');return}
   navigator.geolocation.getCurrentPosition(p=>{if(!M3.on)return;const lon=p.coords.longitude,lat=p.coords.latitude;
-    if(lon<M3_LON[0]||lon>M3_LON[1]||lat<M3_LAT[0]||lat>M3_LAT[1]){if(go)toast('You are outside Karnataka');return}
+    if(lon<M3_LON[0]||lon>M3_LON[1]||lat<M3_LAT[0]||lat>M3_LAT[1]){if(go)toast('You are outside Karnataka, Tamil Nadu and Kerala');return}
     M3.me=m3XZ(lon,lat);if(go){m3FlyStop();M3.sway=false;M3.cx=M3.me.x;M3.cz=M3.me.z;M3.dist=330;M3.pin=null;m3Say('You are here · '+M3.me.y.toLocaleString()+' m')}m3Kick()},
     ()=>{if(go)toast('Could not get your location')},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}
 function m3FlyStop(){if(!M3FLY)return;cancelAnimationFrame(M3FLY);M3FLY=0;$('m3Fly').textContent='Fly over'}
@@ -5321,7 +5326,7 @@ const osmLoad=()=>OSMP??=getJSON('osm.json').then(j=>{const un=a=>{let x=0,y=0;c
 const M3OSM=['towns','forests','parks','ways'],m3OsmOn=()=>M3OSM.some(k=>M3LY[k]);
 const m3OsmPts=k=>M3PTS['#'+k]??=OSM[k].map(q=>({...m3XZ(q.l[0],q.l[1]),n:LANG==='kn'&&q.k?q.k:q.n,c:q.c}));
 // district names, or taluk names once you are close; the ones you have been to are in gold
-const m3Names=close=>M3PTS[close?'#t':'#d']??=(()=>{const s=stats(),seen=close?s.tt:s.dists;return(close?T:D).filter(u=>u.l).map(u=>({...m3XZ(u.l[0],u.l[1]),n:nm(u),done:seen.has(close?u.id:u.n)}))})();   // taluks point to their district by name
+const m3Names=close=>M3PTS[close?'#t':'#d']??=(()=>{const s=stats(),seen=close?s.tt:s.dists;return(close?[...T,...SXT]:[...D,...SXD]).filter(u=>u.l).map(u=>({...m3XZ(u.l[0],u.l[1]),n:nm(u),done:seen.has(close?u.id:u.n)}))})();   // taluks point to their district by name
 const m3LyPts=k=>M3PTS[k]??=COLS[k].items.filter(it=>it.ll).map(it=>({...m3XZ(it.ll[0],it.ll[1]),n:it.n,done:itemDone(it)}));
 function m3LyDraw(){const chip=(attr,on,dot,name,count)=>'<button '+attr+' aria-pressed="'+on+'"><i style="background:'+dot+'"></i><span>'+esc(name)+'</span>'+(count?'<small>'+count+'</small>':'')+'</button>';
   const el=$('m3Ly'),at=[...el.querySelectorAll('.m3lg')].map(g=>g.scrollLeft);
