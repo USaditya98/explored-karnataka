@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=150,APPD='2026-12-23';   // set by tools/stamp.js
+const APPV=151,APPD='2026-12-23';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1133,6 +1133,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [151,['3D terrain: sharper mountains with real ridges and valleys, hill names with heights, and smoother on phones.']],
  [150,['Tamil Nadu and Kerala are on the map: 52 districts, 376 taluks and about 19,700 villages, with Tamil and Malayalam names. Search, mark and GPS work there.','Progress, passport, puzzles and badges count all three states. New badges: All of Tamil Nadu, All of Kerala, Three states.','3D terrain covers all three states with the Nilgiris, Anamalai and Kerala ghats, and every hill has a marker.','Hills near me and the collections have 137 hills, including Doddabetta, Anamudi, Ooty, Kodaikanal and Munnar, plus Ooty sights.','Rivers, forests, parks, highways and railways for Tamil Nadu and Kerala. Taste of the South adds 36 dishes.']],
  [140,['3D map: district names, and taluk names when you zoom in. The ones you have visited are in gold.','3D map: new layers for towns, forests, parks, and highways with rail, from OpenStreetMap. Turn them on under Layers.']],
  [139,['3D map: the whole state fills the screen, night is brighter, visited areas are edged in gold, names no longer overlap, and the controls are one row with More.','3D map: a Layers button shows temples, waterfalls, forts, beaches and more, with how many you have visited.']],
@@ -5039,10 +5040,10 @@ const M3_VS=['attribute vec3 aP;','attribute vec2 aS;','attribute vec2 aUV;','un
   'varying vec2 vUV;','varying float vH;','varying vec3 vN;','varying float vD;','varying float vSl;','varying float vW;',
   'void main(){vec3 p=vec3(aP.x,aP.y/1000.*uEx,aP.z);gl_Position=uM*vec4(p,1.);vUV=aUV;vH=aP.y;vSl=length(aS);vW=gl_Position.w;vN=normalize(vec3(-uEx*aS.x/1000.,1.,-uEx*aS.y/1000.));vD=clamp((gl_Position.w-uFN)/uFR,0.,1.);}'].join(' ');
 const M3_FS=['precision mediump float;','varying vec2 vUV;','varying float vH;','varying vec3 vN;','varying float vD;','varying float vSl;','varying float vW;','uniform float uPx;',
-  'uniform sampler2D uOv;','uniform sampler2D uMk;','uniform sampler2D uSh;','uniform vec3 uSun;','uniform vec3 uSC;','uniform vec3 uAm;','uniform vec3 uFog;',
+  'uniform sampler2D uOv;','uniform sampler2D uMk;','uniform sampler2D uSh;','uniform sampler2D uNm;','uniform float uND;','uniform float uEf;','uniform vec3 uSun;','uniform vec3 uSC;','uniform vec3 uAm;','uniform vec3 uFog;',
   'vec3 hy(float h){vec3 c=mix(vec3(.30,.50,.31),vec3(.55,.60,.34),smoothstep(0.,300.,h));c=mix(c,vec3(.68,.60,.40),smoothstep(300.,800.,h));c=mix(c,vec3(.56,.47,.38),smoothstep(800.,1400.,h));c=mix(c,vec3(.88,.86,.82),smoothstep(1500.,2300.,h));return c;}',
   'void main(){float m=texture2D(uMk,vUV).r;if(m<.45)discard;vec4 ov=texture2D(uOv,vUV);vec2 sa=texture2D(uSh,vUV).rg;vec3 b=hy(vH);b=mix(b,ov.rgb,ov.a);float bw=max(vSl,2.)*vW*uPx*1.1;float c1=1.-smoothstep(bw*.5,bw*1.3,abs(fract(vH/100.+.5)-.5)*100.);float c5=1.-smoothstep(bw*.7,bw*1.9,abs(fract(vH/500.+.5)-.5)*500.);b*=1.-clamp(c1*.13+c5*.2,0.,.32)*step(5.,vH)*(1.-smoothstep(25.,60.,bw))*(1.-vD);',
-  'float l=max(dot(normalize(vN),uSun),0.)*sa.r;vec3 col=b*(uAm*sa.g+uSC*l);col=mix(col,uFog,vD*.92);gl_FragColor=vec4(col,1.);}'].join(' ');
+  'vec3 nn=normalize(vN);if(uND>.5){vec2 s=(texture2D(uNm,vUV).rg-.5)*2040.;nn=normalize(vec3(-uEf*s.x/1000.,1.,-uEf*s.y/1000.));}float l=max(dot(nn,uSun),0.)*sa.r;vec3 col=b*(uAm*sa.g+uSC*l);col=mix(col,uFog,vD*.92);gl_FragColor=vec4(col,1.);}'].join(' ');
 const M3_WV=['attribute vec3 aW;','attribute float aT;','attribute vec2 aNm;','uniform mat4 uM;','uniform float uEx;','uniform float uBase;','uniform float uFN;','uniform float uFR;',
   'varying float vT;','varying vec3 vN;','varying float vD;','varying float vTop;',
   'void main(){float top=aW.y/1000.*uEx;vec3 p=vec3(aW.x,mix(top,uBase,aT),aW.z);gl_Position=uM*vec4(p,1.);vT=aT;vTop=top;vN=vec3(aNm.x,0.,aNm.y);vD=clamp((gl_Position.w-uFN)/uFR,0.,1.);}'].join(' ');
@@ -5097,7 +5098,7 @@ function m3Shadow(){const nx=M3_SX,ny=M3_SY,L=M3.sun,hh=Math.hypot(L[0],L[2]),D=
       const t=Math.max(0,Math.min(1,(mc+.5)/1.7));s=Math.round(255*t*t*(3-2*t))}
     D[k*4]=s;D[k*4+1]=AO[k];D[k*4+2]=0;D[k*4+3]=255}
   const gl=M3.gl;gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,M3.tex.sh);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,nx,ny,gl.RGBA,gl.UNSIGNED_BYTE,D)}
-function m3Peaks(E){return(window.__m3p||[]).map(p=>({n:p.n,x:(p.l[0]-M3_CL)*M3_KX,y:m3H(E,p.l[0],p.l[1]),z:-(p.l[1]-M3_CT)*M3_KY}))}
+function m3Peaks(E){return(window.__m3p||[]).map(p=>({n:p.n,el:p.el,x:(p.l[0]-M3_CL)*M3_KX,y:m3H(E,p.l[0],p.l[1]),z:-(p.l[1]-M3_CT)*M3_KY}))}
 // the big named rivers get a label, set where the longest stretch of the river is
 function m3RiverLabels(E,rv){const by={},km={};for(const r of rv)if(typeof RIVER_NAMES!=='undefined'&&RIVER_NAMES.includes(r.n)&&r.km>=60){km[r.n]=Math.max(km[r.n]||0,r.km);for(const l of r.l)if(l.length>6&&(!by[r.n]||l.length>by[r.n].length))by[r.n]=l}
   return Object.entries(by).sort((a,b)=>km[b[0]]-km[a[0]]).map(([n,l])=>{const p=l[l.length>>1];return{n,x:(p[0]-M3_CL)*M3_KX,y:m3H(E,p[0],p[1]),z:-(p[1]-M3_CT)*M3_KY}})}
@@ -5120,7 +5121,7 @@ function m3Frame(){const cv=M3.cv;if(!cv||!M3.E)return;const h=$('m3W').clientHe
     M3.dist=Math.max(300,Math.min(2600,M3.dist*Math.max((x1-x0)/1.92,(y1-y0)/(top-bot))))}
   M3.exA=exA}
 function m3More(o){$('m3More').hidden=!o;$('m3Mo').setAttribute('aria-expanded',String(o));if(o){$('m3Key').hidden=true;$('m3Kb').setAttribute('aria-expanded','false');$('m3Ly').hidden=true;$('m3Lb').setAttribute('aria-expanded','false')}m3Kick()}
-function m3Size(){const cv=M3.cv,w=$('m3W'),dpr=Math.min(M3.ql==='smooth'?1.5:2,window.devicePixelRatio||1),W=Math.max(2,Math.round(w.clientWidth*dpr)),H=Math.max(2,Math.round(w.clientHeight*dpr));
+function m3Size(){const cv=M3.cv,w=$('m3W'),dpr=Math.min(M3.ql==='smooth'?1.25:2,window.devicePixelRatio||1),W=Math.max(2,Math.round(w.clientWidth*dpr)),H=Math.max(2,Math.round(w.clientHeight*dpr));
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;M3.lb.width=W;M3.lb.height=H;if(M3.gl)M3.gl.viewport(0,0,W,H)}}
 function m3Bind(gl,buf,spec,stride){gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(const[loc,sz,off]of spec){gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,sz,gl.FLOAT,false,stride,off*4)}}
 function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl;
@@ -5134,10 +5135,10 @@ function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl;
   gl.useProgram(M3.Q);gl.enableVertexAttribArray(0);gl.disableVertexAttribArray(1);gl.disableVertexAttribArray(2);m3Bind(gl,M3.qb,[[0,2,0]],8);gl.uniformMatrix4fv(M3.uQ.uM,false,mat);gl.uniform1f(M3.uQ.uY,base-9);
   gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disable(gl.BLEND);
   gl.useProgram(M3.P);for(let i=0;i<3;i++)gl.enableVertexAttribArray(i);m3Bind(gl,M3.vbT,[[0,3,0],[1,2,3],[2,2,5]],28);
-  gl.uniformMatrix4fv(M3.uT.uM,false,mat);gl.uniform1f(M3.uT.uEx,EX);gl.uniform1f(M3.uT.uPx,2*Math.tan(.45)/M3.cv.height);gl.uniform1f(M3.uT.uFN,M3.dist*.9);gl.uniform1f(M3.uT.uFR,M3.dist*1.5);
+  gl.uniformMatrix4fv(M3.uT.uM,false,mat);gl.uniform1f(M3.uT.uEx,EX);gl.uniform1f(M3.uT.uEf,EX);gl.uniform1f(M3.uT.uPx,2*Math.tan(.45)/M3.cv.height);gl.uniform1f(M3.uT.uFN,M3.dist*.9);gl.uniform1f(M3.uT.uFR,M3.dist*1.5);
   gl.uniform3fv(M3.uT.uSun,M3.sun);gl.uniform3fv(M3.uT.uSC,M3.sc);gl.uniform3fv(M3.uT.uAm,M3.am);gl.uniform3fv(M3.uT.uFog,M3.fog);
-  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,M3.tex.ov);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,M3.tex.mk);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,M3.tex.sh);
-  gl.uniform1i(M3.uT.uOv,0);gl.uniform1i(M3.uT.uMk,1);gl.uniform1i(M3.uT.uSh,2);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,M3.tex.ov);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,M3.tex.mk);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,M3.tex.sh);if(M3.nmOn){gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,M3.tex.nm)}
+  gl.uniform1i(M3.uT.uOv,0);gl.uniform1i(M3.uT.uMk,1);gl.uniform1i(M3.uT.uSh,2);gl.uniform1i(M3.uT.uNm,3);gl.uniform1f(M3.uT.uND,M3.nmOn?1:0);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M3.ibT);gl.drawElements(gl.TRIANGLES,M3.nT,M3.big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0);
   gl.useProgram(M3.W);gl.disableVertexAttribArray(2);gl.enableVertexAttribArray(2);m3Bind(gl,M3.vbW,[[0,3,0],[1,1,3],[2,2,4]],24);
   gl.uniformMatrix4fv(M3.uW.uM,false,mat);gl.uniform1f(M3.uW.uEx,EX);gl.uniform1f(M3.uW.uBase,base);gl.uniform1f(M3.uW.uFN,M3.dist*.9);gl.uniform1f(M3.uW.uFR,M3.dist*1.5);
@@ -5150,14 +5151,14 @@ function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl;
   const free=(x0,y0,x1,y1)=>{if(x0<2*dpr||x1>W-2*dpr||y0<0||y1>H||used.some(u=>x0<u[2]&&x1>u[0]&&y0<u[3]&&y1>u[1]))return false;used.push([x0,y0,x1,y1]);return true};
   const far=M3.dist>700,hh=8*dpr;let n=0;
   const said=new Set();   // names already on screen, so a town does not repeat its district or taluk
-  M3.hits=[];c.font='600 '+(11.5*dpr)+'px Inter,sans-serif';   // hills first, so their names win the space over towns and taluks
+  M3.hits=[];c.font='700 '+(12.5*dpr)+'px Inter,sans-serif';   // hills first, so their names win the space over towns and taluks
   const hillMk=(a,p)=>{if(a[0]<0||a[0]>W||a[1]<0||a[1]>H)return;c.fillStyle=dark?'#fde68a':'#7c4a03';c.strokeStyle=dark?'rgba(5,10,25,.8)':'rgba(255,255,255,.9)';c.lineWidth=1.2*dpr;const r=4*dpr;c.beginPath();c.moveTo(a[0],a[1]-r);c.lineTo(a[0]+r*.9,a[1]+r*.6);c.lineTo(a[0]-r*.9,a[1]+r*.6);c.closePath();c.fill();c.stroke();M3.hits.push([a[0]/dpr,a[1]/dpr,p])};   // every hill keeps a small triangle even when its name has no room
   for(const p of M3LY.peaks?M3.peaks:[]){const y=p.y/1000*EX,a=pr(p.x,y,p.z),b=pr(p.x,y+Math.max(16+EX*.4,M3.dist*.032),p.z);if(!a||!b)continue;
     if(far&&n>=(M3LY.names?10:14)){hillMk(a,p);continue}
-    const tw=c.measureText(p.n).width,s=b[0]+9*dpr+tw>W-4*dpr?-1:1;   // name to the left of the pin when the right has no room
+    const lab=p.el&&M3.dist<900?p.n+' · '+p.el.toLocaleString()+' m':p.n,tw=c.measureText(lab).width,s=b[0]+9*dpr+tw>W-4*dpr?-1:1;   // name to the left of the pin when the right has no room
     if(!free(s>0?b[0]-4*dpr:b[0]-9*dpr-tw,b[1]-hh,s>0?b[0]+9*dpr+tw:b[0]+4*dpr,b[1]+hh)){hillMk(a,p);continue}n++;M3.hits.push([b[0]/dpr,b[1]/dpr,p]);
     c.strokeStyle=dark?'rgba(255,255,255,.6)':'rgba(20,35,30,.65)';c.lineWidth=1.2*dpr;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();
-    c.textAlign=s>0?'left':'right';c.fillStyle=dark?'#fff':'#1b2b25';c.beginPath();c.arc(b[0],b[1],2.6*dpr,0,7);c.fill();c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.75)':'rgba(255,255,255,.88)';c.strokeText(p.n,b[0]+6*dpr*s,b[1]+4*dpr);c.fillText(p.n,b[0]+6*dpr*s,b[1]+4*dpr)}
+    c.textAlign=s>0?'left':'right';c.fillStyle=dark?'#fff':'#1b2b25';c.beginPath();c.arc(b[0],b[1],2.6*dpr,0,7);c.fill();c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.75)':'rgba(255,255,255,.88)';c.strokeText(lab,b[0]+6*dpr*s,b[1]+4*dpr);c.fillText(lab,b[0]+6*dpr*s,b[1]+4*dpr)}
   if(M3LY.names){const mark=q=>{const a=pr(q.x,q.y/1000*EX+1.5,q.z);if(a)used.push([a[0]-5*dpr,a[1]-5*dpr,a[0]+5*dpr,a[1]+5*dpr])};   // names keep clear of your dots
     if(M3LY.vis)for(const q of M3.vis||[])mark(q);if(M3.me)mark(M3.me);c.textAlign='center';c.font='800 '+(11*dpr)+'px Inter,sans-serif';
     for(const q of m3Names(M3.dist<420)){const a=pr(q.x,q.y/1000*EX+2,q.z);if(!a)continue;const w=c.measureText(q.n).width/2+4*dpr;const dy=[0,14,-14].find(d=>free(a[0]-w,a[1]+d*dpr-hh,a[0]+w,a[1]+d*dpr+hh));if(dy===undefined)continue;const y=a[1]+(dy+4)*dpr;
@@ -5189,7 +5190,7 @@ const m3Kick=()=>{if(M3.q)return;M3.q=true;requestAnimationFrame(t=>{M3.q=false;
 // Smooth uses a lighter mesh and fewer pixels, Detailed a finer mesh where 32-bit indices exist. The first run picks one from the phone, and
 // switches to Smooth by itself if the first frames are slow. Your own choice is remembered.
 function m3QDef(){let q=null;try{q=localStorage.getItem('explored-ka-3dq')}catch(e){}M3.qAuto=!(q==='smooth'||q==='detail');if(!M3.qAuto)return q;return((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3)?'smooth':'detail'}
-function m3Dims(E){if(M3.ql==='detail'&&M3.u32&&E.step<.05){M3.GX=380;M3.GY=640}else{M3.GX=190;M3.GY=330}}
+function m3Dims(E){if(M3.ql==='detail'&&M3.u32&&E.step<.05){M3.GX=300;M3.GY=520}else{M3.GX=190;M3.GY=330}}
 function m3MeshGL(gl,E){const me=m3Mesh(E,M3.GX,M3.GY);if(M3.vbT)gl.deleteBuffer(M3.vbT);if(M3.ibT)gl.deleteBuffer(M3.ibT);
   M3.vbT=M3.mkb(gl.ARRAY_BUFFER,me.vb);M3.ibT=M3.mkb(gl.ELEMENT_ARRAY_BUFFER,me.ib);M3.nT=me.ib.length;M3.big=me.big}
 async function m3SetQ(q,auto){if(M3.ql===q||!M3.gl)return;M3.ql=q;if(!auto){M3.qAuto=false;try{localStorage.setItem('explored-ka-3dq',q)}catch(e){}}
@@ -5206,8 +5207,10 @@ async function m3Init(){
   const wl=m3Walls(E),mkb=(t,d)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b};M3.mkb=mkb;m3MeshGL(gl,E);
   M3.vbW=mkb(gl.ARRAY_BUFFER,wl.vb);M3.ibW=mkb(gl.ELEMENT_ARRAY_BUFFER,wl.ib);M3.nW=wl.ib.length;
   m3Grid(E);gl.activeTexture(gl.TEXTURE2);M3.tex.sh=m3Tex(gl,null,M3_SX,M3_SY);
+  // ridge and valley detail: slopes from a 450 m height grid (terrnrm.jpg), so mountains stay sharp on a light mesh
+  try{const im=new Image();im.src='terrnrm.jpg';await im.decode();if(gl.getParameter(gl.MAX_TEXTURE_SIZE)>=Math.max(im.naturalWidth,im.naturalHeight)){gl.activeTexture(gl.TEXTURE3);M3.tex.nm=m3Tex(gl,im);M3.nmOn=1}}catch(e){M3.nmOn=0}
   const loc=(P,names)=>{const o={};for(const n of names)o[n]=gl.getUniformLocation(P,n);return o};
-  M3.uT=loc(M3.P,['uM','uEx','uFN','uFR','uSun','uSC','uAm','uFog','uOv','uMk','uSh','uPx']);M3.uW=loc(M3.W,['uM','uEx','uBase','uFN','uFR','uSun','uSC','uAm','uFog']);
+  M3.uT=loc(M3.P,['uM','uEx','uFN','uFR','uSun','uSC','uAm','uFog','uOv','uMk','uSh','uPx','uNm','uND','uEf']);M3.uW=loc(M3.W,['uM','uEx','uBase','uFN','uFR','uSun','uSC','uAm','uFog']);
   gl.enable(gl.DEPTH_TEST);M3.gl=gl;M3.E=E;
   try{const hl=await khlLoad(),hh=KHL.hh||{};   // every hill from Hills near me, tallest first, so the highest show when zoomed out
     window.__m3p=hl.map(h=>({n:h.n,l:h.ll,el:hh[h.n]})).sort((x,y)=>(y.el||0)-(x.el||0))}catch(e){window.__m3p=M3_PX.slice()}

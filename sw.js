@@ -3,8 +3,8 @@
 // Major update: raise FORCE here AND APPF in index.html together. Apps older than FORCE show an "Update required" screen that cannot be dismissed.
 // WHATSNEW is an optional one-line note shown on that screen.
 const FORCE = 1, WHATSNEW = '';
-const SHELL = 'ka-shell-v150', DATA = 'ka-data-v8', FONTS = 'ka-fonts-v1', DOCS = 'ka-docs-v1';
-const SHELL_FILES = ['./', './index.html', './styles.css?v=150', './app.js?v=150', './manifest.webmanifest', './icon-192.png', './icon-512.png',
+const SHELL = 'ka-shell-v151', DATA = 'ka-data-v8', FONTS = 'ka-fonts-v1', DOCS = 'ka-docs-v1';
+const SHELL_FILES = ['./', './index.html', './styles.css?v=151', './app.js?v=151', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './ka.json', './ward_migrate.json', './base.json', './rivers.json', './mountains.json', './privacy.html', './terms.html'];
 const SHELL_PATHS = new Set(SHELL_FILES.map(f => new URL(f, self.location).pathname));
 
@@ -38,7 +38,7 @@ self.addEventListener('message', e => { if (e.data && e.data.type === 'precache'
 // Everything except the village tiles is saved in the background after the first visit, so every feature
 // (search, rivers, history eras, Taste of Karnataka, terrain, hills, guide) works with no signal.
 const CORE = ['hobli.json', 'gindex.json', 'vindex.json', 'forests.json', 'protected.json', 'roads.json', 'eras.json', 'food.json',
-  'riverdb.json', 'riverfeat.json', 'rivervil.json', 'badgedata.json', 'elevation.json', 'terrain.png', 'hillh.json', 'districts.json', 'taluks.json', 'osm.json', 'south.json'];
+  'riverdb.json', 'riverfeat.json', 'rivervil.json', 'badgedata.json', 'elevation.json', 'terrain.png', 'terrnrm.jpg', 'hillh.json', 'districts.json', 'taluks.json', 'osm.json', 'south.json'];
 async function corePrecache() {
   const c = await caches.open(DATA);
   let n = 0;
