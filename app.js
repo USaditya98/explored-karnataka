@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=140,APPD='2026-12-14';   // set by tools/stamp.js
+const APPV=150,APPD='2026-12-23';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1133,6 +1133,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [150,['Tamil Nadu and Kerala are on the map: 52 districts, 376 taluks and about 19,700 villages, with Tamil and Malayalam names. Search, mark and GPS work there.','Progress, passport, puzzles and badges count all three states. New badges: All of Tamil Nadu, All of Kerala, Three states.','3D terrain covers all three states with the Nilgiris, Anamalai and Kerala ghats, and every hill has a marker.','Hills near me and the collections have 137 hills, including Doddabetta, Anamudi, Ooty, Kodaikanal and Munnar, plus Ooty sights.','Rivers, forests, parks, highways and railways for Tamil Nadu and Kerala. Taste of the South adds 36 dishes.']],
  [140,['3D map: district names, and taluk names when you zoom in. The ones you have visited are in gold.','3D map: new layers for towns, forests, parks, and highways with rail, from OpenStreetMap. Turn them on under Layers.']],
  [139,['3D map: the whole state fills the screen, night is brighter, visited areas are edged in gold, names no longer overlap, and the controls are one row with More.','3D map: a Layers button shows temples, waterfalls, forts, beaches and more, with how many you have visited.']],
  [138,['3D map: your visits as gold dots, your own position, a fly-over of your places, tap a peak or a dot for details, and save the view as a picture.']],
