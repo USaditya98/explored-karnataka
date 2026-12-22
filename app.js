@@ -75,7 +75,7 @@ function framePrev(id){const g='#b8860b',col={line:'var(--g1)',double:'var(--g1)
 function fogPrev(c,id){return`<svg class="rwsvg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><defs><radialGradient id="fg-${id}"><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="fm-${id}"><rect width="64" height="64" fill="#fff"/><circle cx="26" cy="30" r="16" fill="url(#fg-${id})"/></mask></defs><rect width="64" height="64" rx="12" fill="#e9e4f1"/><path d="M14 20 30 12 48 18 52 36 44 52 26 54 12 40z" fill="#cfc6dd" stroke="#9a90ab" stroke-width="1.5"/><rect width="64" height="64" rx="12" fill="${c}" mask="url(#fm-${id})" opacity=".92"/></svg>`}
 let LANG='en';try{LANG=localStorage.getItem('explored-ka-lang')||'en'}catch(e){}
 const nm=u=>!u?'':LANG==='kn'&&u.k?u.k:u.n;
-const alt=u=>!u?'':LANG==='kn'?u.n:(u.k||'');
+const alt=u=>!u?'':u.lk?u.lk:LANG==='kn'?u.n:(u.k||'');   // lk: the Tamil or Malayalam name of a place in Tamil Nadu or Kerala
 const LAT0=15,LON0=76.2,KX=111.32*Math.cos(LAT0*Math.PI/180),KY=110.57;
 const P=(lo,la)=>[(lo-LON0)*KX,-(la-LAT0)*KY];
 const L=(x,y)=>[LON0+x/KX,LAT0-y/KY];

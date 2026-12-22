@@ -177,3 +177,7 @@ Tamil Nadu and Kerala districts and taluks now load into the same lists as Karna
 ## Map layers for Tamil Nadu and Kerala (v145)
 
 Added Tamil Nadu and Kerala entries to the existing layer files (Karnataka entries are unchanged): 691 rivers (`rivers.json`, India-WRIS), 1,530 forests (`forests.json`, Survey of India), 53 national parks and sanctuaries (`protected.json`), 70 national highways, about 1,180 railway segments, 324 towns and a lake (`base.json`), the Western Ghats range extended south plus the Eastern Ghats, and 7 peaks (`mountains.json`). State highways (`roads.json`) and the OpenStreetMap layer (`osm.json`) are still Karnataka-only.
+
+## Tamil and Malayalam names (v146)
+
+Places in Tamil Nadu and Kerala have a local-script name in the `lk` field (`south.json` districts and taluks, and every village in `v/d*.json`), shown under the English name on the place page. District names and the main Nilgiris, Dindigul and Idukki taluks are set by hand; the rest come from IndicXlit (AI4Bharat) transliteration, so some village spellings may be off.

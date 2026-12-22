@@ -3,8 +3,8 @@
 // Major update: raise FORCE here AND APPF in index.html together. Apps older than FORCE show an "Update required" screen that cannot be dismissed.
 // WHATSNEW is an optional one-line note shown on that screen.
 const FORCE = 1, WHATSNEW = '';
-const SHELL = 'ka-shell-v145', DATA = 'ka-data-v5', FONTS = 'ka-fonts-v1', DOCS = 'ka-docs-v1';
-const SHELL_FILES = ['./', './index.html', './styles.css?v=145', './app.js?v=145', './manifest.webmanifest', './icon-192.png', './icon-512.png',
+const SHELL = 'ka-shell-v146', DATA = 'ka-data-v6', FONTS = 'ka-fonts-v1', DOCS = 'ka-docs-v1';
+const SHELL_FILES = ['./', './index.html', './styles.css?v=146', './app.js?v=146', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './ka.json', './ward_migrate.json', './base.json', './rivers.json', './mountains.json', './privacy.html', './terms.html'];
 const SHELL_PATHS = new Set(SHELL_FILES.map(f => new URL(f, self.location).pathname));
 
