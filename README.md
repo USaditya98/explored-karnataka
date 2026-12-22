@@ -155,3 +155,13 @@ The map now also covers Tamil Nadu and Kerala: 52 districts, 376 taluks and abou
 
 - `south.json`: districts, taluks and the state outline
 - `v/d<district LGD code>.json`: one village file per district
+
+## 3D terrain for the three states (v142)
+
+The 3D view now covers Karnataka, Tamil Nadu and Kerala, including the Nilgiris (Ooty), Anamalai, Palani (Kodaikanal) and Kerala's Western Ghats.
+
+- `terrain.png` now spans 74–80.4°E and 8–18.5°N (0.008° cells, red = high byte, green = low byte of the height in metres)
+- Heights west of 77.9°E outside Karnataka come from the Copernicus GLO-30 DEM (resampled to about 300 m and then to the grid). Contains modified Copernicus DEM data © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA.
+- East of that in Tamil Nadu there is no detailed height data yet, so the plains there are smoothed and hills such as Yercaud and Kolli look flat
+- `south.json` `m3` is the combined outline the 3D slab is cut to
+- The data cache was renamed (ka-data-v3) so phones download the new files
