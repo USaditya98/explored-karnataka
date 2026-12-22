@@ -169,3 +169,7 @@ The 3D view now covers Karnataka, Tamil Nadu and Kerala, including the Nilgiris 
 ## Hills in Tamil Nadu and Kerala (v143)
 
 "Hills near me" now lists 20 Tamil Nadu and Kerala hills and hill stations (`south.json` `h`), such as Anamudi, Doddabetta, Mukurthi, Ooty, Coonoor, Kotagiri, Kodaikanal, Munnar, Valparai and Yercaud. Peaks are snapped to the summit in the Copernicus model and their heights added to `hillh.json`. Yercaud, Kolli Hills and Yelagiri have no height yet (no detailed data for eastern Tamil Nadu).
+
+## All three states count the same (v144)
+
+Tamil Nadu and Kerala districts and taluks now load into the same lists as Karnataka, so progress (km² explored), the home ring, passport stamps, puzzles, badges, fog, share cards and the travel book count all 83 districts and 610 taluks. New badges: All of Tamil Nadu, All of Kerala, Three states, All of the south. The whole-state jigsaw picks one of the three states; hobli puzzles stay in Karnataka. Food pages, hoblis, wards and the river, road and forest layers are still Karnataka-only.
