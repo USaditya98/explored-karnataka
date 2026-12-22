@@ -5150,9 +5150,11 @@ function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl;
   const far=M3.dist>700,hh=8*dpr;let n=0;
   const said=new Set();   // names already on screen, so a town does not repeat its district or taluk
   M3.hits=[];c.font='600 '+(11.5*dpr)+'px Inter,sans-serif';   // hills first, so their names win the space over towns and taluks
-  for(const p of M3LY.peaks?M3.peaks:[]){if(far&&n>=(M3LY.names?8:12))break;const y=p.y/1000*EX,a=pr(p.x,y,p.z),b=pr(p.x,y+Math.max(16+EX*.4,M3.dist*.032),p.z);if(!a||!b)continue;
+  const hillMk=(a,p)=>{if(a[0]<0||a[0]>W||a[1]<0||a[1]>H)return;c.fillStyle=dark?'#fde68a':'#7c4a03';c.strokeStyle=dark?'rgba(5,10,25,.8)':'rgba(255,255,255,.9)';c.lineWidth=1.2*dpr;const r=4*dpr;c.beginPath();c.moveTo(a[0],a[1]-r);c.lineTo(a[0]+r*.9,a[1]+r*.6);c.lineTo(a[0]-r*.9,a[1]+r*.6);c.closePath();c.fill();c.stroke();M3.hits.push([a[0]/dpr,a[1]/dpr,p])};   // every hill keeps a small triangle even when its name has no room
+  for(const p of M3LY.peaks?M3.peaks:[]){const y=p.y/1000*EX,a=pr(p.x,y,p.z),b=pr(p.x,y+Math.max(16+EX*.4,M3.dist*.032),p.z);if(!a||!b)continue;
+    if(far&&n>=(M3LY.names?10:14)){hillMk(a,p);continue}
     const tw=c.measureText(p.n).width,s=b[0]+9*dpr+tw>W-4*dpr?-1:1;   // name to the left of the pin when the right has no room
-    if(!free(s>0?b[0]-4*dpr:b[0]-9*dpr-tw,b[1]-hh,s>0?b[0]+9*dpr+tw:b[0]+4*dpr,b[1]+hh))continue;n++;M3.hits.push([b[0]/dpr,b[1]/dpr,p]);
+    if(!free(s>0?b[0]-4*dpr:b[0]-9*dpr-tw,b[1]-hh,s>0?b[0]+9*dpr+tw:b[0]+4*dpr,b[1]+hh)){hillMk(a,p);continue}n++;M3.hits.push([b[0]/dpr,b[1]/dpr,p]);
     c.strokeStyle=dark?'rgba(255,255,255,.6)':'rgba(20,35,30,.65)';c.lineWidth=1.2*dpr;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();
     c.textAlign=s>0?'left':'right';c.fillStyle=dark?'#fff':'#1b2b25';c.beginPath();c.arc(b[0],b[1],2.6*dpr,0,7);c.fill();c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.75)':'rgba(255,255,255,.88)';c.strokeText(p.n,b[0]+6*dpr*s,b[1]+4*dpr);c.fillText(p.n,b[0]+6*dpr*s,b[1]+4*dpr)}
   if(M3LY.names){const mark=q=>{const a=pr(q.x,q.y/1000*EX+1.5,q.z);if(a)used.push([a[0]-5*dpr,a[1]-5*dpr,a[0]+5*dpr,a[1]+5*dpr])};   // names keep clear of your dots
