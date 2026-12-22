@@ -165,3 +165,7 @@ The 3D view now covers Karnataka, Tamil Nadu and Kerala, including the Nilgiris 
 - East of that in Tamil Nadu there is no detailed height data yet, so the plains there are smoothed and hills such as Yercaud and Kolli look flat
 - `south.json` `m3` is the combined outline the 3D slab is cut to
 - The data cache was renamed (ka-data-v3) so phones download the new files
+
+## Hills in Tamil Nadu and Kerala (v143)
+
+"Hills near me" now lists 20 Tamil Nadu and Kerala hills and hill stations (`south.json` `h`), such as Anamudi, Doddabetta, Mukurthi, Ooty, Coonoor, Kotagiri, Kodaikanal, Munnar, Valparai and Yercaud. Peaks are snapped to the summit in the Copernicus model and their heights added to `hillh.json`. Yercaud, Kolli Hills and Yelagiri have no height yet (no detailed data for eastern Tamil Nadu).

@@ -2324,6 +2324,7 @@ async function khlLoad(){if(KHL.list)return KHL.list;try{KHL.hh=await getJSON('h
   try{const m=await getJSON('mountains.json');(m.p||[]).forEach(p=>add(p.n,p.k,p.l,'','','Peak',null))}catch(e){}
   for(const it of(COLS.peaks?COLS.peaks.items:[]))add(it.n,it.k,it.ll,it.d,it.s,'Hill or trek',it);
   for(const it of(COLS.hills?COLS.hills.items:[]))add(it.n,it.k,it.ll,it.d,it.s,'Hill station',it);
+  try{const so=await getJSON('south.json');(so.h||[]).forEach(h=>add(h.n,'',h.l,h.d,'',h.kind==='Peak'?'Peak':'Hill station',null))}catch(e){}   // Tamil Nadu and Kerala
   return KHL.list=out}
 // where you stand: the GPS altitude when the phone gives one, otherwise read from the app's elevation model
 async function khlMyElev(){let me=null;
@@ -5001,7 +5002,7 @@ const M3_LON=[74,80.4],M3_LAT=[8,18.5],M3_CL=77.2,M3_CT=13.25,M3_KX=107.5,M3_KY=
 // the 3D slab is cut to Karnataka, Tamil Nadu and Kerala together (south.json m3); Karnataka's outline is the fallback
 let M3R=null;const m3Ring=()=>M3R||STATE;
 // peaks outside Karnataka that mountains.json does not have
-const M3_PX=[{n:'Doddabetta',l:[76.7377,11.4017]},{n:'Mukurthi',l:[76.512,11.383]},{n:'Anamudi',l:[77.061,10.1693]},{n:'Chembra',l:[76.0865,11.5158]},{n:'Agasthyamala',l:[77.2427,8.6164]},{n:'Vellingiri',l:[76.694,10.99]}];
+const M3_PX=[{n:'Doddabetta',l:[76.7377,11.4017]},{n:'Mukurthi',l:[76.527,11.3902]},{n:'Anamudi',l:[77.061,10.1693]},{n:'Chembra',l:[76.0865,11.5158]},{n:'Agasthyamala',l:[77.2427,8.6164]},{n:'Vellingiri',l:[76.694,10.99]}];
 function sunDir(ms,la,lo){const d=sDays(ms),s=sSolar(d),H=SR*(280.16+360.9856235*d)+SR*lo-s.ra,phi=SR*la,
     alt=Math.asin(Math.sin(phi)*Math.sin(s.dec)+Math.cos(phi)*Math.cos(s.dec)*Math.cos(H)),az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(phi)-Math.tan(s.dec)*Math.cos(phi));
   return[-Math.cos(alt)*Math.sin(az),Math.sin(alt),Math.cos(alt)*Math.cos(az)]}   // east, up, south (south is +z in the 3D world)
