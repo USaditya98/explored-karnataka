@@ -185,3 +185,9 @@ Places in Tamil Nadu and Kerala have a local-script name in the `lk` field (`sou
 ## All hills of Tamil Nadu and Kerala in collections (v147)
 
 29 hills and treks and 27 hill stations in Tamil Nadu and Kerala are now in the Hills & treks and Hill stations collections (so they can be marked, appear in Explore and in Hills near me), plus 14 Ooty and Nilgiris sights (Ooty Lake, Botanical and Rose gardens, Pykara falls and lake, Avalanche and Emerald lakes, Kalhatty Falls, Sim's Park, Mudumalai, the Nilgiri Mountain Railway, Pine Forest, Doddabetta tea museum). Each place was checked against the Copernicus heights and placed in its LGD village; peaks whose summit could not be confirmed have no height.
+
+## 3D hills, food and district pages (v148)
+
+- The 3D view labels every hill from Hills near me (137), tallest first, and draws hill names before town and taluk names so they win the space.
+- Taste of Karnataka is now Taste of the South: 36 Tamil Nadu and Kerala dishes in 26 districts (110 dishes in 57 districts in all).
+- Every Tamil Nadu and Kerala district has a page with a short "known for" line and its places from the collections.
