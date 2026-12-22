@@ -5205,7 +5205,7 @@ async function m3Init(){
   const loc=(P,names)=>{const o={};for(const n of names)o[n]=gl.getUniformLocation(P,n);return o};
   M3.uT=loc(M3.P,['uM','uEx','uFN','uFR','uSun','uSC','uAm','uFog','uOv','uMk','uSh','uPx']);M3.uW=loc(M3.W,['uM','uEx','uBase','uFN','uFR','uSun','uSC','uAm','uFog']);
   gl.enable(gl.DEPTH_TEST);M3.gl=gl;M3.E=E;
-  try{const mt=await getJSON('mountains.json');window.__m3p=(mt.p||[]).concat(M3_PX)}catch(e){window.__m3p=M3_PX.slice()}
+  try{const mt=await getJSON('mountains.json');window.__m3p=(mt.p||[]).concat(M3_PX.filter(x=>!(mt.p||[]).some(q=>q.n===x.n)))}catch(e){window.__m3p=M3_PX.slice()}
   try{M3.riv=await getJSON('rivers.json');M3.rivL=m3RiverLabels(E,M3.riv)}catch(e){M3.riv=[]}
   M3.peaks=m3Peaks(E)}
 function m3Textures(){const gl=M3.gl,p=m3Paint();gl.activeTexture(gl.TEXTURE0);if(M3.tex.ov)gl.deleteTexture(M3.tex.ov);M3.tex.ov=m3Tex(gl,p.ov);gl.activeTexture(gl.TEXTURE1);if(M3.tex.mk)gl.deleteTexture(M3.tex.mk);M3.tex.mk=m3Tex(gl,p.mk)}

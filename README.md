@@ -173,3 +173,7 @@ The 3D view now covers Karnataka, Tamil Nadu and Kerala, including the Nilgiris 
 ## All three states count the same (v144)
 
 Tamil Nadu and Kerala districts and taluks now load into the same lists as Karnataka, so progress (km² explored), the home ring, passport stamps, puzzles, badges, fog, share cards and the travel book count all 83 districts and 610 taluks. New badges: All of Tamil Nadu, All of Kerala, Three states, All of the south. The whole-state jigsaw picks one of the three states; hobli puzzles stay in Karnataka. Food pages, hoblis, wards and the river, road and forest layers are still Karnataka-only.
+
+## Map layers for Tamil Nadu and Kerala (v145)
+
+Added Tamil Nadu and Kerala entries to the existing layer files (Karnataka entries are unchanged): 691 rivers (`rivers.json`, India-WRIS), 1,530 forests (`forests.json`, Survey of India), 53 national parks and sanctuaries (`protected.json`), 70 national highways, about 1,180 railway segments, 324 towns and a lake (`base.json`), the Western Ghats range extended south plus the Eastern Ghats, and 7 peaks (`mountains.json`). State highways (`roads.json`) and the OpenStreetMap layer (`osm.json`) are still Karnataka-only.
