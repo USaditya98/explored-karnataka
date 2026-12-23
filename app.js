@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=154,APPD='2026-12-23';   // set by tools/stamp.js
+const APPV=155,APPD='2026-12-23';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1133,6 +1133,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [155,['3D is easier to move around: drag with one finger to move, pinch to zoom, twist with two fingers to turn, slide two fingers to tilt.','Double-tap zooms in on a spot, new + and − buttons, and you can zoom much closer to the ground.']],
  [154,['3D: your planned trip is drawn on the terrain, with a height profile along it (More > Route and height).','3D: your GPS trails in pink, growing live while you track a drive.','3D: lakes in blue.']],
  [153,['3D looks like real landscape: forests of all three states in green and natural colours for grassland and rock.','Taller hills by default, with a new Dramatic setting.','New 3D button on the map opens the 3D view right where you are looking.']],
  [152,['Trip planner: a ready-made Bengaluru to Ooty trip via Mysuru, Bandipur and Mudumalai.','Saving a district for offline now also saves the 3D terrain and hills.','Corrected best seasons for Ooty and the Nilgiris: winter is a good time to go.']],
@@ -4617,8 +4618,8 @@ const TU=[
  [()=>{tuReset();tab('mapV');$('m3Btn').click()},'#m3c','Karnataka in 3D','The Western Ghats rise from the coast and the plateau spreads east. Rivers are drawn on the land and the big ones are named. Taluks you have visited are coloured in.'],
  [()=>m3More(true),'#m3Ex','How steep','Flat, Relief and Dramatic change how tall the hills look.'],
  [()=>m3More(true),'#m3S','Move the sun','Slide through the day and the shadows move across the hills, from dawn to night. Live brings you back to now.'],
- [()=>m3More(true),'#m3Cmp','Follow the compass','On a phone the map turns as you turn, so what is ahead of you is at the top. Drag to turn it by hand instead.'],
- [()=>m3More(true),'#m3Tilt','Look around','Drag to turn it, pinch to zoom and tap any spot to read its height. Tilt lets you look around by tilting your phone, or by moving your pointer on a computer.']]},
+ [()=>m3More(true),'#m3Cmp','Follow the compass','On a phone the map turns as you turn, so what is ahead of you is at the top. Twist with two fingers to turn it by hand instead.'],
+ [()=>m3More(true),'#m3Tilt','Look around','Drag to move, pinch to zoom, twist with two fingers to turn, slide two fingers up or down to tilt, and double-tap to zoom in on a spot. Tap any spot to read its height. Tilt lets you look around by tilting your phone, or by moving your pointer on a computer.']]},
 {id:'sky',g:'Explore and play',t:'Sun, moon and weather',d:'The map follows the day',s:[
  [tuNv('mapV'),'#sunBtn','The map follows the sun','The map changes with the real time: warm in the morning, amber at golden hour, dark at night. The sun button turns into a moon after sunset.'],
  [()=>{tuReset();tab('mapV');setTimeout(()=>skyMenu(true),60)},'#skyM','Sun and moon','Open Sun and moon for sunrise, sunset, golden hour, daylight, the moon phase and a time to be off the trail.'],
@@ -5066,9 +5067,16 @@ function m3Look(e,c,u){let z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]],l=Math.hypot(...z);
   const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]],o=new Float32Array(16);
   o[0]=x[0];o[1]=y[0];o[2]=z[0];o[4]=x[1];o[5]=y[1];o[6]=z[1];o[8]=x[2];o[9]=y[2];o[10]=z[2];o[12]=-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]);o[13]=-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]);o[14]=-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]);o[15]=1;return o}
 const m3Base=()=>-(2.5+M3.exA*.45);
+const M3_ZMIN=25;   // closest zoom, km from the target
+// move the map under a finger: dx, dy in screen pixels
+function m3Pan(dx,dy){const r=$('m3W').getBoundingClientRect(),sc=.966*M3.dist/Math.max(200,r.height),sy=Math.max(.35,Math.sin(M3.pitch)),cy=Math.cos(M3.yaw),sn=Math.sin(M3.yaw);
+  M3.cx=(M3.cx||0)-cy*dx*sc-sn*dy*sc/sy;M3.cz=(M3.cz||0)+sn*dx*sc-cy*dy*sc/sy;
+  M3.cx=Math.max(-420,Math.min(420,M3.cx));M3.cz=Math.max(-640,Math.min(640,M3.cz));M3.sway=false}
+// zoom by a factor, towards a ground point if given
+function m3Zoom(f,pt){const nd=Math.max(M3_ZMIN,Math.min(2600,M3.dist*f)),k=1-nd/M3.dist;if(pt){M3.cx=(M3.cx||0)+(pt.x-(M3.cx||0))*k;M3.cz=(M3.cz||0)+(pt.z-(M3.cz||0))*k}M3.dist=nd;M3.sway=false;m3Kick()}
 function m3Cam(yaw,pitch){const cv=M3.cv,asp=cv.width/Math.max(1,cv.height),cp=Math.cos(pitch),ty=M3.exA*.2,tx=M3.cx||0,tz=M3.cz||0,
     e=[tx+Math.sin(yaw)*cp*M3.dist,Math.sin(pitch)*M3.dist+ty,tz+Math.cos(yaw)*cp*M3.dist];M3.eye=e;M3.tgt=[tx,ty,tz];M3.asp=asp;
-  return m3Mul(m3Persp(.9,asp,8,4000),m3Look(e,M3.tgt,[0,1,0]))}
+  return m3Mul(m3Persp(.9,asp,Math.max(.6,Math.min(8,M3.dist*.03)),4000),m3Look(e,M3.tgt,[0,1,0]))}
 function m3Prog(gl,vs,fs,attrs){const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o},p=gl.createProgram();
   gl.attachShader(p,mk(gl.VERTEX_SHADER,vs));gl.attachShader(p,mk(gl.FRAGMENT_SHADER,fs));attrs.forEach((n,i)=>gl.bindAttribLocation(p,i,n));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error('link');return p}
 function m3Tex(gl,src,w,h){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);if(w)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,src);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
@@ -5270,14 +5278,20 @@ $('m3Live').onclick=()=>{SUN.over=null;sunApply();m3Light();m3Kick()};
 {const w=$('m3W');
   w.addEventListener('pointerdown',e=>{if(e.target.closest('.m3b,.m3key,button'))return;try{w.setPointerCapture(e.pointerId)}catch(err){}M3.ptrs.set(e.pointerId,[e.clientX,e.clientY]);M3.sway=false});
   w.addEventListener('pointermove',e=>{const p=M3.ptrs.get(e.pointerId);if(!p)return;const n=[e.clientX,e.clientY];
-    if(M3.ptrs.size===1){if(M3.cmpOn&&Math.abs(n[0]-p[0])>2){M3.cmpStop();toast('Compass off. Tap Compass to turn it on again')}M3.yaw-=(n[0]-p[0])*.006;M3.pitch=Math.max(.22,Math.min(1.45,M3.pitch+(n[1]-p[1])*.005))}
-    else if(M3.ptrs.size===2){const o=[...M3.ptrs.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(n[0]-o[0],n[1]-o[1]);if(d0>8&&d1>8)M3.dist=Math.max(160,Math.min(2600,M3.dist*d0/d1))}
+    // one finger drags the map like any map app; two fingers pinch to zoom, twist to turn and slide up or down to tilt
+    if(M3.ptrs.size===1){m3Pan(n[0]-p[0],n[1]-p[1])}
+    else if(M3.ptrs.size===2){const o=[...M3.ptrs.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(n[0]-o[0],n[1]-o[1]);
+      if(d0>8&&d1>8){M3.dist=Math.max(M3_ZMIN,Math.min(2600,M3.dist*d0/d1));
+        let da=Math.atan2(n[1]-o[1],n[0]-o[0])-Math.atan2(p[1]-o[1],p[0]-o[0]);if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;
+        if(Math.abs(da)<.3){if(M3.cmpOn&&Math.abs(da)>.01){M3.cmpStop();toast('Compass off. Tap Compass to turn it on again')}M3.yaw-=da}
+        M3.pitch=Math.max(.22,Math.min(1.45,M3.pitch+(n[1]-p[1])*.0035))}}
     M3.ptrs.set(e.pointerId,n);m3Kick()});
   const up=e=>{M3.ptrs.delete(e.pointerId)};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
-  w.addEventListener('wheel',e=>{if(e.target.closest('.m3key'))return;e.preventDefault();M3.sway=false;M3.dist=Math.max(160,Math.min(2600,M3.dist*Math.exp(e.deltaY*.0012)));m3Kick()},{passive:false});
+  w.addEventListener('wheel',e=>{if(e.target.closest('.m3key'))return;e.preventDefault();M3.sway=false;M3.dist=Math.max(M3_ZMIN,Math.min(2600,M3.dist*Math.exp(e.deltaY*.0012)));m3Kick()},{passive:false});
   function m3Home(){m3Frame();M3.sway=false;M3.pin=null;$('m3P').hidden=true;m3Kick()}
-  w.addEventListener('dblclick',e=>{if(!e.target.closest('button,.m3key'))m3Home()});$('m3Rs').addEventListener('click',m3Home);
+  $('m3Rs').addEventListener('click',m3Home);
   $('m3Mo').onclick=()=>m3More($('m3More').hidden);
+  $('m3Zi').onclick=()=>m3Zoom(.55);$('m3Zo').onclick=()=>m3Zoom(1.8);
   w.addEventListener('pointerdown',e=>{if(e.target.tagName==='CANVAS'){m3LyOpen(false);m3More(false);$('m3Key').hidden=true;$('m3Kb').setAttribute('aria-expanded','false')}});
   $('m3Kb').addEventListener('click',()=>{const k=$('m3Key'),o=k.hidden;if(o){m3More(false);m3LyOpen(false)}k.hidden=!o;$('m3Kb').setAttribute('aria-expanded',o?'true':'false')});
   window.addEventListener('resize',()=>{if(M3.on)m3Kick()})}
@@ -5289,7 +5303,7 @@ function m3Pick(cx,cy){const r=$('m3W').getBoundingClientRect(),nx=(cx-r.left)/r
   let d=[f[0]+rt[0]*nx*th*M3.asp+up[0]*ny*th,f[1]+rt[1]*nx*th*M3.asp+up[1]*ny*th,f[2]+rt[2]*nx*th*M3.asp+up[2]*ny*th];l=Math.hypot(...d);d=d.map(v=>v/l);
   const gh=(x,z)=>{const gi=(x-M3.gx0)/M3.gdx,gj=(z-M3.gz0)/M3.gdz;if(gi<0||gj<0||gi>=M3_SX-1||gj>=M3_SY-1)return null;const i0=gi|0,j0=gj|0,fx=gi-i0,fy=gj-j0,H=M3.gH,a=H[j0*M3_SX+i0],b=H[j0*M3_SX+i0+1],c=H[(j0+1)*M3_SX+i0],q=H[(j0+1)*M3_SX+i0+1];return((a+(b-a)*fx)*(1-fy)+(c+(q-c)*fx)*fy)*M3.exA/1000};
   const at=s=>[e[0]+d[0]*s,e[1]+d[1]*s,e[2]+d[2]*s];let prev=null;
-  for(let s=60;s<3600;s+=3){const p=at(s),g=gh(p[0],p[2]);if(g==null){prev=null;continue}
+  for(let s=Math.max(1,Math.min(60,M3.dist*.1));s<3600;s+=Math.max(.5,Math.min(3,M3.dist*.006))){const p=at(s),g=gh(p[0],p[2]);if(g==null){prev=null;continue}
     if(p[1]<=g){let lo=prev==null?s-3:prev,hi=s;for(let i=0;i<14;i++){const m=(lo+hi)/2,q=at(m),gg=gh(q[0],q[2]);if(gg!=null&&q[1]<=gg)hi=m;else lo=m}const q=at(hi);return{lon:M3_CL+q[0]/M3_KX,lat:M3_CT-q[2]/M3_KY,x:q[0],z:q[2]}}
     prev=s}
   return null}
@@ -5307,7 +5321,9 @@ function m3Tap(cx,cy){if(m3Hit(cx,cy))return;const p=m3Pick(cx,cy);if(!p){M3.pin
   const el=$('m3P');el.textContent=hm.toLocaleString()+' m · '+nm(u)+' taluk'+dt;el.hidden=false;m3Kick()}
 {const w=$('m3W');let d0=null;
   w.addEventListener('pointerdown',e=>{if(!e.target.closest('.m3b,.m3key,button'))d0={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId}});
-  w.addEventListener('pointerup',e=>{if(d0&&d0.id===e.pointerId&&Math.hypot(e.clientX-d0.x,e.clientY-d0.y)<7&&performance.now()-d0.t<450&&M3.ptrs.size<=1)m3Tap(e.clientX,e.clientY);d0=null})}
+  let lt=null;w.addEventListener('pointerup',e=>{if(d0&&d0.id===e.pointerId&&Math.hypot(e.clientX-d0.x,e.clientY-d0.y)<7&&performance.now()-d0.t<450&&M3.ptrs.size<=1){const now=performance.now();
+    if(lt&&now-lt.t<350&&Math.hypot(e.clientX-lt.x,e.clientY-lt.y)<40){lt=null;m3Zoom(.45,m3Pick(e.clientX,e.clientY))}   // double tap: zoom in on that spot
+    else{lt={t:now,x:e.clientX,y:e.clientY};m3Tap(e.clientX,e.clientY)}}d0=null})}
 // ---------- 3D extras: where you are, your visits, a fly-over and a picture ----------
 let M3FLY=0;
 const m3XZ=(lon,lat)=>({x:(lon-M3_CL)*M3_KX,z:-(lat-M3_CT)*M3_KY,y:Math.round(m3H(M3.E,lon,lat))||0,lon,lat});

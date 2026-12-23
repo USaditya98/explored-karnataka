@@ -1179,3 +1179,8 @@ nav button.nw::after,.bklk button.nw b::after{content:'';position:absolute;top:7
 .m3prof{background:rgba(10,20,30,.86);color:#fff;border-radius:14px;padding:10px 12px 8px;margin:0 0 8px;font:500 12px Inter,sans-serif;pointer-events:auto}
 .m3prof b{font-weight:800}.m3prof small{opacity:.8}.m3prof svg{display:block;width:100%;height:96px;margin-top:6px}
 .m3prof .px{float:right;background:none;border:0;color:#fff;font:700 16px Inter;padding:0 2px;cursor:pointer}
+
+/* 3D zoom buttons */
+.m3zm{position:absolute;right:12px;top:42%;display:flex;flex-direction:column;gap:8px;z-index:3}
+.m3zm button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(10,20,30,.82);color:#fff;font:700 24px/1 Inter,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
+.m3zm button:active{transform:scale(.94)}
