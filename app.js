@@ -1,6 +1,6 @@
 {
 try{const w=sessionStorage.getItem('explored-ka-wipe');if(w){for(const k of JSON.parse(w))localStorage.removeItem(k);sessionStorage.removeItem('explored-ka-wipe')}}catch(e){}   // see Clear all data
-const APPV=155,APPD='2026-12-23';   // set by tools/stamp.js
+const APPV=156,APPD='2026-12-23';   // set by tools/stamp.js
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ----- 16b. illustrations: flat vector drawings that take the theme colours (classes: a=main, b=second, c=gold, w=white, n=soft, k*=strokes) -----
@@ -1133,6 +1133,7 @@ setTimeout(()=>{try{let last=+localStorage.getItem('explored-ka-seenv')||0;local
 
 // ---------- release notes: shown in Settings (What's new) and once after an update. Newest first. Add an entry for every release.
 const RELNOTES=[
+ [156,['3D viewpoint: tap a hill or My spot, then Stand here to look around from the top, with peak names on the horizon.','3D clouds drift over the ghats, and mist fills the valleys around sunrise (More > Clouds and mist).']],
  [155,['3D is easier to move around: drag with one finger to move, pinch to zoom, twist with two fingers to turn, slide two fingers to tilt.','Double-tap zooms in on a spot, new + and − buttons, and you can zoom much closer to the ground.']],
  [154,['3D: your planned trip is drawn on the terrain, with a height profile along it (More > Route and height).','3D: your GPS trails in pink, growing live while you track a drive.','3D: lakes in blue.']],
  [153,['3D looks like real landscape: forests of all three states in green and natural colours for grassland and rock.','Taller hills by default, with a new Dramatic setting.','New 3D button on the map opens the 3D view right where you are looking.']],
@@ -5049,10 +5050,11 @@ const M3_VS=['attribute vec3 aP;','attribute vec2 aS;','attribute vec2 aUV;','un
   'varying vec2 vUV;','varying float vH;','varying vec3 vN;','varying float vD;','varying float vSl;','varying float vW;',
   'void main(){vec3 p=vec3(aP.x,aP.y/1000.*uEx,aP.z);gl_Position=uM*vec4(p,1.);vUV=aUV;vH=aP.y;vSl=length(aS);vW=gl_Position.w;vN=normalize(vec3(-uEx*aS.x/1000.,1.,-uEx*aS.y/1000.));vD=clamp((gl_Position.w-uFN)/uFR,0.,1.);}'].join(' ');
 const M3_FS=['precision mediump float;','varying vec2 vUV;','varying float vH;','varying vec3 vN;','varying float vD;','varying float vSl;','varying float vW;','uniform float uPx;',
-  'uniform sampler2D uOv;','uniform sampler2D uMk;','uniform sampler2D uSh;','uniform sampler2D uNm;','uniform float uND;','uniform float uEf;','uniform vec3 uSun;','uniform vec3 uSC;','uniform vec3 uAm;','uniform vec3 uFog;',
+  'uniform sampler2D uOv;','uniform sampler2D uMk;','uniform sampler2D uSh;','uniform sampler2D uNm;','uniform float uND;','uniform float uEf;','uniform vec3 uSun;','uniform vec3 uSC;','uniform vec3 uAm;','uniform vec3 uFog;','uniform float uCl;','uniform float uTm;','uniform float uMi;',
+  'float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}','float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}','float fbm(vec2 p){float a=.5,v=0.;for(int i=0;i<4;i++){v+=a*vn(p);p*=2.03;a*=.5;}return v;}',
   'vec3 hy(float h){vec3 c=mix(vec3(.36,.55,.30),vec3(.62,.64,.38),smoothstep(0.,250.,h));c=mix(c,vec3(.70,.63,.43),smoothstep(250.,700.,h));c=mix(c,vec3(.55,.50,.36),smoothstep(700.,1200.,h));c=mix(c,vec3(.47,.56,.38),smoothstep(1300.,1900.,h));c=mix(c,vec3(.64,.62,.55),smoothstep(2100.,2600.,h));return c;}',
   'void main(){float m=texture2D(uMk,vUV).r;if(m<.45)discard;vec4 ov=texture2D(uOv,vUV);vec2 sa=texture2D(uSh,vUV).rg;vec3 b=hy(vH);b=mix(b,ov.rgb,ov.a);float bw=max(vSl,2.)*vW*uPx*1.1;float c1=1.-smoothstep(bw*.5,bw*1.3,abs(fract(vH/100.+.5)-.5)*100.);float c5=1.-smoothstep(bw*.7,bw*1.9,abs(fract(vH/500.+.5)-.5)*500.);b*=1.-clamp(c1*.13+c5*.2,0.,.32)*step(5.,vH)*(1.-smoothstep(25.,60.,bw))*(1.-vD);',
-  'vec3 nn=normalize(vN);if(uND>.5){vec2 s=(texture2D(uNm,vUV).rg-.5)*2040.;nn=normalize(vec3(-uEf*s.x/1000.,1.,-uEf*s.y/1000.));}float l=max(dot(nn,uSun),0.)*sa.r;vec3 col=b*(uAm*sa.g+uSC*l);col=mix(col,uFog,vD*.92);gl_FragColor=vec4(col,1.);}'].join(' ');
+  'vec3 nn=normalize(vN);if(uND>.5){vec2 s=(texture2D(uNm,vUV).rg-.5)*2040.;nn=normalize(vec3(-uEf*s.x/1000.,1.,-uEf*s.y/1000.));}float l=max(dot(nn,uSun),0.)*sa.r;vec3 col=b*(uAm*sa.g+uSC*l);vec3 lit=min(vec3(1.),uAm+uSC*.9);if(uCl>.5){float n=fbm(vUV*vec2(48.,81.)+vec2(uTm*.006,uTm*.0025));float band=smoothstep(500.,1200.,vH)*(1.-smoothstep(2400.,2900.,vH));float cov=smoothstep(.56,.78,n)*(.3+.7*band);col*=1.-.3*cov;col=mix(col,lit*vec3(.96,.97,1.),cov*.82);float mi=uMi*(1.-smoothstep(120.,950.,vH))*(.55+.45*n);col=mix(col,lit*vec3(.9,.92,.96),mi*.75);}col=mix(col,uFog,vD*.92);gl_FragColor=vec4(col,1.);}'].join(' ');
 const M3_WV=['attribute vec3 aW;','attribute float aT;','attribute vec2 aNm;','uniform mat4 uM;','uniform float uEx;','uniform float uBase;','uniform float uFN;','uniform float uFR;',
   'varying float vT;','varying vec3 vN;','varying float vD;','varying float vTop;',
   'void main(){float top=aW.y/1000.*uEx;vec3 p=vec3(aW.x,mix(top,uBase,aT),aW.z);gl_Position=uM*vec4(p,1.);vT=aT;vTop=top;vN=vec3(aNm.x,0.,aNm.y);vD=clamp((gl_Position.w-uFN)/uFR,0.,1.);}'].join(' ');
@@ -5069,12 +5071,15 @@ function m3Look(e,c,u){let z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]],l=Math.hypot(...z);
 const m3Base=()=>-(2.5+M3.exA*.45);
 const M3_ZMIN=25;   // closest zoom, km from the target
 // move the map under a finger: dx, dy in screen pixels
-function m3Pan(dx,dy){const r=$('m3W').getBoundingClientRect(),sc=.966*M3.dist/Math.max(200,r.height),sy=Math.max(.35,Math.sin(M3.pitch)),cy=Math.cos(M3.yaw),sn=Math.sin(M3.yaw);
+function m3Pan(dx,dy){if(M3.vp){M3.yaw+=dx*.005;M3.vlp=Math.max(-.7,Math.min(.35,(M3.vlp||0)+dy*.004));return}   // in a viewpoint one finger looks around
+  const r=$('m3W').getBoundingClientRect(),sc=.966*M3.dist/Math.max(200,r.height),sy=Math.max(.35,Math.sin(M3.pitch)),cy=Math.cos(M3.yaw),sn=Math.sin(M3.yaw);
   M3.cx=(M3.cx||0)-cy*dx*sc-sn*dy*sc/sy;M3.cz=(M3.cz||0)+sn*dx*sc-cy*dy*sc/sy;
   M3.cx=Math.max(-420,Math.min(420,M3.cx));M3.cz=Math.max(-640,Math.min(640,M3.cz));M3.sway=false}
 // zoom by a factor, towards a ground point if given
-function m3Zoom(f,pt){const nd=Math.max(M3_ZMIN,Math.min(2600,M3.dist*f)),k=1-nd/M3.dist;if(pt){M3.cx=(M3.cx||0)+(pt.x-(M3.cx||0))*k;M3.cz=(M3.cz||0)+(pt.z-(M3.cz||0))*k}M3.dist=nd;M3.sway=false;m3Kick()}
-function m3Cam(yaw,pitch){const cv=M3.cv,asp=cv.width/Math.max(1,cv.height),cp=Math.cos(pitch),ty=M3.exA*.2,tx=M3.cx||0,tz=M3.cz||0,
+function m3Zoom(f,pt){if(M3.vp)return;const nd=Math.max(M3_ZMIN,Math.min(2600,M3.dist*f)),k=1-nd/M3.dist;if(pt){M3.cx=(M3.cx||0)+(pt.x-(M3.cx||0))*k;M3.cz=(M3.cz||0)+(pt.z-(M3.cz||0))*k}M3.dist=nd;M3.sway=false;m3Kick()}
+function m3Cam(yaw,pitch){if(M3.vp){const cv=M3.cv,asp=cv.width/Math.max(1,cv.height),v=M3.vp,lp=M3.vlp||0,e=[v.x,v.h/1000*M3.exA+1.2,v.z],d=[-Math.sin(yaw)*Math.cos(lp),Math.sin(lp),-Math.cos(yaw)*Math.cos(lp)];   // standing on a summit, looking around
+    M3.eye=e;M3.tgt=[e[0]+d[0]*20,e[1]+d[1]*20,e[2]+d[2]*20];M3.asp=asp;return m3Mul(m3Persp(.9,asp,.25,4000),m3Look(e,M3.tgt,[0,1,0]))}
+  const cv=M3.cv,asp=cv.width/Math.max(1,cv.height),cp=Math.cos(pitch),ty=M3.exA*.2,tx=M3.cx||0,tz=M3.cz||0,
     e=[tx+Math.sin(yaw)*cp*M3.dist,Math.sin(pitch)*M3.dist+ty,tz+Math.cos(yaw)*cp*M3.dist];M3.eye=e;M3.tgt=[tx,ty,tz];M3.asp=asp;
   return m3Mul(m3Persp(.9,asp,Math.max(.6,Math.min(8,M3.dist*.03)),4000),m3Look(e,M3.tgt,[0,1,0]))}
 function m3Prog(gl,vs,fs,attrs){const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o},p=gl.createProgram();
@@ -5147,7 +5152,7 @@ function m3More(o){$('m3More').hidden=!o;$('m3Mo').setAttribute('aria-expanded',
 function m3Size(){const cv=M3.cv,w=$('m3W'),dpr=Math.min(M3.ql==='smooth'?1.25:2,window.devicePixelRatio||1),W=Math.max(2,Math.round(w.clientWidth*dpr)),H=Math.max(2,Math.round(w.clientHeight*dpr));
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;M3.lb.width=W;M3.lb.height=H;if(M3.gl)M3.gl.viewport(0,0,W,H)}}
 function m3Bind(gl,buf,spec,stride){gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(const[loc,sz,off]of spec){gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,sz,gl.FLOAT,false,stride,off*4)}}
-function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl;
+function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();m3VpBtn();const gl=M3.gl;
   if(M3.ql==='detail'&&M3.qAuto&&M3.ftN<40){const t=performance.now();if(M3.ftT){M3.ftN++;if(M3.ftN>6)M3.ftS+=t-M3.ftT}M3.ftT=t;if(M3.ftN===40&&M3.ftS/34>45)setTimeout(()=>m3SetQ('smooth',true),0)}let anim=false;
   if(Math.abs(M3.exA-M3.ex)>.02){M3.exA+=(M3.ex-M3.exA)*.13;anim=true}else M3.exA=M3.ex;
   if(Math.abs(M3.tY-M3.tiltY)>.002||Math.abs(M3.tP-M3.tiltP)>.002){M3.tiltY+=(M3.tY-M3.tiltY)*.18;M3.tiltP+=(M3.tP-M3.tiltP)*.18;anim=true}
@@ -5158,8 +5163,9 @@ function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl;
   gl.useProgram(M3.Q);gl.enableVertexAttribArray(0);gl.disableVertexAttribArray(1);gl.disableVertexAttribArray(2);m3Bind(gl,M3.qb,[[0,2,0]],8);gl.uniformMatrix4fv(M3.uQ.uM,false,mat);gl.uniform1f(M3.uQ.uY,base-9);
   gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disable(gl.BLEND);
   gl.useProgram(M3.P);for(let i=0;i<3;i++)gl.enableVertexAttribArray(i);m3Bind(gl,M3.vbT,[[0,3,0],[1,2,3],[2,2,5]],28);
-  gl.uniformMatrix4fv(M3.uT.uM,false,mat);gl.uniform1f(M3.uT.uEx,EX);gl.uniform1f(M3.uT.uEf,EX);gl.uniform1f(M3.uT.uPx,2*Math.tan(.45)/M3.cv.height);gl.uniform1f(M3.uT.uFN,M3.dist*.9);gl.uniform1f(M3.uT.uFR,M3.dist*1.5);
+  gl.uniformMatrix4fv(M3.uT.uM,false,mat);gl.uniform1f(M3.uT.uEx,EX);gl.uniform1f(M3.uT.uEf,EX);gl.uniform1f(M3.uT.uPx,2*Math.tan(.45)/M3.cv.height);gl.uniform1f(M3.uT.uFN,M3.vp?70:M3.dist*.9);gl.uniform1f(M3.uT.uFR,M3.vp?320:M3.dist*1.5);
   gl.uniform3fv(M3.uT.uSun,M3.sun);gl.uniform3fv(M3.uT.uSC,M3.sc);gl.uniform3fv(M3.uT.uAm,M3.am);gl.uniform3fv(M3.uT.uFog,M3.fog);
+  {const on=M3.clouds!==false;let mi=0;if(on){const ms=sunNow(),m=(ms-istStart(ms))/6e4;mi=m<300||m>660?0:m<360?(m-300)/60:m<480?1:1-(m-480)/180}gl.uniform1f(M3.uT.uCl,on?1:0);gl.uniform1f(M3.uT.uTm,performance.now()/1000);gl.uniform1f(M3.uT.uMi,mi)}   // clouds over the ghats, mist in the valleys around sunrise
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,M3.tex.ov);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,M3.tex.mk);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,M3.tex.sh);if(M3.nmOn){gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,M3.tex.nm)}
   gl.uniform1i(M3.uT.uOv,0);gl.uniform1i(M3.uT.uMk,1);gl.uniform1i(M3.uT.uSh,2);gl.uniform1i(M3.uT.uNm,3);gl.uniform1f(M3.uT.uND,M3.nmOn?1:0);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M3.ibT);gl.drawElements(gl.TRIANGLES,M3.nT,M3.big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0);
@@ -5176,13 +5182,13 @@ function m3Draw(now){if(!M3.on||!M3.gl)return;m3Size();const gl=M3.gl;
   const said=new Set();   // names already on screen, so a town does not repeat its district or taluk
   M3.hits=[];c.font='700 '+(12.5*dpr)+'px Inter,sans-serif';   // hills first, so their names win the space over towns and taluks
   const hillMk=(a,p)=>{if(a[0]<0||a[0]>W||a[1]<0||a[1]>H)return;c.fillStyle=dark?'#fde68a':'#7c4a03';c.strokeStyle=dark?'rgba(5,10,25,.8)':'rgba(255,255,255,.9)';c.lineWidth=1.2*dpr;const r=4*dpr;c.beginPath();c.moveTo(a[0],a[1]-r);c.lineTo(a[0]+r*.9,a[1]+r*.6);c.lineTo(a[0]-r*.9,a[1]+r*.6);c.closePath();c.fill();c.stroke();M3.hits.push([a[0]/dpr,a[1]/dpr,p])};   // every hill keeps a small triangle even when its name has no room
-  for(const p of M3LY.peaks?M3.peaks:[]){const y=p.y/1000*EX,a=pr(p.x,y,p.z),b=pr(p.x,y+Math.max(16+EX*.4,M3.dist*.032),p.z);if(!a||!b)continue;
+  for(const p of M3LY.peaks?M3.peaks:[]){const y=p.y/1000*EX,a=pr(p.x,y,p.z),b=pr(p.x,y+(M3.vp?2.5:Math.max(16+EX*.4,M3.dist*.032)),p.z);if(!a||!b)continue;
     if(far&&n>=(M3LY.names?10:14)){hillMk(a,p);continue}
     const lab=p.el&&M3.dist<900?p.n+' · '+p.el.toLocaleString()+' m':p.n,tw=c.measureText(lab).width,s=b[0]+9*dpr+tw>W-4*dpr?-1:1;   // name to the left of the pin when the right has no room
     if(!free(s>0?b[0]-4*dpr:b[0]-9*dpr-tw,b[1]-hh,s>0?b[0]+9*dpr+tw:b[0]+4*dpr,b[1]+hh)){hillMk(a,p);continue}n++;M3.hits.push([b[0]/dpr,b[1]/dpr,p]);
     c.strokeStyle=dark?'rgba(255,255,255,.6)':'rgba(20,35,30,.65)';c.lineWidth=1.2*dpr;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();
     c.textAlign=s>0?'left':'right';c.fillStyle=dark?'#fff':'#1b2b25';c.beginPath();c.arc(b[0],b[1],2.6*dpr,0,7);c.fill();c.lineWidth=3*dpr;c.strokeStyle=dark?'rgba(5,10,25,.75)':'rgba(255,255,255,.88)';c.strokeText(lab,b[0]+6*dpr*s,b[1]+4*dpr);c.fillText(lab,b[0]+6*dpr*s,b[1]+4*dpr)}
-  if(M3LY.names){const mark=q=>{const a=pr(q.x,q.y/1000*EX+1.5,q.z);if(a)used.push([a[0]-5*dpr,a[1]-5*dpr,a[0]+5*dpr,a[1]+5*dpr])};   // names keep clear of your dots
+  if(M3LY.names&&!M3.vp){const mark=q=>{const a=pr(q.x,q.y/1000*EX+1.5,q.z);if(a)used.push([a[0]-5*dpr,a[1]-5*dpr,a[0]+5*dpr,a[1]+5*dpr])};   // names keep clear of your dots
     if(M3LY.vis)for(const q of M3.vis||[])mark(q);if(M3.me)mark(M3.me);c.textAlign='center';c.font='800 '+(11*dpr)+'px Inter,sans-serif';
     for(const q of m3Names(M3.dist<420)){const a=pr(q.x,q.y/1000*EX+2,q.z);if(!a)continue;const w=c.measureText(q.n).width/2+4*dpr;const dy=[0,14,-14].find(d=>free(a[0]-w,a[1]+d*dpr-hh,a[0]+w,a[1]+d*dpr+hh));if(dy===undefined)continue;const y=a[1]+(dy+4)*dpr;
       c.lineWidth=3.5*dpr;c.strokeStyle=dark?'rgba(5,10,25,.85)':'rgba(255,255,255,.92)';said.add(q.n);c.strokeText(q.n,a[0],y);c.fillStyle=q.done?(dark?'#ffd25e':'#c2560a'):(dark?'#e8eefc':'#23332d');c.fillText(q.n,a[0],y)}}
@@ -5234,7 +5240,7 @@ async function m3Init(){
   // ridge and valley detail: slopes from a 450 m height grid (terrnrm.jpg), so mountains stay sharp on a light mesh
   try{const im=new Image();im.src='terrnrm.jpg';await im.decode();if(gl.getParameter(gl.MAX_TEXTURE_SIZE)>=Math.max(im.naturalWidth,im.naturalHeight)){gl.activeTexture(gl.TEXTURE3);M3.tex.nm=m3Tex(gl,im);M3.nmOn=1}}catch(e){M3.nmOn=0}
   const loc=(P,names)=>{const o={};for(const n of names)o[n]=gl.getUniformLocation(P,n);return o};
-  M3.uT=loc(M3.P,['uM','uEx','uFN','uFR','uSun','uSC','uAm','uFog','uOv','uMk','uSh','uPx','uNm','uND','uEf']);M3.uW=loc(M3.W,['uM','uEx','uBase','uFN','uFR','uSun','uSC','uAm','uFog']);
+  M3.uT=loc(M3.P,['uM','uEx','uFN','uFR','uSun','uSC','uAm','uFog','uOv','uMk','uSh','uPx','uNm','uND','uEf','uCl','uTm','uMi']);M3.uW=loc(M3.W,['uM','uEx','uBase','uFN','uFR','uSun','uSC','uAm','uFog']);
   gl.enable(gl.DEPTH_TEST);M3.gl=gl;M3.E=E;
   try{const hl=await khlLoad(),hh=KHL.hh||{};   // every hill from Hills near me, tallest first, so the highest show when zoomed out
     window.__m3p=hl.map(h=>({n:h.n,l:h.ll,el:hh[h.n]})).sort((x,y)=>(y.el||0)-(x.el||0))}catch(e){window.__m3p=M3_PX.slice()}
@@ -5266,12 +5272,15 @@ function m3Profile(){const box=$('m3Prof'),R=m3Route();if(!box)return;
   // frame the whole route
   let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const p of R){const X=(p.ll[0]-M3_CL)*M3_KX,Z=-(p.ll[1]-M3_CT)*M3_KY;x0=Math.min(x0,X);x1=Math.max(x1,X);z0=Math.min(z0,Z);z1=Math.max(z1,Z)}
   M3.cx=(x0+x1)/2;M3.cz=(z0+z1)/2+Math.max(20,(z1-z0)*.12);M3.dist=Math.max(260,Math.min(2600,Math.max(x1-x0,z1-z0)*1.6));M3.pitch=.75;m3Kick()}
+// viewpoint: stand on the tapped spot or hill and look at the horizon, with peak names around you
+function m3View(on){const q=M3.pin||M3.me;if(on&&q){M3.vp={x:q.x,z:q.z,h:q.y||0};M3.vlp=-.08;M3.sway=false;$('m3P').hidden=true;toast('Drag to look around. Tap Leave to go back.')}else M3.vp=null;m3VpBtn();m3Kick()}
+function m3VpBtn(){const b=$('m3Vp');if(!b)return;b.hidden=!(M3.vp||M3.pin||M3.me);b.textContent=M3.vp?'Leave':'Stand here';b.classList.toggle('on',!!M3.vp)}
 function m3Close(fp){if(!M3.on)return;m3FlyStop();if(M3.cmpStop)M3.cmpStop();if(M3.tiltOn&&M3.tiltOff)M3.tiltOff();navClose('m3',fp===true);M3.on=false;$('m3').hidden=true}
 $('m3Btn').addEventListener('click',()=>{try{skyMenu(false)}catch(e){}});$('m3Btn').addEventListener('click',m3Open);
 {const b=$('m3Here');if(b)b.addEventListener('click',()=>{if(view.w<320){const[lo,la]=L(view.x+view.w/2,view.y+view.h/2);m3Open({lon:lo,lat:la,n:'This spot'})}else m3Open()})}   // 3D of what the map shows
 {const b=$('m3Rt');if(b)b.addEventListener('click',()=>{try{m3Textures();m3Profile()}catch(e){}});
  const t=$('m3Trk');if(t)t.addEventListener('click',()=>{M3.trk=M3.trk===false;t.setAttribute('aria-pressed',String(M3.trk!==false));try{m3Textures();m3Kick()}catch(e){}})}
-setInterval(()=>{try{if(M3.on&&M3.gl&&LIVE&&M3.trk!==false){m3Textures();m3Kick()}}catch(e){}},15000);   // a live GPS trail grows on the terrain while you drive$('m3X').onclick=()=>m3Close();
+setInterval(()=>{try{if(M3.on&&M3.gl&&M3.sun&&!M3.busy&&LIVE&&M3.trk!==false){m3Textures();m3Kick()}}catch(e){}},15000);   // a live GPS trail grows on the terrain while you drive$('m3X').onclick=()=>m3Close();
 $('m3Ex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;M3.ex=+b.dataset.ex;try{localStorage.setItem('explored-ka-3dex',String(M3.ex))}catch(err){}$('m3Ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));M3.shDirty=true;m3Kick()});
 $('m3S').oninput=e=>{SUN.over=+e.target.value;sunApply();m3Light();m3Kick()};
 $('m3Live').onclick=()=>{SUN.over=null;sunApply();m3Light();m3Kick()};
@@ -5288,10 +5297,13 @@ $('m3Live').onclick=()=>{SUN.over=null;sunApply();m3Light();m3Kick()};
     M3.ptrs.set(e.pointerId,n);m3Kick()});
   const up=e=>{M3.ptrs.delete(e.pointerId)};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
   w.addEventListener('wheel',e=>{if(e.target.closest('.m3key'))return;e.preventDefault();M3.sway=false;M3.dist=Math.max(M3_ZMIN,Math.min(2600,M3.dist*Math.exp(e.deltaY*.0012)));m3Kick()},{passive:false});
-  function m3Home(){m3Frame();M3.sway=false;M3.pin=null;$('m3P').hidden=true;m3Kick()}
+  function m3Home(){M3.vp=null;m3Frame();M3.sway=false;M3.pin=null;$('m3P').hidden=true;m3Kick()}
   $('m3Rs').addEventListener('click',m3Home);
   $('m3Mo').onclick=()=>m3More($('m3More').hidden);
   $('m3Zi').onclick=()=>m3Zoom(.55);$('m3Zo').onclick=()=>m3Zoom(1.8);
+  $('m3Vp').onclick=()=>m3View(!M3.vp);
+  $('m3Cld').onclick=()=>{M3.clouds=M3.clouds===false;$('m3Cld').setAttribute('aria-pressed',String(M3.clouds!==false));m3Kick()};
+  setInterval(()=>{if(M3.on&&M3.gl&&M3.sun&&M3.fog&&M3.uT&&!M3.busy&&M3.clouds!==false&&!document.hidden)m3Kick()},110);   // clouds drift slowly
   w.addEventListener('pointerdown',e=>{if(e.target.tagName==='CANVAS'){m3LyOpen(false);m3More(false);$('m3Key').hidden=true;$('m3Kb').setAttribute('aria-expanded','false')}});
   $('m3Kb').addEventListener('click',()=>{const k=$('m3Key'),o=k.hidden;if(o){m3More(false);m3LyOpen(false)}k.hidden=!o;$('m3Kb').setAttribute('aria-expanded',o?'true':'false')});
   window.addEventListener('resize',()=>{if(M3.on)m3Kick()})}
